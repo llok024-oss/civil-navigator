@@ -35,7 +35,7 @@
 
 > **무엇을 고쳤든, 올리기 전에 마지막으로 `python3 tools/release.py`를 실행하세요.**
 > 파일 주소에 새 버전 번호(`?v=`)가 붙어 방문자가 옛 파일 대신 새 파일을 받고, 앱으로 설치한 사람에게는 "새 버전" 알림이 뜹니다.
-> 잊고 올리면 자동 점검이 실패로 알려 줍니다.
+> 잊고 올리면 자동 점검이 실패로 알려 줍니다. 사이트에서 쓰지 않는 파일(zip 등)이 저장소에 있으면 실행할 때 알려 줘요.
 
 ### 말따먹기 문제 (엑셀로)
 ```bash
@@ -60,6 +60,10 @@ python3 tools/release.py
 | 채용요건 진단(기관별 공고 데이터) | `js/app.js` | `TARGET_COMPANY_DB`, `RECRUIT_RULES` |
 | 자주 찾는 질문 | `index.html` | `cn-home-faq` |
 | 정보 확인일(화면 위 회색 줄) | `js/config.js` | `CN_CONTENT_CHECKED` |
+
+### 사이트 주소를 바꿨다면 (저장소 이름 변경 등)
+- `index.html`에서 `https://llok024-oss.github.io/civil-navigator/`를 새 주소로 모두 바꿉니다. (공유 미리보기·대표 주소)
+- `404.html`에서 `/civil-navigator/`를 새 경로로 바꿉니다. (잘못된 주소로 들어온 사람을 홈으로 보내는 페이지)
 
 ### 화면 글·기능
 - 글과 화면 구성: `index.html`
@@ -92,6 +96,7 @@ node tests/smoke.mjs
 ## 폴더 구조
 ```
 index.html              화면 (글·구성)
+404.html                잘못된 주소로 들어오면 홈(또는 같은 화면)으로 보내 주는 페이지
 css/                    base.css · icons.css(아이콘) · app.css · site.css
 js/                     app.js · maldda.js · calc.js · nav.js · config.js · pwa.js
 data/questions.json     말따먹기 문항 원본 (여기를 고치거나 엑셀로)

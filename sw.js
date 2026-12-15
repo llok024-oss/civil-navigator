@@ -1,25 +1,25 @@
 /* Civil Navigator 서비스워커 — 오프라인 사용과 빠른 재방문을 위한 캐시.
    VERSION과 CORE는 tools/release.py가 자동으로 채웁니다. 직접 고치지 마세요. */
-const VERSION = '1c650ca9fc';
+const VERSION = 'e3e6504c85';
 const CORE = [
   './',
   './index.html',
-  'manifest.webmanifest?v=1c650ca9fc',
+  'manifest.webmanifest?v=e3e6504c85',
   'icons/icon.svg',
   'icons/icon-192.png',
   'icons/apple-touch-icon.png',
-  'css/base.css?v=1c650ca9fc',
-  'css/icons.css?v=1c650ca9fc',
-  'css/app.css?v=1c650ca9fc',
-  'css/site.css?v=1c650ca9fc',
-  'data/practical-db.js?v=1c650ca9fc',
-  'data/schedule.js?v=1c650ca9fc',
-  'js/app.js?v=1c650ca9fc',
-  'js/calc.js?v=1c650ca9fc',
-  'js/nav.js?v=1c650ca9fc',
-  'js/maldda.js?v=1c650ca9fc',
-  'js/config.js?v=1c650ca9fc',
-  'js/pwa.js?v=1c650ca9fc',
+  'css/base.css?v=e3e6504c85',
+  'css/icons.css?v=e3e6504c85',
+  'css/app.css?v=e3e6504c85',
+  'css/site.css?v=e3e6504c85',
+  'data/practical-db.js?v=e3e6504c85',
+  'data/schedule.js?v=e3e6504c85',
+  'js/app.js?v=e3e6504c85',
+  'js/calc.js?v=e3e6504c85',
+  'js/nav.js?v=e3e6504c85',
+  'js/maldda.js?v=e3e6504c85',
+  'js/config.js?v=e3e6504c85',
+  'js/pwa.js?v=e3e6504c85',
   'fonts/fa-1-fb363d27cf.woff2',
   'fonts/fa-2-6b99aa650b.woff2',
   'icons/icon-512.png',
@@ -51,10 +51,13 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
 
   if (url.origin === self.location.origin) {
-    // 페이지: 인터넷이 되면 항상 최신, 안 되면 저장해 둔 페이지
+    // 페이지: 인터넷이 되면 항상 최신(브라우저 캐시를 건너뛰고 서버에 확인), 안 되면 저장해 둔 페이지
+    //  - GitHub Pages는 페이지를 10분간 캐시하라고 알려 주므로, 그대로 두면 업데이트 직후 옛 화면 + 새 코드가 섞일 수 있음
     if (req.mode === 'navigate') {
+      let fresh = req;
+      try { fresh = new Request(req, { cache: 'no-cache' }); } catch (err) { /* 오래된 브라우저: 기본 요청 사용 */ }
       e.respondWith(
-        fetch(req).then((res) => {
+        fetch(fresh).then((res) => {
           if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put('./index.html', copy)); }
           return res;
         }).catch(() => caches.match('./index.html'))

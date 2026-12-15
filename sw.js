@@ -1,0 +1,83 @@
+/* Civil Navigator 서비스워커 — 오프라인 사용과 빠른 재방문을 위한 캐시.
+   VERSION과 CORE는 tools/release.py가 자동으로 채웁니다. 직접 고치지 마세요. */
+const VERSION = '1c650ca9fc';
+const CORE = [
+  './',
+  './index.html',
+  'manifest.webmanifest?v=1c650ca9fc',
+  'icons/icon.svg',
+  'icons/icon-192.png',
+  'icons/apple-touch-icon.png',
+  'css/base.css?v=1c650ca9fc',
+  'css/icons.css?v=1c650ca9fc',
+  'css/app.css?v=1c650ca9fc',
+  'css/site.css?v=1c650ca9fc',
+  'data/practical-db.js?v=1c650ca9fc',
+  'data/schedule.js?v=1c650ca9fc',
+  'js/app.js?v=1c650ca9fc',
+  'js/calc.js?v=1c650ca9fc',
+  'js/nav.js?v=1c650ca9fc',
+  'js/maldda.js?v=1c650ca9fc',
+  'js/config.js?v=1c650ca9fc',
+  'js/pwa.js?v=1c650ca9fc',
+  'fonts/fa-1-fb363d27cf.woff2',
+  'fonts/fa-2-6b99aa650b.woff2',
+  'icons/icon-512.png',
+  'icons/icon-maskable-512.png',
+  'icons/og-image.png'
+];
+const CACHE = 'cn-' + VERSION;
+const CDN_CACHE = 'cn-cdn-v1';
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: 'reload' })))));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('cn-') && k !== CACHE && k !== CDN_CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('message', (e) => {
+  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+
+  if (url.origin === self.location.origin) {
+    // 페이지: 인터넷이 되면 항상 최신, 안 되면 저장해 둔 페이지
+    if (req.mode === 'navigate') {
+      e.respondWith(
+        fetch(req).then((res) => {
+          if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put('./index.html', copy)); }
+          return res;
+        }).catch(() => caches.match('./index.html'))
+      );
+      return;
+    }
+    // 파일: 주소에 버전(?v=)이 붙어 있으므로 캐시 우선
+    e.respondWith(
+      caches.match(req).then((hit) => hit || fetch(req).then((res) => {
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+        return res;
+      }))
+    );
+    return;
+  }
+
+  // 글꼴·수식(CDN): 한 번 받으면 저장해 두고 재사용
+  if (/(^|\.)cdn\.jsdelivr\.net$|(^|\.)fonts\.googleapis\.com$|(^|\.)fonts\.gstatic\.com$/.test(url.hostname)) {
+    e.respondWith(
+      caches.open(CDN_CACHE).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => {
+        if (res.ok || res.type === 'opaque') c.put(req, res.clone());
+        return res;
+      })))
+    );
+  }
+});

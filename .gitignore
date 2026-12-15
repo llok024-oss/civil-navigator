@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+# 엑셀은 편집할 때만 만들어 씁니다 (python3 tools/build_data.py --export-xlsx)
+data/questions.xlsx
+~$*.xlsx

@@ -1,0 +1,26 @@
+/* 사이트 운영 요소: 알림 막대(새 버전·백업·설치), 내 기록 백업 상태, 다가오는 일정 */
+.cn-ops-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; z-index: 70; width: min(680px, calc(100% - 24px)); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 12px 14px; border-radius: 14px; background: #0f172a; color: #fff; font-size: 14px; line-height: 1.55; box-shadow: 0 10px 30px rgba(15, 23, 42, .25); }
+.cn-ops-bar[hidden] { display: none; }
+.cn-ops-bar > span { flex: 1 1 260px; }
+.cn-ops-bar button { min-height: 38px; padding: 6px 14px; border-radius: 10px; border: 0; background: #3182f6; color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; }
+.cn-ops-bar button[data-ops="later"], .cn-ops-bar button[data-ops="close"], .cn-ops-bar button[data-ops="nodl"], .cn-ops-bar button[data-ops="migok"] { background: transparent; color: #cbd5e1; border: 1px solid #475569; }
+.cn-ops-bar.is-warn { background: #422006; }
+.cn-ops-bar.is-warn button[data-ops="backup"] { background: #f59e0b; color: #1c1917; }
+.cn-records-ops { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; color: #334155; }
+.cn-records-ops button { min-height: 32px; padding: 4px 10px; border-radius: 8px; border: 1px solid #93c5fd; background: #eff6ff; color: #1d4ed8; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+.cn-ops-tip { color: #475569; }
+.cn-upc { max-width: 1024px; margin: 36px auto 0; text-align: left; }
+.cn-upc[hidden] { display: none; }
+.cn-upc-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 10px; }
+.cn-upc-chk { font-size: 12.5px; color: #64748b; }
+.cn-upc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cn-upc-list li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; }
+.cn-upc-d { flex: 0 0 auto; min-width: 64px; text-align: center; padding: 4px 8px; border-radius: 10px; background: #eff6ff; color: #1d4ed8; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cn-upc-d.is-soon { background: #fef2f2; color: #b91c1c; }
+.cn-upc-b { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cn-upc-b b { font-size: 14.5px; color: #0f172a; }
+.cn-upc-b small { font-size: 12.5px; color: #64748b; }
+.cn-upc-a { flex: 0 0 auto; font-size: 12.5px; font-weight: 800; color: #1d4ed8; text-decoration: none; white-space: nowrap; }
+.cn-upc-a:hover { text-decoration: underline; }
+@media (max-width: 639px) { .cn-upc-list li { flex-wrap: wrap; } .cn-upc-a { margin-left: 76px; } .cn-ops-bar { bottom: 10px; font-size: 13.5px; } }
+@media print { .cn-ops-bar, #cn-upcoming { display: none !important; } }

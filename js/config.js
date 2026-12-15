@@ -1,0 +1,52 @@
+/* ===== Civil Navigator 유지보수 설정: 정보 확인일 · 오프라인 수식 대체 ===== */
+window.CN_CONTENT_CHECKED = '2026-12-14';   // 공고·일정·제도 정보를 마지막으로 확인한 날 (갱신 시 이 값만 바꾸기)
+(function () {
+  function daysSince(ymd) { const t = new Date(ymd + 'T00:00:00'); return Math.floor((Date.now() - t.getTime()) / 86400000); }
+  function showFreshness() {
+    const days = daysSince(window.CN_CONTENT_CHECKED);
+    let el = document.getElementById('cn-freshness');
+    if (!el) {
+      el = document.createElement('p'); el.id = 'cn-freshness';
+      const main = document.querySelector('main') || document.body;
+      main.insertBefore(el, main.firstChild);
+    }
+    const d = window.CN_CONTENT_CHECKED.replace(/-/g, '.');
+    if (days > 180) {
+      el.className = 'is-stale';
+      el.textContent = '⚠ 공고·시험 일정 정보는 ' + d + ' 기준이며 6개월 이상 지났습니다. 지원 전 반드시 공식 공고를 확인하세요.';
+    } else {
+      el.className = '';
+      el.textContent = '공고·시험 일정 정보 확인일: ' + d + ' · 지원 전 공식 공고를 꼭 확인하세요.';
+    }
+  }
+  // KaTeX(CDN)를 못 불러온 오프라인 환경에서 $...$ 수식을 읽을 수 있는 글자로 바꿈
+  function texToText(t) {
+    let s = t;
+    for (let i = 0; i < 3; i++) s = s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)');
+    s = s.replace(/\\(?:text|mathrm|mathbf|operatorname)\{([^{}]*)\}/g, '$1')
+         .replace(/\\sqrt\{([^{}]*)\}/g, '√($1)')
+         .replace(/\\times/g, '×').replace(/\\cdot/g, '·').replace(/\\sim/g, '~').replace(/\\approx/g, '≈')
+         .replace(/\\le(?:q)?\b/g, '≤').replace(/\\ge(?:q)?\b/g, '≥').replace(/\\rightarrow|\\to\b|\\implies/g, '→')
+         .replace(/\\mu/g, 'μ').replace(/\\Sigma/g, 'Σ').replace(/\\sigma/g, 'σ').replace(/\\delta/g, 'δ').replace(/\\Delta/g, 'Δ')
+         .replace(/\\phi/g, 'φ').replace(/\\gamma/g, 'γ').replace(/\\rho/g, 'ρ').replace(/\\tau/g, 'τ').replace(/\\alpha/g, 'α').replace(/\\beta/g, 'β')
+         .replace(/\\%/g, '%').replace(/\\,|\\;|\\!|\\ /g, ' ').replace(/\\circ/g, '°').replace(/\\max/g, 'max').replace(/\\min/g, 'min')
+         .replace(/\\bar\{([^{}]*)\}/g, '$1̄').replace(/\^\{([^{}]*)\}/g, '^$1').replace(/_\{([^{}]*)\}/g, '_$1')
+         .replace(/\^2\b/g, '²').replace(/\^3\b/g, '³').replace(/[{}]/g, '').replace(/\\/g, '');
+    return s;
+  }
+  function texFallback(root) {
+    if (window.renderMathInElement) return;
+    const walker = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, null);
+    const nodes = [];
+    while (walker.nextNode()) { const v = walker.currentNode.nodeValue; if (v && (v.indexOf('$') >= 0 || v.indexOf('\\(') >= 0)) nodes.push(walker.currentNode); }
+    nodes.forEach(n => {
+      n.nodeValue = n.nodeValue.replace(/\$([^$]{1,160})\$/g, (m, x) => texToText(x)).replace(/\\\(([^)]{1,160})\\\)/g, (m, x) => texToText(x));
+    });
+  }
+  window.cnTexFallback = texFallback;
+  window.addEventListener('load', function () {
+    showFreshness();
+    setTimeout(function () { texFallback(document.body); }, 1500);
+    window.addEventListener('hashchange', function () { setTimeout(function () { texFallback(document.body); }, 400); });
+  });
+})();

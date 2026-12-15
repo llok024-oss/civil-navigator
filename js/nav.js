@@ -1,0 +1,152 @@
+/* ===== 정보 탐색 편의: 최근 본 화면 · 홈 검색 · 화면 목차 · 맨 위로 · 링크 복사 · 모바일 표 카드화 ===== */
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const RECENT = 'civil_nav_recent_views';
+  const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const toast = (m) => { if (typeof window.showQuickToast === 'function') window.showQuickToast(m); };
+  const routeOf = (h) => { h = (h || '#/').split('?')[0]; const p = h.split('#'); return '#' + (p[1] || '/'); };
+
+  // ---------- 최근 본 화면 ----------
+  function recordRecent() {
+    const r = routeOf(location.hash);
+    if (r === '#/' || r === '#' || r.indexOf('#/all') === 0) return;
+    setTimeout(() => {
+      const cur = $('breadcrumb-current');
+      const label = ((cur && cur.textContent) || r).replace(/\s+/g, ' ').trim();
+      let arr = load(RECENT, []).filter(x => x && x.h !== r);
+      arr.unshift({ h: r, l: label, t: Date.now() });
+      save(RECENT, arr.slice(0, 8));
+      renderRecent();
+    }, 400);
+  }
+  function renderRecent() {
+    const el = $('cn-recent'); if (!el) return;
+    const arr = load(RECENT, []);
+    if (!arr.length) { el.hidden = true; return; }
+    el.hidden = false;
+    el.querySelector('.cn-recent-list').innerHTML = arr.slice(0, 5).map(x => `<a class="cn-chip" href="${esc(x.h)}">${esc(x.l)}</a>`).join('');
+  }
+
+  // ---------- 홈 검색 ----------
+  window.cnHomeSearch = function (q) {
+    q = (q || '').trim();
+    if (typeof window.openGlobalSearch === 'function') window.openGlobalSearch();
+    setTimeout(() => { if (q && typeof window.setSearchQuery === 'function') window.setSearchQuery(q); }, 80);
+  };
+
+  // ---------- 화면 목차 ----------
+  const SKIP = new Set(['practical-exam-section', 'calc-practice-section', 'closing-cta-section', 'dept-detail-view', 'beam-detail-view']);
+  let items = [], activeId = '';
+  const short = (t) => { t = t.replace(/\s+/g, ' ').trim(); return t.length > 24 ? t.slice(0, 23) + '…' : t; };
+  function visibleSections() { return [...document.querySelectorAll('section[id]')].filter(s => !s.classList.contains('hidden') && s.offsetHeight > 0); }
+  function stickyTop() {
+    const hdr = document.querySelector('header');
+    let top = hdr ? hdr.getBoundingClientRect().height : 64;
+    const tab = $('main-tab-nav');
+    if (tab && getComputedStyle(tab).display !== 'none' && !tab.classList.contains('hidden')) top += tab.getBoundingClientRect().height;
+    return Math.round(top);
+  }
+  function buildToc() {
+    const bar = $('cn-toc'); if (!bar) return;
+    const h = location.hash || '#/';
+    const secs = visibleSections();
+    items = [];
+    if (secs.length === 1 && !SKIP.has(secs[0].id) && h.indexOf('#/all') !== 0) {
+      const sec = secs[0];
+      let heads = [...sec.querySelectorAll('h2, h3')].filter(x => x.offsetParent && !x.closest('details:not([open])') && !x.closest('[role=dialog]') && x.textContent.trim().length > 1);
+      const h2 = heads.filter(x => x.tagName === 'H2');
+      if (h2.length >= 3) heads = h2;
+      heads = heads.slice(0, 16);
+      if (heads.length >= 3) {
+        heads.forEach((x, i) => { if (!x.id) x.id = 'cn-h-' + sec.id + '-' + i; });
+        items = heads;
+      }
+    }
+    if (!items.length) { bar.hidden = true; updateFab(); return; }
+    bar.querySelector('.cn-toc-list').innerHTML = items.map(x => `<button type="button" class="cn-toc-chip" data-toc="${x.id}">${esc(short(x.textContent))}</button>`).join('');
+    bar.hidden = false;
+    bar.style.top = stickyTop() + 'px';
+    spy(); updateFab();
+  }
+  function spy() {
+    if (!items.length) return;
+    const off = stickyTop() + 60;
+    let cur = items[0].id;
+    for (const x of items) { if (x.getBoundingClientRect().top - off <= 0) cur = x.id; else break; }
+    if (cur === activeId) return;
+    activeId = cur;
+    const bar = $('cn-toc'); if (!bar) return;
+    bar.querySelectorAll('.cn-toc-chip').forEach(b => {
+      const on = b.dataset.toc === cur; b.classList.toggle('is-on', on);
+      if (on) { const list = b.parentElement; const r = b.getBoundingClientRect(), lr = list.getBoundingClientRect(); if (r.left < lr.left || r.right > lr.right) list.scrollTo({ left: list.scrollLeft + r.left - lr.left - 24, behavior: 'smooth' }); }
+    });
+  }
+  function jump(id) { if (typeof window.scrollToSubSection === 'function') window.scrollToSubSection(id, 'smooth'); closeSheet(); }
+
+  // ---------- 링크 복사 ----------
+  function copyLink() {
+    let r = routeOf(location.hash);
+    if (activeId && items.length && window.scrollY > 200) r += '#' + activeId;
+    const url = location.href.split('#')[0] + r;
+    const done = () => toast('이 화면 링크를 복사했어요. 붙여넣어 공유하세요.');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, () => fallback(url, done));
+    else fallback(url, done);
+  }
+  function fallback(text, done) { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) { toast('복사하지 못했어요. 주소창의 주소를 복사하세요.'); } t.remove(); }
+
+  // ---------- 떠 있는 버튼 · 목차 시트 ----------
+  function updateFab() {
+    const fab = $('cn-fab'); if (!fab) return;
+    const y = window.scrollY;
+    const anyModal = [...document.querySelectorAll('[role=dialog]')].some(m => !m.classList.contains('hidden') && m.offsetParent !== null);
+    fab.querySelector('[data-fab=top]').hidden = y < 700;
+    fab.querySelector('[data-fab=toc]').hidden = !(items.length && window.innerWidth < 1024 && y > 300);
+    fab.hidden = anyModal || (fab.querySelector('[data-fab=top]').hidden && fab.querySelector('[data-fab=toc]').hidden);
+  }
+  function openSheet() {
+    const sh = $('cn-toc-sheet'); if (!sh || !items.length) return;
+    sh.querySelector('.cn-sheet-list').innerHTML = items.map(x => `<button type="button" class="cn-sheet-item${x.id === activeId ? ' is-on' : ''}" data-toc="${x.id}">${esc(x.textContent.replace(/\s+/g, ' ').trim())}</button>`).join('');
+    sh.hidden = false; const f = sh.querySelector('.cn-sheet-item.is-on') || sh.querySelector('.cn-sheet-item'); if (f) f.focus();
+  }
+  function closeSheet() { const sh = $('cn-toc-sheet'); if (sh) sh.hidden = true; }
+
+  // ---------- 모바일 표 카드화 ----------
+  function stackTables() {
+    document.querySelectorAll('section table, #comparison-table-wrapper table').forEach(t => {
+      if (t.dataset.cnStack || t.classList.contains('cn-calc-table')) return;
+      const headRow = t.tHead ? t.tHead.rows[0] : (t.rows[0] && t.rows[0].querySelector('th') ? t.rows[0] : null);
+      if (!headRow) return;
+      const labels = [...headRow.cells].map(c => c.textContent.replace(/\s+/g, ' ').trim());
+      if (labels.length < 3) return;
+      headRow.classList.add('cn-stack-head');
+      [...t.rows].forEach(r => { if (r === headRow) return; let ci = 0; [...r.cells].forEach(c => { c.setAttribute('data-label', labels[ci] || ''); ci += c.colSpan || 1; }); });
+      t.classList.add('cn-stack'); t.dataset.cnStack = '1';
+      const wrap = t.parentElement;
+      if (wrap) [...wrap.children].forEach(ch => { if (ch !== t && /좌우로 스크롤/.test(ch.textContent || '')) ch.classList.add('cn-swipe-hint'); });
+    });
+  }
+
+  // ---------- 연결 ----------
+  let raf = 0;
+  function onScroll() { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; spy(); updateFab(); }); }
+  function refresh() { buildToc(); stackTables(); }
+  function onRoute() { closeSheet(); activeId = ''; setTimeout(refresh, 450); recordRecent(); }
+  let tgl = 0;
+  document.addEventListener('toggle', (e) => { if (e.target.tagName === 'DETAILS') { clearTimeout(tgl); tgl = setTimeout(buildToc, 120); } }, true);
+  document.addEventListener('click', (e) => {
+    const c = e.target.closest('[data-toc]'); if (c) { jump(c.dataset.toc); return; }
+    const f = e.target.closest('[data-fab]');
+    if (f) { if (f.dataset.fab === 'top') window.scrollTo({ top: 0, behavior: 'smooth' }); else openSheet(); return; }
+    if (e.target.closest('[data-cn-copylink]')) { copyLink(); return; }
+    if (e.target.id === 'cn-toc-sheet' || e.target.closest('[data-sheet-close]')) closeSheet();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', () => { const bar = $('cn-toc'); if (bar && !bar.hidden) bar.style.top = stickyTop() + 'px'; updateFab(); });
+  window.addEventListener('hashchange', onRoute);
+  document.addEventListener('DOMContentLoaded', () => { renderRecent(); onRoute(); setInterval(updateFab, 1500); });
+  window.cnNav = { buildToc, stackTables, renderRecent, copyLink };
+})();

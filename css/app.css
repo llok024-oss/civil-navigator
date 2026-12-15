@@ -1783,7 +1783,7 @@ select {
 
   --prac-text-head: #0F172A;
   --prac-text-body: #1E293B;
-  --prac-text-muted: #64748B;
+  --prac-text-muted: #5B6B80;
 
   --prac-border-light: #E2E8F0;
   --prac-border-mid: #CBD5E1;
@@ -2916,3 +2916,15 @@ select {
     break-inside: avoid !important;
   }
 }
+
+  
+/* [v13.1] 작은 글씨 색 대비 보강 (WCAG AA 4.5:1) */
+.bg-brand-500.text-white { background-color: #1b64da; }
+.text-brand-500 { color: #1b64da; }
+.bg-amber-500.text-white, .bg-amber-600.text-white { background-color: #b45309; }
+.bg-emerald-600.text-white { background-color: #047857; }
+.text-emerald-600 { color: #047857; }
+.text-amber-600 { color: #b45309; }
+.text-sky-600 { color: #0369a1; }
+.cn-todo { color: #64748b !important; }
+button.cn-faq-go { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; }

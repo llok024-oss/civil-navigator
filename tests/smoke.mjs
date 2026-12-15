@@ -38,6 +38,12 @@ console.log('[1] 모든 화면 열기 (데스크톱)');
     if (errors.length > before) fail(`${r}: 스크립트 오류 ${errors.slice(before).join(' | ')}`);
   }
   if (!failures.length) ok(`${ROUTES.length}개 화면 정상`);
+  // 화면마다 브라우저 탭 제목이 바뀌는지
+  await page.evaluate(() => { location.hash = '#/learn/calc'; }); await page.waitForTimeout(400);
+  const t1 = await page.title();
+  await page.evaluate(() => { location.hash = '#/'; }); await page.waitForTimeout(400);
+  const t0 = await page.title();
+  if (!/계산/.test(t1) || t0 === t1) fail(`화면별 탭 제목이 바뀌지 않음: "${t1}" / "${t0}"`); else ok('화면별 탭 제목');
 
   // 2) 채점기: 모범답안은 정답, 엉뚱한 답은 오답
   console.log('[2] 말따먹기 채점기');
@@ -109,6 +115,10 @@ console.log('[6] 모바일 화면');
     if (w > 392) over.push(`${r}(${w}px)`);
   }
   if (over.length) fail('가로로 넘치는 화면: ' + over.join(', ')); else ok('모든 화면 가로 넘침 없음');
+  // 첫 방문에 화면 아래를 가리는 알림 막대가 없어야 함 (이전/다음·목차 버튼이 눌려야 함)
+  await page.evaluate(() => { location.hash = '#/learn/practical'; }); await page.waitForTimeout(3000);
+  const covered = await page.evaluate(() => [...document.querySelectorAll('.cn-ops-bar')].filter((b) => !b.hidden && b.offsetHeight > 0).map((b) => b.id));
+  if (covered.length) fail('첫 방문에 알림 막대가 떠서 화면을 가림: ' + covered.join(', ')); else ok('첫 방문 화면 가림 없음');
   if (errors.length) fail('모바일 스크립트 오류: ' + errors.join(' | '));
   await ctx.close();
 }

@@ -28,9 +28,24 @@ def site_files():
     return out
 
 
+def local_refs(index_text):
+    """index.html이 실제로 불러오는 내 파일 목록 (?v= 떼고)"""
+    refs = [m.group(1).split('"', 1)[1] for m in re.finditer(r'((?:href|src)="(?!https?:|//|#|data:|mailto:)[^"]+)"', index_text)]
+    return [r for r in refs if not r.startswith(('javascript:',)) and '.' in r.split('?')[0]]
+
+
+def version_files(index_text):
+    """버전 계산에 쓰는 파일: 사이트가 실제로 쓰는 파일만 (저장소에 zip·메모 같은 다른 파일이 있어도 버전이 흔들리지 않게)"""
+    used = {'index.html', '404.html', 'manifest.webmanifest'}
+    used.update(r.split('?')[0].lstrip('./') for r in local_refs(index_text))
+    used.update(f for f in site_files() if f.count('/') == 1 and f.startswith(('fonts/', 'icons/')))
+    return sorted(f for f in used if os.path.isfile(os.path.join(ROOT, f)) and f not in SKIP_FILES)
+
+
 def compute_version():
+    idx = open(INDEX, encoding='utf-8').read()
     h = hashlib.sha1()
-    for rel in site_files():
+    for rel in version_files(idx):
         data = open(os.path.join(ROOT, rel), 'rb').read()
         if rel == 'index.html':
             data = VREF.sub(lambda m: m.group(1) + '?v="', data.decode('utf-8')).encode('utf-8')
@@ -39,13 +54,19 @@ def compute_version():
     return h.hexdigest()[:10]
 
 
+def stray_files():
+    """사이트에서 쓰지 않는 파일 (알려 주기만 함)"""
+    idx = open(INDEX, encoding='utf-8').read()
+    used = set(version_files(idx))
+    return [f for f in site_files() if f not in used and not f.startswith(('data/', '.'))]
+
+
 def stamp_index(text, v):
     return VREF.sub(lambda m: f'{m.group(1)}?v={v}"', text)
 
 
 def core_list(index_text, v):
-    refs = [m.group(1).split('"', 1)[1] for m in re.finditer(r'((?:href|src)="(?!https?:|//|#|data:|mailto:)[^"]+)"', index_text)]
-    refs = [r for r in refs if not r.startswith(('javascript:',)) and '.' in r.split('?')[0]]
+    refs = local_refs(index_text)
     extra = [f for f in site_files() if f.startswith(('fonts/', 'icons/'))]
     items = ['./', './index.html'] + refs + extra
     seen, out = set(), []
@@ -69,10 +90,16 @@ def main(argv):
             print(f'버전이 최신이 아닙니다 (계산된 버전 {v}). python3 tools/release.py 를 실행한 뒤 다시 올리세요.')
             return 1
         print(f'버전 최신: {v}')
+        extra = stray_files()
+        if extra:
+            print('참고: 사이트에서 쓰지 않는 파일: ' + ', '.join(extra))
         return 0
     open(INDEX, 'w', encoding='utf-8').write(new_idx)
     open(SW, 'w', encoding='utf-8').write(new_sw)
     print(f'버전 {v} 적용 · 오프라인 저장 파일 {len(core)}개')
+    extra = stray_files()
+    if extra:
+        print('참고: 사이트에서 쓰지 않는 파일이 있어요(지워도 됩니다): ' + ', '.join(extra))
     return 0
 
 

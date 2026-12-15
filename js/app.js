@@ -1852,7 +1852,17 @@
   window.scrollToSubSection = scrollToSubSection;
 
   // Helper to update global breadcrumb trail
+  // [v13.1] 화면을 옮기면 브라우저 탭·방문 기록·즐겨찾기 제목도 그 화면 이름으로
+  const CN_BASE_TITLE = document.title;
+  function cnSetRouteTitle(label) {
+    const clean = String(label || '').replace(/<[^>]*>/g, '').trim();
+    document.title = clean ? clean + ' · Civil Navigator' : CN_BASE_TITLE;
+    const h = document.getElementById('cn-route-h1');
+    if (h) { h.textContent = clean; h.hidden = !clean; }
+  }
+  window.cnSetRouteTitle = cnSetRouteTitle;
   function updateBreadcrumbs(items) {
+    cnSetRouteTitle(items && items.length > 1 ? items[items.length - 1].label : '');
     const trail = document.getElementById('breadcrumb-trail');
     if (!trail) return;
     trail.innerHTML = items.map((item, idx) => {
@@ -3293,9 +3303,10 @@
     ).join('');
 
     const linkButtons = data.links.map(l => {
-      const isHash = l.href.startsWith('#');
-      const clickAttr = isHash ? 'onclick="switchMainTab(null, \'' + l.href.replace('#', '') + '\')"' : '';
-      const hrefAttr = isHash ? 'javascript:void(0)' : l.href;
+      const isRoute = l.href.indexOf('#/') === 0;
+      const isHash = !isRoute && l.href.startsWith('#');
+      const clickAttr = isHash ? 'onclick="switchMainTab(null, \'' + l.href.replace('#', '') + '\'); return false;"' : '';
+      const hrefAttr = isHash ? '#/all' + l.href : l.href;
       return '<a href="' + hrefAttr + '" ' + clickAttr + ' class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold shadow-soft transition hover:-translate-y-0.5 ' + l.cls + '">' +
         l.label + ' <i class="fa-solid fa-chevron-right text-[10px] opacity-70"></i></a>';
     }).join('');
@@ -6393,7 +6404,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       name: '한국도로공사',
       isOfficial: true,
       sourceType: '공식 공고 원문 · 2026년 하반기(2026.09.22 마감) 참고',
-      sourceLabel: '[공식 공고 · 접수마감] 한국도로공사 (접수마감 2026.09.22 / 최종발표 2026.11.27 예정 · 확인 2026.11.05)',
+      sourceLabel: '[공식 공고 · 접수마감] 한국도로공사 (접수마감 2026.09.22 / 최종발표 2026.11.27 · 확인 2026.11.05)',
       orgName: '한국도로공사',
       noticeName: '2026년 하반기 신입사원(5급 대졸수준) 채용공고',
       yearRound: false,
@@ -6407,7 +6418,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       paper: '서류전형 적격/부적격 판정 (지원 필수 어학·기사 요건 충족 시 적격자 전원 필기시험 응시 / 모집: 토목(일반) 16명, 토목(교통) 8명)',
       licenses: '지원 필수: 토목분야 기사 이상(토목기사 등, 접수마감일 2026.09.22까지 취득) / 필기전형 부가가점: 공고문 별첨 부가가점 기준표 확인',
       exam: '직업기초능력평가(NCS) + 직무수행능력평가(토목 직무 전공필기) + 필기전형 부가가점(공고문 붙임 기준)',
-      unconfirmed: '2026년 하반기 공채는 2026.09.22 접수 마감되어 전형 진행 중이며, 2027년 차기 지원자는 원서접수 마감일까지 자격증 최종합격 및 인정 어학성적(TOEIC 700·TEPS 264·TOEIC Speaking IM2·영어 OPIc IM1)을 사전 확보해야 합니다.',
+      unconfirmed: '2026년 하반기 공채는 2026.09.22 접수 마감 후 2026.11.27 최종 발표로 전형이 끝났으며, 2027년 차기 지원자는 원서접수 마감일까지 자격증 최종합격 및 인정 어학성적(TOEIC 700·TEPS 264·TOEIC Speaking IM2·영어 OPIc IM1)을 사전 확보해야 합니다.',
       link: 'https://www.korea.kr/archive/recruitInfoView.do?dataId=394067',
       date: '2026년 하반기 공식 공고 기준 (접수마감 2026.09.22 / 확인일 2026.11.05)',
       salaryDetails: {
@@ -12176,24 +12187,68 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     }
   }, true);
 
-  // [v8.1 KaTeX Engine Execution]
-  function renderAllMath() {
-    if (typeof renderMathInElement === 'function') {
-      try {
-        renderMathInElement(document.body, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false },
-            { left: '\\(', right: '\\)', display: false },
-            { left: '\\[', right: '\\]', display: true }
-          ],
-          throwOnError: false,
-          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'input']
-        });
-      } catch (e) {
-        console.warn('KaTeX notice:', e);
+  // [v13.1] 수식 변환: 지금 보이는 화면만, 이미 바꾼 수식은 건너뜀 (숨긴 화면 14개를 매번 다시 훑지 않아 휴대폰에서 빠름)
+  const CN_MATH_OPTS = {
+    delimiters: [
+      { left: '$$', right: '$$', display: true },
+      { left: '$', right: '$', display: false },
+      { left: '\\(', right: '\\)', display: false },
+      { left: '\\[', right: '\\]', display: true }
+    ],
+    throwOnError: false,
+    ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'input'],
+    ignoredClasses: ['katex']
+  };
+  const CN_VIEW_IDS = ['home-hero-container', 'dept-detail-view', 'beam-detail-view'];
+  function cnIsOffView(el) {
+    // 숨긴 화면·닫힌 창은 건너뜀 (열리거나 누르는 순간 다시 변환)
+    return el.classList.contains('hidden') && (el.tagName === 'SECTION' || CN_VIEW_IDS.indexOf(el.id) >= 0 || getComputedStyle(el).display === 'none');
+  }
+  function cnMathRoots() {
+    const roots = [];
+    (function walk(parent) {
+      for (const el of parent.children) {
+        if (cnIsOffView(el)) continue;
+        if (el.querySelector('section.hidden, #home-hero-container.hidden, #dept-detail-view.hidden, #beam-detail-view.hidden')) walk(el);
+        else roots.push(el);
       }
-    }
+    })(document.body);
+    return roots;
+  }
+  function renderAllMath(root) {
+    if (typeof renderMathInElement !== 'function') return;
+    const roots = (root && root.nodeType === 1) ? [root] : cnMathRoots();
+    roots.forEach(function (el) {
+      try { renderMathInElement(el, CN_MATH_OPTS); } catch (e) { console.warn('KaTeX notice:', e); }
+    });
+  }
+  // 펼치기·창 열기·새 문제처럼 화면 이동 없이 새로 보이게 된 수식도 바꿈 (변화가 멈춘 뒤 한 번, 보이는 부분만)
+  let cnMathTimer = 0;
+  function cnScheduleMath() { clearTimeout(cnMathTimer); cnMathTimer = setTimeout(renderAllMath, 150); }
+  document.addEventListener('toggle', cnScheduleMath, true);
+  if ('MutationObserver' in window) {
+    const hasTeX = (t) => !!t && (t.indexOf('$') >= 0 || t.indexOf('\\(') >= 0 || t.indexOf('\\[') >= 0);
+    const cls = (v) => ' ' + (v || '') + ' ';
+    // 새로 보이게 된 경우(숨김 해제·펼침·활성화)나 수식 글자가 새로 들어온 경우에만 다시 변환 (가만히 있을 때는 일하지 않음)
+    new MutationObserver(function (list) {
+      for (const m of list) {
+        const el = m.target;
+        if (m.type === 'childList') {
+          for (const n of m.addedNodes) {
+            if (hasTeX(n.textContent) && !(el.closest && el.closest('.katex'))) { cnScheduleMath(); return; }
+          }
+        } else if (m.attributeName === 'class') {
+          const was = cls(m.oldValue), now = cls(el.getAttribute('class'));
+          if ((was.indexOf(' hidden ') >= 0 && now.indexOf(' hidden ') < 0) || (was.indexOf(' is-active ') < 0 && now.indexOf(' is-active ') >= 0)) { cnScheduleMath(); return; }
+        } else if (m.attributeName === 'hidden') {
+          if (m.oldValue !== null && !el.hasAttribute('hidden')) { cnScheduleMath(); return; }
+        } else if (m.attributeName === 'open') {
+          if (m.oldValue === null && el.hasAttribute('open')) { cnScheduleMath(); return; }
+        } else if (m.attributeName === 'style') {
+          if (/display:\s*none/.test(m.oldValue || '') && el.style.display !== 'none') { cnScheduleMath(); return; }
+        }
+      }
+    }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeOldValue: true, attributeFilter: ['class', 'hidden', 'open', 'style'] });
   }
   window.renderAllMath = renderAllMath;
   document.addEventListener('DOMContentLoaded', renderAllMath);
@@ -14944,14 +14999,14 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     const confusedDot = isConfused ? '<span class="prac-matrix-confused-dot" title="헷갈림 문항"></span>' : '';
     const confusedClass = isConfused ? 'is-confused' : '';
 
-    const ariaLabel = num + '번 문항, ' + statusLabel + (isCurrent ? ', 현재 문제' : '') + (isConfused ? ', 헷갈림 표시됨' : '');
+    const ariaLabel = '문제 ' + num + ', ' + statusLabel + (isCurrent ? ', 현재 문제' : '') + (isConfused ? ', 헷갈림 표시됨' : '');
     const roundLabel = (q.rounds && q.rounds.length > 0) ? q.rounds.join(',') : (q.isPdfCore ? '핵심족보' : '자체제작');
     const tooltip = num + '번: ' + escapeHtml(q.title || q.subject) + ' (' + q.typeLabel + ' · ' + roundLabel + ' · ' + statusLabel + (isConfused ? ' · 헷갈림' : '') + ')';
 
     matrixHtml += '<button type="button" onclick="window.jumpToPracticalQuestion(\'' + qId + '\')" class="prac-matrix-btn ' + stateClass + ' ' + currentClass + ' ' + confusedClass + '" aria-label="' + ariaLabel + '" title="' + tooltip + '">' +
              confusedDot +
              '<span class="prac-matrix-num prac-num">' + num + '</span>' +
-             (statusIcon ? '<span class="prac-matrix-mark">' + statusIcon + '</span>' : '') +
+             (statusIcon ? '<span class="prac-matrix-mark" aria-hidden="true">' + statusIcon + '</span>' : '') +
            '</button>';
   });
 

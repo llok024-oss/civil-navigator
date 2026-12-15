@@ -1,4 +1,5 @@
 /* ===== 사이트 운영: 앱 설치(PWA) · 새 버전 알림 · 기록 보호(지속 저장·백업 알림) · 다가오는 일정 ===== */
+/* v13.1.1 — 파일 위치를 바로잡으며 버전을 새로 찍음(그사이 옛 파일이 새 버전 이름으로 저장된 브라우저도 다시 받게) */
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
@@ -14,12 +15,25 @@
   const fmt = (iso) => { const [y, m, d] = iso.split('-'); const w = '일월화수목금토'[new Date(+y, +m - 1, +d).getDay()]; return `${y}.${m}.${d}(${w})`; };
 
   // ---------- 알림 막대 ----------
+  // 알림 막대는 화면 아래 한 묶음으로 쌓고, 그 높이만큼 본문·떠 있는 버튼을 위로 올려 가리지 않게 한다
+  function stack() {
+    let st = $('cn-ops-stack');
+    if (!st) { st = document.createElement('div'); st.id = 'cn-ops-stack'; st.className = 'cn-ops-stack'; document.body.appendChild(st); }
+    return st;
+  }
+  function syncSpace() {
+    const st = $('cn-ops-stack');
+    const h = st && [...st.children].some(b => !b.hidden) ? Math.ceil(st.getBoundingClientRect().height) + 24 : 0;
+    document.documentElement.style.setProperty('--cn-ops-h', h + 'px');
+    document.documentElement.classList.toggle('cn-has-ops', h > 0);
+  }
   function bar(id, html, cls) {
     let el = $(id);
-    if (!el) { el = document.createElement('div'); el.id = id; el.className = 'cn-ops-bar ' + (cls || ''); el.setAttribute('role', 'status'); document.body.appendChild(el); }
-    el.innerHTML = html; el.hidden = false; return el;
+    if (!el) { el = document.createElement('div'); el.id = id; el.className = 'cn-ops-bar ' + (cls || ''); el.setAttribute('role', 'status'); stack().appendChild(el); }
+    el.innerHTML = html; el.hidden = false; syncSpace(); return el;
   }
-  function hideBar(id) { const el = $(id); if (el) el.hidden = true; }
+  function hideBar(id) { const el = $(id); if (el) el.hidden = true; syncSpace(); }
+  window.addEventListener('resize', () => syncSpace());
 
   // ---------- 1) 서비스워커: 오프라인 · 새 버전 알림 ----------
   if (isHttp && 'serviceWorker' in navigator) {
@@ -80,6 +94,7 @@
     }
     const last = +get('civil_nav_last_backup_at') || 0;
     let html = `<span>마지막 백업: <b>${last ? new Date(last).toLocaleDateString('ko-KR') + (Math.floor((Date.now() - last) / DAY) ? ` (${Math.floor((Date.now() - last) / DAY)}일 전)` : ' (오늘)') : '아직 없음'}</b></span>`;
+    if (recordSize() === 0) html += '<span class="cn-ops-tip">예전 HTML 파일로 풀던 기록은 그 파일에서 <b>기록 파일 저장</b> → 여기서 <b>기록 불러오기</b>로 옮길 수 있어요.</span>';
     if (deferredPrompt) html += '<button type="button" data-ops="install">📲 앱으로 설치</button>';
     else if (isIOS && !standalone() && isHttp) html += '<span class="cn-ops-tip">아이폰은 Safari 공유 버튼 → <b>홈 화면에 추가</b>로 설치하면 기록이 더 오래 보관됩니다.</span>';
     box.innerHTML = html;
@@ -99,12 +114,7 @@
     if (visits >= 2 && recordSize() >= 5 && Date.now() - dismissed > 30 * DAY) bar('cn-install-bar', '<span>📲 Safari 아래쪽 공유 버튼 → <b>홈 화면에 추가</b>를 누르면 앱처럼 쓰고, 풀이 기록도 더 오래 보관돼요.</span><button type="button" data-ops="nodl" aria-label="닫기">알겠어요</button>', 'is-info');
   }
 
-  // ---------- 4) 처음 온 사이트에서: 예전 파일 기록 옮기기 안내 ----------
-  function migrateHint() {
-    if (!isHttp || get('civil_nav_migrate_hint_done') || recordSize() > 0) return;
-    if ((+get('civil_nav_visits') || 0) > 1) { set('civil_nav_migrate_hint_done', '1'); return; }
-    bar('cn-migrate-bar', '<span>예전에 HTML 파일로 풀던 기록이 있나요? 그 파일에서 <b>내 기록 → 기록 파일 저장</b>을 누른 뒤, 여기서 <b>내 기록 → 기록 불러오기</b>로 옮길 수 있어요.</span><button type="button" data-ops="records">내 기록 열기</button><button type="button" data-ops="migok" aria-label="닫기">✕</button>', 'is-info');
-  }
+  // ---------- 4) 예전 파일 기록 옮기기 안내: 모든 첫 방문자에게 막대를 띄우지 않고, 내 기록 창과 홈 '자주 찾는 질문'에서 안내 ----------
 
   // ---------- 5) 다가오는 일정 ----------
   function renderSchedule() {
@@ -131,8 +141,7 @@
     else if (a === 'later') { set('civil_nav_backup_nag_at', String(Date.now())); hideBar('cn-backup-bar'); }
     else if (a === 'install') { if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.finally(() => { deferredPrompt = null; hideBar('cn-install-bar'); renderRecordsInfo(); }); } }
     else if (a === 'nodl') { set('civil_nav_install_dismissed_at', String(Date.now())); hideBar('cn-install-bar'); }
-    else if (a === 'records') { set('civil_nav_migrate_hint_done', '1'); hideBar('cn-migrate-bar'); if (typeof window.openMyRecordsModal === 'function') window.openMyRecordsModal(); }
-    else if (a === 'migok') { set('civil_nav_migrate_hint_done', '1'); hideBar('cn-migrate-bar'); }
+    else if (a === 'records') { if (typeof window.openMyRecordsModal === 'function') window.openMyRecordsModal(); }
   });
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -142,7 +151,7 @@
     if (typeof origOpen === 'function' && !origOpen._ops) { const w = function () { const r = origOpen.apply(this, arguments); renderRecordsInfo(); return r; }; w._ops = true; window.openMyRecordsModal = w; }
     renderSchedule();
     if (isHttp && recordSize() > 0) persistStorage();
-    setTimeout(() => { migrateHint(); backupReminder(); iosHint(); }, 2500);
+    setTimeout(() => { backupReminder(); iosHint(); }, 2500);
   });
   window.addEventListener('hashchange', () => { if ((location.hash || '#/') === '#/' || location.hash === '') setTimeout(renderSchedule, 100); });
   window.cnOps = { renderSchedule, recordSize, backupReminder };

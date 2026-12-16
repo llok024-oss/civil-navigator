@@ -10,6 +10,51 @@
   const routeOf = (h) => { h = (h || '#/').split('?')[0]; const p = h.split('#'); return '#' + (p[1] || '/'); };
 
   // ---------- 최근 본 화면 ----------
+  // [v13.5] 글자 크기 (휴대폰): 작게/보통/크게 — 이 기기에만 저장
+  (function () {
+    const KEY = 'cn_font_scale';
+    let cur = 'm';
+    try { cur = localStorage.getItem(KEY) || 'm'; } catch (e) {}
+    function apply(v) {
+      const root = document.documentElement;
+      if (v === 's' || v === 'l') root.setAttribute('data-cn-fs', v); else { root.removeAttribute('data-cn-fs'); v = 'm'; }
+      document.querySelectorAll('.cn-fs-row [data-fs]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fs === v ? 'true' : 'false'));
+    }
+    apply(cur);
+    document.addEventListener('DOMContentLoaded', () => apply(cur));
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest && e.target.closest('.cn-fs-row [data-fs]'); if (!b) return;
+      cur = b.dataset.fs; try { localStorage.setItem(KEY, cur); } catch (x) {}
+      apply(cur);
+    });
+  })();
+
+  // [v13.5] 휴대폰·태블릿: 아래로 읽을 때는 상단 메뉴·떠 있는 버튼을 숨기고, 위로 올리거나 맨 위에 오면 다시 보여 줌.
+  //         글을 입력하는 동안(키보드가 올라온 동안)에도 숨겨서 입력칸과 버튼이 더 많이 보이게 함
+  (function () {
+    const root = document.documentElement;
+    const mq = window.matchMedia('(max-width: 1023.98px)');
+    let lastY = window.scrollY, acc = 0, typing = false, idleT = 0;
+    const menuOpen = () => { const t = $('navToggle'); return !!(t && t.getAttribute('aria-expanded') === 'true'); };
+    const set = (off) => root.classList.toggle('cn-bars-off', !!off && !menuOpen());
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY, dy = y - lastY; lastY = y;
+      if (!mq.matches) { if (root.classList.contains('cn-bars-off')) set(false); return; }
+      clearTimeout(idleT);
+      if (dy < 0 || y < 80) root.classList.remove('cn-fab-idle');
+      if (y >= 80) idleT = setTimeout(() => root.classList.add('cn-fab-idle'), 2500);
+      if (y < 80) { acc = 0; if (!typing) set(false); return; }
+      if ((dy > 0 && acc < 0) || (dy < 0 && acc > 0)) acc = 0;
+      acc += dy;
+      if (acc > 24) set(true);
+      else if (acc < -24 && !typing) set(false);
+    }, { passive: true });
+    const isField = (el) => !!(el && el.matches && el.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]), textarea, [contenteditable="true"]') && !el.closest('[role=dialog]') && !el.closest('header'));
+    document.addEventListener('focusin', (e) => { if (mq.matches && isField(e.target)) { typing = true; set(true); } });
+    document.addEventListener('focusout', (e) => { if (isField(e.target)) typing = false; });
+    window.addEventListener('hashchange', () => { typing = false; acc = 0; clearTimeout(idleT); root.classList.remove('cn-fab-idle'); set(false); });
+  })();
+
   // [v13.4] 주소 → 화면 이름 (하위 탭 표 기준). 표에 없는 화면은 빈 문자열
   function routeLabel(r) {
     const cfg = window.SUBPILL_CONFIG || {};

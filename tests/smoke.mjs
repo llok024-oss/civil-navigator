@@ -1,4 +1,4 @@
-// Civil Navigator 자동 점검 — 모든 화면을 열고, 채점기·계산문제·말따먹기 도구·모바일 레이아웃·화면 이동·예외 상황을 확인합니다.
+// Civil Navigator 자동 점검 — 모든 화면을 열고, 채점기·계산문제·말따먹기 도구·모바일 레이아웃(글자 크기·스크롤 시 메뉴 숨김 포함)·화면 이동·예외 상황을 확인합니다.
 // 실행: (다른 창에서) python3 -m http.server 8080   →   node tests/smoke.mjs
 // 환경변수: BASE_URL(기본 http://localhost:8080/), CHROME_PATH(설치된 크롬을 쓸 때)
 import { chromium } from 'playwright';
@@ -126,9 +126,51 @@ console.log('[6] 모바일 화면');
     // 상단 4탭이 한 줄에 다 보여야 함
     const tabs = await s.page.evaluate(() => { const b = [...document.querySelectorAll('.main-tab-btn')].filter((e) => e.offsetParent !== null); return { right: Math.max(...b.map((e) => e.getBoundingClientRect().right)), clip: b.filter((e) => e.scrollWidth > e.clientWidth + 1).length }; });
     if (tabs.right > 360 || tabs.clip) fail(`360px 상단 탭 잘림 (오른쪽 끝 ${Math.round(tabs.right)}px, 글자 넘침 ${tabs.clip})`); else ok('360px 상단 4탭 한 줄에 표시');
+    // [v13.5] 360px 검색창: 내용이 왼쪽으로 밀리거나 닫기 버튼이 화면 밖으로 나가면 안 됨
+    await s.page.evaluate(() => window.openGlobalSearch()); await s.page.waitForTimeout(400);
+    const sm = await s.page.evaluate(() => { const m = document.getElementById('global-search-modal'); const r = (e) => e.getBoundingClientRect();
+      const x = [...m.querySelectorAll('button')].find((b) => /닫기/.test(b.getAttribute('aria-label') || '') || b.querySelector('.fa-xmark, .fa-times'));
+      const inp = document.getElementById('global-search-input');
+      return { left: Math.min(r(inp).left, x ? r(x).left : 0), right: Math.max(r(inp).right, x ? r(x).right : 999), hasX: !!x, scrolled: [...m.querySelectorAll('*')].some((e) => e.scrollLeft > 0 && !/(auto|scroll)/.test(getComputedStyle(e).overflowX)) }; });
+    if (!sm.hasX || sm.left < 0 || sm.right > 360 || sm.scrolled) fail(`360px 검색창 잘림 (왼쪽 ${Math.round(sm.left)}, 오른쪽 ${Math.round(sm.right)}, 밀림 ${sm.scrolled})`); else ok('360px 검색창 입력칸·닫기 버튼 화면 안');
     await s.ctx.close();
   }
   if (over.length) fail('가로로 넘치는 화면: ' + over.join(', ')); else ok('모든 화면 가로 넘침 없음 (390px·360px)');
+  // [v13.5] 휴대폰 본문 글자: 화면마다 본문(main) 글자 크기 중간값이 14px 이상
+  {
+    const small = [];
+    for (const r of ['#/learn/practical', '#/learn/exam', '#/careers/paths', '#/careers/explorer', '#/prep/checklist', '#/planner', '#/grade']) {
+      await page.evaluate((h) => { location.hash = h; }, r); await page.waitForTimeout(350);
+      const med = await page.evaluate(() => { const a = []; for (const e of document.querySelectorAll('main *')) { if (!e.offsetParent) continue; if (![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue; a.push(parseFloat(getComputedStyle(e).fontSize)); } a.sort((x, y) => x - y); return a[Math.floor(a.length / 2)] || 0; });
+      if (med < 14) small.push(`${r}(${med}px)`);
+    }
+    if (small.length) fail('휴대폰 본문 글자가 작음: ' + small.join(', ')); else ok('휴대폰 본문 글자 중간값 14px 이상');
+  }
+  // [v13.5] 아래로 읽으면 상단 메뉴·떠 있는 버튼 숨김 → 위로 올리면 다시 보임
+  {
+    await page.evaluate(() => { location.hash = '#/careers/paths'; }); await page.waitForTimeout(600);
+    const st = () => page.evaluate(() => ({ off: document.documentElement.classList.contains('cn-bars-off'), top: Math.round(document.querySelector('header.sticky').getBoundingClientRect().bottom) }));
+    for (let i = 0; i < 6; i++) { await page.mouse.wheel(0, 300); await page.waitForTimeout(80); }
+    await page.waitForTimeout(400); const down = await st();
+    for (let i = 0; i < 3; i++) { await page.evaluate(() => window.scrollBy(0, -40)); await page.waitForTimeout(60); }
+    await page.waitForTimeout(400); const up = await st();
+    if (!down.off || down.top > 0 || up.off || up.top <= 0) fail(`스크롤 시 상단 메뉴 숨김/표시 이상 (아래로: ${JSON.stringify(down)}, 위로: ${JSON.stringify(up)})`); else ok('아래로 읽을 때 상단 메뉴 숨김 · 위로 올리면 표시');
+  }
+  // [v13.5] 글자 크기 설정: 메뉴에서 '크게' → 본문 글자 커지고 저장됨, '보통'으로 되돌림
+  {
+    await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300);
+    const fs = () => page.evaluate(() => [document.documentElement.getAttribute('data-cn-fs') || 'm', parseFloat(getComputedStyle(document.querySelector('main .text-xs')).fontSize)]);
+    const base = await fs();
+    if (!(await page.locator('.cn-fs-row [data-fs="l"]').count())) { fail('메뉴에 글자 크기 설정이 없음'); } else {
+    await page.tap('#navToggle'); await page.waitForTimeout(300);
+    await page.tap('.cn-fs-row [data-fs="l"]'); await page.waitForTimeout(200);
+    const big = await fs(); const saved = await page.evaluate(() => localStorage.getItem('cn_font_scale'));
+    const menuOpen = await page.evaluate(() => document.getElementById('navToggle').getAttribute('aria-expanded'));
+    await page.tap('.cn-fs-row [data-fs="m"]'); await page.waitForTimeout(200);
+    const back = await fs(); await page.tap('#navToggle'); await page.waitForTimeout(200);
+    if (big[0] !== 'l' || !(big[1] > base[1]) || saved !== 'l' || back[1] !== base[1] || menuOpen !== 'true') fail(`글자 크기 설정 이상 (기본 ${base}, 크게 ${big}, 저장 ${saved}, 되돌림 ${back}, 메뉴 유지 ${menuOpen})`); else ok(`글자 크기 설정 동작 (보통 ${base[1]}px → 크게 ${big[1]}px, 저장됨)`);
+    }
+  }
   // 첫 방문에 화면 아래를 가리는 알림 막대가 없어야 함 (이전/다음·목차 버튼이 눌려야 함)
   await page.evaluate(() => { location.hash = '#/learn/practical'; }); await page.waitForTimeout(3000);
   const covered = await page.evaluate(() => [...document.querySelectorAll('.cn-ops-bar')].filter((b) => !b.hidden && b.offsetHeight > 0).map((b) => b.id));

@@ -1,6 +1,6 @@
 <!--
 =================================================================================
-  Civil Navigator · 토목공학과 학부생을 위한 진로 가이드맵 (v13.4 마무리 수정판 | 프로그램 수정일: 2026.12.16 | 콘텐츠 확인일: 2026.12.16 | 백업 스키마 버전: 9.1 호환)
+  Civil Navigator · 토목공학과 학부생을 위한 진로 가이드맵 (v13.5 모바일 개선판 | 프로그램 수정일: 2026.12.16 | 콘텐츠 확인일: 2026.12.16 | 백업 스키마 버전: 9.1 호환)
   Engineering Career Navigator for Civil Engineering Undergraduates
   
   [프로젝트 소개 및 운영 기준]
@@ -16,7 +16,7 @@
 <meta charset="UTF-8" />
   <meta name="description" content="토목공학과 학생을 위한 진로 비교, 토목기사 실기 말따먹기·계산문제 연습, 채용요건 점검, 기술면접 준비를 한곳에 모은 무료 학습 가이드" />
   <meta name="theme-color" content="#3182f6" />
-  <link rel="manifest" href="manifest.webmanifest?v=37e84db2ac" />
+  <link rel="manifest" href="manifest.webmanifest?v=a75c53be83" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -35,10 +35,10 @@
   <link rel="canonical" href="https://llok024-oss.github.io/civil-navigator/" />
   <meta name="twitter:card" content="summary_large_image" />
   <!-- Critical Inline Fallback CSS (WCAG & CDN Resilience) -->
-  <link rel="stylesheet" href="css/base.css?v=37e84db2ac" />
+  <link rel="stylesheet" href="css/base.css?v=a75c53be83" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Civil Navigator | 토목공학 진로 & 기사 실기 내비게이터</title>
-  <!-- [Release Metadata: Civil Navigator v13.4 Polish] -->
+  <!-- [Release Metadata: Civil Navigator v13.5 Mobile] -->
   <meta name="author" content="이석호 (Civil Navigator)" />
   <meta name="copyright" content="Copyright (c) 2026 이석호 · Civil Navigator. All rights reserved." />
   <meta name="robots" content="noarchive" />
@@ -49,14 +49,14 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <!-- Font Awesome 6.4.0 Free (CSS: MIT, 아이콘: CC BY 4.0, 폰트: SIL OFL 1.1) · 오프라인에서도 아이콘이 보이도록 내장 -->
-  <link rel="stylesheet" href="css/icons.css?v=37e84db2ac" />
+  <link rel="stylesheet" href="css/icons.css?v=a75c53be83" />
   <!-- KaTeX for accessible engineering math rendering -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <!-- [v10.9 Production CSS] Pre-built Tailwind v3 + @tailwindcss/forms static stylesheet (Tailwind Play CDN removed) -->
-  <link rel="stylesheet" href="css/app.css?v=37e84db2ac" />
-  <link rel="stylesheet" href="css/site.css?v=37e84db2ac" />
+  <link rel="stylesheet" href="css/app.css?v=a75c53be83" />
+  <link rel="stylesheet" href="css/site.css?v=a75c53be83" />
 </head>
 
 <body class="bg-white text-ink-900 font-sans antialiased selection:bg-brand-500 selection:text-white overflow-x-hidden">
@@ -75,7 +75,7 @@
       <span class="flex flex-col leading-tight">
         <span class="flex items-center gap-1.5">
           <span class="text-[16px] sm:text-[17px] font-extrabold tracking-tight text-ink-900 whitespace-nowrap">Civil Navigator</span>
-          <span class="rounded-full bg-brand-50 px-1.5 py-0.5 text-[10px] font-extrabold text-brand-600 border border-brand-100 shrink-0">v13.4</span>
+          <span class="rounded-full bg-brand-50 px-1.5 py-0.5 text-[10px] font-extrabold text-brand-600 border border-brand-100 shrink-0">v13.5</span>
         </span>
         <span class="mt-0.5 hidden text-xs font-medium text-ink-600 whitespace-nowrap sm:block">토목공학 올인원 커리어 내비게이터</span>
       </span>
@@ -144,6 +144,12 @@
       </span>
       <i class="fa-solid fa-chevron-right text-xs text-amber-400"></i>
     </button>
+    <div class="cn-fs-row" role="group" aria-label="글자 크기">
+      <span class="cn-fs-k">🔠 글자 크기</span>
+      <button type="button" data-fs="s" aria-pressed="false">작게</button>
+      <button type="button" data-fs="m" aria-pressed="true">보통</button>
+      <button type="button" data-fs="l" aria-pressed="false">크게</button>
+    </div>
     <a href="#/careers" class="block rounded-lg px-3 py-2 text-sm font-semibold text-ink-700 hover:bg-ink-50">🧭 진로·직무 탐색</a>
     <a href="#/prep" class="block rounded-lg px-3 py-2 text-sm font-semibold text-ink-700 hover:bg-ink-50">📊 취업 준비 점검</a>
     <a href="#/learn" class="block rounded-lg px-3 py-2 text-sm font-semibold text-ink-700 hover:bg-ink-50">📚 전공 학습 &amp; 실습</a>
@@ -8364,7 +8370,7 @@
         <div class="mt-2 pt-2 border-t border-ink-200/60 space-y-1">
           <div class="flex items-center justify-between">
             <span class="font-bold text-ink-700">현재 화면: <span id="feedback-meta-url" class="font-mono text-brand-600 break-all">#/</span></span>
-            <span class="px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-extrabold text-3xs">v13.4</span>
+            <span class="px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-extrabold text-3xs">v13.5</span>
           </div>
           <div class="text-ink-400 text-3xs break-all" id="feedback-meta-ua">기기 정보 감지 중...</div>
         </div>
@@ -8462,7 +8468,7 @@
           <p class="text-[15px] font-extrabold text-ink-900">Civil Navigator</p>
           <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-[11px] font-bold shadow-2xs">
             <span class="flex h-1.5 w-1.5 rounded-full bg-brand-600"></span>
-            <span>v13.4 (마무리 수정판)</span>
+            <span>v13.5 (모바일 개선판)</span>
           </span>
         </div>
         <p class="mt-1.5 text-[13px] text-ink-400">토목공학과 학부생을 위한 진로 가이드맵</p>
@@ -8553,6 +8559,7 @@
           <div class="pt-2 border-t border-ink-200/60">
             <strong class="text-ink-900 block mb-1">• 버전 및 개편 이력 (Version History &amp; Changelog):</strong>
             <ul class="space-y-1.5 pl-2 text-ink-600 text-xs sm:text-[12.5px]">
+              <li>• <strong>v13.5 (2026.12.16 · 모바일 개선):</strong> 휴대폰으로 직접 써 보며 측정한 불편 수정 — 검색창 내용이 잘리고 닫기 버튼이 화면 밖으로 나가던 문제, 휴대폰 본문 글자를 12px 위주에서 14~15.5px로 키우고 메뉴(☰)에 글자 크기(작게·보통·크게) 추가, 아래로 읽을 때 상단 메뉴·떠 있는 버튼 자동 숨김(위로 올리면 다시 표시, 입력 중에도 숨김), 확인일 줄은 일정·채용 화면에만, 휴대폰에서 하위 탭과 겹치는 이동 경로·목차 줄과 제목 위 중복 꼬리표 숨김, 섹션 위 여백 축소, 떠 있는 버튼은 2.5초 멈추면 다시 숨고 '목차'는 아이콘만, 실기 연습 화면 버튼·안내 글자도 키움</li>
               <li>• <strong>v13.4 (2026.12.16 · 마무리 수정):</strong> 외부 피드백을 직접 재현해 확인된 문제만 수정 — 홈 정보 확인일 갱신, 기술면접 '3선' 부제 불일치, 선배 후기 영역의 제작자용 문구를 '후기 모집·보내기'로 교체, 휴대폰(360~412px) 상단 4탭이 한 줄에 모두 보이게, 빠르게 화면을 넘길 때 '최근 본 화면' 이름이 한 칸씩 밀리던 문제, 숨긴 고정 목차에 이전 화면 항목이 남던 문제, '2026 채용 기준' 탭 이름을 '채용 기준 비교'로 정리</li>
               <li>• <strong>v13.3 (2026.12.16 · 2027 정보 반영):</strong> 2027 토목기사 시험일정과 2025년 합격률(시험 안내), 국가직 9급 원서접수·PSAT 기본 접수·지방직 9급·7급 일정·한능검 83~86회(홈 '다가오는 일정'·채용요건 진단), 2026 시공능력평가 순위, 2027 국토부 예산·건설경기 전망·공공기관 개편·공무원 보수 동향(채용 준비 정보). 공식 발표 또는 서로 다른 출처 두 곳 이상에서 같은 값이 확인된 내용만 반영</li>
               <li>• <strong>v13.2 (2026.12.16 · QA·편의성):</strong> 휴대폰 뒤로가기로 열린 창 닫기, 아이폰에서 답안칸을 누르면 화면이 확대되던 문제 해결, 저장 기록이 손상돼도 화면이 멈추지 않게, 문항 데이터를 못 받으면 안내와 다시 불러오기, 홈 첫 화면 '바로 시작'(실기·계산·채용요건, 푼 기록이 있으면 이어 풀기), 머리글 버튼 터치 영역 44px, 없는 주소는 홈으로, 뒤로가기 때 읽던 위치 복원(지원 브라우저), 느린 회선 첫 방문 '불러오는 중' 표시</li>
@@ -8815,14 +8822,14 @@
 </div>
 
 <!-- ============================ JAVASCRIPT ============================ -->
-<script src="data/practical-db.js?v=37e84db2ac"></script>
-<script src="data/schedule.js?v=37e84db2ac"></script>
-<script src="js/app.js?v=37e84db2ac"></script>
+<script src="data/practical-db.js?v=a75c53be83"></script>
+<script src="data/schedule.js?v=a75c53be83"></script>
+<script src="js/app.js?v=a75c53be83"></script>
 
-<script src="js/calc.js?v=37e84db2ac"></script>
-<script src="js/nav.js?v=37e84db2ac"></script>
-<script src="js/maldda.js?v=37e84db2ac"></script>
-<script src="js/config.js?v=37e84db2ac"></script>
-<script src="js/pwa.js?v=37e84db2ac"></script>
+<script src="js/calc.js?v=a75c53be83"></script>
+<script src="js/nav.js?v=a75c53be83"></script>
+<script src="js/maldda.js?v=a75c53be83"></script>
+<script src="js/config.js?v=a75c53be83"></script>
+<script src="js/pwa.js?v=a75c53be83"></script>
 </body>
 </html>

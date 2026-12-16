@@ -3780,7 +3780,7 @@
     navToggle.setAttribute('aria-expanded', String(open));
   });
   mobileNav.addEventListener('click', (e) => {
-    if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON') {
+    if ((e.target.tagName === 'A' || e.target.tagName === 'BUTTON') && !e.target.closest('.cn-fs-row')) {
       mobileNav.classList.add('hidden');
       navToggle.setAttribute('aria-expanded', 'false');
     }

@@ -1,6 +1,6 @@
 <!--
 =================================================================================
-  Civil Navigator · 토목공학과 학부생을 위한 진로 가이드맵 (v13.1 사이트 점검판 | 프로그램 수정일: 2026.12.15 | 콘텐츠 확인일: 2026.12.14 | 백업 스키마 버전: 9.1 호환)
+  Civil Navigator · 토목공학과 학부생을 위한 진로 가이드맵 (v13.2 QA·편의성 개선판 | 프로그램 수정일: 2026.12.16 | 콘텐츠 확인일: 2026.12.14 | 백업 스키마 버전: 9.1 호환)
   Engineering Career Navigator for Civil Engineering Undergraduates
   
   [프로젝트 소개 및 운영 기준]
@@ -16,7 +16,7 @@
 <meta charset="UTF-8" />
   <meta name="description" content="토목공학과 학생을 위한 진로 비교, 토목기사 실기 말따먹기·계산문제 연습, 채용요건 점검, 기술면접 준비를 한곳에 모은 무료 학습 가이드" />
   <meta name="theme-color" content="#3182f6" />
-  <link rel="manifest" href="manifest.webmanifest?v=d9c1dc022b" />
+  <link rel="manifest" href="manifest.webmanifest?v=4b82ff94d2" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -35,10 +35,10 @@
   <link rel="canonical" href="https://llok024-oss.github.io/civil-navigator/" />
   <meta name="twitter:card" content="summary_large_image" />
   <!-- Critical Inline Fallback CSS (WCAG & CDN Resilience) -->
-  <link rel="stylesheet" href="css/base.css?v=d9c1dc022b" />
+  <link rel="stylesheet" href="css/base.css?v=4b82ff94d2" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Civil Navigator | 토목공학 진로 & 기사 실기 내비게이터</title>
-  <!-- [Release Metadata: Civil Navigator v13.1 Site Review] -->
+  <!-- [Release Metadata: Civil Navigator v13.2 QA·UX] -->
   <meta name="author" content="이석호 (Civil Navigator)" />
   <meta name="copyright" content="Copyright (c) 2026 이석호 · Civil Navigator. All rights reserved." />
   <meta name="robots" content="noarchive" />
@@ -49,14 +49,14 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <!-- Font Awesome 6.4.0 Free (CSS: MIT, 아이콘: CC BY 4.0, 폰트: SIL OFL 1.1) · 오프라인에서도 아이콘이 보이도록 내장 -->
-  <link rel="stylesheet" href="css/icons.css?v=d9c1dc022b" />
+  <link rel="stylesheet" href="css/icons.css?v=4b82ff94d2" />
   <!-- KaTeX for accessible engineering math rendering -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <!-- [v10.9 Production CSS] Pre-built Tailwind v3 + @tailwindcss/forms static stylesheet (Tailwind Play CDN removed) -->
-  <link rel="stylesheet" href="css/app.css?v=d9c1dc022b" />
-  <link rel="stylesheet" href="css/site.css?v=d9c1dc022b" />
+  <link rel="stylesheet" href="css/app.css?v=4b82ff94d2" />
+  <link rel="stylesheet" href="css/site.css?v=4b82ff94d2" />
 </head>
 
 <body class="bg-white text-ink-900 font-sans antialiased selection:bg-brand-500 selection:text-white overflow-x-hidden">
@@ -75,7 +75,7 @@
       <span class="flex flex-col leading-tight">
         <span class="flex items-center gap-1.5">
           <span class="text-[16px] sm:text-[17px] font-extrabold tracking-tight text-ink-900 whitespace-nowrap">Civil Navigator</span>
-          <span class="rounded-full bg-brand-50 px-1.5 py-0.5 text-[10px] font-extrabold text-brand-600 border border-brand-100 shrink-0">v13.1</span>
+          <span class="rounded-full bg-brand-50 px-1.5 py-0.5 text-[10px] font-extrabold text-brand-600 border border-brand-100 shrink-0">v13.2</span>
         </span>
         <span class="mt-0.5 hidden text-xs font-medium text-ink-600 whitespace-nowrap sm:block">토목공학 올인원 커리어 내비게이터</span>
       </span>
@@ -189,6 +189,7 @@
   </div>
 </nav>
 
+<div id="cn-boot" class="cn-boot" role="progressbar" aria-label="화면을 불러오는 중"></div>
 <main id="top">
   <h1 id="cn-route-h1" class="sr-only" hidden></h1>
 
@@ -221,6 +222,11 @@
           <input id="cn-hsearch-input" name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="무엇을 찾으세요? 예: 9급 시험 과목, 도로공사 어학, 압밀">
           <button type="submit" class="cn-btn cn-btn-primary">찾기</button>
         </form>
+        <nav class="cn-qstart reveal" aria-label="바로 시작">
+          <a id="cn-qs-prac" class="cn-qs cn-qs-main" href="#/learn/practical#prac-workspace-card"><span aria-hidden="true">✍️</span><b>실기 문제 풀기</b><small id="cn-qs-prac-sub"><span class="dyn-total-q-count">315</span>문항</small></a>
+          <a class="cn-qs" href="#/learn/calc"><span aria-hidden="true">🧮</span><b>계산문제 5제</b><small>35개 유형</small></a>
+          <a class="cn-qs" href="#/prep/checklist"><span aria-hidden="true">🎯</span><b>채용요건 진단</b><small>공기업·공무원</small></a>
+        </nav>
         <div class="cn-hchips reveal" aria-label="자주 찾는 검색어">
           <button type="button" onclick="window.cnHomeSearch('토목기사 시험')">토목기사 시험</button>
           <button type="button" onclick="window.cnHomeSearch('9급')">9급 토목직</button>
@@ -307,7 +313,7 @@
             </p>
           </div>
           <div class="space-y-2 pt-3 border-t border-ink-100/70">
-            <a href="#/learn/practical" class="w-full inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-extrabold transition shadow-xs">
+            <a href="#/learn/practical#prac-workspace-card" class="w-full inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-extrabold transition shadow-xs">
               <i class="fa-solid fa-pen-ruler text-xs"></i>
               <span>✍️ 기사 실기 <span class="dyn-total-q-count">315</span>제 바로 풀기</span>
               <i class="fa-solid fa-arrow-right text-[11px]"></i>
@@ -8292,7 +8298,7 @@
         <div class="mt-2 pt-2 border-t border-ink-200/60 space-y-1">
           <div class="flex items-center justify-between">
             <span class="font-bold text-ink-700">현재 화면: <span id="feedback-meta-url" class="font-mono text-brand-600 break-all">#/</span></span>
-            <span class="px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-extrabold text-3xs">v13.1</span>
+            <span class="px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-extrabold text-3xs">v13.2</span>
           </div>
           <div class="text-ink-400 text-3xs break-all" id="feedback-meta-ua">기기 정보 감지 중...</div>
         </div>
@@ -8389,7 +8395,7 @@
           <p class="text-[15px] font-extrabold text-ink-900">Civil Navigator</p>
           <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-[11px] font-bold shadow-2xs">
             <span class="flex h-1.5 w-1.5 rounded-full bg-brand-600"></span>
-            <span>v13.1 (사이트 점검판)</span>
+            <span>v13.2 (QA·편의성 개선판)</span>
           </span>
         </div>
         <p class="mt-1.5 text-[13px] text-ink-400">토목공학과 학부생을 위한 진로 가이드맵</p>
@@ -8480,6 +8486,7 @@
           <div class="pt-2 border-t border-ink-200/60">
             <strong class="text-ink-900 block mb-1">• 버전 및 개편 이력 (Version History &amp; Changelog):</strong>
             <ul class="space-y-1.5 pl-2 text-ink-600 text-xs sm:text-[12.5px]">
+              <li>• <strong>v13.2 (2026.12.16 · QA·편의성):</strong> 휴대폰 뒤로가기로 열린 창 닫기, 아이폰에서 답안칸을 누르면 화면이 확대되던 문제 해결, 저장 기록이 손상돼도 화면이 멈추지 않게, 문항 데이터를 못 받으면 안내와 다시 불러오기, 홈 첫 화면 '바로 시작'(실기·계산·채용요건, 푼 기록이 있으면 이어 풀기), 머리글 버튼 터치 영역 44px, 없는 주소는 홈으로, 뒤로가기 때 읽던 위치 복원(지원 브라우저), 느린 회선 첫 방문 '불러오는 중' 표시</li>
               <li>• <strong>v13.1 (2026.12.15 · 사이트 점검):</strong> 휴대폰 첫 화면 표시 속도 개선(숨길 화면을 처음부터 숨김, 수식 변환은 보이는 화면만), 화면별 브라우저 탭 제목, 첫 방문 안내 막대가 버튼을 가리던 문제 해결(자주 찾는 질문으로 이동), 새 버전을 올린 뒤 최대 10분 동안 옛 버전이 열리던 문제 해결, 공유 미리보기 주소 보정, 작은 글씨 색 대비·화면 읽기 프로그램 표시 보강, 지난 일정 문구 정리</li>
               <li>• <strong>v13.0 (2026.12.15 · 말따먹기 학습 도구):</strong> 말따먹기 웹앱의 회차별 원본 데이터를 대조해 회차별 실제 출제 문구 35건 추가·대표 문구 교정(16·36·45번)·216번 '정의' 소문항 복원, 맞춤 랜덤(문제 수·범위·암기 제외), 빈출 n회 이상 진도 이어풀기, 회차별 해설모드·실전모드(끝에 한 번에 채점·경과 시간·답안 자동 저장), 암기 카드(알았어요/몰랐어요), 오답 골라 풀기, 확실히 암기, 나만의 학습세트·자동 취약문제 세트, 학습 통계·시험 이력(다시 풀기·오답만 다시)·일별 학습 그래프</li>
               <li>• <strong>v12.0 (2026.12.15 · 탐색 편의·계산문제 개편):</strong> 계산문제 35개 유형(소문항 채점·오늘의 5제·틀린 문제 같은 숫자로 다시 풀기·헷갈림·유형별 정답률·공식 힌트·공식 모음), 홈 검색창·자주 찾는 질문·최근 본 화면, 화면 목차·맨 위로·링크 복사, 모바일 비교표 카드화, 검색 동의어·붙여쓰기 무시·정확도 개선, 바로가기 후 위로 튕기던 문제·보이지 않던 버튼/탭/알림·좌측으로 밀린 블록 수정, 내 기록에 실기 풀이 기록 추가</li>
@@ -8739,14 +8746,14 @@
 </div>
 
 <!-- ============================ JAVASCRIPT ============================ -->
-<script src="data/practical-db.js?v=d9c1dc022b"></script>
-<script src="data/schedule.js?v=d9c1dc022b"></script>
-<script src="js/app.js?v=d9c1dc022b"></script>
+<script src="data/practical-db.js?v=4b82ff94d2"></script>
+<script src="data/schedule.js?v=4b82ff94d2"></script>
+<script src="js/app.js?v=4b82ff94d2"></script>
 
-<script src="js/calc.js?v=d9c1dc022b"></script>
-<script src="js/nav.js?v=d9c1dc022b"></script>
-<script src="js/maldda.js?v=d9c1dc022b"></script>
-<script src="js/config.js?v=d9c1dc022b"></script>
-<script src="js/pwa.js?v=d9c1dc022b"></script>
+<script src="js/calc.js?v=4b82ff94d2"></script>
+<script src="js/nav.js?v=4b82ff94d2"></script>
+<script src="js/maldda.js?v=4b82ff94d2"></script>
+<script src="js/config.js?v=4b82ff94d2"></script>
+<script src="js/pwa.js?v=4b82ff94d2"></script>
 </body>
 </html>

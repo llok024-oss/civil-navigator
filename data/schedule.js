@@ -1,19 +1,80 @@
 /* =====================================================================
    다가오는 일정 데이터 (홈 화면 '다가오는 일정'에 표시)
    - 날짜(date)가 지나면 홈에서 자동으로 빠집니다. 끝나는 날(end)이 있으면 그날까지 보입니다.
+   - 홈에는 가장 가까운 5개만 보이므로, 1년 치를 미리 넣어 두어도 됩니다.
    - 새 공고가 나오면 아래 목록에 한 줄씩 추가하고, checked(확인한 날)를 바꾸세요.
    - 형식: { date: 'YYYY-MM-DD', end: 'YYYY-MM-DD'(선택), title: '제목', who: '누구에게 중요한지', link: '공식 안내 주소', src: '출처' }
    - 본문 곳곳에 적힌 날짜(채용 기준·채용요건 진단 화면)는 따로 고쳐야 합니다. README의 '일정 고치기'를 보세요.
+   - 2026-12-16 추가분 출처: 토목기사 = 한국산업인력공단 2027년도 시행계획(공고 제2026-195호),
+     국가직 9급·PSAT = 인사혁신처 2027년 일정 발표(2026.11.05), 지방직 = 지방자치단체 인터넷원서접수센터 2027년 일정(2026.11.26),
+     한능검 = 국사편찬위원회 2027년도 시행 일정. 각각 서로 다른 출처 두 곳 이상에서 날짜를 대조함.
    ===================================================================== */
-window.CN_SCHEDULE = {
-  checked: '2026-12-14',
-  items: [
-    { date: '2027-01-12', end: '2027-01-19', title: '한국사능력검정시험 제82회 정기 접수', who: '9급·7급 공무원, 공기업 가점 준비생', link: 'https://www.historyexam.go.kr', src: '국사편찬위원회' },
-    { date: '2027-02-13', title: '한국사능력검정시험 제82회 (심화)', who: '2027 국가직 9급 한국사 대체(3급 이상)', link: 'https://www.historyexam.go.kr', src: '국사편찬위원회' },
-    { date: '2027-02-26', title: '한국사능력검정시험 제82회 성적 발표', who: '9급 응시 예정자', link: 'https://www.historyexam.go.kr', src: '국사편찬위원회' },
-    { date: '2027-03-26', title: '국가직 9급 한능검 성적 인정 기준일', who: '이날까지 발표된 3급 이상 성적만 인정', link: 'https://www.gojobs.go.kr', src: '인사혁신처' },
-    { date: '2027-03-27', title: '국가직 9급 공채 필기시험', who: '토목직 9급 (국어·영어·응용역학개론·토목설계)', link: 'https://www.gojobs.go.kr', src: '인사혁신처' },
-    { date: '2027-07-10', title: 'PSAT 기본 (국가직 7급 1차)', who: '토목직 7급', link: 'https://www.gojobs.go.kr', src: '인사혁신처' },
-    { date: '2027-07-12', end: '2027-07-16', title: '국가직 7급 공채 원서접수', who: '토목직 7급 (영어·한능검 성적은 접수 마감일까지 발표분)', link: 'https://www.gojobs.go.kr', src: '인사혁신처' }
-  ]
-};
+(function () {
+  const QNET = 'https://q-net.or.kr/man004.do?ARTL_SEQ=5283125&BOARD_ID=Q001&gId=&gSite=Q&id=man00402';
+  const MPM = 'https://www.korea.kr/multi/visualNewsView.do?newsId=148975475';
+  const LOCAL = 'https://local.gosi.go.kr';
+  const HIST = 'https://www.historyexam.go.kr';
+  const Q = 'Q-Net', P = '인사혁신처', L = '원서접수센터', H = '국사편찬위원회';
+  const civ = '토목기사 응시자';
+
+  window.CN_SCHEDULE = {
+    checked: '2026-12-16',
+    items: [
+      // ---- 2026년 마무리
+      { date: '2026-12-18', title: '토목기사 2026년 제3회 최종 합격자 발표', who: '3회 실기 응시자 (09:00 발표)', link: 'https://www.q-net.or.kr', src: 'Q-Net' },
+
+      // ---- 토목기사 2027 (기사 정기검정 제1~3회)
+      { date: '2027-01-18', end: '2027-01-21', title: '토목기사 제1회 필기 원서접수', who: civ + ' (첫날 10시~마지막 날 18시)', link: QNET, src: Q },
+      { date: '2027-02-12', end: '2027-03-02', title: '토목기사 제1회 필기시험 (CBT)', who: civ, link: QNET, src: Q },
+      { date: '2027-03-10', title: '토목기사 제1회 필기 합격(예정)자 발표', who: civ + ' (09:00 발표)', link: QNET, src: Q },
+      { date: '2027-03-22', end: '2027-03-25', title: '토목기사 제1회 실기 원서접수', who: '제1회 필기 합격자 등', link: QNET, src: Q },
+      { date: '2027-04-12', end: '2027-04-15', title: '토목기사 제2회 필기 원서접수', who: civ, link: QNET, src: Q },
+      { date: '2027-04-18', title: '토목기사 제1회 실기 (필답형)', who: '전국 동시 시행', link: QNET, src: Q },
+      { date: '2027-05-07', end: '2027-05-26', title: '토목기사 제2회 필기시험 (CBT)', who: civ, link: QNET, src: Q },
+      { date: '2027-06-02', title: '토목기사 제2회 필기 합격(예정)자 발표', who: civ + ' (09:00 발표)', link: QNET, src: Q },
+      { date: '2027-06-04', title: '토목기사 제1회 최종 합격자 발표 (1차)', who: '종목에 따라 1차(6.4) 또는 2차(6.11) — 큐넷에서 확인', link: QNET, src: Q },
+      { date: '2027-06-11', title: '토목기사 제1회 최종 합격자 발표 (2차)', who: '종목에 따라 1차(6.4) 또는 2차(6.11) — 큐넷에서 확인', link: QNET, src: Q },
+      { date: '2027-06-15', end: '2027-06-18', title: '토목기사 제2회 실기 원서접수', who: '제2회 필기 합격자 등', link: QNET, src: Q },
+      { date: '2027-07-10', title: '토목기사 제2회 실기 (필답형)', who: '전국 동시 시행', link: QNET, src: Q },
+      { date: '2027-07-20', end: '2027-07-23', title: '토목기사 제3회 필기 원서접수', who: civ, link: QNET, src: Q },
+      { date: '2027-08-13', end: '2027-09-01', title: '토목기사 제3회 필기시험 (CBT)', who: civ, link: QNET, src: Q },
+      { date: '2027-09-03', title: '토목기사 제2회 최종 합격자 발표 (1차)', who: '종목에 따라 1차(9.3) 또는 2차(9.10) — 큐넷에서 확인', link: QNET, src: Q },
+      { date: '2027-09-08', title: '토목기사 제3회 필기 합격(예정)자 발표', who: civ + ' (09:00 발표)', link: QNET, src: Q },
+      { date: '2027-09-10', title: '토목기사 제2회 최종 합격자 발표 (2차)', who: '종목에 따라 1차(9.3) 또는 2차(9.10) — 큐넷에서 확인', link: QNET, src: Q },
+      { date: '2027-09-21', end: '2027-09-24', title: '토목기사 제3회 실기 원서접수', who: '제3회 필기 합격자 등', link: QNET, src: Q },
+      { date: '2027-11-06', end: '2027-11-14', title: '토목기사 제3회 실기 (필답형)', who: '종목별 11.6(토) 또는 11.14(일) — 수험표 확인', link: QNET, src: Q },
+      { date: '2027-12-24', title: '토목기사 제3회 최종 합격자 발표 (1차)', who: '종목에 따라 1차(12.24) 또는 2차(12.31) — 큐넷에서 확인', link: QNET, src: Q },
+      { date: '2027-12-31', title: '토목기사 제3회 최종 합격자 발표 (2차)', who: '종목에 따라 1차(12.24) 또는 2차(12.31) — 큐넷에서 확인', link: QNET, src: Q },
+
+      // ---- 국가직 9급·7급, PSAT
+      { date: '2027-01-25', end: '2027-01-29', title: '국가직 9급 공채 원서접수', who: '토목직 9급 (첫날 9시~마지막 날 18시)', link: MPM, src: P },
+      { date: '2027-03-26', title: '국가직 9급 한능검 성적 인정 기준일', who: '이날까지 발표된 3급 이상 성적만 인정', link: 'https://www.gojobs.go.kr', src: P },
+      { date: '2027-03-27', title: '국가직 9급 공채 필기시험', who: '토목직 9급 (국어·영어·응용역학개론·토목설계)', link: 'https://www.gojobs.go.kr', src: P },
+      { date: '2027-04-30', title: '국가직 9급 필기 합격자 발표', who: '토목직 9급', link: MPM, src: P },
+      { date: '2027-05-17', end: '2027-05-21', title: 'PSAT 기본 원서접수', who: '토목직 7급 1차 (응시 수수료 없음)', link: MPM, src: P },
+      { date: '2027-05-27', end: '2027-06-01', title: '국가직 9급 면접시험', who: '필기 합격자', link: MPM, src: P },
+      { date: '2027-06-16', title: '국가직 9급 최종 합격자 발표', who: '토목직 9급', link: MPM, src: P },
+      { date: '2027-07-10', title: 'PSAT 기본 시험', who: '토목직 7급 (국가직 1차 · 지방직 국어 대체)', link: 'https://www.gojobs.go.kr', src: P },
+      { date: '2027-07-12', end: '2027-07-16', title: '국가직 7급 공채 원서접수', who: '토목직 7급 (영어·한능검 성적은 접수 마감일까지 발표분)', link: 'https://www.gojobs.go.kr', src: P },
+
+      // ---- 지방직 9급·7급 (전국 동시, 1개 지자체만 접수)
+      { date: '2027-03-22', end: '2027-03-26', title: '지방직 9급 원서접수', who: '토목직 9급 (전국 동시 시행 — 1개 지자체만 접수)', link: LOCAL, src: L },
+      { date: '2027-06-19', title: '지방직 9급 필기시험', who: '토목직 9급 (전국 동시 시행)', link: LOCAL, src: L },
+      { date: '2027-07-12', end: '2027-07-16', title: '지방직 7급 원서접수', who: '토목직 7급 (국어는 PSAT 기본으로 대체)', link: LOCAL, src: L },
+      { date: '2027-10-16', title: '지방직 7급 필기시험', who: '토목직 7급', link: LOCAL, src: L },
+
+      // ---- 한국사능력검정시험 2027
+      { date: '2027-01-12', end: '2027-01-19', title: '한국사능력검정시험 제82회 정기 접수', who: '9급·7급 공무원, 공기업 가점 준비생', link: HIST, src: H },
+      { date: '2027-02-13', title: '한국사능력검정시험 제82회 (심화)', who: '2027 국가직 9급 한국사 대체(3급 이상)', link: HIST, src: H },
+      { date: '2027-02-26', title: '한국사능력검정시험 제82회 성적 발표', who: '9급 응시 예정자', link: HIST, src: H },
+      { date: '2027-04-20', end: '2027-04-27', title: '한국사능력검정시험 제83회 정기 접수', who: '기본·심화 모두 시행하는 회차', link: HIST, src: H },
+      { date: '2027-05-23', title: '한국사능력검정시험 제83회 (기본·심화)', who: '일요일 시행', link: HIST, src: H },
+      { date: '2027-07-06', end: '2027-07-13', title: '한국사능력검정시험 제84회 정기 접수', who: '기본·심화 모두 시행하는 회차', link: HIST, src: H },
+      { date: '2027-08-07', title: '한국사능력검정시험 제84회 (기본·심화)', who: '공무원·공기업 가점 준비생', link: HIST, src: H },
+      { date: '2027-09-06', end: '2027-09-13', title: '한국사능력검정시험 제85회 정기 접수', who: '심화만 시행', link: HIST, src: H },
+      { date: '2027-10-16', title: '한국사능력검정시험 제85회 (심화)', who: '공무원·공기업 가점 준비생', link: HIST, src: H },
+      { date: '2027-11-02', end: '2027-11-09', title: '한국사능력검정시험 제86회 정기 접수', who: '심화만 시행', link: HIST, src: H },
+      { date: '2027-11-27', title: '한국사능력검정시험 제86회 (심화)', who: '공무원·공기업 가점 준비생', link: HIST, src: H }
+    ]
+  };
+})();

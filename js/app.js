@@ -3942,8 +3942,8 @@
       track: 'civil_service',
       civilSub: 'nat_9',
       applicationStatus: 'upcoming_2027',
-      applicationStatusBadge: '🔵 2027 시험일정 공개 (필기 2027.03.27 · 원서접수 전)',
-      noticeStatusLabel: '2027년 국가직 9급 시험일정 공개 (필기 2027.03.27 · 한능검 3급+ 2027.03.26까지 발표분 인정 · 세부 공고 2027.01 초 예정)',
+      applicationStatusBadge: '🔵 2027 시험일정 공개 (원서접수 1.25~1.29 · 필기 3.27)',
+      noticeStatusLabel: '2027년 국가직 9급 시험일정 공개 (원서접수 2027.01.25 09시~01.29 18시 · 필기 2027.03.27 · 필기 합격 4.30 · 면접 5.27~6.1 · 최종 합격 6.16 · 한능검 3급+ 2027.03.26까지 발표분 인정 · 세부 공고 2027.01 초 예정)',
       cutoffDate: '2027.03.26',
       cutoffInfo: '2027년 국가직 9급(필기 2027.03.27): 한국사는 한능검 심화 3급 이상(필기 전일인 2027.03.26까지 발표된 성적 인정 — 제82회 심화 2027.02.13[정기접수 1.12~1.19]) 필수 대체 / 기사·산업기사 5% 가산점은 필기 전일까지 취득·등록',
       screeningType: 'no_paper_screening',
@@ -3959,7 +3959,7 @@
         subjects: '필기 4과목(국어, 영어, 응용역학개론, 토목설계 · 각 25문항 총 100문항, 한국사는 한능검 심화 3급+ 대체) → 면접시험(최종합격 결정)',
         time: '110분 (4과목 각 25문항 총 100문항 개편 적용 · 필기시험일 2027.03.27)'
       },
-      source: { name: '2027년도 국가공무원 공채 시험일정 발표 및 9급 개편안 (인사혁신처 2026.11.05 발표)', url: 'https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&cntId=4360&mode=view', reformUrl: 'https://www.mpm.go.kr/mpm/comm/policyPR/mpmFocus/?boardId=bbs_0000000000000127&cntId=191&mode=view', historyUrl: 'https://www.history.go.kr/board/boardDetail.do?itemId=000000066240&itemIndex=0&menuId=000000000944&totalCount=128', verifiedDate: '2026.11.05' }
+      source: { name: '2027년도 국가공무원 공채 시험일정 발표 및 9급 개편안 (인사혁신처 2026.11.05 발표)', url: 'https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&cntId=4360&mode=view', reformUrl: 'https://www.mpm.go.kr/mpm/comm/policyPR/mpmFocus/?boardId=bbs_0000000000000127&cntId=191&mode=view', historyUrl: 'https://www.history.go.kr/board/boardDetail.do?itemId=000000066240&itemIndex=0&menuId=000000000944&totalCount=128', verifiedDate: '2026.12.16' }
     },
     seoul_9: {
       id: 'seoul_9',
@@ -3971,8 +3971,8 @@
       track: 'civil_service',
       civilSub: 'loc_9',
       applicationStatus: 'upcoming_2027',
-      applicationStatusBadge: '🔵 2027 개편 확정 (한능검 3급+ 대체 · 지자체별 공고 예정)',
-      noticeStatusLabel: '2027년 지방직 9급 개편 확정 (한능검 심화 3급+ 대체 및 4과목 각 25문항 총 100문항·110분 · 지자체별 접수일정 공고 확인)',
+      applicationStatusBadge: '🔵 2027 일정 공개 (원서접수 3.22~3.26 · 필기 6.19 전국 동시)',
+      noticeStatusLabel: '2027년 지방직 9급 일정 공개 (원서접수 2027.03.22~03.26 · 필기 2027.06.19 전국 동시 시행, 1개 지자체만 접수 가능 · 한능검 심화 3급+ 대체 및 4과목 각 25문항 총 100문항·110분)',
       cutoffInfo: '2027년 지방직 9급 기준: 한국사는 한능검 심화 3급 이상으로 필수 대체(제82회 2027.02.13[접수 1.12~1.19] 활용) / 필기 전일까지 기사·산업기사(5%) 가산점 등록 / 지자체별 거주지 요건 확인(서울시 제한 없음)',
       screeningType: 'no_paper_screening',
       screeningLabel: '서류전형 없음 (한능검 3급+ 기준 충족 및 원서접수자 전원 필기시험 응시 후 면접시험 거쳐 최종합격 결정)',
@@ -3987,7 +3987,7 @@
         subjects: '필기 4과목(국어, 영어, 응용역학개론, 토목설계 · 각 25문항 총 100문항, 한국사는 한능검 심화 3급+ 대체) → 면접시험(지방공무원 임용령 제50조의3 최종합격 결정)',
         time: '110분 (국가·지방직 9급 공통 4과목 각 25문항, 총 100문항·110분 개편)'
       },
-      source: { name: '2027년 9급 공무원 시험 개편안 및 지방자치단체 인터넷원서접수센터', url: 'https://www.mpm.go.kr/mpm/comm/policyPR/mpmFocus/?boardId=bbs_0000000000000127&cntId=191&mode=view', localUrl: 'https://local.gosi.go.kr', verifiedDate: '2026.11.05' }
+      source: { name: '2027년 9급 공무원 시험 개편안 · 2027년도 지방공무원 임용시험 일정 (지방자치단체 인터넷원서접수센터 2026.11.26 공고)', url: 'https://www.mpm.go.kr/mpm/comm/policyPR/mpmFocus/?boardId=bbs_0000000000000127&cntId=191&mode=view', localUrl: 'https://local.gosi.go.kr', verifiedDate: '2026.12.16' }
     },
     molit_7: {
       id: 'molit_7',
@@ -4000,7 +4000,7 @@
       civilSub: 'nat_7',
       applicationStatus: 'upcoming_2027',
       applicationStatusBadge: '🔵 2027 일정 공개 (PSAT 기본 7.10 · 공채접수 7.12~16 · 세부공고 1월 초)',
-      noticeStatusLabel: '2027년 국가직 7급 일정 공개 (PSAT 기본 7월 10일 시행과 공채 원서접수 7월 12~16일 별개 운영 · 일반토목 선발인원 등 세부사항은 2027년 1월 초 공고 예정)',
+      noticeStatusLabel: '2027년 국가직 7급 일정 공개 (PSAT 기본 원서접수 5월 17~21일·시험 7월 10일과 공채 원서접수 7월 12~16일 별개 운영 · 일반토목 선발인원 등 세부사항은 2027년 1월 초 공고 예정)',
       cutoffDate: '2027.07.16',
       cutoffInfo: '2027년 국가직 7급 일반토목 기준: PSAT 기본(2027.07.10)과 공채 원서접수(2027.07.12~16)를 별개로 안내하며, 영어·한능검(2급+) 성적 인정 기준은 공채 접수 마감일인 2027년 7월 16일까지 발표된 성적으로 변경 / 2차시험 전일까지 기사(5%)·산업기사(3%) 가산점 등록',
       prerequisites: {
@@ -4015,7 +4015,7 @@
         subjects: 'PSAT 기본(2027.07.10 시행) 및 공채 원서접수(2027.07.12~16) 별개 진행 → 2차 전문 4과목(물리학개론, 응용역학, 수리수문학, 토질역학 각 25문항) → 3차 면접',
         time: 'PSAT 기본(7.10) 별도 시행 / 2차 전문 4과목 100분 (일반토목 선발인원 등 세부사항 2027.01 초 공고 예정)'
       },
-      source: { name: '2027년도 국가공무원 공채 일정 발표 및 PSAT 시행계획 (인사혁신처 2026.11.05 확인)', url: 'https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&cntId=4360&mode=view', psatUrl: 'https://www.mpm.go.kr/mpm/comm/noti/mpmNotice/?boardId=bbs_0000000000000205&cntId=1135&mode=view', verifiedDate: '2026.11.05' }
+      source: { name: '2027년도 국가공무원 공채 일정 발표 및 PSAT 시행계획 (인사혁신처 2026.11.05 발표)', url: 'https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&cntId=4360&mode=view', psatUrl: 'https://www.mpm.go.kr/mpm/comm/noti/mpmNotice/?boardId=bbs_0000000000000205&cntId=1135&mode=view', verifiedDate: '2026.12.16' }
     },
     loc_7: {
       id: 'loc_7',
@@ -4027,8 +4027,8 @@
       track: 'civil_service',
       civilSub: 'loc_7',
       applicationStatus: 'upcoming_2027',
-      applicationStatusBadge: '🔵 2027 개편 확정 (국어를 PSAT 기본으로 대체 · 지자체별 공고 확인)',
-      noticeStatusLabel: '2027년 지방직 7급 개편 (국어 과목을 PSAT 기본으로 대체 · 지자체별 원서접수 및 전공 필기 일정은 해당 지자체 공고 확인)',
+      applicationStatusBadge: '🔵 2027 일정 공개 (원서접수 7.12~7.16 · 필기 10.16 · 국어→PSAT 기본)',
+      noticeStatusLabel: '2027년 지방직 7급 일정 공개 (원서접수 2027.07.12~07.16 · 필기 2027.10.16 · 국어 과목은 PSAT 기본[접수 5.17~5.21 · 시험 7.10]으로 대체)',
       cutoffInfo: '2027년 지방직 7급 기준: 국어를 PSAT 기본으로 대체하며, 영어(토익 700+ 등)·한능검(2급+) 인정 기준일 및 전공 4과목 필기·접수 일정은 각 지자체 시행계획 공고문 확인 필수',
       prerequisites: {
         lang: '영어 능력검정시험 (TOEIC 700+ 등 · 지자체 공고 기준일까지 발표·등록 필수)',
@@ -4042,7 +4042,7 @@
         subjects: '2027년 개편: 국어를 PSAT 기본으로 대체 + 2차 전공 4과목(물리학개론, 응용역학, 수리수문학, 토질역학) 지필 → 지자체별 면접',
         time: '국어 PSAT 기본 대체 분리 시행 (지자체별 접수·전공 필기 일정은 해당 시·도 공고 확인)'
       },
-      source: { name: '행정안전부 지방직 7급 시험 개편(국어 PSAT 기본 대체) 및 지자체 원서접수센터', url: 'https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=117977', localUrl: 'https://local.gosi.go.kr', verifiedDate: '2026.11.05' }
+      source: { name: '행정안전부 지방직 7급 시험 개편(국어 PSAT 기본 대체) · 2027년도 지방공무원 임용시험 일정 (지자체 원서접수센터 2026.11.26 공고)', url: 'https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=117977', localUrl: 'https://local.gosi.go.kr', verifiedDate: '2026.12.16' }
     },
     const_major: {
       id: 'const_major',
@@ -6492,12 +6492,12 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       docBasis: '2027년도 국가공무원 공채 시험일정 발표(인사혁신처 2026.11.05) 및 9급 공채 시험과목 개편안',
       checkDate: '2026.11.05',
       isPastReference: false,
-      announcement: '2027년도 국가직 9급 공채 확정 (필기 2027.03.27) / 시설직류(일반토목)',
+      announcement: '2027년도 국가직 9급 공채 확정 (원서접수 2027.01.25~01.29 · 필기 2027.03.27) / 시설직류(일반토목)',
       essential: '[지원 필수조건] 18세 이상 (학력·경력·자격 무관, 전국 거주지 제한 없음)',
       paper: '서류전형 없음 (원서접수자 전원 1차 지필시험 응시 / 가산점 자격 필기시험 전일까지 등록)',
       licenses: '[필기 가점] 법정 가산점: 토목기사 5%, 토목산업기사 5% (공무원임용시험령 기준 9급 시설직렬 과목별 5% 동일 부여)',
       exam: '1·2차 병합 필기 4과목 (국어, 영어, 응용역학개론, 토목설계 · 과목당 25문항 총 100문항, 110분) + 한국사 한능검(심화 3급 이상, 2027.03.26까지 발표분) 대체',
-      unconfirmed: '[2027 확정 일정] 필기시험 2027.03.27 시행. 한국사는 한능검 심화 3급 이상(2027.03.26까지 발표 성적)으로 대체. 나머지 4과목 각 25문항, 총 100문항·110분 개편. (한능검 제82회 2027.02.13, 정기접수 1.12~1.19)',
+      unconfirmed: '[2027 확정 일정] 원서접수 2027.01.25~01.29, 필기시험 2027.03.27, 최종 합격 2027.06.16. 한국사는 한능검 심화 3급 이상(2027.03.26까지 발표 성적)으로 대체. 나머지 4과목 각 25문항, 총 100문항·110분 개편. (한능검 제82회 2027.02.13, 정기접수 1.12~1.19)',
       link: 'https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&cntId=4360&mode=view',
       date: '2027년 국가직 시험일정 발표 기준 (2026.11.05 발표 · 확인: mpm.go.kr)',
       salaryDetails: {
@@ -6521,12 +6521,12 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       docBasis: '행정안전부 지방직 9급 공채 개편 확정안 및 지자체 임용시험 계획',
       checkDate: '2026.11.05',
       isPastReference: false,
-      announcement: '2027년도 서울특별시·지방공무원 9급 임용시험 (4과목 100문항·110분 + 한능검 대체) / 일반토목 9급',
+      announcement: '2027년도 서울특별시·지방공무원 9급 임용시험 (원서접수 2027.03.22~03.26 · 필기 2027.06.19 · 4과목 100문항·110분 + 한능검 대체) / 일반토목 9급',
       essential: '[지원 필수조건] 18세 이상 (서울시는 거주지 제한 없음 / 타 지자체는 당해 1.1. 이전 주소지 또는 합산 3년 거주 요건 확인)',
       paper: '서류전형 없음 (원서접수자 전원 지필시험장 응시 / 필기시험 전일까지 자격증 유효 등록)',
       licenses: '[필기 가점] 법정 가산점: 토목기사 5%, 토목산업기사 5% (지방공무원 임용시험령 기준 9급 시설직렬 과목별 5% 동일 부여)',
       exam: '1·2차 병합 필기 4과목 (국어, 영어, 응용역학개론, 토목설계 · 과목당 25문항 총 100문항, 110분) + 한국사 한능검(심화 3급 이상) 대체',
-      unconfirmed: '[2027 지방직 9급 개편 확정] 2027년부터 지방직 9급도 필기 4과목(각 25문항, 총 100문항 110분)으로 개편되고 한국사는 한능검 3급 이상으로 대체 확정. 지자체별 세부 일정 및 거주지 요건은 공고 확인 필수.',
+      unconfirmed: '[2027 지방직 9급 개편 확정] 2027년부터 지방직 9급도 필기 4과목(각 25문항, 총 100문항 110분)으로 개편되고 한국사는 한능검 3급 이상으로 대체 확정. 2027년 일정: 원서접수 3.22~3.26, 필기 6.19(전국 동시, 1개 지자체만 접수). 거주지 요건은 지자체 공고 확인 필수.',
       link: 'https://gosi.seoul.go.kr',
       date: '2027년 개편 확정안 기준 (확인 2026.11.05)',
       salaryDetails: {
@@ -6555,7 +6555,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       paper: '1차 PSAT(공직적격성평가: 언어논리, 상황판단, 자료해석) 선발 (2027.07.10 시행)',
       licenses: '지원 필수(검정대체): 토익 700점+, 한능검 심화 2급+ (2027.07.16까지 발표분) / [필기 가점] 2차 전문과목: 토목기사 등 5%, 산업기사 3% 법정 가산',
       exam: '1차 PSAT(2027.07.10) → 2차 전문 4과목 (물리학개론, 응용역학, 수리수문학, 토질역학 각 25문항, 100분) → 3차 면접시험',
-      unconfirmed: '[2027 국가직 7급 확정] PSAT 2027.07.10, 공채 원서접수 2027.07.12~07.16. 영어 및 한국사능력검정 인정 기준이 접수 마감일(2027.07.16)까지 발표된 성적으로 변경. 일반토목 선발인원 등 세부사항은 2027년 1월 초 공고 예정.',
+      unconfirmed: '[2027 국가직 7급 확정] PSAT 기본 원서접수 2027.05.17~05.21 · 시험 2027.07.10, 공채 원서접수 2027.07.12~07.16. 영어 및 한국사능력검정 인정 기준이 접수 마감일(2027.07.16)까지 발표된 성적으로 변경. 일반토목 선발인원 등 세부사항은 2027년 1월 초 공고 예정.',
       link: 'https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&cntId=4360&mode=view',
       date: '2027년 국가직 시험일정 발표 기준 (2026.11.05 발표 · 확인: mpm.go.kr)',
       salaryDetails: {
@@ -6584,7 +6584,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       paper: '서류전형 없음 (1차 PSAT 대체 및 전공 필기 응시)',
       licenses: '지원 필수(검정대체): 토익 700점+, 한능검 2급+ / [필기 가점] 법정 가산점: 토목기사 등 관련 기사 5%, 산업기사 3% 가산',
       exam: '1차 국어 PSAT 기본 대체 + 2차 전문 4과목 (물리학개론, 응용역학, 수리수문학, 토질역학 각 25문항) 분리 시행 확정',
-      unconfirmed: '[2027 지방직 7급 개편 확정] 국어를 PSAT 기본으로 대체하며, 지자체별 접수 및 전공 필기 일정은 해당 지자체별 공고 확인 필수. (행정안전부 지방직 개편 확정)',
+      unconfirmed: '[2027 지방직 7급 확정] 원서접수 2027.07.12~07.16, 필기 2027.10.16. 국어는 PSAT 기본(접수 5.17~5.21 · 시험 7.10)으로 대체. (행정안전부 지방직 개편 확정)',
       link: 'https://local.gosi.go.kr',
       date: '2027년 지방직 개편 확정 기준 (확인 2026.11.05)',
       salaryDetails: {
@@ -6592,7 +6592,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         allowances: '정액급식비(월 16만 원), 직급보조비(18.5만), 기술정보수당 등 합산 세전 약 250만~280만 원/월',
         dormSupport: '[지원혜택] 해당 시·도 관내 순환근무 기본 (도청 및 시·군·구청 배정)',
         source: '[근거: 공식 법령 기반] 지방공무원 보수규정 및 지방공무원 수당 등에 관한 규정',
-        note: '2027년부터 국어 과목이 PSAT 기본으로 대체되며 지자체별 원서접수 및 전공필기 일정이 시행됩니다.'
+        note: '2027년부터 국어 과목이 PSAT 기본으로 대체됩니다. 2027년 원서접수 7.12~7.16, 필기 10.16.'
       }
     },
     const_major: {

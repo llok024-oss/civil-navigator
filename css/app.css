@@ -3051,3 +3051,31 @@ html.cn-ready .cn-boot { display: none; }
   .prac-overall-labels, .prac-font-caption, .prac-footer { font-size: calc(13px * var(--cn-fs)); }
   .prac-btn-sm, .prac-btn-secondary, .prac-btn-secondary.prac-btn-sm, .prac-input-guide-text, .mp-tool, .prac-tool-btn, .prac-font-btn { font-size: calc(14px * var(--cn-fs)); }
 }
+/* ===== [v13.6] 전수 점검(QA) 수정 ===== */
+/* 정의가 빠져 있던 클래스 */
+.tracking-wide { letter-spacing: .025em; }
+.hover\:bg-slate-100:hover { background-color: #f1f5f9; }
+.ring-brand-400 { --tw-ring-color: #60a5fa; }
+.-top-3 { top: -.75rem; }
+/* 명도 대비 (흰 바탕 4.5:1 이상) */
+.cc-si-r.none { color: #475569; }
+.prac-status { color: #475569; }
+.text-teal-600 { color: #0f766e; }
+main span.font-bold.text-ink-300 { color: #64748b; }
+/* 어두운 상자 안의 회색 글자는 밝게 */
+:is(.bg-ink-900, .bg-ink-900\/95, .bg-ink-900\/80, .bg-ink-800, .bg-slate-900, .bg-slate-800) :is(.text-ink-400, .text-ink-500) { color: #a3b1c6; }
+/* 문단·목록 줄 간격 */
+:is(main, footer, [role=dialog]) :is(p, li, dd):not([class*="leading-"]) { line-height: 1.6; }
+:is(main, footer) div:is(.text-xs, .text-\[11px\], .text-\[11\.5px\], .text-\[12px\], .text-\[12\.5px\], .text-\[13px\], .text-\[13\.5px\]):not([class*="leading-"]) { line-height: 1.6; }
+/* 휴대폰: 누르기 쉬운 크기 · 글 폭 */
+@media (max-width: 639.98px) {
+  :is(main, footer) :is(a, button):is(.flex, .inline-flex) { min-height: 36px; }
+  main :is(.flex, .flex-col) > a.text-xs { display: inline-flex; align-items: center; min-height: 36px; }
+  main details > summary.flex { min-height: 40px; }
+  .cn-upc-a, .cn-faq-go { display: inline-flex; align-items: center; min-height: 36px; }
+  main button[onclick^="resetPlannerChecks"] { min-height: 36px; padding: 0 10px; font-size: 12px; }
+  #global-search-modal button[onclick="closeGlobalSearch()"] { min-width: 44px; min-height: 44px; }
+  .src-badge { font-size: calc(12px * var(--cn-fs)); }
+  /* 상자 속 상자: 좌우 여백 12px */
+  main :is(.rounded-xl, .rounded-2xl, .rounded-3xl) :is(.rounded-xl, .rounded-2xl, .rounded-3xl):is(.p-4, .p-5, .p-6, .px-4, .px-5, .px-6) { padding-left: 12px; padding-right: 12px; }
+}

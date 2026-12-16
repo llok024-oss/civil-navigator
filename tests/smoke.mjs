@@ -206,6 +206,25 @@ console.log('[7] 화면 이동');
   await page.evaluate(() => { location.hash = '#/learn/beam'; }); await page.waitForTimeout(800);
   const left = await page.evaluate(() => { const b = document.getElementById('cn-toc'); return b.hidden ? b.querySelectorAll('.cn-toc-chip').length : 0; });
   if (left) fail(`숨긴 목차에 이전 화면 항목 ${left}개 남음`); else ok('숨긴 목차 비움');
+  // [v13.6] 없는 하위 주소는 그 메뉴 첫 화면 주소로 · 직무 상세 이동 경로는 상단 탭 이름과 같게
+  await page.evaluate(() => { location.hash = '#/learn/xyz'; }); await page.waitForTimeout(700);
+  const fixed = await page.evaluate(() => [location.hash, (document.getElementById('breadcrumb-current') || {}).textContent || '']);
+  if (fixed[0] !== '#/learn/practical' || !fixed[1].trim()) fail(`없는 하위 주소 처리 이상: ${fixed}`); else ok('없는 하위 주소 → 첫 화면 주소로 바로잡음');
+  await page.evaluate(() => { location.hash = '#/careers/bridge_struct'; }); await page.waitForTimeout(800);
+  const crumb = await page.evaluate(() => document.getElementById('global-breadcrumb-nav').innerText.replace(/\s+/g, ' '));
+  if (!/진로 비교/.test(crumb) || !/8대 설계 직무/.test(crumb)) fail('직무 상세 이동 경로: ' + crumb); else ok('직무 상세 이동 경로 = 상단 탭 이름');
+  // [v13.6] 글자 대비: 채용요건 진단 '보수 및 처우 요약'과 내 준비 계획 단계 번호
+  const ratio = `(e) => { const p = (c) => c.match(/[\\d.]+/g).map(Number); const L = (c) => { const [r, g, b] = p(c).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    let x = e, bg = null; while (x) { const c = getComputedStyle(x).backgroundColor; const a = p(c)[3]; if (a === undefined || a >= 1) { if (!/rgba?\\(0, 0, 0, 0\\)/.test(c)) { bg = c; break; } } x = x.parentElement; }
+    bg = bg || 'rgb(255,255,255)'; const a = L(getComputedStyle(e).color), b = L(bg); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); }`;
+  await page.evaluate(() => { location.hash = '#/prep/checklist'; }); await page.waitForTimeout(800);
+  await page.selectOption('#target_company_selector', 'ex_corp'); await page.waitForTimeout(400);
+  const sal = await page.evaluate((fn) => { const r = eval(fn); return [...document.querySelectorAll('#meta-salary-box *')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())).map((e) => r(e)); }, ratio);
+  const lowSal = sal.filter((v) => v < 4.5).length;
+  if (!sal.length || lowSal) fail(`보수 및 처우 요약 글자 대비 4.5 미만 ${lowSal}/${sal.length}`); else ok(`보수 및 처우 요약 글자 대비 모두 4.5 이상 (${sal.length}줄)`);
+  await page.evaluate(() => { location.hash = '#/planner'; }); await page.waitForTimeout(800);
+  const circ = await page.evaluate(() => [...document.querySelectorAll('#action-planner span.flex.h-5.w-5.rounded-full')].filter((e) => e.offsetParent).map((e) => getComputedStyle(e).backgroundColor));
+  if (!circ.length || circ.some((c) => /rgba\(0, 0, 0, 0\)/.test(c))) fail('내 준비 계획 단계 번호 배경 없음: ' + circ.join(' | ')); else ok(`내 준비 계획 단계 번호 ${circ.length}개 모두 색 있음`);
   if (errors.length) fail('화면 이동 스크립트 오류: ' + errors.join(' | '));
   await ctx.close();
 }

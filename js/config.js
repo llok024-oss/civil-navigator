@@ -3,7 +3,7 @@ document.documentElement.classList.add('cn-ready');   // 스크립트가 모두 
 window.CN_CONTENT_CHECKED = '2026-12-16';   // 공고·일정·제도 정보를 마지막으로 확인한 날 (갱신 시 이 값만 바꾸기)
 (function () {
   function daysSince(ymd) { const t = new Date(ymd + 'T00:00:00'); return Math.floor((Date.now() - t.getTime()) / 86400000); }
-  function freshRoute() { const h = location.hash || '#/'; return /^#\/?$|^#\/home|^#\/learn\/exam|^#\/prep/.test(h); }
+  function freshRoute() { const h = location.hash || '#/'; return /^#\/learn\/exam|^#\/prep/.test(h); }   // [v13.6] 홈은 '다가오는 일정' 카드에 확인일이 있어 제외
   function showFreshness() {
     const days = daysSince(window.CN_CONTENT_CHECKED);
     let el = document.getElementById('cn-freshness');
@@ -20,7 +20,7 @@ window.CN_CONTENT_CHECKED = '2026-12-16';   // 공고·일정·제도 정보를 
       el.className = '';
       el.textContent = '공고·시험 일정 정보 확인일: ' + d + ' · 지원 전 공식 공고를 꼭 확인하세요.';
     }
-    el.hidden = days <= 180 && !freshRoute();   // [v13.5] 일정·채용 화면(홈·시험 안내·취업 준비)에만 표시
+    el.hidden = days <= 180 && !freshRoute();   // [v13.5] 일정·채용 화면(시험 안내·취업 준비)에만 표시
   }
   // KaTeX(CDN)를 못 불러온 오프라인 환경에서 $...$ 수식을 읽을 수 있는 글자로 바꿈
   function texToText(t) {

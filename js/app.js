@@ -2096,7 +2096,8 @@
     // Breadcrumb Update
     updateBreadcrumbs([
       { label: '홈', href: '#/' },
-      { label: '진로·직무 탐색', href: '#/careers' },
+      { label: '진로 비교', href: '#/careers' },
+      { label: '8대 설계 직무', href: '#/careers/explorer' },
       { label: `${dept.name}` }
     ]);
 
@@ -2510,6 +2511,12 @@
     if (pillar !== 'all' && !subRoute) {
       subRoute = DEFAULT_SUBROUTES[pillar] || 'paths';
     }
+    // [v13.6] 없는 하위 주소(#/learn/xyz 등)는 그 메뉴의 첫 화면 주소로 바로잡음 (이동 경로·하위 탭 표시가 비지 않게)
+    if (pillar !== 'all' && subRoute && !SUBROUTE_SECTION_MAP[subRoute]) {
+      subRoute = DEFAULT_SUBROUTES[pillar] || 'paths';
+      const fixItem = (SUBPILL_CONFIG[pillar] || []).find(p => p.id === subRoute);
+      if (fixItem && window.history && typeof window.history.replaceState === 'function') window.history.replaceState(null, '', fixItem.hash);
+    }
 
     if (pillar === 'learn' && subRoute === 'practical') {
       if (typeof window.initPracticalExamView === 'function') {
@@ -2576,7 +2583,7 @@
 
       updateBreadcrumbs([
         { label: '홈', href: '#/' },
-        { label: pillarNames[pillar] || '진로·직무 탐색', href: `#/${pillar}` },
+        { label: pillarNames[pillar] || '진로 비교', href: `#/${pillar}` },
         ...(subTitle ? [{ label: subTitle }] : [])
       ]);
     }
@@ -6744,12 +6751,13 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     }
 
     if (elSalBox && comp.salaryDetails) {
-      elSalBox.innerHTML = '<div class="p-3 rounded-xl bg-ink-900/80 border border-ink-700/60 text-xs leading-relaxed text-slate-300 space-y-1">' +
-        '<div class="flex items-center justify-between"><strong class="text-white">💰 ' + comp.name + ' 보수 및 처우 요약</strong><span class="text-[11px] text-brand-300">' + comp.salaryDetails.source + '</span></div>' +
-        '<div><span class="text-slate-400">초임/기본급:</span> <span class="text-emerald-300 font-semibold">' + comp.salaryDetails.baseSalary + '</span></div>' +
-        '<div><span class="text-slate-400">수당/상여:</span> ' + comp.salaryDetails.allowances + '</div>' +
-        '<div><span class="text-slate-400">주거/복지:</span> ' + comp.salaryDetails.dormSupport + '</div>' +
-        '<div class="text-[11px] text-slate-400 pt-1 border-t border-ink-700/40">※ ' + comp.salaryDetails.note + '</div>' +
+      // [v13.6] 어두운 상자 + '밝은 바탕용 진한 회색' 강제 규칙이 겹쳐 글자가 안 보이던 문제 → 밝은 상자
+      elSalBox.innerHTML = '<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-[13px] leading-relaxed text-ink-800 space-y-1.5">' +
+        '<div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1"><strong class="text-ink-900">💰 ' + comp.name + ' 보수 및 처우 요약</strong><span class="text-[11.5px] text-brand-700 sm:text-right">' + comp.salaryDetails.source + '</span></div>' +
+        '<div><span class="font-bold text-ink-600">초임/기본급:</span> <span class="text-emerald-800 font-semibold">' + comp.salaryDetails.baseSalary + '</span></div>' +
+        '<div><span class="font-bold text-ink-600">수당/상여:</span> ' + comp.salaryDetails.allowances + '</div>' +
+        '<div><span class="font-bold text-ink-600">주거/복지:</span> ' + comp.salaryDetails.dormSupport + '</div>' +
+        '<div class="text-[12px] text-ink-600 pt-1.5 border-t border-slate-200">※ ' + comp.salaryDetails.note + '</div>' +
         '</div>';
     }
 
@@ -10463,9 +10471,9 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
 
     if (container && data) {
       const phases = [
-        { num: 1, label: '1단계: 탐색 & 기본 요건 점검', badgeBg: 'bg-emerald-500', list: data.p1 },
-        { num: 2, label: '2단계: 경험 정리 & 전공·도구 실습', badgeBg: 'bg-indigo-500', list: data.p2 },
-        { num: 3, label: '3단계: 지원 서류 & 실전 면접 준비', badgeBg: 'bg-brand-500', list: data.p3 }
+        { num: 1, label: '1단계: 탐색 & 기본 요건 점검', badgeBg: 'bg-emerald-700', list: data.p1 },
+        { num: 2, label: '2단계: 경험 정리 & 전공·도구 실습', badgeBg: 'bg-indigo-600', list: data.p2 },
+        { num: 3, label: '3단계: 지원 서류 & 실전 면접 준비', badgeBg: 'bg-brand-600', list: data.p3 }
       ];
 
       container.innerHTML = phases.map(phase => {

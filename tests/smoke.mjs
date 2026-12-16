@@ -1,4 +1,4 @@
-// Civil Navigator 자동 점검 — 모든 화면을 열고, 채점기·계산문제·말따먹기 도구·모바일 레이아웃·예외 상황을 확인합니다.
+// Civil Navigator 자동 점검 — 모든 화면을 열고, 채점기·계산문제·말따먹기 도구·모바일 레이아웃·화면 이동·예외 상황을 확인합니다.
 // 실행: (다른 창에서) python3 -m http.server 8080   →   node tests/smoke.mjs
 // 환경변수: BASE_URL(기본 http://localhost:8080/), CHROME_PATH(설치된 크롬을 쓸 때)
 import { chromium } from 'playwright';
@@ -114,7 +114,21 @@ console.log('[6] 모바일 화면');
     const w = await page.evaluate(() => document.documentElement.scrollWidth);
     if (w > 392) over.push(`${r}(${w}px)`);
   }
-  if (over.length) fail('가로로 넘치는 화면: ' + over.join(', ')); else ok('모든 화면 가로 넘침 없음');
+  // 360px(갤럭시 등 가장 흔한 안드로이드 폭)도 확인
+  {
+    const s = await open({ width: 360, height: 780 });
+    for (const r of ROUTES) {
+      await s.page.evaluate((h) => { location.hash = h; }, r);
+      await s.page.waitForTimeout(300);
+      const w = await s.page.evaluate(() => document.documentElement.scrollWidth);
+      if (w > 362) over.push(`360px ${r}(${w}px)`);
+    }
+    // 상단 4탭이 한 줄에 다 보여야 함
+    const tabs = await s.page.evaluate(() => { const b = [...document.querySelectorAll('.main-tab-btn')].filter((e) => e.offsetParent !== null); return { right: Math.max(...b.map((e) => e.getBoundingClientRect().right)), clip: b.filter((e) => e.scrollWidth > e.clientWidth + 1).length }; });
+    if (tabs.right > 360 || tabs.clip) fail(`360px 상단 탭 잘림 (오른쪽 끝 ${Math.round(tabs.right)}px, 글자 넘침 ${tabs.clip})`); else ok('360px 상단 4탭 한 줄에 표시');
+    await s.ctx.close();
+  }
+  if (over.length) fail('가로로 넘치는 화면: ' + over.join(', ')); else ok('모든 화면 가로 넘침 없음 (390px·360px)');
   // 첫 방문에 화면 아래를 가리는 알림 막대가 없어야 함 (이전/다음·목차 버튼이 눌려야 함)
   await page.evaluate(() => { location.hash = '#/learn/practical'; }); await page.waitForTimeout(3000);
   const covered = await page.evaluate(() => [...document.querySelectorAll('.cn-ops-bar')].filter((b) => !b.hidden && b.offsetHeight > 0).map((b) => b.id));
@@ -132,8 +146,30 @@ console.log('[6] 모바일 화면');
   await ctx.close();
 }
 
-// 7) 예외 상황: 손상된 저장 기록 · 문항 데이터 파일 실패 · 없는 주소
-console.log('[7] 예외 상황');
+// 7) 화면 이동: 최근 본 화면 이름 · 숨긴 목차
+console.log('[7] 화면 이동');
+{
+  const { ctx, page, errors } = await open({ width: 1280, height: 900 });
+  await page.evaluate(() => localStorage.removeItem('civil_nav_recent_views'));
+  // 빠르게 넘긴 뒤 천천히 머문 화면들 → 홈의 '최근 본 화면' 이름이 실제 화면 이름과 같아야 함
+  for (const h of ['#/grade', '#/learn/beam', '#/planner/firstjob']) { await page.evaluate((x) => { location.hash = x; }, h); await page.waitForTimeout(200); }
+  for (const h of ['#/careers/explorer', '#/grade/senior', '#/learn/beam']) { await page.evaluate((x) => { location.hash = x; }, h); await page.waitForTimeout(1000); }
+  await page.evaluate(() => { location.hash = '#/'; }); await page.waitForTimeout(900);
+  const chips = await page.evaluate(() => [...document.querySelectorAll('#cn-recent .cn-chip')].map((a) => ({ h: a.getAttribute('href'), l: a.textContent.trim() })));
+  const bad = [];
+  for (const c of chips) { await page.evaluate((x) => { location.hash = x; }, c.h); await page.waitForTimeout(700); const bc = (await page.evaluate(() => (document.getElementById('breadcrumb-current') || {}).textContent || '')).trim(); if (bc !== c.l) bad.push(`${c.h}: "${c.l}"≠"${bc}"`); }
+  if (!chips.length || bad.length) fail('최근 본 화면 이름 어긋남: ' + (bad.join(', ') || '기록 없음')); else ok(`최근 본 화면 이름 일치 (${chips.length}개)`);
+  // 고정 목차를 숨긴 화면에는 이전 화면 목차 항목이 남지 않아야 함
+  await page.evaluate(() => { location.hash = '#/prep/interview'; }); await page.waitForTimeout(800);
+  await page.evaluate(() => { location.hash = '#/learn/beam'; }); await page.waitForTimeout(800);
+  const left = await page.evaluate(() => { const b = document.getElementById('cn-toc'); return b.hidden ? b.querySelectorAll('.cn-toc-chip').length : 0; });
+  if (left) fail(`숨긴 목차에 이전 화면 항목 ${left}개 남음`); else ok('숨긴 목차 비움');
+  if (errors.length) fail('화면 이동 스크립트 오류: ' + errors.join(' | '));
+  await ctx.close();
+}
+
+// 8) 예외 상황: 손상된 저장 기록 · 문항 데이터 파일 실패 · 없는 주소
+console.log('[8] 예외 상황');
 {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await ctx.addInitScript(() => {

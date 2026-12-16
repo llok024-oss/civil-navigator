@@ -2934,7 +2934,7 @@ button.cn-faq-go { background: none; border: 0; padding: 0; cursor: pointer; fon
   /* 아이폰 Safari는 16px보다 작은 입력칸을 누르면 화면을 확대함 → 16px로 */
   input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), select, textarea { font-size: 16px !important; }
   /* 머리글 아이콘 버튼 44px (Apple·Google 권장 터치 크기) */
-  header .h-9.w-9 { width: 44px !important; height: 44px !important; }
+  header button.h-9.w-9 { width: 44px !important; height: 44px !important; }
   /* 현재 위치 줄의 작은 링크 · 체크박스 터치 영역 */
   #breadcrumb-trail a, #breadcrumb-trail button { display: inline-flex; align-items: center; min-height: 36px; padding: 0 4px; }
   input[type=checkbox], input[type=radio] { min-width: 22px; min-height: 22px; }
@@ -2966,3 +2966,26 @@ html.cn-ready .cn-boot { display: none; }
 .cn-data-missing { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 12px 0; padding: 14px 16px; border-radius: 14px; border: 1px solid #fcd34d; background: #fffbeb; color: #78350f; font-size: 14px; line-height: 1.5; }
 .cn-data-missing b { width: 100%; font-size: 15px; }
 .cn-data-missing button { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #b45309; color: #fff; font-weight: 800; cursor: pointer; }
+/* [v13.4] 휴대폰 상단 4탭: 360px 폭에서도 네 개가 한 줄에 다 보이게 (기존: '내 계획'이 오른쪽에서 잘림) */
+@media (max-width: 479.98px) {
+  #main-tab-nav > div { gap: 4px; padding-left: 8px; padding-right: 8px; justify-content: space-between; }
+  #main-tab-nav .main-tab-btn { flex: 1 1 0; min-width: 0; justify-content: center; padding-left: 2px; padding-right: 2px; letter-spacing: -0.02em; transform: none; }
+}
+@media (max-width: 344.98px) {
+  #main-tab-nav .main-tab-btn { font-size: 11px; letter-spacing: -0.04em; }
+}
+/* [v13.4] 좁은 휴대폰(360px 등)에서 머리글이 화면보다 넓어져 화면 전체가 옆으로 밀리던 문제 */
+@media (max-width: 374.98px) {
+  header a[href="#/"] .rounded-full.bg-brand-50 { display: none; }   /* 버전 표시는 메뉴(☰)와 맨 아래에서 확인 */
+}
+@media (max-width: 339.98px) {
+  header > div.max-w-7xl { padding-left: 10px; padding-right: 10px; }
+  header a[href="#/"] { gap: 8px; }
+  header a[href="#/"] > span:first-child { width: 32px; height: 32px; }
+  header a[href="#/"] .text-\[16px\] { font-size: 14.5px; }
+  header button.h-9.w-9 { width: 40px !important; height: 40px !important; }
+  header div.lg\:hidden.gap-1\.5 { gap: 4px; }
+}
+/* [v13.4] 선배 후기 모집 안내 */
+.cn-story-lead { margin: 0 0 12px; line-height: 1.6; color: #334155; }
+.cn-story-act { margin: 14px 0 6px; }

@@ -2125,7 +2125,7 @@
     ],
     prep: [
       { id: 'checklist', hash: '#/prep/checklist', label: '📋 채용요건 진단', title: '채용요건 진단' },
-      { id: 'intel', hash: '#/prep/intel', label: '🏢 2026 채용 기준', title: '2026 채용 기준' },
+      { id: 'intel', hash: '#/prep/intel', label: '🏢 채용 기준 비교', title: '채용 기준 비교' },
       { id: 'docs', hash: '#/prep/docs', label: '✍️ 자소서·NCS·채용 달력', title: '자소서·NCS·채용 달력' },
       { id: 'interview', hash: '#/prep/interview', label: '💬 기술면접 연습 질문', title: '기술면접 연습 질문' }
     ],
@@ -12932,6 +12932,18 @@ window.reportPracticalQuestion = function(qId) {
   if (ta && q) {
     ta.value = '[실기 ' + q.rawId + '번] ' + (q.title || '') + '\n문제점: ';
     setTimeout(() => { try { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} }, 80);
+  }
+};
+
+// [v13.4] 선배 취업 후기 보내기: 제보 창을 열고 후기 항목을 미리 채움
+window.sendSeniorStory = function() {
+  openFeedbackModal();
+  const ctx = document.getElementById('feedback-context');
+  if (ctx) ctx.value = '선배 취업 후기 보내기';
+  const ta = document.getElementById('feedback-content');
+  if (ta && !ta.value.trim()) {
+    ta.value = '[선배 취업 후기]\n학년별 타임라인: \n지원한 곳과 결과: \n서류에 쓴 핵심 경험: \n면접에서 받은 질문: \n다시 준비한다면 바꿀 3가지: \n입사 뒤 돌아보니(학교에서 배운 것 중 쓴 것·못 쓴 것): ';
+    setTimeout(() => { try { ta.focus(); ta.setSelectionRange(17, 17); } catch (e) {} }, 80);
   }
 };
 

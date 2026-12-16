@@ -10,12 +10,22 @@
   const routeOf = (h) => { h = (h || '#/').split('?')[0]; const p = h.split('#'); return '#' + (p[1] || '/'); };
 
   // ---------- 최근 본 화면 ----------
+  // [v13.4] 주소 → 화면 이름 (하위 탭 표 기준). 표에 없는 화면은 빈 문자열
+  function routeLabel(r) {
+    const cfg = window.SUBPILL_CONFIG || {};
+    for (const k in cfg) { const hit = (cfg[k] || []).find(x => x && x.hash === r); if (hit && hit.title) return hit.title; }
+    const top = r.match(/^#\/(learn|careers|prep)$/);   // 상위 메뉴 주소는 첫 하위 탭 화면이 열림
+    if (top && cfg[top[1]] && cfg[top[1]][0]) return cfg[top[1]][0].title;
+    return '';
+  }
+  function knownTitles() { const s = new Set(); const cfg = window.SUBPILL_CONFIG || {}; for (const k in cfg) (cfg[k] || []).forEach(x => { if (x && x.title) s.add(x.title); }); return s; }
   function recordRecent() {
     const r = routeOf(location.hash);
     if (r === '#/' || r === '#' || r.indexOf('#/all') === 0) return;
     setTimeout(() => {
+      if (routeOf(location.hash) !== r) return;   // 0.4초 안에 다른 화면으로 넘어갔으면 저장 안 함 (라벨이 다음 화면 것으로 밀리던 문제)
       const cur = $('breadcrumb-current');
-      const label = ((cur && cur.textContent) || r).replace(/\s+/g, ' ').trim();
+      const label = (routeLabel(r) || (cur && cur.textContent) || r).replace(/\s+/g, ' ').trim();
       let arr = load(RECENT, []).filter(x => x && x.h !== r);
       arr.unshift({ h: r, l: label, t: Date.now() });
       save(RECENT, arr.slice(0, 8));
@@ -27,7 +37,13 @@
     const arr = load(RECENT, []);
     if (!arr.length) { el.hidden = true; return; }
     el.hidden = false;
-    el.querySelector('.cn-recent-list').innerHTML = arr.filter(x => x && x.h).slice(0, 5).map(x => `<a class="cn-chip" href="${esc(x.h)}">${esc(x.l)}</a>`).join('');
+    // 예전 버전에서 어긋나게 저장된 라벨 바로잡기: 표에 있는 화면은 표 이름으로,
+    // 표에 없는 화면(직무 상세·단순보 등)이 다른 화면 이름으로 저장돼 있으면 숨김. 홈('홈' 라벨)으로 잘못 남은 기록도 숨김
+    const titles = knownTitles();
+    el.querySelector('.cn-recent-list').innerHTML = arr.filter(x => x && x.h)
+      .map(x => { const t = routeLabel(x.h); return { h: x.h, l: t || (titles.has(x.l) ? '' : x.l) }; })
+      .filter(x => x.l && x.l !== '홈').slice(0, 5)
+      .map(x => `<a class="cn-chip" href="${esc(x.h)}">${esc(x.l)}</a>`).join('');
   }
 
   // ---------- [v13.2] 홈 '바로 시작': 푼 기록이 있으면 '이어 풀기 n/315' ----------
@@ -92,7 +108,7 @@
         items = heads;
       }
     }
-    if (!items.length) { bar.hidden = true; updateFab(); return; }
+    if (!items.length) { bar.hidden = true; bar.querySelector('.cn-toc-list').innerHTML = ''; updateFab(); return; }
     bar.querySelector('.cn-toc-list').innerHTML = items.map(x => `<button type="button" class="cn-toc-chip" data-toc="${x.id}">${esc(short(x.textContent))}</button>`).join('');
     bar.hidden = false;
     bar.style.top = stickyTop() + 'px';

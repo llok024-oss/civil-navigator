@@ -28,3 +28,5 @@ html.cn-has-ops .cn-fab { bottom: calc(var(--cn-ops-h, 0px) + 4px); }
 .cn-upc-a:hover { text-decoration: underline; }
 @media (max-width: 639px) { .cn-upc-list li { flex-wrap: wrap; } .cn-upc-a { margin-left: 76px; } .cn-ops-bar { bottom: 10px; font-size: 13.5px; } }
 @media print { .cn-ops-bar, #cn-upcoming { display: none !important; } }
+
+.cn-ops-tip.cn-ops-warn { display: block; padding: 8px 10px; border-radius: 10px; background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; }

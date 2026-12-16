@@ -1,4 +1,4 @@
-// Civil Navigator 자동 점검 — 모든 화면을 열고, 채점기·계산문제·말따먹기 도구·모바일 레이아웃을 확인합니다.
+// Civil Navigator 자동 점검 — 모든 화면을 열고, 채점기·계산문제·말따먹기 도구·모바일 레이아웃·예외 상황을 확인합니다.
 // 실행: (다른 창에서) python3 -m http.server 8080   →   node tests/smoke.mjs
 // 환경변수: BASE_URL(기본 http://localhost:8080/), CHROME_PATH(설치된 크롬을 쓸 때)
 import { chromium } from 'playwright';
@@ -119,7 +119,47 @@ console.log('[6] 모바일 화면');
   await page.evaluate(() => { location.hash = '#/learn/practical'; }); await page.waitForTimeout(3000);
   const covered = await page.evaluate(() => [...document.querySelectorAll('.cn-ops-bar')].filter((b) => !b.hidden && b.offsetHeight > 0).map((b) => b.id));
   if (covered.length) fail('첫 방문에 알림 막대가 떠서 화면을 가림: ' + covered.join(', ')); else ok('첫 방문 화면 가림 없음');
+  // 아이폰은 16px보다 작은 입력칸을 누르면 화면을 확대함 → 휴대폰에서는 16px 이상이어야 함
+  const small = await page.evaluate(() => [...document.querySelectorAll('#prac-input-desc, #prac-search-input, #cn-hsearch-input')].filter((e) => parseFloat(getComputedStyle(e).fontSize) < 16).map((e) => e.id));
+  if (small.length) fail('휴대폰 입력칸 글자가 16px보다 작음(아이폰 확대): ' + small.join(', ')); else ok('휴대폰 입력칸 16px 이상');
+  // 뒤로가기로 열린 창이 닫히고 화면은 그대로여야 함
+  await page.evaluate(() => { location.hash = '#/learn/calc'; }); await page.waitForTimeout(400);
+  await page.evaluate(() => window.openGlobalSearch()); await page.waitForTimeout(300);
+  await page.goBack(); await page.waitForTimeout(600);
+  const back = await page.evaluate(() => ({ h: location.hash, open: !document.getElementById('global-search-modal').classList.contains('hidden') }));
+  if (back.open || back.h !== '#/learn/calc') fail(`뒤로가기: 창 열림=${back.open}, 주소=${back.h}`); else ok('뒤로가기로 창 닫힘');
   if (errors.length) fail('모바일 스크립트 오류: ' + errors.join(' | '));
+  await ctx.close();
+}
+
+// 7) 예외 상황: 손상된 저장 기록 · 문항 데이터 파일 실패 · 없는 주소
+console.log('[7] 예외 상황');
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx.addInitScript(() => {
+    if (sessionStorage.getItem('__smoke')) return; sessionStorage.setItem('__smoke', '1');
+    const bad = { civil_nav_prac_progress: 'null', civil_nav_recent_views: '"x"', civil_nav_planner_custom: '[null,1]', civil_nav_calc_marks: '{"a":1}', civil_nav_maldda_run: '[1]', civil_nav_firstjob_checks: 'null' };
+    for (const k in bad) localStorage.setItem(k, bad[k]);
+  });
+  const page = await ctx.newPage(); const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto(BASE); await page.waitForTimeout(1000);
+  for (const r of ['#/learn/practical', '#/learn/calc', '#/planner', '#/planner/firstjob', '#/', '#/nope-route']) {
+    await page.evaluate((h) => { location.hash = h; }, r); await page.waitForTimeout(400);
+  }
+  if (errors.length) fail('손상된 저장 기록에서 오류: ' + errors.slice(0, 3).join(' | ')); else ok('손상된 저장 기록에도 오류 없음');
+  const h = await page.evaluate(() => location.hash);
+  if (h !== '#/') fail('없는 주소가 홈으로 가지 않음: ' + h); else ok('없는 주소 → 홈');
+  await ctx.close();
+}
+{
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await ctx.route('**/data/practical-db.js*', (r) => r.fulfill({ status: 404, body: '' }));
+  const page = await ctx.newPage(); const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto(BASE + '#/learn/practical'); await page.waitForTimeout(1500);
+  const shown = await page.evaluate(() => !!document.getElementById('cn-data-missing'));
+  if (!shown || errors.length) fail(`문항 데이터 실패 시: 안내=${shown}, 오류=${errors.slice(0, 2).join(' | ')}`); else ok('문항 데이터를 못 받으면 안내 표시');
   await ctx.close();
 }
 

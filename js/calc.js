@@ -575,7 +575,7 @@
   }
 
   // ---------- 저장 ----------
-  function load(k, def) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } }
+  function load(k, def) { try { return window.cnKind(JSON.parse(localStorage.getItem(k)), def); } catch (e) { return def; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   const keyOf = (it) => it.t + ':' + it.s;
   const typeById = (id) => TYPES.find(t => t.id === id);
@@ -842,7 +842,7 @@
 
 (function () {
   const KEY = 'civil_nav_firstjob_checks';
-  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+  function load() { try { return window.cnObj(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { return {}; } }
   function bind() {
     const box = document.getElementById('cn-firstjob-list'); if (!box || box._bound) return; box._bound = true;
     const st = load();

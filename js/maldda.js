@@ -7,7 +7,7 @@
     fdone: 'civil_nav_maldda_freqdone', prefs: 'civil_nav_maldda_prefs', run: 'civil_nav_maldda_run', exam: 'civil_nav_maldda_exam'
   };
   const SS = () => window.safeStorage || window.localStorage;
-  const load = (k, d) => { try { const v = JSON.parse(SS().getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+  const load = (k, d) => { try { return window.cnKind(JSON.parse(SS().getItem(k)), d); } catch (e) { return d; } };
   const save = (k, v) => { try { SS().setItem(k, JSON.stringify(v)); } catch (e) {} };
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -98,6 +98,7 @@
     renderBar();
   }
   function runStatus(run) {
+    if (!run || !Array.isArray(run.ids)) return { done: 0, ok: 0, pend: 0, total: 0 };
     const a = attempts(); let done = 0, ok = 0, pend = 0;
     run.ids.forEach(id => { const arr = (a[id] || []).filter(x => x.t >= run.start && !x.c); if (arr.length) { done++; const l = arr[arr.length - 1]; if (l.ok === true) ok++; else if (l.ok === null) pend++; } });
     return { done, ok, pend, total: run.ids.length };

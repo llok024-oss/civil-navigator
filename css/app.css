@@ -2928,3 +2928,41 @@ select {
 .text-sky-600 { color: #0369a1; }
 .cn-todo { color: #64748b !important; }
 button.cn-faq-go { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; }
+
+/* [v13.2] 휴대폰(터치) 사용성 */
+@media (hover: none) and (pointer: coarse) {
+  /* 아이폰 Safari는 16px보다 작은 입력칸을 누르면 화면을 확대함 → 16px로 */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), select, textarea { font-size: 16px !important; }
+  /* 머리글 아이콘 버튼 44px (Apple·Google 권장 터치 크기) */
+  header .h-9.w-9 { width: 44px !important; height: 44px !important; }
+  /* 현재 위치 줄의 작은 링크 · 체크박스 터치 영역 */
+  #breadcrumb-trail a, #breadcrumb-trail button { display: inline-flex; align-items: center; min-height: 36px; padding: 0 4px; }
+  input[type=checkbox], input[type=radio] { min-width: 22px; min-height: 22px; }
+}
+/* 아이폰 Safari 주소창·도구막대를 뺀 실제 보이는 높이 기준으로 창 높이 제한 */
+@supports (height: 100dvh) {
+  .max-h-\[90vh\] { max-height: 90dvh; }
+  .max-h-\[92vh\] { max-height: 92dvh; }
+  .max-h-\[80vh\] { max-height: 80dvh; }
+}
+/* 홈 '바로 시작' */
+.cn-qstart { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 560px; margin: 12px auto 4px; }
+.cn-qs { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 64px; padding: 8px 6px; border-radius: 14px; border: 1px solid #dbe4f0; background: #fff; color: #0f172a; text-align: center; line-height: 1.25; text-decoration: none; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+.cn-qs b { font-size: 13.5px; font-weight: 800; }
+.cn-qs small { font-size: 11.5px; color: #5b6b80; font-weight: 600; }
+.cn-qs span[aria-hidden] { font-size: 17px; }
+.cn-qs:hover { border-color: #1b64da; }
+.cn-qs-main { background: #1b64da; border-color: #1b64da; color: #fff; }
+.cn-qs-main small { color: #eff6ff; }
+/* 밝은 카드 위 연한 주황 글씨(대비 1.2:1) → 진한 주황 */
+#company-ref-badge { color: #92400e !important; }
+.cn-qs-main:hover { background: #1652b5; }
+/* 느린 회선 첫 방문: 화면 맨 위 '불러오는 중' 줄 (스크립트가 다 실행되면 사라짐) */
+.cn-boot { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 100; background: linear-gradient(90deg, transparent, #1b64da, transparent); background-size: 50% 100%; background-repeat: no-repeat; animation: cn-boot 1.1s linear infinite; }
+html.cn-ready .cn-boot { display: none; }
+@keyframes cn-boot { from { background-position: -50% 0; } to { background-position: 150% 0; } }
+@media (prefers-reduced-motion: reduce) { .cn-boot { animation: none; background: #1b64da; opacity: .6; } }
+/* 문항 데이터를 못 받았을 때 안내 */
+.cn-data-missing { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 12px 0; padding: 14px 16px; border-radius: 14px; border: 1px solid #fcd34d; background: #fffbeb; color: #78350f; font-size: 14px; line-height: 1.5; }
+.cn-data-missing b { width: 100%; font-size: 15px; }
+.cn-data-missing button { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #b45309; color: #fff; font-weight: 800; cursor: pointer; }

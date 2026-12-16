@@ -1,5 +1,5 @@
 /* ===== 사이트 운영: 앱 설치(PWA) · 새 버전 알림 · 기록 보호(지속 저장·백업 알림) · 다가오는 일정 ===== */
-/* v13.1.1 — 파일 위치를 바로잡으며 버전을 새로 찍음(그사이 옛 파일이 새 버전 이름으로 저장된 브라우저도 다시 받게) */
+/* v13.2 — 아이폰 Safari 7일 기록 삭제 안내 */
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
@@ -96,7 +96,7 @@
     let html = `<span>마지막 백업: <b>${last ? new Date(last).toLocaleDateString('ko-KR') + (Math.floor((Date.now() - last) / DAY) ? ` (${Math.floor((Date.now() - last) / DAY)}일 전)` : ' (오늘)') : '아직 없음'}</b></span>`;
     if (recordSize() === 0) html += '<span class="cn-ops-tip">예전 HTML 파일로 풀던 기록은 그 파일에서 <b>기록 파일 저장</b> → 여기서 <b>기록 불러오기</b>로 옮길 수 있어요.</span>';
     if (deferredPrompt) html += '<button type="button" data-ops="install">📲 앱으로 설치</button>';
-    else if (isIOS && !standalone() && isHttp) html += '<span class="cn-ops-tip">아이폰은 Safari 공유 버튼 → <b>홈 화면에 추가</b>로 설치하면 기록이 더 오래 보관됩니다.</span>';
+    else if (isIOS && !standalone() && isHttp) html += '<span class="cn-ops-tip cn-ops-warn">⚠️ 아이폰·아이패드 Safari는 이 사이트를 7일 넘게 열지 않으면 저장된 풀이 기록을 지울 수 있어요. Safari 공유 버튼 → <b>홈 화면에 추가</b>로 설치해 쓰면 지워지지 않고, 그 전에 <b>기록 파일 저장</b>도 해 두세요.</span>';
     box.innerHTML = html;
   }
 

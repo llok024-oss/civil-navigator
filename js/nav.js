@@ -4,7 +4,7 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const RECENT = 'civil_nav_recent_views';
-  const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+  const load = (k, d) => { try { return window.cnKind(JSON.parse(localStorage.getItem(k)), d); } catch (e) { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const toast = (m) => { if (typeof window.showQuickToast === 'function') window.showQuickToast(m); };
   const routeOf = (h) => { h = (h || '#/').split('?')[0]; const p = h.split('#'); return '#' + (p[1] || '/'); };
@@ -27,8 +27,35 @@
     const arr = load(RECENT, []);
     if (!arr.length) { el.hidden = true; return; }
     el.hidden = false;
-    el.querySelector('.cn-recent-list').innerHTML = arr.slice(0, 5).map(x => `<a class="cn-chip" href="${esc(x.h)}">${esc(x.l)}</a>`).join('');
+    el.querySelector('.cn-recent-list').innerHTML = arr.filter(x => x && x.h).slice(0, 5).map(x => `<a class="cn-chip" href="${esc(x.h)}">${esc(x.l)}</a>`).join('');
   }
+
+  // ---------- [v13.2] 홈 '바로 시작': 푼 기록이 있으면 '이어 풀기 n/315' ----------
+  function renderQuickStart() {
+    const a = $('cn-qs-prac'); if (!a) return;
+    const prog = load('civil_nav_prac_progress', {});
+    const solved = Object.keys(prog).filter(k => prog[k] && prog[k].solved).length;
+    const total = (window.PRACTICAL_EXAM_DB || []).length || 315;
+    const b = a.querySelector('b'), sub = $('cn-qs-prac-sub');
+    if (solved > 0) { b.textContent = '이어 풀기'; sub.textContent = solved + ' / ' + total + '문항'; }
+    else { b.textContent = '실기 문제 풀기'; sub.textContent = total + '문항'; }
+  }
+  window.addEventListener('hashchange', () => { const h = location.hash; if (!h || h === '#/' || h === '#') renderQuickStart(); });
+  document.addEventListener('DOMContentLoaded', renderQuickStart);
+
+  // ---------- [v13.2] 뒤로가기로 돌아오면 읽던 위치로 (Navigation API를 지원하는 브라우저) ----------
+  (function () {
+    if (!('navigation' in window) || !window.navigation.addEventListener) return;
+    const pos = {}; let traverse = false;
+    let t = 0;
+    window.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { pos[location.hash] = scrollY; }, 120); }, { passive: true });
+    window.navigation.addEventListener('navigate', (e) => { traverse = e.navigationType === 'traverse'; if (!traverse) pos[location.hash] = scrollY; });
+    window.addEventListener('hashchange', () => {
+      if (!traverse) return; traverse = false;
+      const y = pos[location.hash]; if (!y) return;
+      setTimeout(() => requestAnimationFrame(() => window.scrollTo({ top: y, left: 0, behavior: 'auto' })), 80);
+    });
+  })();
 
   // ---------- 홈 검색 ----------
   window.cnHomeSearch = function (q) {

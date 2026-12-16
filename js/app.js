@@ -1,5 +1,16 @@
 (function () {
 
+  // [v13.2] 저장 기록 모양 검사: 다른 버전·손상된 기록이 들어 있어도 화면이 멈추지 않게
+  window.cnArr = function (v) { return Array.isArray(v) ? v.filter(function (x) { return x != null; }) : []; };
+  window.cnObj = function (v) { return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; };
+  window.cnKind = function (v, d) {
+    if (v == null) return d;
+    if (Array.isArray(d)) return window.cnArr(v);
+    if (d && typeof d === 'object') return window.cnObj(v);
+    if (d != null && typeof v !== typeof d) return d;
+    return v;
+  };
+
   // Safari 시크릿 모드 및 인앱 브라우저 SecurityError 방어용 Safe Storage (Cache-Aside / Write-Through)
   const _inMemoryStorage = {};
     function escapeHtml(str) {
@@ -671,7 +682,7 @@
         }
         openRestoreConfirmModal(parsed, content);
       } catch (err) {
-        alert('백업 파일을 읽는 중 오류가 발생했습니다: ' + err.message);
+        alert('백업 파일을 읽지 못했어요. 파일이 손상됐거나 Civil Navigator에서 저장한 기록 파일(.json)이 아닐 수 있어요. 내 기록 → 기록 파일 저장으로 받은 파일을 골라 주세요.');
       }
     };
     reader.readAsText(file);
@@ -2303,6 +2314,16 @@
     if (hash.startsWith('#/careers/railway')) {
       window.location.hash = '#/careers/rail_airport';
       return;
+    }
+
+    // [v13.2] 없는 주소(#/foo 등)는 엉뚱한 화면 대신 홈으로 보내고 알려 줌
+    if (hash && hash.indexOf('#/') === 0) {
+      const seg = hash.slice(2).split(/[\/?#]/)[0];
+      if (seg && ['all', 'careers', 'community', 'compare', 'grade', 'home', 'learn', 'planner', 'prep'].indexOf(seg) < 0) {
+        if (typeof window.showQuickToast === 'function') window.showQuickToast('찾는 화면이 없어 홈으로 이동했어요.');
+        window.location.replace('#/');
+        return;
+      }
     }
 
     // Case 0: Home Portal Route ('#/' or empty or '#/home') - Instant jump
@@ -6074,7 +6095,7 @@ function checkPlannerTaskAddedStatus(taskText) {
   try {
     if (typeof safeStorage !== 'undefined' && safeStorage) {
       customList = JSON.parse(safeStorage.getItem('civil_nav_planner_custom') || '[]');
-      if (!Array.isArray(customList)) customList = [];
+      customList = window.cnArr(customList);
     }
   } catch(e) {
     customList = [];
@@ -6116,7 +6137,7 @@ function handleWeeklyPlanAddAction() {
   try {
     if (typeof safeStorage !== 'undefined' && safeStorage) {
       customList = JSON.parse(safeStorage.getItem('civil_nav_planner_custom') || '[]');
-      if (!Array.isArray(customList)) customList = [];
+      customList = window.cnArr(customList);
     }
   } catch(e) {
     customList = [];
@@ -7006,7 +7027,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     let savedCustom = [];
     try {
       savedCustom = JSON.parse(safeStorage.getItem('civil_nav_planner_custom') || '[]');
-      if (!Array.isArray(savedCustom)) savedCustom = [];
+      savedCustom = window.cnArr(savedCustom);
     } catch (e) {
       savedCustom = [];
     }
@@ -7505,7 +7526,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     let savedBookmarks = [];
     try {
       savedBookmarks = JSON.parse(safeStorage.getItem('civil_nav_bookmarked_depts') || '[]');
-      if (!Array.isArray(savedBookmarks)) savedBookmarks = [];
+      savedBookmarks = window.cnArr(savedBookmarks);
     } catch(e) {
       savedBookmarks = [];
     }
@@ -7985,7 +8006,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     let customList = [];
     try {
       customList = JSON.parse(safeStorage.getItem('civil_nav_planner_custom') || '[]');
-      if (!Array.isArray(customList)) customList = [];
+      customList = window.cnArr(customList);
     } catch(e) {
       customList = [];
     }
@@ -8173,7 +8194,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     let labRecords = [];
     try {
       labRecords = JSON.parse(safeStorage.getItem('civil_nav_lab_records') || '[]');
-      if (!Array.isArray(labRecords)) labRecords = [];
+      labRecords = window.cnArr(labRecords);
     } catch(e) {
       labRecords = [];
     }
@@ -8244,7 +8265,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     let savedCustom = [];
     try {
       savedCustom = JSON.parse(safeStorage.getItem('civil_nav_planner_custom') || '[]');
-      if (!Array.isArray(savedCustom)) savedCustom = [];
+      savedCustom = window.cnArr(savedCustom);
     } catch(e) {
       savedCustom = [];
     }
@@ -10361,7 +10382,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     let customItems = [];
     try {
       customItems = JSON.parse(safeStorage.getItem('civil_nav_planner_custom') || '[]');
-      if (!Array.isArray(customItems)) customItems = [];
+      customItems = window.cnArr(customItems);
     } catch(e) {
       customItems = [];
     }
@@ -10614,7 +10635,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     let customItems = [];
     try {
       customItems = JSON.parse(safeStorage.getItem('civil_nav_planner_custom') || '[]');
-      if (!Array.isArray(customItems)) customItems = [];
+      customItems = window.cnArr(customItems);
     } catch(e) {
       customItems = [];
     }
@@ -10638,7 +10659,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     let customItems = [];
     try {
       customItems = JSON.parse(safeStorage.getItem('civil_nav_planner_custom') || '[]');
-      if (!Array.isArray(customItems)) customItems = [];
+      customItems = window.cnArr(customItems);
     } catch(e) {
       customItems = [];
     }
@@ -10655,7 +10676,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     let customItems = [];
     try {
       customItems = JSON.parse(safeStorage.getItem('civil_nav_planner_custom') || '[]');
-      if (!Array.isArray(customItems)) customItems = [];
+      customItems = window.cnArr(customItems);
     } catch(e) {
       customItems = [];
     }
@@ -10761,7 +10782,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     let customItems = [];
     try {
       customItems = JSON.parse(safeStorage.getItem('civil_nav_planner_custom') || '[]');
-      if (!Array.isArray(customItems)) customItems = [];
+      customItems = window.cnArr(customItems);
     } catch(e) {
       customItems = [];
     }
@@ -10866,7 +10887,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     let archives = [];
     try {
       archives = JSON.parse(safeStorage.getItem('civil_nav_legacy_planner_archive') || '[]');
-      if (!Array.isArray(archives)) archives = [];
+      archives = window.cnArr(archives);
     } catch(e) {
       archives = [];
     }
@@ -11232,7 +11253,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     let customList = [];
     try {
       customList = JSON.parse(safeStorage.getItem('civil_nav_planner_custom') || '[]');
-      if (!Array.isArray(customList)) customList = [];
+      customList = window.cnArr(customList);
     } catch(e) {
       customList = [];
     }
@@ -12165,6 +12186,48 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     }
   };
 
+  // [v13.2] 휴대폰 뒤로가기(안드로이드 뒤로 버튼·아이폰 밀어서 뒤로)로 열린 창을 닫음
+  //  - 창을 열 때 방문 기록에 한 칸을 더해 두고, 뒤로가기가 오면 화면 대신 창을 닫는다
+  (function () {
+    let skipNextPop = false, closingByPop = false, pendingBack = null;
+    const stack = () => window._activeModalStack || [];
+    const isOpen = (id) => stack().some(m => m.id === id);
+    function backIfOnModalEntry(id) {
+      if (pendingBack) return;
+      pendingBack = id;
+      setTimeout(function () {       // 창을 닫자마자 다른 화면으로 이동했으면(검색 결과 등) 그대로 둔다
+        const want = pendingBack; pendingBack = null;
+        if (history.state && history.state.cnModal === want) { skipNextPop = true; history.back(); }
+      }, 0);
+    }
+    const origPush = window.pushActiveModal, origRemove = window.removeActiveModal, origPop = window.popActiveModal;
+    window.pushActiveModal = function (modalId, closeFn) {
+      const wasOpen = isOpen(modalId);
+      origPush(modalId, closeFn);
+      if (!wasOpen) { try { history.pushState({ cnModal: modalId }, '', location.href); } catch (e) {} }
+    };
+    window.removeActiveModal = function (modalId) {
+      const wasOpen = isOpen(modalId);
+      origRemove(modalId);
+      if (wasOpen && !closingByPop) backIfOnModalEntry(modalId);
+    };
+    window.popActiveModal = function () {
+      const top = stack()[stack().length - 1];
+      const r = origPop();
+      if (top && !closingByPop) backIfOnModalEntry(top.id);
+      return r;
+    };
+    window.addEventListener('popstate', function (e) {
+      if (skipNextPop) { skipNextPop = false; return; }
+      if (stack().length) {
+        closingByPop = true;
+        try { origPop(); } finally { closingByPop = false; }
+        return;
+      }
+      if (e.state && e.state.cnModal) history.back();   // 이미 닫힌 창의 기록 칸은 건너뜀
+    });
+  })();
+
   // Centralized keyboard controller for active modal stack (Capture Phase)
   window.addEventListener('keydown', function(e) {
     if (e.key === 'Escape' || e.keyCode === 27) {
@@ -12650,7 +12713,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     let bookmarkedList = [];
     try {
       bookmarkedList = JSON.parse(safeStorage.getItem('civil_nav_bookmarked_jobs') || '[]');
-      if (!Array.isArray(bookmarkedList)) bookmarkedList = [];
+      bookmarkedList = window.cnArr(bookmarkedList);
     } catch (e) {
       bookmarkedList = [];
     }
@@ -12956,7 +13019,7 @@ function saveFeedbackBackup(payload) {
     const safeStorage = (typeof window !== 'undefined' && window.safeStorage) ? window.safeStorage : null;
     if (safeStorage) {
       let list = JSON.parse(safeStorage.getItem('civil_nav_feedbacks') || '[]');
-      if (!Array.isArray(list)) list = [];
+      list = window.cnArr(list);
       list.unshift(payload);
       safeStorage.setItem('civil_nav_feedbacks', JSON.stringify(list.slice(0, 20)));
     }
@@ -13629,7 +13692,7 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
   function getPracProgress() {
     try {
       const raw = safeStorage.getItem('civil_nav_prac_progress');
-      return raw ? JSON.parse(raw) : {};
+      return raw ? window.cnObj(JSON.parse(raw)) : {};
     } catch (e) {
       return {};
     }
@@ -13719,7 +13782,7 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
   function getPracDrafts() {
     try {
       const raw = safeStorage.getItem('civil_nav_prac_drafts');
-      return raw ? JSON.parse(raw) : {};
+      return raw ? window.cnObj(JSON.parse(raw)) : {};
     } catch (e) {
       return {};
     }
@@ -13939,6 +14002,22 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     el.textContent = msg;
     el.hidden = false;
     setTimeout(() => { el.hidden = true; }, 4000);
+  }
+
+  // [v13.2] 문항 데이터 파일을 받지 못했을 때(끊긴 회선 등): 오류로 멈추지 않고 안내 + 다시 불러오기
+  if (!Array.isArray(window.PRACTICAL_EXAM_DB)) { window.PRACTICAL_EXAM_DB = []; window.CN_DATA_MISSING = true; }
+  if (!window.PRACTICAL_EXAM_VARIANTS || typeof window.PRACTICAL_EXAM_VARIANTS !== 'object') window.PRACTICAL_EXAM_VARIANTS = {};
+  if (!window.PRACTICAL_EXAM_ID_ALIASES || typeof window.PRACTICAL_EXAM_ID_ALIASES !== 'object') window.PRACTICAL_EXAM_ID_ALIASES = {};
+  if (!Array.isArray(window.PRACTICAL_EXAM_ROUNDS)) window.PRACTICAL_EXAM_ROUNDS = [];
+  if (window.CN_DATA_MISSING) {
+    document.addEventListener('DOMContentLoaded', function () {
+      const sec = document.getElementById('practical-exam-section');
+      if (!sec || document.getElementById('cn-data-missing')) return;
+      const box = document.createElement('div');
+      box.id = 'cn-data-missing'; box.className = 'cn-data-missing'; box.setAttribute('role', 'alert');
+      box.innerHTML = '<b>문항 데이터를 불러오지 못했어요.</b><span>인터넷 연결이 끊겼거나 느린 것 같아요. 연결을 확인한 뒤 다시 불러와 주세요.</span><button type="button" onclick="location.reload()">다시 불러오기</button>';
+      sec.insertBefore(box, sec.firstChild);
+    });
   }
 
   // Question Lookup Map

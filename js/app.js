@@ -216,7 +216,7 @@
         }
 
         if (parsed.data.civil_nav_target_company !== undefined && parsed.data.civil_nav_target_company !== null) {
-          const validCompanies = ['ex_corp', 'lh_corp', 'nat_9', 'seoul_9', 'molit_7', 'loc_7', 'const_major', 'design_major', 'safety_major'];
+          const validCompanies = ['korail', 'ex_corp', 'lh_corp', 'nat_9', 'seoul_9', 'molit_7', 'loc_7', 'const_major', 'design_major', 'safety_major'];
           const rawComp = String(parsed.data.civil_nav_target_company).trim();
           if (!validCompanies.includes(rawComp)) {
             return {
@@ -3876,6 +3876,27 @@
   // [v10.6 Single Source of Truth] RECRUIT_RULES (기관·연도·회차·직무별 공고 기준 데이터 — 2026.11.05 기준)
   // =========================================================================
   const RECRUIT_RULES = {
+    // [v13.7] 코레일: 2027 상반기 서류전형 변경 사전예고(2026.09.15) + 2026 상반기 공고·참고자료 기준. 배점·일정은 2027 공고에서 최종 확정
+    korail: {
+      id: 'korail',
+      noticeId: 'korail:2027_h1_prenotice_27302',
+      name: '한국철도공사(코레일)',
+      year: '2027',
+      round: '상반기 (2월 공고 예정 · 서류전형 변경 사전예고)',
+      series: '토목 일반 (공개경쟁)',
+      track: 'public',
+      isPastReference: false,
+      applicationStatus: 'upcoming_2027',
+      applicationStatusBadge: '🔵 2027 상반기 공고 예정 (2월 계획 · 서류전형 변경 사전예고)',
+      noticeStatusLabel: '2027년 상반기 신입 공고 예정 (2월 계획) · 이번 채용부터 서류전형이 어학+자격증 점수로 10배수 이내 선발하는 방식으로 바뀜 (사전예고 2026.09.15)',
+      cutoffDate: '2027 상반기 공고 확인',
+      cutoffInfo: '자격·어학 인정 기준일은 2027년 상반기 공고에서 정해집니다. 어학 성적은 취득일로부터 2년 안의 것만 인정된다고 예고됐습니다.',
+      screeningType: 'ranked_multiplier',
+      screeningLabel: '서류 10배수 이내 선발 (토목: 어학 40점 + 자격증 60점 = 100점, 고득점자 순)',
+      mandatoryLang: { maxScore: 40, label: '어학 40점 배점 (TOEIC 850점 이상 만점, 그 아래는 점수 ÷ 850 × 40)' },
+      quotaInfo: '2027 상반기 신입 1,600명 계획 (전 직렬 합계 · 토목 인원은 공고에서 확인)',
+      source: { name: '한국철도공사 「2027년 상반기 채용방식 변경 사전예고」 (채용공고 게시판, 2026.09.16 게시)', url: 'https://info.korail.com/info/selectBbsNttView.do?key=733&bbsNo=198&nttNo=27302&searchCtgry=&searchCnd=all&searchKrwd=&integrDeptCode=&pageIndex=1', verifiedDate: '2026.12.27' }
+    },
     ex_corp: {
       id: 'ex_corp',
       noticeId: 'ex_corp:2026_h2_394067',
@@ -3914,18 +3935,18 @@
       noticeId: 'lh_corp:2026_h2_734050',
       name: 'LH 한국토지주택공사',
       year: '2026',
-      round: '하반기 5급 (접수 마감·전형 진행 중)',
+      round: '하반기 5급 (접수 마감)',
       series: '도시조성·토목 (전국 22명 · 수도권 22명)',
       track: 'public',
       isPastReference: true,
-      applicationStatus: 'closed_in_progress',
-      applicationStatusBadge: '🟠 접수 마감·전형 진행 중 (9.29 17시 마감 · 최종발표 12.17 예정)',
-      noticeStatusLabel: '접수 마감·전형 진행 중 (접수 마감: 2026.09.29 17시 / 자격·어학 인정 기준: 2026.09.28까지 / 최종합격 발표: 2026.12.17 예정)',
+      applicationStatus: 'closed',
+      applicationStatusBadge: '🔴 해당 회차 접수 마감 (2026.09.29 17시 마감 · 공고상 최종발표 12.17)',
+      noticeStatusLabel: '접수 마감 (접수 마감: 2026.09.29 17시 / 자격·어학 인정 기준: 2026.09.28까지 / 최종합격 발표: 공고상 2026.12.17)',
       applicationDeadline: '2026.09.29 17:00',
       cutoffDate: '2026.09.28',
       finalAnnouncementDate: '2026.12.17',
       quotaInfo: '토목 전국 22명 · 수도권 22명 (합계 44명)',
-      cutoffInfo: '접수 마감(2026.09.29 17시)과 자격·어학 인정 기준(2026.09.28까지) 분리: 자격증은 인정기준일(2026.09.28)까지 최종 합격 발표된 자격에 한함 / 어학은 2026.09.28까지 발표되고 최종합격자 발표일(2026.12.17 예정)까지 유효하거나 사전등록되어 확인 가능한 성적 (※ 2026 정기 3회 토목기사 최종발표[12.18 09시]는 인정일 이후)',
+      cutoffInfo: '접수 마감(2026.09.29 17시)과 자격·어학 인정 기준(2026.09.28까지) 분리: 자격증은 인정기준일(2026.09.28)까지 최종 합격 발표된 자격에 한함 / 어학은 2026.09.28까지 발표되고 최종합격자 발표일(공고상 2026.12.17)까지 유효하거나 사전등록되어 확인 가능한 성적 (※ 2026 정기 3회 토목기사 최종발표[12.18 09시]는 인정일 이후)',
       screeningType: 'ranked_multiplier',
       screeningLabel: '서류 30배수 선발 (어학 70점[565점은 환산 기준, 미제출 시 기본 28점 부여] + 자격증 30점 = 100점 만점 · ※ 인정 기술사는 별도 우대조건 공고 12·18·19쪽 확인)',
       recognizedCivilEngineers: ['civil_eng', 'const_safety', 'eng_con', 'eng_mat', 'eng_sur', 'eng_rail', 'eng_ocean', 'eng_cadastre', 'eng_geol'],
@@ -4172,7 +4193,7 @@
     if (rules.lh_corp && targetDb.lh_corp) {
       const lhLicLabel = formatLicenseListLabel(rules.lh_corp.recognizedCivilEngineers || ['civil_eng', 'const_safety', 'eng_con', 'eng_mat', 'eng_sur', 'eng_rail', 'eng_ocean', 'eng_cadastre', 'eng_geol']);
       targetDb.lh_corp.essential = `[지원 필수조건] 직무 관련 기사 9종(${lhLicLabel}) 보유 (자격·어학 인정기준일 ${rules.lh_corp.cutoffDate || '2026.09.28'}까지 최종합격 발표분 한함 · 접수 마감 ${rules.lh_corp.applicationDeadline || '9.29 17시'}와 분리 · ※ 관련 기술사는 공고 12·18·19쪽 별도 우대조건 원문 확인) / [서류 평가항목] ${(rules.lh_corp.mandatoryLang && rules.lh_corp.mandatoryLang.label) || '어학 565점은 환산 기준이며 미제출 시에도 기본 28점 부여'}`;
-      targetDb.lh_corp.paper = `${rules.lh_corp.screeningLabel || '서류 30배수 선발'} (모집인원: ${rules.lh_corp.quotaInfo || '전국 22명·수도권 22명'} · 최종합격 발표 ${rules.lh_corp.finalAnnouncementDate || '2026.12.17'} 예정)`;
+      targetDb.lh_corp.paper = `${rules.lh_corp.screeningLabel || '서류 30배수 선발'} (모집인원: ${rules.lh_corp.quotaInfo || '전국 22명·수도권 22명'} · 최종합격 발표 ${rules.lh_corp.finalAnnouncementDate || '2026.12.17'})`;
     }
     ['seoul_9', 'nat_9', 'molit_7', 'loc_7'].forEach(k => {
       if (rules[k] && targetDb[k] && rules[k].statutoryBonuses) {
@@ -4209,7 +4230,7 @@
         const unrec = Array.isArray(rules.lh_corp.unrecognizedLicenses) && rules.lh_corp.unrecognizedLicenses.length > 0
           ? ` / ${formatLicenseListLabel(rules.lh_corp.unrecognizedLicenses)} 불인정`
           : '';
-        elLhReq.innerHTML = `${lhLics} 등 기사 9종 인정 (<strong>자격·어학 인정 기준: ${rules.lh_corp.cutoffDate || '2026.09.28'}까지</strong> / 접수 마감: ${rules.lh_corp.applicationDeadline || '2026.09.29 17:00'} · 최종합격 발표 ${rules.lh_corp.finalAnnouncementDate || '2026.12.17'} 예정 · ※ 기술사는 공고 12·18·19쪽 별도 우대조건 확인${unrec})`;
+        elLhReq.innerHTML = `${lhLics} 등 기사 9종 인정 (<strong>자격·어학 인정 기준: ${rules.lh_corp.cutoffDate || '2026.09.28'}까지</strong> / 접수 마감: ${rules.lh_corp.applicationDeadline || '2026.09.29 17:00'} · 최종합격 발표 ${rules.lh_corp.finalAnnouncementDate || '2026.12.17'} · ※ 기술사는 공고 12·18·19쪽 별도 우대조건 확인${unrec})`;
       }
       const elExReq = document.getElementById('comp-table-ex-req');
       const elExPaper = document.getElementById('comp-table-ex-paper');
@@ -4264,7 +4285,7 @@
     },
     public: {
       name: '주요 SOC 공기업',
-      requirements: '기관별 공고 기준 상이 (한국도로공사 2026 하반기[9.22 마감, 일반 16·교통 8명]: 토목기사 필수 + 일반전형 어학[TOEIC 700·TEPS 264·토스 IM2·OPIc IM1 중 택1] 필수 / LH 2026 하반기[9.29 17시 마감·전형 진행 중, 전국 22·수도권 22명]: 기사 9종 지원필수[9.28까지 취득], 어학 565점은 서류 환산 기준이며 미제출 시에도 기본 28점 부여)',
+      requirements: '기관별 공고 기준 상이 (코레일 2027 상반기[2월 공고 계획]: 필수 자격 없음, 서류 어학 40점+자격증 60점으로 10배수 이내 / 한국도로공사 2026 하반기[9.22 마감, 일반 16·교통 8명]: 토목기사 필수 + 일반전형 어학[TOEIC 700·TEPS 264·토스 IM2·OPIc IM1 중 택1] 필수 / LH 2026 하반기[9.29 17시 마감, 전국 22·수도권 22명]: 기사 9종 지원필수[9.28까지 취득], 어학 565점은 서류 환산 기준이며 미제출 시에도 기본 28점 부여)',
       exam: '기관별 서류전형(도로공사: 적격자 전원 필기 응시[적부] / LH: 서류 30배수 선발 등 기관별 상이) ➡️ 2차 필기시험(직업기초능력평가 NCS + 직무수행능력 전공필기) ➡️ 3차 직무/인성 면접 (최종 합격은 필기와 면접 합산 평가)',
       addPoints: '기관별 가점 적용 전형 상이 (LH: 한국사 2급+·컴활 1~2급·복수기사 등 서류 정량배점[9.28까지 발표분] / 한국도로공사: 서류 적부 후 필기전형 부가가점 공고 붙임 기준 적용)'
     },
@@ -4793,8 +4814,8 @@
       compKey = 'design_major';
     } else if (trackArg === 'safety' && !['safety_major'].includes(compKey) && compKey) {
       compKey = 'safety_major';
-    } else if (trackArg === 'public' && !['ex_corp', 'lh_corp'].includes(compKey) && compKey) {
-      compKey = 'ex_corp';
+    } else if (trackArg === 'public' && !['korail', 'ex_corp', 'lh_corp'].includes(compKey) && compKey) {
+      compKey = 'korail';
     }
     targetKey = compKey;
     const expectedNoticeKey = (typeof window !== 'undefined' && typeof window.getNoticeVerificationKey === 'function')
@@ -4958,8 +4979,58 @@
     }
 
 
+    // [v13.7] 코레일 토목 일반 — 필수 자격이 없고 서류 점수(어학 40 + 자격증 60)로 10배수 선발
+    if (targetKey === 'korail') {
+      const krRule = rule || recruitRules.korail || {};
+      const hasRail = (addLicVal === 'eng_rail');
+      const hasAnyEng = hasCivilEng || hasSafety || addLicGrade === 'engineer';
+      const hasAnyLic = hasAnyEng || addLicGrade === 'industrial' || selHistVal !== 'none' || hasCom;
+      const hasLang = hasToeic || hasSpeaking;
+      isEligible = true;
+      hasBonus = hasAnyLic || hasLang;
+      needsVerify = true;
+      roundAvailabilityText = krRule.applicationStatusBadge || '🔵 2027 상반기 공고 예정';
+      roundAvailabilityClass = 'bg-blue-500/20 text-blue-300 border border-blue-500/40';
+      const lack = [];
+      if (!hasLang) lack.push('어학(40점)');
+      if (!hasAnyEng) lack.push('기사 자격증(60점 중 일부)');
+      tierBadgeText = lack.length ? '🟡 지원 가능 · 서류 점수 보완 필요' : '🟢 지원 가능 · 서류 점수 항목 보유';
+      tierBadgeClass = lack.length ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+      statusSummaryText = lack.length
+        ? `코레일 토목 일반은 필수 자격 없이 지원할 수 있지만, 2027 상반기부터 서류 점수로 10배수만 뽑습니다. 아직 비어 있는 항목: ${lack.join(', ')}`
+        : '코레일 토목 일반은 필수 자격 없이 지원할 수 있고, 서류 점수에 들어가는 어학과 기사 자격증을 모두 갖췄습니다. 어학 점수를 올리고 자격증 조합을 채우면 더 유리합니다.';
+      statusSummaryClass = lack.length ? 'text-xs text-amber-300 font-medium mb-2' : 'text-xs text-emerald-400 font-medium mb-2';
+      elBadgeText = '필수 자격 없음 · 서류 10배수 경쟁';
+      elBadgeClass = lack.length ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      elDescHtml = '<p class="text-ink-800 font-bold">2027 상반기부터 어학 40점 + 자격증 60점으로 10배수 이내를 뽑습니다 (토목 일반).</p>' +
+        '<p class="text-xs text-ink-600 mt-1">• <strong>어학 40점:</strong> TOEIC 850점 이상이면 만점, 그 아래는 점수 ÷ 850 × 40입니다. 예: 700점은 약 32.9점, 800점은 약 37.6점.<br>' +
+        '• <strong>자격증 60점:</strong> 원점수 20점(일반 자격증 최대 3개 12점 + 철도 직무 자격증 최대 2개 8점)에 3을 곱합니다.<br>' +
+        `• <strong>아직 확정 전:</strong> 사전예고 내용이라 2027년 공고에서 바뀔 수 있습니다. <a href="${krRule.source?.url || ''}" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline font-bold">코레일 사전예고 ↗</a></p>`;
+      const got = [];
+      if (hasCivilEng) got.push('토목기사');
+      if (hasSafety) got.push(safetyCertName);
+      if (hasRail) got.push('철도토목기사(철도 직무 자격증)');
+      else if (addLicGrade === 'engineer' || addLicGrade === 'industrial') got.push('추가 직무자격');
+      if (selHistVal !== 'none') got.push('한국사'); 
+      if (hasCom) got.push('컴활');
+      cardPrefBadgeText = got.length ? '서류 자격증 점수 후보 보유' : '자격증 점수 0점';
+      cardPrefBadgeClass = got.length ? 'bg-purple-50 text-purple-700 border-purple-200' : 'bg-amber-50 text-amber-700 border-amber-200';
+      cardPrefDescText = (got.length ? `점수에 넣을 수 있는 자격증: ${got.join(', ')}. ` : '') +
+        '일반 자격증은 공통직무(한국사·컴활 등) 1개, 안전 1개, 토목 직무 2개 중에서 최대 3개만 반영됩니다. 한국사와 컴활을 둘 다 따도 공통직무는 1개만 들어갑니다. 철도토목기사는 철도 직무 점수(최대 8점)로 따로 들어갑니다. (2026 상반기 가점 기준)';
+      actBadgeText = !hasLang ? '토익 850점 목표로 어학 성적 만들기' : (!hasCivilEng ? '토목기사 취득으로 자격증 점수 확보' : (!hasRail ? '철도토목기사로 철도 직무 점수 채우기' : '토목일반·철도법령 필기 대비'));
+      actDescText = !hasLang
+        ? '토목은 어학이 서류 100점 중 40점입니다. 850점을 넘는 점수는 더 반영되지 않으니 850점을 목표로 잡고, 유효기간 2년을 확인하세요.'
+        : (!hasCivilEng
+            ? '자격증이 서류 100점 중 60점입니다. 기사 자격증이 산업기사·기능사보다 원점수가 높습니다.'
+            : (!hasRail
+                ? '일반 자격증과 별도로 철도 직무 자격증에 원점수 8점(환산 24점)이 있습니다. 철도토목기사·철도토목산업기사가 여기에 들어갑니다.'
+                : '서류 점수 항목을 갖췄습니다. 필기 70문항(NCS 30·토목일반 30·철도법령 10)과 실기(레일 절손 시 응급조치)를 준비하세요.'));
+      examDescText = '코레일 토목 일반(2026 상반기 기준): 필기 70분 — NCS 30문항 + 토목일반 30문항(측량학·토질역학·응용역학·토목시공학·철근콘크리트) + 철도법령 10문항 → 실기 → 면접. 최종은 필기 50%·실기 25%·면접 25%.';
+      return { isEligible, hasBonus, hasPref, needsVerify, tierBadgeText, tierBadgeClass, roundAvailabilityText, roundAvailabilityClass, statusSummaryText, statusSummaryClass, elBadgeText, elBadgeClass, elDescHtml, cardPrefBadgeText, cardPrefBadgeClass, cardPrefDescText, actBadgeText, actDescText, examDescText };
+    }
+
     if (targetKey === 'lh_corp') {
-      // [v10.0 LH 판정 정밀화 - 접수 마감(9.29 17시)과 자격·어학 인정 기준(9.28까지) 분리 및 '접수 마감·전형 진행 중' 상태 표시]
+      // [v10.0 LH 판정 정밀화 - 접수 마감(9.29 17시)과 자격·어학 인정 기준(9.28까지) 분리 및 '접수 마감' 상태 표시]
       const lhRule = rule || recruitRules.lh_corp || {};
       const lhRecLics = lhRule.recognizedCivilEngineers || ['civil_eng', 'const_safety', 'eng_con', 'eng_mat', 'eng_sur', 'eng_rail', 'eng_ocean', 'eng_cadastre', 'eng_geol'];
       const lhRecLabel = formatLicenseListLabel(lhRecLics);
@@ -4970,25 +5041,25 @@
       hasBonus = hasHistBonus || hasComBonus;
       needsVerify = (hasPeCivil || civilEngState === 'written' || civilEngState === 'final' || addLicGrade === 'other' || addLicGrade === 'need_reselect' || comNeedReselect || !cutoffVerified);
 
-      roundAvailabilityText = lhRule.applicationStatusBadge || '🟠 접수 마감·전형 진행 중 (9.29 17시 마감 · 최종발표 12.17 예정)';
+      roundAvailabilityText = lhRule.applicationStatusBadge || '🔴 해당 회차 접수 마감 (2026.09.29 17시 마감 · 공고상 최종발표 12.17)';
       roundAvailabilityClass = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
 
       if (hasPeCivil) {
         tierBadgeText = '🟣 기술사 별도 우대전형 · 공고 원문(12·18·19쪽) 직접 확인 필요';
         tierBadgeClass = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
-        statusSummaryText = '[조건 일치: 기술사 별도 우대 확인 / 회차 상태: 접수 마감·전형 진행 중] 일반 기사(서류 30배수 정량평가)와 전형·우대 기준이 다릅니다. LH 공식 공고(12·18·19쪽)에서 인정 기술사 종목 해당 여부 및 인정기준일(2026.09.28까지)을 직접 확인하세요.';
+        statusSummaryText = '[조건 일치: 기술사 별도 우대 확인 / 회차 상태: 접수 마감] 일반 기사(서류 30배수 정량평가)와 전형·우대 기준이 다릅니다. LH 공식 공고(12·18·19쪽)에서 인정 기술사 종목 해당 여부 및 인정기준일(2026.09.28까지)을 직접 확인하세요.';
         statusSummaryClass = 'text-xs text-amber-300 font-medium mb-2';
         elBadgeText = '기술사 별도 우대전형 원문 확인';
         elBadgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
         elDescHtml = '<p class="text-ink-800 font-bold">[별도 우대전형 원문 확인] 기술사는 일반 기사(서류 30배수 정량평가)와 전형·우대 조건이 다릅니다.</p>' +
           '<p class="text-xs text-ink-600 mt-1">• <strong>인정 기술사 종목 및 별도 우대(공고 12·18·19쪽):</strong> 인정 기술사 보유자는 일반 기사 기준(서류 어학 70점+자격증 30점 30배수 선발)이 아닌 <strong>서류전형 면제 및 필기·면접전형 가점 등 별도 우대 조건</strong>이 적용됩니다.<br>' +
-          '• <strong>해당 회차 상태(🟠 접수 마감·전형 진행 중):</strong> 2026 하반기 공고(토목 전국 22명·수도권 22명)는 <strong>9월 29일 17시 접수 마감(자격·어학 인정 기준은 9월 28일까지)</strong>되어 현재 전형 진행 중(최종합격 발표 12월 17일 예정)입니다.</p>';
+          '• <strong>해당 회차 상태(🔴 접수 마감):</strong> 2026 하반기 공고(토목 전국 22명·수도권 22명)는 <strong>9월 29일 17시 접수 마감(자격·어학 인정 기준은 9월 28일까지)</strong>된 회차입니다(공고상 최종합격 발표일 12월 17일).</p>';
         cardPrefBadgeText = '기술사 별도 우대조건 (공고 12·18·19쪽 확인)';
         cardPrefBadgeClass = 'bg-purple-50 text-purple-700 border-purple-200';
         cardPrefDescText = '기술사 보유자는 일반 기사(서류 30배수 정량평가) 기준을 그대로 적용하지 않으며, LH 공식 공고문 12·18·19쪽의 인정 기술사 종목 및 별도 우대사항(서류 면제·필기/면접 가점 조건)을 직접 확인해야 합니다.';
         actBadgeText = '공고 12·18·19쪽 기술사 우대 확인';
         actDescText = 'LH 채용공고 원문(12·18·19쪽)에서 보유 기술사 종목의 인정 여부와 서류 면제·필기/면접 가점 적용 조건을 먼저 대조하세요.';
-        examDescText = '한국토지주택공사(LH) 기술사 우대 조건(공고 12·18·19쪽: 서류전형 면제 및 필기·면접 가점 요건) 원문 대조 및 직무전공·NCS 대비 (최종합격 발표 12.17 예정).';
+        examDescText = '한국토지주택공사(LH) 기술사 우대 조건(공고 12·18·19쪽: 서류전형 면제 및 필기·면접 가점 요건) 원문 대조 및 직무전공·NCS 대비 (최종합격 발표 공고상 12.17).';
 
         return {
           isEligible,
@@ -5017,25 +5088,25 @@
         if (cutoffVerified) {
           tierBadgeText = '🟢 내가 입력한 조건 일치 · 인정기준일(9.28까지) 확인 완료';
           tierBadgeClass = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-          statusSummaryText = '[조건 일치: 충족 / 회차 상태: 접수 마감·전형 진행 중] LH 도시조성·토목(전국 22명·수도권 22명) 지원필수 자격(기사 9종) 종류 일치 및 인정기준일(2026.09.28까지, 접수마감 9.29 17시와 분리) 확인 완료 상태입니다! (최종합격 발표 12월 17일 예정)';
+          statusSummaryText = '[조건 일치: 충족 / 회차 상태: 접수 마감] LH 도시조성·토목(전국 22명·수도권 22명) 지원필수 자격(기사 9종) 종류 일치 및 인정기준일(2026.09.28까지, 접수마감 9.29 17시와 분리) 확인 완료 상태입니다! (공고상 최종합격 발표일 12월 17일)';
           statusSummaryClass = 'text-xs text-emerald-400 font-medium mb-2';
           elBadgeText = '입력 조건 일치 · 기준일 확인 완료';
           elBadgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
         } else {
           tierBadgeText = '🟢 내가 입력한 조건 일치 · 🟡 인정기준일(9.28까지) 추가 확인 필요';
           tierBadgeClass = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
-          statusSummaryText = '[조건 일치: 충족 / 회차 상태: 접수 마감·전형 진행 중] LH 토목 직무 인정 자격(기사 9종) 종류는 일치하나, 자격·어학 인정기준일(2026.09.28까지, 접수마감 9.29 17시와 분리) 충족 여부는 추가 확인이 필요합니다.';
+          statusSummaryText = '[조건 일치: 충족 / 회차 상태: 접수 마감] LH 토목 직무 인정 자격(기사 9종) 종류는 일치하나, 자격·어학 인정기준일(2026.09.28까지, 접수마감 9.29 17시와 분리) 충족 여부는 추가 확인이 필요합니다.';
           statusSummaryClass = 'text-xs text-amber-300 font-medium mb-2';
           elBadgeText = '입력 조건 일치 · 기준일 확인 필요';
           elBadgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
         }
         elDescHtml = '<p class="text-ink-800 font-bold">[입력 조건 일치] LH 도시조성·토목(전국 22명·수도권 22명) 인정 자격(기사 9종) 종류 일치를 확인했습니다.</p>' +
-          `<p class="text-xs text-ink-600 mt-1">• <strong>자격·어학 인정 기준(9월 28일까지) vs 접수 마감(9월 29일 17시) 분리(${cutoffVerified ? '사용자 확인 완료' : '🟡 추가 확인 필요'}):</strong> 자격증은 <strong>2026년 9월 28일까지</strong> 최종 합격 발표된 자격에 한하며, 어학(서류 70점 배점 — <strong>565점은 환산 기준이며 미제출 시에도 기본 28점 부여</strong>) 역시 <strong>9월 28일까지</strong> 발표되고 최종합격 발표일(<strong>12월 17일 예정</strong>)까지 유효(또는 사전등록)해야 합니다.<br>` +
-          `• <strong>해당 회차 실제 지원 가능 상태(🟠 접수 마감·전형 진행 중):</strong> 본 하반기 공고는 9월 29일 17시 접수가 마감되어 현재 전형이 진행 중입니다 (<a href="https://www.lh.or.kr/boardDownload.es?bid=0053&list_no=734050&seq=1" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline font-bold">LH 하반기 5급 공고문 ↗</a>).</p>`;
+          `<p class="text-xs text-ink-600 mt-1">• <strong>자격·어학 인정 기준(9월 28일까지) vs 접수 마감(9월 29일 17시) 분리(${cutoffVerified ? '사용자 확인 완료' : '🟡 추가 확인 필요'}):</strong> 자격증은 <strong>2026년 9월 28일까지</strong> 최종 합격 발표된 자격에 한하며, 어학(서류 70점 배점 — <strong>565점은 환산 기준이며 미제출 시에도 기본 28점 부여</strong>) 역시 <strong>9월 28일까지</strong> 발표되고 최종합격 발표일(<strong>공고상 12월 17일</strong>)까지 유효(또는 사전등록)해야 합니다.<br>` +
+          `• <strong>해당 회차 실제 지원 가능 상태(🔴 접수 마감):</strong> 본 하반기 공고는 9월 29일 17시 접수가 마감되어 지금은 지원할 수 없습니다 (<a href="https://www.lh.or.kr/boardDownload.es?bid=0053&list_no=734050&seq=1" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline font-bold">LH 하반기 5급 공고문 ↗</a>).</p>`;
       } else if (hasIndSafety && !hasCivilEng && !hasConstSafety && addLicGrade !== 'engineer') {
         tierBadgeText = '🟡 내가 입력한 조건 보완 필요 (산업안전 불인정)';
         tierBadgeClass = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
-        statusSummaryText = '[조건 일치: 보완 필요 / 회차 상태: 접수 마감·전형 진행 중] 산업안전기사는 2026년 LH 토목 직무 인정 자격증 목록(기사 9종 및 관련 기술사)에 해당하지 않습니다.';
+        statusSummaryText = '[조건 일치: 보완 필요 / 회차 상태: 접수 마감] 산업안전기사는 2026년 LH 토목 직무 인정 자격증 목록(기사 9종 및 관련 기술사)에 해당하지 않습니다.';
         statusSummaryClass = 'text-xs text-amber-300 font-medium mb-2';
         elBadgeText = '토목 직무 인정자격 필요';
         elBadgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
@@ -5043,7 +5114,7 @@
       } else if (addLicGrade === 'industrial') {
         tierBadgeText = '🟡 내가 입력한 조건 보완 필요 (기사 이상 취득 필요)';
         tierBadgeClass = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
-        statusSummaryText = '[조건 일치: 보완 필요 / 회차 상태: 접수 마감·전형 진행 중] 한국토지주택공사(LH) 5급 일반공채는 직무 관련 기사(9종) 또는 기술사 자격증이 지원 필수조건입니다 (산업기사는 단독 요건 불충족).';
+        statusSummaryText = '[조건 일치: 보완 필요 / 회차 상태: 접수 마감] 한국토지주택공사(LH) 5급 일반공채는 직무 관련 기사(9종) 또는 기술사 자격증이 지원 필수조건입니다 (산업기사는 단독 요건 불충족).';
         statusSummaryClass = 'text-xs text-amber-300 font-medium mb-2';
         elBadgeText = '기사 이상 자격 확보 필요';
         elBadgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
@@ -5075,7 +5146,7 @@
       } else {
         tierBadgeText = '🟡 내가 입력한 조건 보완 필요';
         tierBadgeClass = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
-        statusSummaryText = '[조건 일치: 보완 필요 / 회차 상태: 접수 마감·전형 진행 중] 한국토지주택공사(LH) 지원 필수조건인 토목 직무 인정 기사(9종) 또는 관련 기술사 자격증 확보가 필요합니다.';
+        statusSummaryText = '[조건 일치: 보완 필요 / 회차 상태: 접수 마감] 한국토지주택공사(LH) 지원 필수조건인 토목 직무 인정 기사(9종) 또는 관련 기술사 자격증 확보가 필요합니다.';
         statusSummaryClass = 'text-xs text-amber-300 font-medium mb-2';
         elBadgeText = '지원 필수조건 보완 필요';
         elBadgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
@@ -5100,13 +5171,13 @@
         cardPrefDescText = '[서류 평가항목] 공인어학(70점 배점 — 어학 565점은 서류 배점의 환산 기준이고, 미제출·565점 미만 시에도 기본 28점 부여) 외에 한국사 2급 이상(만점 배점) 또는 컴퓨터활용능력(1·2급 IT배점, 모두 9월 28일까지 발표분) 취득 시 서류 점수를 높일 수 있습니다.';
       }
 
-      actBadgeText = isEligible ? 'NCS·전공 심화 (최종발표 12.17 예정)' : (civilEngState === 'final' ? '12.18 기사 발표 확인 및 차기 공채 준비' : '기사 자격증 최종 취득 우선');
+      actBadgeText = isEligible ? '차기 공채 NCS·전공 준비' : (civilEngState === 'final' ? '12.18 기사 발표 확인 및 차기 공채 준비' : '기사 자격증 최종 취득 우선');
       actDescText = isEligible
-        ? '2026 하반기 공고(토목 전국 22명·수도권 22명)는 9월 29일 17시 접수 마감되어 전형 진행 중(최종합격 발표 12월 17일 예정)입니다. 직무전공시험(토목 6과목)과 NCS 및 면접 대비에 집중하세요.'
+        ? '2026 하반기 공고(토목 전국 22명·수도권 22명)는 9월 29일 17시에 접수가 끝난 회차입니다(공고상 최종합격 발표일 12월 17일). 2027년 공고를 겨냥해 직무전공시험(토목 6과목)과 NCS를 준비하세요.'
         : (civilEngState === 'final'
             ? '2026 정기 3회 토목기사 최종합격 발표일(12월 18일 09시)은 LH 하반기 자격 인정기준일(9월 28일까지) 이후이므로, 자격 취득 후 차기 공채 지원이 가능합니다.'
             : '자격증 취득 전이라도 필기시험 과목이 토목기사와 유사하므로 필기 병행 학습 일정을 수립하세요.');
-      examDescText = '한국토지주택공사(LH) 5급 토목(전국 22명·수도권 22명, 최종발표 12.17 예정): 직무지식평가(전공 6과목) + NCS 직업기초능력평가.';
+      examDescText = '한국토지주택공사(LH) 5급 토목(전국 22명·수도권 22명, 공고상 최종발표 12.17): 직무지식평가(전공 6과목) + NCS 직업기초능력평가.';
 
     } else if (targetKey === 'seoul_9') {
       // [v10.0 서울시·지방직 9급: 2027년 개편(한능검 심화 3급+ 대체, 나머지 4과목 각 25문항 총 100문항·110분) 반영]
@@ -6240,10 +6311,12 @@ function evaluateSpecReadiness(track, civilSub, s, compKey, verdict) {
   if (actDeadline) {
     // 기한 파싱 (날짜, 회차 등이 포함되어 있는지 확인)
     const dateMatch = rawDesc.match(/(\d{4}년\s*\d{1,2}월\s*\d{1,2}일|\d{1,2}월\s*\d{1,2}일까지|\d{1,2}\.\d{1,2}|제\d+회[^)]*)/);
-    if (dateMatch) {
+    if (dateMatch && compKey !== 'korail') {
       actDeadline.innerText = `기한: ${dateMatch[0]} 발표 및 제출 인정 기준 대조`;
     } else if (compKey === 'ex_corp') {
       actDeadline.innerText = '기한: 2026 하반기(9.22 접수마감) · 차기 채용공고 원서접수 마감일';
+    } else if (compKey === 'korail') {
+      actDeadline.innerText = '기한: 2027 상반기 공고(2월 계획)의 자격 인정 기준일 전';
     } else if (compKey === 'lh_corp') {
       actDeadline.innerText = '기한: 2026 하반기(9.29 17시 마감) · 차기 채용공고 원서접수 마감일';
     } else if (compKey === 'nat_9') {
@@ -6428,6 +6501,35 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
   };
 
   const TARGET_COMPANY_DB = {
+    korail: {
+      name: '한국철도공사(코레일)',
+      isOfficial: true,
+      sourceType: '2027 상반기 채용방식 변경 사전예고 기준',
+      sourceLabel: '[사전예고] 한국철도공사 (2026.09.15 예고 · 2027 상반기 공고 2월 계획 · 확인 2026.12.27)',
+      orgName: '한국철도공사',
+      noticeName: '2027년 상반기 채용방식 변경 사전예고',
+      yearRound: false,
+      series: '토목 일반 (공개경쟁)',
+      officialNoticeUrl: 'https://info.korail.com/info/selectBbsNttView.do?key=733&bbsNo=198&nttNo=27302&searchCtgry=&searchCnd=all&searchKrwd=&integrDeptCode=&pageIndex=1',
+      docBasis: '한국철도공사 2027년 상반기 채용방식 변경 사전예고(2026.09.15) 및 2026년 상반기 신입사원 채용 공고·참고자료 — 배점·일정은 2027년 공고에서 최종 확정',
+      checkDate: '2026.12.27',
+      isPastReference: false,
+      announcement: '2027년 상반기 신입 공고 예정 (2월 계획) / 토목 일반 — 서류전형이 어학 40점 + 자격증 60점, 10배수 이내 선발로 변경',
+      essential: '[지원 필수조건] 학력·어학·자격증 필수 조건 없음 (2026 상반기 공고: 학력무관 / 어학·자격증이 없어도 지원은 가능하지만 서류 점수가 0점에 가까워 10배수 안에 들기 어려움)',
+      paper: '서류 10배수 이내 선발: 어학 40점(TOEIC 850점 이상 만점, 미만은 점수 ÷ 850 × 40) + 자격증 60점(원점수 20점 × 3) / 자기소개서는 필기 합격자만 제출',
+      licenses: '자격증 원점수 20점 = 일반 자격증 최대 3개(12점) + 철도 직무 자격증 최대 2개(8점) / 기사 4점·산업기사 2.5점·기능사 1점 (2026 상반기 필기 가점 기준)',
+      exam: '필기 70분 70문항: NCS 30 + 토목일반 30(측량학·토질역학·응용역학·토목시공학·철근콘크리트) + 철도법령 10 → 실기(레일 절손 시 응급조치, 약 10분) → 면접 (2026 상반기 기준)',
+      unconfirmed: '2027년 상반기 공고가 아직 나오지 않았습니다. 접수일·토목 선발인원·자격 인정 기준일·세부 배점은 공고 원문에서 확인하세요.',
+      link: 'https://info.korail.com/info/selectBbsNttView.do?key=733&bbsNo=198&nttNo=27302&searchCtgry=&searchCnd=all&searchKrwd=&integrDeptCode=&pageIndex=1',
+      date: '2027 상반기 사전예고 기준 (확인 2026.12.27)',
+      salaryDetails: {
+        baseSalary: '이 사이트에서는 아직 확인하지 않았습니다 — 알리오(ALIO) 신입사원 초임 공시에서 확인하세요',
+        allowances: '채용 공고와 알리오 공시에서 확인',
+        dormSupport: '채용 공고에서 확인',
+        source: '[확인 필요]',
+        note: '확인되지 않은 금액은 적지 않았습니다.'
+      }
+    },
     ex_corp: {
       name: '한국도로공사',
       isOfficial: true,
@@ -6461,7 +6563,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       name: 'LH 한국토지주택공사',
       isOfficial: true,
       sourceType: '공식 공고 원문 (인정기준일 2026.09.28까지 · 마감 2026.09.29 17시)',
-      sourceLabel: '[공식 공고 · 전형 진행 중] 한국토지주택공사 (접수마감 2026.09.29 17시 · 자격/어학 인정기준 2026.09.28까지 · 확인 2026.11.05)',
+      sourceLabel: '[공식 공고 · 접수마감] 한국토지주택공사 (접수마감 2026.09.29 17시 · 자격/어학 인정기준 2026.09.28까지 · 확인 2026.11.05)',
       orgName: '한국토지주택공사 (LH)',
       noticeName: '2026년 5급 신입직원 채용공고',
       yearRound: false,
@@ -6469,13 +6571,13 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       officialNoticeUrl: 'https://www.lh.or.kr/boardDownload.es?bid=0053&list_no=734050&seq=1',
       docBasis: '한국토지주택공사 2026년 신입직원(5급) 채용공고문 (list_no=734050, 12·14·18·19쪽 / 마감 2026.09.29 17시, 인정기준일 2026.09.28까지)',
       checkDate: '2026.11.05',
-      isPastReference: false,
+      isPastReference: true,
       announcement: '2026년 5급 신입직원 채용공고 (접수마감 2026.09.29 17:00 / 자격·어학 인정기준 2026.09.28까지) / 토목(전국 22명, 수도권 22명)',
       essential: '[지원 필수조건] 직무 관련 기사 9종(토목·건설안전·콘크리트·건설재료시험·측량및지형공간정보·철도토목·해양공학·지적·응용지질기사) 또는 관련 기술사 중 1개 이상 보유 (인정기준일 2026.09.28까지 최종 합격 발표분 한함, 28일 당일 포함) / [서류 평가항목] 공인어학(TOEIC 환산점수 ÷ 990 × 70점 배점, 565점 미만도 기본점수 28점 부여되어 지원 가능, 2026.09.28까지 발표분)',
       paper: '일반 기사(9종): 서류 30배수 정량 서열화 (어학 70점 + 자격증 30점 = 100점 만점 / 자소서 서류점수 미반영) / ※ 인정 기술사 보유 시: 서류전형 면제 및 필기·면접 가점 등 별도 우대 조건 적용(공고 원문 12·18·19쪽 확인)',
       licenses: '지원 필수 인정(12쪽): 토목·건설안전·콘크리트·건설재료시험·측량및지형공간정보·철도토목·해양공학·지적·응용지질기사(기사 9종) 및 관련 기술사(인정 기술사는 서류 면제·필기/면접 가점 등 12·18·19쪽 별도 우대 확인 / ※ 산업안전기사·산업기사는 토목 지원필수 단독 불인정) / 서류 평가·가점(14쪽): 한능검 2급 이상(만점 배점), 컴활 1·2급(IT 배점 인정)',
       exam: 'NCS 직업기초능력평가 + 직무 전공시험 6개 분야 (응용역학, 수리수문학, 토질역학, 철근콘크리트 및 강구조, 측량학, 상하수도공학)',
-      unconfirmed: '2026년 하반기 공채는 2026.09.29 17:00 접수 마감되어 전형 진행 중입니다(최종발표 12.17 예정). 자격증 최종 합격 발표일 및 어학 성적 발표일이 인정기준일(2026.09.28까지, 28일 당일 포함) 기준이므로 차기 준비 시 마감 전일 기준에 유의하세요.',
+      unconfirmed: '2026년 하반기 공채는 2026.09.29 17:00 접수가 끝난 회차입니다(공고상 최종발표 12.17). 자격증 최종 합격 발표일 및 어학 성적 발표일이 인정기준일(2026.09.28까지, 28일 당일 포함) 기준이므로 차기 준비 시 마감 전일 기준에 유의하세요.',
       link: 'https://www.lh.or.kr/boardDownload.es?bid=0053&list_no=734050&seq=1',
       date: '2026년 하반기 공식 공고문 기준 (접수마감 2026.09.29 17시 / 인정기준일 2026.09.28까지 · 확인 2026.11.05)',
       salaryDetails: {
@@ -6512,7 +6614,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         allowances: '정액급식비(월 16만 원), 직급보조비(17.5만), 명절휴가비·시간외근무수당 등 합산 실수령 약 220만~245만 원/월',
         dormSupport: '[지원혜택] 부처 배정 지역에 따라 공무원 임대주택 또는 독신자 숙소 신청 가능',
         source: '[근거: 공식 법령 및 보도자료] 인사혁신처 2026년도 공무원보수규정 및 청년공무원 보수 보도자료',
-        note: '기본급 외 정근수당, 명절휴가비, 성과상여금(연 1회) 등이 지급되며 연 보수 3,428만 원 수준입니다.'
+        note: '2026년 금액입니다. 2027년 봉급표는 12월 29일 국무회의 의결 뒤 확정될 예정입니다(총보수 3.9% 인상안). 기본급 외 정근수당, 명절휴가비, 성과상여금(연 1회) 등이 지급되며 2026년 기준 연 보수 3,428만 원 수준입니다.'
       }
     },
     seoul_9: {
@@ -6790,6 +6892,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
 
     // [v10.0] 목표 기관 드롭다운 변경 시 진로 트랙 탭 & 공무원 세부 전형 버튼도 양방향 동기화
     const compToTrackMap = {
+      korail: { track: 'public' },
       ex_corp: { track: 'public' },
       lh_corp: { track: 'public' },
       nat_9: { track: 'civil_service', sub: 'nat_9' },
@@ -6886,7 +6989,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
             : 'civil-sub-btn px-3 py-1 rounded-lg text-xs font-bold bg-ink-800 text-slate-300 hover:bg-ink-700';
         });
       } else if (track === 'public') {
-        if (!['ex_corp', 'lh_corp'].includes(curVal)) nextComp = 'ex_corp';
+        if (!['korail', 'ex_corp', 'lh_corp'].includes(curVal)) nextComp = 'korail';
       } else if (track === 'construction') {
         nextComp = 'const_major';
       } else if (track === 'consulting') {
@@ -7169,6 +7272,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         loc_7: 'loc_7'
       };
       const compToTrackMap = {
+        korail: 'public',
         ex_corp: 'public',
         lh_corp: 'public',
         nat_9: 'civil_service',
@@ -7881,6 +7985,13 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         });
       }
       const isExCorp = (compKey === 'ex_corp');
+      const isKorail = (compKey === 'korail');
+      if (isKorail) {
+        if (!profile.hasToeic) categorizedTasks.push({ cat: 'bonus', catLabel: '서류 40점', catColor: 'purple', text: 'TOEIC 850점 목표로 이번 주 LC·RC 모의고사 1회 풀고 약한 파트 1개 정하기', desc: '코레일 토목 서류 100점 중 어학 40점: 850점 이상 만점, 미만은 점수 ÷ 850 × 40', source: '코레일 사전예고' });
+        if (!hasCivilEng) categorizedTasks.push({ cat: 'bonus', catLabel: '서류 60점', catColor: 'purple', text: '토목기사 기출 1회분 풀고 과목별 점수 적기', desc: '코레일 토목 서류 100점 중 자격증 60점: 기사 원점수 4점(2026 상반기 가점 기준), 원점수 합계에 3을 곱함', source: '코레일 사전예고' });
+        else if (profile.addLicVal !== 'eng_rail') categorizedTasks.push({ cat: 'bonus', catLabel: '철도 직무', catColor: 'purple', text: '철도토목기사 시험 과목과 2027년 시험일정 확인하기', desc: '철도 직무 자격증은 일반 자격증과 별도로 최대 2개(원점수 8점)까지 반영', source: '코레일 사전예고' });
+        categorizedTasks.push({ cat: 'recommend', catLabel: '필기 10문항', catColor: 'blue', text: '철도산업발전기본법·한국철도공사법·철도사업법 목차 읽고 자주 나오는 조문 5개 정리', desc: '코레일 필기 70문항 중 철도법령 10문항 (2026 상반기 기준)', source: '실무역량 강화' });
+      }
       if (!hasSafety) {
         categorizedTasks.push({
           cat: 'bonus',
@@ -7893,7 +8004,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           source: isExCorp ? '필기 부가가점 확인' : '가산점 확보'
         });
       }
-      if (selHistVal === 'none') {
+      if (selHistVal === 'none' && !(isKorail && hasCom)) {   // 코레일은 공통직무 자격증 1개만 반영
         categorizedTasks.push({
           cat: 'bonus',
           catLabel: isExCorp ? '필기 부가가점' : '가점·우대',
@@ -7914,7 +8025,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           desc: '이전 기록의 종목을 임의 확정하지 않도록 상단 사무자동화/컴활 드롭다운에서 보유 급수를 재선택 필요',
           source: '입력 확인'
         });
-      } else if (!hasCom) {
+      } else if (!hasCom && !isKorail) {
         categorizedTasks.push({
           cat: 'bonus',
           catLabel: isExCorp ? '필기 부가가점' : '가점·우대',
@@ -7992,8 +8103,8 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         cat: 'verify',
         catLabel: '기준일·회차 확인',
         catColor: 'amber',
-        text: '한국도로공사 차기 공채 접수 마감일 기준 토목기사 최종합격 여부 및 공인어학 유효기간 대조 (2026 상반기 공고는 2026.03.31 접수종료 회차)',
-        desc: '연결된 2026 상반기 공고는 접수 종료된 회차이므로 실제 지원 회차의 자격·어학 인정 기준일을 확인하세요',
+        text: '한국도로공사 차기 공채 접수 마감일 기준 토목기사 최종합격 여부 및 공인어학 유효기간 대조 (2026 하반기 공고는 2026.09.22 접수 마감 회차)',
+        desc: '연결된 2026 하반기 공고는 접수가 끝난 회차이므로 실제 지원 회차의 자격·어학 인정 기준일을 확인하세요',
         source: '공고 기준일 대조'
       });
     }

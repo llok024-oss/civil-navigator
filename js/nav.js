@@ -217,10 +217,41 @@
     });
   }
 
+  // ---------- [v13.7] 휴대폰: 긴 상자 접기 · 비교표 기관별 접기 · 진단 결과 요약 막대 ----------
+  const foldBtn = (open) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cn-fold-b'; b.setAttribute('aria-expanded', String(open)); b.textContent = open ? '접기' : '펼치기'; return b; };
+  function setFold(box, b, open) { box.classList.toggle('is-open', open); b.setAttribute('aria-expanded', String(open)); b.textContent = open ? '접기' : '펼치기'; }
+  function buildFolds() {
+    document.querySelectorAll('[data-cn-fold]').forEach(box => {
+      if (box.dataset.cnFoldOn) return; const head = box.querySelector('[data-cn-fh]'); if (!head) return;
+      box.dataset.cnFoldOn = '1'; let n = head.nextElementSibling; while (n) { n.classList.add('cn-fold-body'); n = n.nextElementSibling; }
+      const b = foldBtn(false); b.setAttribute('aria-label', '펼치기: ' + ((head.matches('h3,h4') ? head : head.querySelector('h3,h4')) || head).textContent.trim());
+      b.addEventListener('click', () => setFold(box, b, !box.classList.contains('is-open')));
+      head.insertAdjacentElement('afterend', b);
+    });
+    const t = $('hire-compare-table');
+    if (t && !t.dataset.cnFoldOn && t.tBodies[0]) {
+      t.dataset.cnFoldOn = '1';
+      [...t.tBodies[0].rows].forEach(r => { const c = r.cells[0], b = foldBtn(false); b.setAttribute('aria-label', '자세히 보기: ' + ((c.querySelector('p') || c).textContent.trim())); r.classList.add('cn-fold-row'); b.addEventListener('click', () => setFold(r, b, !r.classList.contains('is-open'))); c.appendChild(b); });
+    }
+  }
+  function updateSpecBar() {
+    const bar = $('cn-spec-bar'); if (!bar) return;
+    const inp = $('spec-input-section'), res = $('recruitment-eligibility-checker');
+    let on = false;
+    if (window.innerWidth < 768 && inp && res && inp.offsetParent && res.offsetParent) { const H = window.innerHeight; on = inp.getBoundingClientRect().top < H * 0.7 && res.getBoundingClientRect().top > H * 0.85; }
+    bar.hidden = !on; document.documentElement.classList.toggle('cn-has-specbar', on);
+    if (!on) return;
+    const sel = $('target_company_selector'), v = $('tier-verdict-badge');
+    $('cn-spec-bar-n').textContent = sel && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent.split('—')[0].trim() : '';
+    $('cn-spec-bar-v').textContent = v ? v.textContent.trim() : '';
+  }
+  document.addEventListener('change', () => setTimeout(updateSpecBar, 60));
+  document.addEventListener('click', (e) => { if (e.target.id === 'cn-spec-bar-b') { const r = $('recruitment-eligibility-checker'); if (r) r.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } });
+
   // ---------- 연결 ----------
   let raf = 0;
-  function onScroll() { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; spy(); updateFab(); }); }
-  function refresh() { buildToc(); stackTables(); }
+  function onScroll() { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; spy(); updateFab(); updateSpecBar(); }); }
+  function refresh() { buildFolds(); buildToc(); stackTables(); updateSpecBar(); }
   function onRoute() { closeSheet(); activeId = ''; setTimeout(refresh, 450); recordRecent(); }
   let tgl = 0;
   document.addEventListener('toggle', (e) => { if (e.target.tagName === 'DETAILS') { clearTimeout(tgl); tgl = setTimeout(buildToc, 120); } }, true);

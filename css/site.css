@@ -30,3 +30,25 @@ html.cn-has-ops .cn-fab { bottom: calc(var(--cn-ops-h, 0px) + 4px); }
 @media print { .cn-ops-bar, #cn-upcoming { display: none !important; } }
 
 .cn-ops-tip.cn-ops-warn { display: block; padding: 8px 10px; border-radius: 10px; background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; }
+
+/* [v13.7] 휴대폰: 긴 상자·비교표 접기 (비교표는 카드로 바뀌는 폭과 같게) */
+.cn-fold-b { display: none; }
+@media (max-width: 639px) {
+  .cn-fold-b { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; font-size: 14px; font-weight: 800; cursor: pointer; }
+  [data-cn-fold]:not(.is-open) .cn-fold-body { display: none !important; }
+  [data-cn-fold] > .cn-fold-b, [data-cn-fold] > div > .cn-fold-b { width: 100%; margin: 4px 0 12px; }
+  [data-cn-fold]:not(.is-open) > .cn-fold-b, [data-cn-fold]:not(.is-open) > div > .cn-fold-b { margin-bottom: 0; }
+  tr.cn-fold-row:not(.is-open) > :not(:first-child) { display: none !important; }
+  table.cn-stack tr.cn-fold-row > :first-child { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  table.cn-stack tr.cn-fold-row:not(.is-open) > :first-child { border-bottom: 0 !important; padding-bottom: 6px !important; }
+  tr.cn-fold-row .cn-fold-b { flex: 0 0 auto; padding: 0 12px; font-size: 13.5px; }
+}
+.cn-spec-bar { position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: flex; align-items: center; gap: 10px; padding: 9px 10px 9px 14px; border-radius: 14px; background: #0f172a; color: #fff; box-shadow: 0 10px 30px rgba(15, 23, 42, .28); }
+.cn-spec-bar[hidden] { display: none; }
+.cn-spec-bar-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cn-spec-bar-t small { font-size: 12.5px; color: #cbd5e1; }
+.cn-spec-bar-t b { font-size: 14px; line-height: 1.4; color: #fff; }
+.cn-spec-bar button { flex: 0 0 auto; min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: #1b64da; color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; }
+html.cn-has-specbar .cn-fab { bottom: 92px; }
+html.cn-has-ops .cn-spec-bar { bottom: calc(var(--cn-ops-h, 0px) + 6px); }
+@media print { .cn-spec-bar, .cn-fold-b { display: none !important; } }

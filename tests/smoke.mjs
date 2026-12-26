@@ -229,6 +229,25 @@ console.log('[7] 화면 이동');
   await ctx.close();
 }
 
+// 7-1) [v13.7] 코레일 진단 · 휴대폰 접기 · 결과 요약 막대
+console.log('[7-1] 채용 화면');
+{
+  const { ctx, page, errors } = await open({ width: 390, height: 844 });
+  await page.evaluate(() => { location.hash = '#/prep/checklist'; }); await page.waitForTimeout(900);
+  await page.evaluate(() => window.filterSpecTrack('public'));
+  await page.selectOption('#target_company_selector', 'korail'); await page.waitForTimeout(400);
+  const kr = await page.evaluate(() => ({ sum: document.getElementById('track-status-summary').innerText, v: document.getElementById('tier-verdict-badge').innerText, sel: document.getElementById('target_company_selector').value, box: document.getElementById('meta-salary-box') ? document.getElementById('meta-salary-box').innerText : '' }));
+  if (kr.sel !== 'korail' || !/코레일/.test(kr.sum) || !/지원 가능/.test(kr.v) || /도로공사|4,385/.test(kr.box)) fail('코레일 진단 이상: ' + JSON.stringify(kr)); else ok('코레일 진단 결과');
+  await page.evaluate(() => { const e = document.getElementById('spec-input-section'); window.scrollTo(0, e.getBoundingClientRect().top + scrollY + 300); }); await page.waitForTimeout(400);
+  const bar = await page.evaluate(() => { const b = document.getElementById('cn-spec-bar'); return [!b.hidden && b.getBoundingClientRect().height > 0, document.getElementById('cn-spec-bar-v').textContent]; });
+  if (!bar[0] || !bar[1]) fail('결과 요약 막대가 안 보임'); else ok('입력 중 결과 요약 막대');
+  await page.evaluate(() => { location.hash = '#/prep/intel'; }); await page.waitForTimeout(1000);
+  const f = await page.evaluate(() => { const r = [...document.querySelectorAll('#hire-compare-table tbody tr')], hid = r.every((x) => x.cells[1].offsetHeight === 0); const k = r.find((x) => /코레일/.test(x.textContent)); k.querySelector('.cn-fold-b').click(); const g = document.querySelector('#industry-brief-2027 .cn-fold-b'); g.click(); return { hid, opened: k.cells[1].offsetHeight > 0, brief: document.querySelector('#industry-brief-2027 .cn-fold-body').offsetHeight > 0, bar: document.getElementById('cn-spec-bar').offsetHeight }; });
+  if (!f.hid || !f.opened || !f.brief || f.bar) fail('접기 동작 이상: ' + JSON.stringify(f)); else ok('비교표·상자 접기/펼치기');
+  if (errors.length) fail('채용 화면 스크립트 오류: ' + errors.join(' | '));
+  await ctx.close();
+}
+
 // 8) 예외 상황: 손상된 저장 기록 · 문항 데이터 파일 실패 · 없는 주소
 console.log('[8] 예외 상황');
 {

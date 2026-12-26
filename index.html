@@ -1,6 +1,6 @@
 <!--
 =================================================================================
-  Civil Navigator · 토목공학과 학부생을 위한 진로 가이드맵 (v13.6 전수 점검판 | 프로그램 수정일: 2026.12.17 | 콘텐츠 확인일: 2026.12.16 | 백업 스키마 버전: 9.1 호환)
+  Civil Navigator · 토목공학과 학부생을 위한 진로 가이드맵 (v13.7 채용 정보 갱신판 | 프로그램 수정일: 2026.12.27 | 콘텐츠 확인일: 2026.12.16 | 백업 스키마 버전: 9.1 호환)
   Engineering Career Navigator for Civil Engineering Undergraduates
   
   [프로젝트 소개 및 운영 기준]
@@ -16,7 +16,7 @@
 <meta charset="UTF-8" />
   <meta name="description" content="토목공학과 학생을 위한 진로 비교, 토목기사 실기 말따먹기·계산문제 연습, 채용요건 점검, 기술면접 준비를 한곳에 모은 무료 학습 가이드" />
   <meta name="theme-color" content="#3182f6" />
-  <link rel="manifest" href="manifest.webmanifest?v=5cfab98ef6" />
+  <link rel="manifest" href="manifest.webmanifest?v=ffba5abd67" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -35,10 +35,10 @@
   <link rel="canonical" href="https://llok024-oss.github.io/civil-navigator/" />
   <meta name="twitter:card" content="summary_large_image" />
   <!-- Critical Inline Fallback CSS (WCAG & CDN Resilience) -->
-  <link rel="stylesheet" href="css/base.css?v=5cfab98ef6" />
+  <link rel="stylesheet" href="css/base.css?v=ffba5abd67" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Civil Navigator | 토목공학 진로 & 기사 실기 내비게이터</title>
-  <!-- [Release Metadata: Civil Navigator v13.6 QA] -->
+  <!-- [Release Metadata: Civil Navigator v13.7] -->
   <meta name="author" content="이석호 (Civil Navigator)" />
   <meta name="copyright" content="Copyright (c) 2026 이석호 · Civil Navigator. All rights reserved." />
   <meta name="robots" content="noarchive" />
@@ -49,14 +49,14 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <!-- Font Awesome 6.4.0 Free (CSS: MIT, 아이콘: CC BY 4.0, 폰트: SIL OFL 1.1) · 오프라인에서도 아이콘이 보이도록 내장 -->
-  <link rel="stylesheet" href="css/icons.css?v=5cfab98ef6" />
+  <link rel="stylesheet" href="css/icons.css?v=ffba5abd67" />
   <!-- KaTeX for accessible engineering math rendering -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <!-- [v10.9 Production CSS] Pre-built Tailwind v3 + @tailwindcss/forms static stylesheet (Tailwind Play CDN removed) -->
-  <link rel="stylesheet" href="css/app.css?v=5cfab98ef6" />
-  <link rel="stylesheet" href="css/site.css?v=5cfab98ef6" />
+  <link rel="stylesheet" href="css/app.css?v=ffba5abd67" />
+  <link rel="stylesheet" href="css/site.css?v=ffba5abd67" />
 </head>
 
 <body class="bg-white text-ink-900 font-sans antialiased selection:bg-brand-500 selection:text-white overflow-x-hidden">
@@ -75,7 +75,7 @@
       <span class="flex flex-col leading-tight">
         <span class="flex items-center gap-1.5">
           <span class="text-[16px] sm:text-[17px] font-extrabold tracking-tight text-ink-900 whitespace-nowrap">Civil Navigator</span>
-          <span class="rounded-full bg-brand-50 px-1.5 py-0.5 text-[10px] font-extrabold text-brand-600 border border-brand-100 shrink-0">v13.6</span>
+          <span class="rounded-full bg-brand-50 px-1.5 py-0.5 text-[10px] font-extrabold text-brand-600 border border-brand-100 shrink-0">v13.7</span>
         </span>
         <span class="mt-0.5 hidden text-xs font-medium text-ink-600 whitespace-nowrap sm:block">토목공학 올인원 커리어 내비게이터</span>
       </span>
@@ -236,6 +236,7 @@
         <div class="cn-hchips reveal" aria-label="자주 찾는 검색어">
           <button type="button" onclick="window.cnHomeSearch('토목기사 시험')">토목기사 시험</button>
           <button type="button" onclick="window.cnHomeSearch('9급')">9급 토목직</button>
+          <button type="button" onclick="window.cnHomeSearch('코레일')">코레일</button>
           <button type="button" onclick="window.cnHomeSearch('도로공사')">도로공사·LH</button>
           <button type="button" onclick="window.cnHomeSearch('연봉')">연봉</button>
           <button type="button" onclick="window.cnHomeSearch('자소서')">자소서</button>
@@ -404,7 +405,7 @@
           <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/learn/exam">토목기사 시험은 어떻게 나오나요?</summary><div class="cn-faq-a"><p>필기는 6과목 객관식(과목당 20문항, CBT)이고 과목당 40점 이상·평균 60점 이상이면 합격입니다. 실기는 '토목설계 및 시공실무' 필답형 3시간, 100점 만점에 60점 이상이며 말따먹기(서술형)와 계산문제가 함께 나옵니다.</p><a href="#/learn/exam" class="cn-faq-go">기사 시험 안내 자세히 보기 →</a></div></details>
           <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/learn/practical">실기 공부는 어디서부터 하나요?</summary><div class="cn-faq-a"><p>말따먹기(서술형) 315제는 평일엔 오늘의 10제, 주말엔 '회차별 실전모드'로 한 회차를 끝까지 풀고 한 번에 채점해 보세요. 이동 중에는 '암기 카드'로 오답만 넘겨 보면 됩니다. 계산문제는 토질·공정관리·토공 유형부터 '오늘의 5제'로 손에 익히세요.</p><a href="#/learn/practical" class="cn-faq-go">말따먹기 연습 자세히 보기 →</a></div></details>
           <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/prep/intel">9급 토목직 시험 과목은? (2027년부터)</summary><div class="cn-faq-a"><p>국어·영어·응용역학개론·토목설계 4과목, 과목당 25문항(총 100문항, 110분)입니다. 한국사는 한능검 심화 3급 이상 성적으로 대체되며, 2027 국가직 9급은 2027.03.26까지 발표된 성적을 인정합니다.</p><a href="#/prep/intel" class="cn-faq-go">채용 기준 비교표 자세히 보기 →</a></div></details>
-          <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/prep/checklist">공기업(도로공사·LH)은 어학 점수가 얼마나 필요하나요?</summary><div class="cn-faq-a"><p>2026 하반기 한국도로공사 5급 일반전형은 TOEIC 700·TEPS 264·TOEIC Speaking IM2·영어 OPIc IM1 중 1개 이상이 지원 조건이었습니다. LH 5급은 어학이 서류 70점 배점입니다. 공고마다 바뀌니 채용요건 진단에서 기관별로 확인하세요.</p><a href="#/prep/checklist" class="cn-faq-go">채용요건 진단 자세히 보기 →</a></div></details>
+          <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/prep/checklist">공기업(코레일·도로공사·LH)은 어학 점수가 얼마나 필요하나요?</summary><div class="cn-faq-a"><p>코레일은 2027 상반기부터 토목 서류 100점 중 40점이 어학이고 TOEIC 850점이 만점입니다(사전예고 기준). 2026 하반기 한국도로공사 5급 일반전형은 TOEIC 700·TEPS 264·TOEIC Speaking IM2·영어 OPIc IM1 중 1개 이상이 지원 조건이었습니다. LH 5급은 어학이 서류 70점 배점입니다. 공고마다 바뀌니 채용요건 진단에서 기관별로 확인하세요.</p><a href="#/prep/checklist" class="cn-faq-go">채용요건 진단 자세히 보기 →</a></div></details>
           <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/careers/paths">설계사·시공사·공기업은 무엇이 다른가요?</summary><div class="cn-faq-a"><p>설계사는 본사에서 구조·수리 계산과 도면·내역을 만들고, 시공사는 현장에 상주하며 공정·품질·안전을 관리합니다. 공기업·공무원은 발주처로 사업을 계획·발주·감독하고, 감리는 발주자를 대신해 시공을 검측합니다.</p><a href="#/careers/paths" class="cn-faq-go">4대 진로 비교 자세히 보기 →</a></div></details>
           <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/prep/intel">한능검 다음 시험은 언제인가요?</summary><div class="cn-faq-a"><p>제82회 심화가 2027년 2월 13일(정기접수 1월 12일~19일, 발표 2월 26일)입니다. 시험 일정은 바뀔 수 있으니 국사편찬위원회 공지를 꼭 확인하세요.</p><a href="#/prep/intel" class="cn-faq-go">채용 기준 자세히 보기 →</a></div></details>
           <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/prep/docs">자기소개서는 어떻게 쓰나요?</summary><div class="cn-faq-a"><p>항목마다 상황 → 과제 → 내가 한 행동 → 결과(숫자) → 배운 점 순서로 한 문단을 씁니다. 자주 나오는 항목, 1분 자기소개 틀, NCS 준비와 1년 채용 흐름을 한 화면에 모았습니다.</p><a href="#/prep/docs" class="cn-faq-go">자소서·NCS 자세히 보기 →</a></div></details>
@@ -2975,6 +2976,7 @@
             <div class="relative">
               <select id="target_company_selector" aria-label="목표 기관 및 채용 전형 선택" onchange="onTargetCompanyChange()" class="toss-select-field">
                 <optgroup id="optgroup_public" label="🏢 주요 SOC 공기업">
+                  <option value="korail" data-track="public">한국철도공사(코레일) — 신입 토목 일반 (2027 상반기 서류 변경)</option>
                   <option value="ex_corp" data-track="public">한국도로공사 — 신입 5급 토목 (일반/교통)</option>
                   <option value="lh_corp" data-track="public">LH 한국토지주택공사 — 신입 5급 토목 (도시조성/토목)</option>
                 </optgroup>
@@ -3129,7 +3131,7 @@
                 <span class="text-base font-bold text-ink-900">공인어학 성적 보유 (TOEIC 700+ · TEPS 264/340+ · G-TELP 65+ 등)</span>
                 <span class="text-xs font-extrabold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">도공·7급 지원필수 / LH 서류평가(70점)</span>
               </div>
-              <p class="text-sm sm:text-[14.5px] text-ink-700 mt-1 leading-relaxed">· <strong>한국도로공사 5급(일반전형):</strong> <strong>TOEIC 700 · TEPS 264 · TOEIC Speaking IM2 · 영어 OPIc IM1 중 1개 이상</strong> 보유 시 충족 (하단 스피킹 체크 시에도 도로공사 어학 요건 자동 충족 처리)<br>· <strong>국가·지방직 7급 공채:</strong> TOEIC 700+ / TEPS 340+ / G-TELP 65+ 등 필수 (2027년 국가직 7급 일반토목은 <strong>공채 접수 마감일인 2027.07.16까지 발표된 성적</strong> 인정)<br>· <strong>LH 5급(서류 70점 배점):</strong> 어학 565점은 서류 배점의 환산 기준(토익 환산점수 ÷ 990 × 70)이며, <strong>미제출(또는 565점 미만) 시에도 기본 28점이 부여</strong>되어 지원 가능 (인정기준일 <strong>2026.09.28까지</strong> 발표 및 최종합격 발표일[12.17 예정]까지 유효 또는 사전등록 확인 필수)</p>
+              <p class="text-sm sm:text-[14.5px] text-ink-700 mt-1 leading-relaxed">· <strong>한국도로공사 5급(일반전형):</strong> <strong>TOEIC 700 · TEPS 264 · TOEIC Speaking IM2 · 영어 OPIc IM1 중 1개 이상</strong> 보유 시 충족 (하단 스피킹 체크 시에도 도로공사 어학 요건 자동 충족 처리)<br>· <strong>국가·지방직 7급 공채:</strong> TOEIC 700+ / TEPS 340+ / G-TELP 65+ 등 필수 (2027년 국가직 7급 일반토목은 <strong>공채 접수 마감일인 2027.07.16까지 발표된 성적</strong> 인정)<br>· <strong>LH 5급(서류 70점 배점):</strong> 어학 565점은 서류 배점의 환산 기준(토익 환산점수 ÷ 990 × 70)이며, <strong>미제출(또는 565점 미만) 시에도 기본 28점이 부여</strong>되어 지원 가능 (인정기준일 <strong>2026.09.28까지</strong> 발표 및 최종합격 발표일[공고상 12.17]까지 유효 또는 사전등록 확인 필수)</p>
             </div>
           </label>
 
@@ -3260,6 +3262,7 @@
       <!-- ====================================================================
        * [v24 TOSS REDESIGN] 진행 3단계: 채용요건 점검 결과 (Toss 스타일 리디자인)
        * ==================================================================== -->
+      <div id="cn-spec-bar" class="cn-spec-bar" hidden><span class="cn-spec-bar-t"><small id="cn-spec-bar-n"></small><b id="cn-spec-bar-v"></b></span><button type="button" id="cn-spec-bar-b">결과 보기</button></div>
       <div id="recruitment-eligibility-checker" class="reveal toss-result-container text-left mb-8">
         
         <!-- ① 선택 전형 요약 헤더 (장식용 영문 TARGET ASSESSMENT 제거) -->
@@ -3766,181 +3769,17 @@
         </p>
       </div>
 
-      <!-- [v13.3] 2027 업계 동향 브리핑 (2026.12.16 확인 · 출처 두 곳 이상 대조) -->
-      <div id="industry-brief-2027" class="reveal mb-8 p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-brand-200 shadow-soft">
-        <div class="flex items-center gap-2.5 mb-3 pb-2.5 border-b border-ink-100">
-          <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-50 text-brand-700 text-sm font-black shadow-xs">📰</span>
-          <div>
-            <h4 class="text-sm sm:text-base font-extrabold text-ink-900">2027 토목 업계 동향 브리핑</h4>
-            <p class="text-xs sm:text-sm text-ink-600">면접 시사 질문과 지원 기업 조사에 쓸 수 있는 최근 발표만 모았습니다. (2026.12.16 확인)</p>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100 space-y-1">
-            <span class="font-extrabold text-blue-800 block text-[13px]">💰 2027 국토교통부 예산</span>
-            <p class="text-ink-700 text-[11.5px] leading-relaxed">2026.12.2 국회 의결로 총 69조 4천억원이 확정됐습니다(올해보다 10.6% 증가). SOC는 21조 4천억원으로 3천억원 늘었고, 늘어난 금액 대부분은 사회복지 분야(41조 7천억원 → 48조원)입니다.</p>
-            <p class="text-[11px] text-ink-500">출처: <a href="https://news.mtn.co.kr/article/2026120309291667870" target="_blank" rel="noopener noreferrer" class="underline">국토교통부 발표 보도(머니투데이방송)</a></p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100 space-y-1">
-            <span class="font-extrabold text-emerald-800 block text-[13px]">🏗️ 2026 시공능력평가 (국토부 7.30 공시)</span>
-            <p class="text-ink-700 text-[11.5px] leading-relaxed">토목건축 1위 삼성물산(34조 8,785억원), 2위 현대건설, 3위 GS건설, 4위 현대엔지니어링, 5위 대우건설, 6위 DL이앤씨. 공종별 실적 1위는 토목 대우건설, 도로 GS건설, 철도 포스코이앤씨입니다. 결과는 8.1부터 입찰·시공사 선정 등에 쓰입니다.</p>
-            <p class="text-[11px] text-ink-500">출처: <a href="https://eiec.kdi.re.kr/policy/materialView.do?num=284873" target="_blank" rel="noopener noreferrer" class="underline">국토교통부 보도자료(KDI 경제정보센터)</a></p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-100 space-y-1">
-            <span class="font-extrabold text-amber-800 block text-[13px]">🏛️ 공공기관 개편</span>
-            <p class="text-ink-700 text-[11.5px] leading-relaxed">코레일과 SR이 통합돼 2026.9.1부터 KTX·SRT를 함께 운행합니다. 정부는 9.3 공공기관 기능개혁 방안에서 LH를 택지개발·주택건설(주택도시개발공사, 가칭)과 주거복지·자산비축(주택도시자산공사, 가칭)으로 나누는 방침도 밝혔습니다. 분리 시기와 채용 방식은 이후 공고를 확인하세요.</p>
-            <p class="text-[11px] text-ink-500">출처: <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148970171" target="_blank" rel="noopener noreferrer" class="underline">정책브리핑(코레일·SR)</a> · <a href="https://www.mt.co.kr/article/2026090310121261465" target="_blank" rel="noopener noreferrer" class="underline">기능개혁 방안 보도(머니투데이)</a></p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-purple-50/70 border border-purple-100 space-y-1">
-            <span class="font-extrabold text-purple-800 block text-[13px]">📈 2027 건설경기 전망</span>
-            <p class="text-ink-700 text-[11.5px] leading-relaxed">대한건설정책연구원은 2027년 건설투자를 271조 5천억원(2.5% 증가)으로 보고 7년 만의 증가 전환을 예상했지만, 공사비 부담으로 회복 체감은 제한적이라고 봤습니다. 한국건설경영협회 발표회에서는 국내 수주 241조 2천억원(1.3% 증가)으로 성장이 둔화된다는 전망이 나왔습니다. 기관마다 수치가 다르니 면접에서는 출처와 함께 말하세요.</p>
-            <p class="text-[11px] text-ink-500">출처: <a href="https://news.mtn.co.kr/article/2026120118352986900" target="_blank" rel="noopener noreferrer" class="underline">건정연 전망 보도</a> · <a href="https://biz.sbs.co.kr/amp/article/20000343042" target="_blank" rel="noopener noreferrer" class="underline">건설경영협회 발표 보도</a></p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-100 space-y-1 sm:col-span-2">
-            <span class="font-extrabold text-rose-800 block text-[13px]">🧾 2027 공무원 보수</span>
-            <p class="text-ink-700 text-[11.5px] leading-relaxed">정부 2027년 예산안에 보수 3.9% 인상이 반영됐고, 7~9급 저연차는 추가 인상으로 9급 1호봉 월평균 보수(수당 포함)를 300만원 수준으로 맞춘다는 계획입니다. 호봉별 금액은 공무원보수규정 개정 후 확정되므로, 이 사이트의 2026년 기준 보수 금액은 봉급표가 나온 뒤 고칩니다.</p>
-            <p class="text-[11px] text-ink-500">출처: <a href="https://biz.sbs.co.kr/amp/article/20000332007" target="_blank" rel="noopener noreferrer" class="underline">2027 예산안 보도(SBS Biz)</a></p>
-          </div>
-        </div>
-      </div>
-
-      <!-- [v7.5 PEDAGOGICAL TOOL 1] 공학 채용공고 4단계 분석 프레임워크 -->
-
-
-      <!-- [v8.0 INTERACTIVE TOOL 3] 오퍼·입사조건 비교표 & 월 실질 가처분소득 계산기 -->
-      
-
-      <div class="reveal mb-8 p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-brand-200 shadow-soft">
-        <div class="flex items-center gap-2.5 mb-3 pb-2.5 border-b border-ink-100">
-          <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-50 text-brand-700 text-sm font-black shadow-xs">🎯</span>
-          <div>
-            <h4 class="text-sm sm:text-base font-extrabold text-ink-900">공학 채용공고 4단계 분석 프레임워크 (작성자 제안)</h4>
-            <p class="text-xs sm:text-sm text-ink-600">지원 가능 여부와 가점 유무를 혼동하지 않고 정확히 판단하는 체계적 분석 기준입니다.</p>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-100 space-y-1">
-            <span class="font-extrabold text-rose-800 block text-[13px]">① 필수 지원조건</span>
-            <p class="text-ink-700 text-[11.5px] leading-relaxed"><strong>미충족 시 서류 즉시 탈락.</strong> 공고문의 [응시자격] 항목 (예: 토목기사 자격증, 관련학과 학위, 지자체 거주지 요건 등).</p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100 space-y-1">
-            <span class="font-extrabold text-blue-800 block text-[13px]">② 우대조건</span>
-            <p class="text-ink-700 text-[11.5px] leading-relaxed"><strong>서류·면접 전형 우선 심사.</strong> 없어도 지원 가능하나 보유 시 경쟁 우위 (예: 특정 어학 고득점, 건설안전기사, 현장실습 경험).</p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100 space-y-1">
-            <span class="font-extrabold text-emerald-800 block text-[13px]">③ 법정·사규 가산점</span>
-            <p class="text-ink-700 text-[11.5px] leading-relaxed"><strong>필기 원점수에 정량 가산.</strong> 법정 비율(취업지원대상자 5~10%, 공무원 직무기사 5%, 한능검/컴활 등).</p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-purple-50/70 border border-purple-100 space-y-1">
-            <span class="font-extrabold text-purple-800 block text-[13px]">④ 권장 준비사항</span>
-            <p class="text-ink-700 text-[11.5px] leading-relaxed"><strong>[실무 참고] 비공식 참고자료.</strong> 최근 채용 동향 및 실무 사례 기반의 준비 권장 지표 (본 가이드 작성자 요약·추정치).</p>
-          </div>
-        </div>
-      </div>
-
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-        
-        <!-- Intel Card 1: 주요 기업군 채용 특성 비교 -->
-        <div class="reveal bg-white rounded-2xl sm:rounded-3xl border border-ink-100 p-5 sm:p-6 shadow-soft flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3 pb-2 border-b border-ink-100">
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-brand-50 text-brand-700 border border-brand-200">
-                🏢 기업군별 전형 비교
-              </span>
-              <span class="text-xs text-ink-600 font-medium">[채용 동향 및 주요 공고 참고 종합]</span>
-            </div>
-            <h3 class="text-base sm:text-lg font-bold text-ink-900 mb-2">
-              설계사 vs 대형 시공사 vs SOC 공기업 채용 승부처
-            </h3>
-            <div class="space-y-2.5 text-xs text-ink-600 leading-relaxed">
-              <div class="p-3 rounded-xl bg-ink-50/70">
-                <p class="font-bold text-ink-900 mb-0.5">📐 상위 엔지니어링 설계사 (도화, 유신, 건화 등)</p>
-                <p>· <strong>평가 핵심:</strong> 전공 학점(역학 성적), 졸업작품/캡스톤 계산서 포트폴리오, 전공 구술면접(구조·지반 공학 기본 원리 및 문제해결 역량을 심층 검증).</p>
-              </div>
-              <div class="p-3 rounded-xl bg-ink-50/70">
-                <p class="font-bold text-ink-900 mb-0.5">🏗️ 대형 종합건설사 (삼성물산·현대·GS·현대엔지니어링·대우·DL 등 2026 시평 상위권)</p>
-                <p>· <strong>평가 핵심:</strong> 인적성 검사, 영어 말하기(오픽 IM2~IH / 토스 130+), 건설안전기사 쌍기사 우대, 현장실습 및 협업 소통 경험.</p>
-              </div>
-              <div class="p-3 rounded-xl bg-ink-50/70">
-                <p class="font-bold text-ink-900 mb-0.5">🏛️ 주요 SOC 공기업 (도로공사, LH, K-water, 철도공단)</p>
-                <p>· <strong>평가 핵심:</strong> 토목기사 및 관련 자격·한국사·어학 가점(기관별 인정 기사 범위, 배점 상한, 서류 배수 기준 상이), NCS 직업기초 + 전공필기(토목공학 전 과목: 응용역학, 측량학, 수리수문학, 철근콘크리트, 토질및기초, 상하수도 등) 점수가 실질 당락 결정.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Intel Card 2: 기사 발표일과 공채 마감일 불일치 대처법 -->
-        <div class="reveal bg-white rounded-2xl sm:rounded-3xl border border-ink-100 p-5 sm:p-6 shadow-soft flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3 pb-2 border-b border-ink-100">
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                📅 기사 발표 vs 공채 시차
-              </span>
-              <span class="text-xs text-ink-600 font-medium">[실전 꿀팁]</span>
-            </div>
-            <h3 class="text-base sm:text-lg font-bold text-ink-900 mb-2">
-              토목기사 정기 3회 최종발표(12.18)와 하반기 공채 인정일 시차 &amp; 한능검 일정 가이드
-            </h3>
-            <p class="text-[13.5px] sm:text-sm text-ink-600 mb-3 leading-relaxed">
-              2026년 토목기사 정기 3회 최종합격 발표일은 <strong>12월 18일 09시</strong>(<a href="https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=1250&jmInfoDivCcd=D0" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-bold">Q-Net 토목기사 일정·출제기준 <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>)로, 앞서 마감된 <strong>한국도로공사 하반기(자격 인정 기준 9월 22일까지)</strong> 및 <strong>LH 하반기(자격 인정 기준 9월 28일까지 · 접수 마감 9월 29일 17시)</strong>의 자격 인정일 이후입니다:
-            </p>
-            <ul class="space-y-2 text-xs text-ink-600 leading-relaxed list-disc pl-4">
-              <li>
-                <strong>2026 정기 3회 기사 발표(12월 18일 09시) 시차 유의:</strong> 도로공사 하반기(9.22 마감)와 LH 하반기(9.28 인정기준)는 모두 공고 인정기준일까지 최종합격 발표된 자격증만 인정하므로, 12월 18일 09시에 발표되는 2026년 정기 3회 토목기사는 해당 하반기 공채의 필수 자격으로 인정되지 않고 <strong>2027년 상반기 공채 및 2027년 공무원 가산점부터 활용 가능</strong>합니다.
-              </li>
-              <li>
-                <strong>2027년 국가직 9급(3.27 필기) 대비 한능검 실전 일정:</strong> 2027년 국가직 9급은 <strong>2027년 3월 26일까지 발표된 한능검 심화 3급 이상</strong> 성적을 인정합니다. 지금 준비한다면 <strong>2027년 제82회 심화(시험일 2027년 2월 13일 · 정기접수 1월 12일~19일 17시 · 발표 2월 26일)</strong>에 응시해 사전 확보하세요 (<a href="https://www.history.go.kr/board/boardDetail.do?itemId=000000066240&itemIndex=0&menuId=000000000944&totalCount=128" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-bold">국사편찬위원회 한능검 일정 <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>).
-              </li>
-              <li>
-                <strong>자격증 입력란 허위·오기재 방지 원칙:</strong> 입사지원 시스템에 '취득예정' 선택 옵션이 명시된 경우에만 해당 체크를 활용하세요. 공고 인정기준일 이후 발표 예정인 자격증을 임의 입력하면 허위 기재로 불이익을 받을 수 있습니다.
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Intel Card 3: 설계사 vs 시공사 부서별 핵심 산출물 -->
-        <div class="reveal bg-white rounded-2xl sm:rounded-3xl border border-ink-100 p-5 sm:p-6 shadow-soft flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3 pb-2 border-b border-ink-100">
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">
-                📁 실무 산출물
-              </span>
-              <span class="text-xs text-ink-600 font-medium">[면접 필수 상식]</span>
-            </div>
-            <h3 class="text-base sm:text-lg font-bold text-ink-900 mb-2">
-              설계사와 시공사는 매일 어떤 납품도서를 작성하는가?
-            </h3>
-            <div class="space-y-2 text-xs text-ink-600 leading-relaxed">
-              <div class="p-2.5 rounded-xl bg-ink-50">
-                <p class="font-bold text-indigo-800">📐 설계사 주요 납품도서:</p>
-                <p class="mt-0.5">· <strong>구조계산서:</strong> 하중조합 및 부재 단면력 검토 수식 보고서</p>
-                <p>· <strong>설계도면(CAD):</strong> 평면선형도, 종·횡단면도, 구조물 상세 배근도</p>
-                <p>· <strong>수량산출서 &amp; 내역서:</strong> 공종별 자재·노무 물량 및 공사비 내역</p>
-              </div>
-              <div class="p-2.5 rounded-xl bg-ink-50">
-                <p class="font-bold text-rose-800">🏗️ 시공사 주요 실무 산출물:</p>
-                <p class="mt-0.5">· <strong>시공계획서:</strong> 공종별 인원·장비 투입 및 세부 시공절차서</p>
-                <p>· <strong>일일작업일보 &amp; 공정표:</strong> 일일 투입 현황 및 주간/월간 WBS 진도율</p>
-                <p>· <strong>기성청구서 &amp; 준공도서:</strong> 발주처 월별 공사대금 청구 및 준공 도면</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
       <!-- 2026 주요 기업 · 공기업 실제 채용공고 요건 정밀 비교표 (NEW in v4.1) -->
-      <div class="reveal mt-8 bg-white rounded-2xl sm:rounded-3xl border border-ink-100 p-5 sm:p-7 shadow-soft">
+      <div id="hire-compare" class="reveal mb-8 bg-white rounded-2xl sm:rounded-3xl border border-ink-100 p-5 sm:p-7 shadow-soft">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-ink-100">
           <div>
             <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-brand-50 text-brand-700 border border-brand-200">
-              📊 2026년 공고 분석
+              📊 2026년 공고 · 2027 변경 예고
             </span>
             <h3 class="text-base sm:text-xl font-extrabold text-ink-900 mt-1">
               주요 SOC 공기업 · 공무원 &amp; 사기업 실제 채용공고 요건 정밀 비교
             </h3>
-            <p class="text-sm sm:text-[14.5px] text-ink-700 mt-1 leading-relaxed">실제 채용 공고 원문(인사혁신처 국가직/지방직, LH, 도로공사, K-water 등) 기준의 필수 요건, 가점 상한, 필기 범위를 대조한 팩트 지표</p>
+            <p class="text-sm sm:text-[14.5px] text-ink-700 mt-1 leading-relaxed">실제 채용 공고 원문(인사혁신처 국가직/지방직, 코레일, LH, 도로공사, K-water 등) 기준의 필수 요건, 가점 상한, 필기 범위를 대조한 팩트 지표</p>
           </div>
           <span class="text-xs text-ink-600 shrink-0">※ 연도·차수별 세부 변동 가능</span>
         </div>
@@ -3956,7 +3795,7 @@
 
         <div class="overflow-x-auto">
           <div class="sm:hidden px-4 py-2 bg-brand-50/90 border-b border-brand-100 text-xs font-bold text-brand-700 flex items-center justify-between"><span>👉 좌우로 스크롤하여 주요 기관별 채용 전형을 비교하세요</span><span class="text-xs text-brand-600 font-bold">SWIPE ↔</span></div>
-          <table class="w-full text-left text-sm text-ink-700 border-collapse min-w-[780px] break-keep">
+          <table id="hire-compare-table" class="w-full text-left text-sm text-ink-700 border-collapse min-w-[780px] break-keep">
             <thead>
               <tr class="border-b border-ink-200 bg-slate-100/90 text-ink-900 font-bold text-sm">
                 <th class="py-3.5 px-4 w-[18%] whitespace-nowrap">기관 / 기업군</th>
@@ -4024,23 +3863,50 @@
               <tr class="hover:bg-ink-50/40 transition">
                 <td class="py-3.5 px-3.5 font-bold text-ink-900">
                   <div class="flex items-center gap-1.5">
+                    <span class="text-base">🚆</span>
+                    <div>
+                      <p class="font-extrabold">한국철도공사 (코레일)</p>
+                      <span class="text-xs text-brand-700 font-bold block">2027 상반기 서류전형 변경 예고</span>
+                      <span class="text-[11px] text-ink-600 font-normal">신입 토목 일반 · 2월 공고 계획</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-3.5">
+                  <p class="font-semibold text-ink-800">필수 자격·어학 없음 (학력무관)</p>
+                  <p class="text-[13.5px] text-ink-700 mt-1 leading-relaxed">어학이나 자격증이 없어도 지원할 수 있지만, 서류가 점수 순이라 사실상 준비가 필요합니다. 어학 성적은 취득 후 2년 안의 것만 인정합니다.</p>
+                </td>
+                <td class="py-3.5 px-3.5">
+                  <p class="text-sm font-semibold text-brand-700">· 서류 10배수 이내 (2027 상반기부터)</p>
+                  <p class="text-[13.5px] text-ink-700 mt-1 leading-relaxed">· <strong>어학 40점:</strong> TOEIC 850점 이상 만점, 미만은 점수 ÷ 850 × 40<br>· <strong>자격증 60점:</strong> 원점수 20점 × 3 (일반 최대 3개 12점 + 철도 직무 최대 2개 8점)<br>· 자기소개서는 필기 합격자만 제출<br>· <a href="https://info.korail.com/info/selectBbsNttView.do?key=733&amp;bbsNo=198&amp;nttNo=27302&amp;searchCtgry=&amp;searchCnd=all&amp;searchKrwd=&amp;integrDeptCode=&amp;pageIndex=1" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-bold">코레일 사전예고 ↗</a> (배점은 공고에서 최종 확정)</p>
+                </td>
+                <td class="py-3.5 px-3.5">
+                  <p class="font-semibold text-brand-700">필기 70문항·70분 + 실기 + 면접</p>
+                  <p class="text-[13.5px] text-ink-700 mt-1 leading-relaxed">NCS 30 + 토목일반 30(측량학·토질역학·응용역학·토목시공학·철근콘크리트) + 철도법령 10<br>· <strong>실기:</strong> 레일 절손 시 응급조치 (약 10분)<br>· <a href="https://info.korail.com/info/selectBbsNttView.do?key=733&amp;bbsNo=198&amp;nttNo=26269&amp;searchCtgry=&amp;searchCnd=all&amp;searchKrwd=&amp;integrDeptCode=&amp;pageIndex=1" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-bold">2026 상반기 공고·참고자료 ↗</a> 기준</p>
+                </td>
+                <td class="py-3.5 px-4 text-[13.5px] text-ink-700 leading-relaxed">
+                  선로·구조물 유지보수, 개량, 안전관리<br>(전국 배치 권역은 공고 확인)
+                </td>
+              </tr>
+              <tr class="hover:bg-ink-50/40 transition">
+                <td class="py-3.5 px-3.5 font-bold text-ink-900">
+                  <div class="flex items-center gap-1.5">
                     <span class="text-base">🏢</span>
                     <div>
                       <p class="font-extrabold">LH (한국토지주택공사)</p>
-                      <span class="text-xs text-rose-600 font-bold block">접수 마감·전형 진행 중</span>
-                      <span class="text-[11px] text-ink-600 font-normal">2026 하반기 5급 (토목 전국 22·수도권 22명)</span>
+                      <span class="text-xs text-rose-600 font-bold block">2026 하반기·9.29 접수 마감</span>
+                      <span class="text-[11px] text-ink-600 font-normal">5급 (토목 전국 22·수도권 22명)</span>
                     </div>
                   </div>
                 </td>
                 <td class="py-3.5 px-3.5">
                   <p class="font-semibold text-ink-800">기사 9종/기술사 필수 (9.28까지 취득 · 접수마감 9.29 17시)</p>
-                  <p id="comp-table-lh-req" class="text-[13.5px] text-ink-700 mt-1 leading-relaxed">토목기사, 건설안전기사, 콘크리트기사, 건설재료시험기사, 측량및지형공간정보기사, 철도토목기사, 해양공학기사, 지적기사, 응용지질기사 등 기사 9종 인정 (<strong>자격·어학 인정 기준: 2026.09.28까지</strong> / 접수 마감: 9.29 17시 · 최종합격 발표 12.17 예정 · ※ 기술사는 공고 12·18·19쪽 별도 우대조건 확인 / 산업안전기사 불인정)</p>
+                  <p id="comp-table-lh-req" class="text-[13.5px] text-ink-700 mt-1 leading-relaxed">토목기사, 건설안전기사, 콘크리트기사, 건설재료시험기사, 측량및지형공간정보기사, 철도토목기사, 해양공학기사, 지적기사, 응용지질기사 등 기사 9종 인정 (<strong>자격·어학 인정 기준: 2026.09.28까지</strong> / 접수 마감: 9.29 17시 · 공고상 최종합격 발표 12.17 · ※ 기술사는 공고 12·18·19쪽 별도 우대조건 확인 / 산업안전기사 불인정)</p>
                 </td>
                 <td class="py-3.5 px-3.5">
                   <p id="comp-table-lh-paper" class="text-[11.5px]">· <strong>서류 30배수:</strong> 어학 70점(<strong>565점은 서류 배점 환산 기준이며 미제출 시에도 기본 28점 부여</strong>) + 자격증 30점<br>· 한국사 2급 이상 만점 / 컴활 1·2급 IT 배점 (모두 9.28까지 발표분)<br>· <a href="https://www.lh.or.kr/boardDownload.es?bid=0053&list_no=734050&seq=1" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-bold">LH 하반기 5급 공고문 ↗</a></p>
                 </td>
                 <td class="py-3.5 px-3.5">
-                  <p class="font-semibold text-brand-700">전공 6과목 전 범위 (최종발표 12.17 예정)</p>
+                  <p class="font-semibold text-brand-700">전공 6과목 전 범위</p>
                   <p class="text-[13.5px] text-ink-700 mt-1 leading-relaxed">NCS + 응용역학, 측량학, 수리수문학, 철콘/강구조, 토질, 상하수도</p>
                 </td>
                 <td class="py-3.5 px-4 text-[13.5px] text-ink-700 leading-relaxed">
@@ -4153,12 +4019,184 @@
           </table>
         </div>
       </div>
-    
+
+      <!-- [v13.3] 2027 업계 동향 브리핑 (2026.12.16 확인 · 출처 두 곳 이상 대조) -->
+      <div id="industry-brief-2027" data-cn-fold class="reveal mb-8 p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-brand-200 shadow-soft">
+        <div data-cn-fh class="flex items-center gap-2.5 mb-3 pb-2.5 border-b border-ink-100">
+          <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-50 text-brand-700 text-sm font-black shadow-xs">📰</span>
+          <div>
+            <h4 class="text-sm sm:text-base font-extrabold text-ink-900">2027 토목 업계 동향 브리핑</h4>
+            <p class="text-xs sm:text-sm text-ink-600">면접 시사 질문과 지원 기업 조사에 쓸 수 있는 최근 발표만 모았습니다. (2026.12.16 확인 · 코레일·공무원 보수 12.27 확인)</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100 space-y-1">
+            <span class="font-extrabold text-blue-800 block text-[13px]">💰 2027 국토교통부 예산</span>
+            <p class="text-ink-700 text-[11.5px] leading-relaxed">2026.12.2 국회 의결로 총 69조 4천억원이 확정됐습니다(올해보다 10.6% 증가). SOC는 21조 4천억원으로 3천억원 늘었고, 늘어난 금액 대부분은 사회복지 분야(41조 7천억원 → 48조원)입니다.</p>
+            <p class="text-[11px] text-ink-500">출처: <a href="https://news.mtn.co.kr/article/2026120309291667870" target="_blank" rel="noopener noreferrer" class="underline">국토교통부 발표 보도(머니투데이방송)</a></p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100 space-y-1">
+            <span class="font-extrabold text-emerald-800 block text-[13px]">🏗️ 2026 시공능력평가 (국토부 7.30 공시)</span>
+            <p class="text-ink-700 text-[11.5px] leading-relaxed">토목건축 1위 삼성물산(34조 8,785억원), 2위 현대건설, 3위 GS건설, 4위 현대엔지니어링, 5위 대우건설, 6위 DL이앤씨. 공종별 실적 1위는 토목 대우건설, 도로 GS건설, 철도 포스코이앤씨입니다. 결과는 8.1부터 입찰·시공사 선정 등에 쓰입니다.</p>
+            <p class="text-[11px] text-ink-500">출처: <a href="https://eiec.kdi.re.kr/policy/materialView.do?num=284873" target="_blank" rel="noopener noreferrer" class="underline">국토교통부 보도자료(KDI 경제정보센터)</a></p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-100 space-y-1">
+            <span class="font-extrabold text-amber-800 block text-[13px]">🏛️ 공공기관 개편</span>
+            <p class="text-ink-700 text-[11.5px] leading-relaxed">코레일과 SR이 통합돼 2026.9.1부터 KTX·SRT를 함께 운행합니다. 정부는 9.3 공공기관 기능개혁 방안에서 LH를 택지개발·주택건설(주택도시개발공사, 가칭)과 주거복지·자산비축(주택도시자산공사, 가칭)으로 나누는 방침도 밝혔습니다. 분리 시기와 채용 방식은 이후 공고를 확인하세요.</p>
+            <p class="text-[11px] text-ink-500">출처: <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148970171" target="_blank" rel="noopener noreferrer" class="underline">정책브리핑(코레일·SR)</a> · <a href="https://www.mt.co.kr/article/2026090310121261465" target="_blank" rel="noopener noreferrer" class="underline">기능개혁 방안 보도(머니투데이)</a></p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-purple-50/70 border border-purple-100 space-y-1">
+            <span class="font-extrabold text-purple-800 block text-[13px]">📈 2027 건설경기 전망</span>
+            <p class="text-ink-700 text-[11.5px] leading-relaxed">대한건설정책연구원은 2027년 건설투자를 271조 5천억원(2.5% 증가)으로 보고 7년 만의 증가 전환을 예상했지만, 공사비 부담으로 회복 체감은 제한적이라고 봤습니다. 한국건설경영협회 발표회에서는 국내 수주 241조 2천억원(1.3% 증가)으로 성장이 둔화된다는 전망이 나왔습니다. 기관마다 수치가 다르니 면접에서는 출처와 함께 말하세요.</p>
+            <p class="text-[11px] text-ink-500">출처: <a href="https://news.mtn.co.kr/article/2026120118352986900" target="_blank" rel="noopener noreferrer" class="underline">건정연 전망 보도</a> · <a href="https://biz.sbs.co.kr/amp/article/20000343042" target="_blank" rel="noopener noreferrer" class="underline">건설경영협회 발표 보도</a></p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 space-y-1 sm:col-span-2">
+            <span class="font-extrabold text-sky-800 block text-[13px]">🚆 코레일 2027 상반기 채용 변경</span>
+            <p class="text-ink-700 text-[11.5px] leading-relaxed">2027년 상반기부터 어학과 자격증 점수를 더해 채용 인원의 10배수 이내만 서류에 합격합니다. 토목은 어학 40점(TOEIC 850점 만점)·자격증 60점이고, 자기소개서는 필기 합격자만 냅니다. 2월에 상반기 신입 1,600명 공고가 계획돼 있지만, 인원·일정·배점은 공고에서 최종 확정됩니다.</p>
+            <p class="text-[11px] text-ink-500">출처: <a href="https://info.korail.com/info/selectBbsNttView.do?key=733&amp;bbsNo=198&amp;nttNo=27302&amp;searchCtgry=&amp;searchCnd=all&amp;searchKrwd=&amp;integrDeptCode=&amp;pageIndex=1" target="_blank" rel="noopener noreferrer" class="underline">코레일 사전예고 게시물</a> · <a href="https://www.addto.co.kr/contents/%EC%BD%94%EB%A0%88%EC%9D%BC-2027%EB%85%84-%EC%84%9C%EB%A5%98%EC%A0%84%ED%98%95-%EB%B3%80%EA%B2%BD-%EC%B4%9D%EC%A0%95%EB%A6%AC" target="_blank" rel="noopener noreferrer" class="underline">변경 내용 정리</a> · <a href="https://campusdown.com/career/korail-recruitment-ncs-talent-2026-notice-guide-1073" target="_blank" rel="noopener noreferrer" class="underline">채용 총정리</a></p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-100 space-y-1 sm:col-span-2">
+            <span class="font-extrabold text-rose-800 block text-[13px]">🧾 2027 공무원 보수</span>
+            <p class="text-ink-700 text-[11.5px] leading-relaxed">인사혁신처와 행정안전부가 12월 22일 총보수 3.9% 인상안을 입법예고했습니다. 9급 1호봉을 포함한 호봉별 봉급표는 12월 29일로 예정된 국무회의 의결 뒤 확정됩니다. 그 전까지 이 사이트의 보수 금액은 모두 2026년 기준입니다.</p>
+            <p class="text-[11px] text-ink-500">출처: <a href="https://www.creditnews.kr/news/articleView.html?idxno=34083" target="_blank" rel="noopener noreferrer" class="underline">입법예고 보도(한국신용신문)</a> · <a href="https://biz.sbs.co.kr/amp/article/20000332007" target="_blank" rel="noopener noreferrer" class="underline">2027 예산안 보도(SBS Biz)</a></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- [v7.5 PEDAGOGICAL TOOL 1] 공학 채용공고 4단계 분석 프레임워크 -->
+
+
+      <!-- [v8.0 INTERACTIVE TOOL 3] 오퍼·입사조건 비교표 & 월 실질 가처분소득 계산기 -->
+      
+
+      <div data-cn-fold class="reveal mb-8 p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-brand-200 shadow-soft">
+        <div data-cn-fh class="flex items-center gap-2.5 mb-3 pb-2.5 border-b border-ink-100">
+          <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-50 text-brand-700 text-sm font-black shadow-xs">🎯</span>
+          <div>
+            <h4 class="text-sm sm:text-base font-extrabold text-ink-900">공학 채용공고 4단계 분석 프레임워크 (작성자 제안)</h4>
+            <p class="text-xs sm:text-sm text-ink-600">지원 가능 여부와 가점 유무를 혼동하지 않고 정확히 판단하는 체계적 분석 기준입니다.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-100 space-y-1">
+            <span class="font-extrabold text-rose-800 block text-[13px]">① 필수 지원조건</span>
+            <p class="text-ink-700 text-[11.5px] leading-relaxed"><strong>미충족 시 서류 즉시 탈락.</strong> 공고문의 [응시자격] 항목 (예: 토목기사 자격증, 관련학과 학위, 지자체 거주지 요건 등).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100 space-y-1">
+            <span class="font-extrabold text-blue-800 block text-[13px]">② 우대조건</span>
+            <p class="text-ink-700 text-[11.5px] leading-relaxed"><strong>서류·면접 전형 우선 심사.</strong> 없어도 지원 가능하나 보유 시 경쟁 우위 (예: 특정 어학 고득점, 건설안전기사, 현장실습 경험).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100 space-y-1">
+            <span class="font-extrabold text-emerald-800 block text-[13px]">③ 법정·사규 가산점</span>
+            <p class="text-ink-700 text-[11.5px] leading-relaxed"><strong>필기 원점수에 정량 가산.</strong> 법정 비율(취업지원대상자 5~10%, 공무원 직무기사 5%, 한능검/컴활 등).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-purple-50/70 border border-purple-100 space-y-1">
+            <span class="font-extrabold text-purple-800 block text-[13px]">④ 권장 준비사항</span>
+            <p class="text-ink-700 text-[11.5px] leading-relaxed"><strong>[실무 참고] 비공식 참고자료.</strong> 최근 채용 동향 및 실무 사례 기반의 준비 권장 지표 (본 가이드 작성자 요약·추정치).</p>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        
+        <!-- Intel Card 1: 주요 기업군 채용 특성 비교 -->
+        <div data-cn-fold class="reveal bg-white rounded-2xl sm:rounded-3xl border border-ink-100 p-5 sm:p-6 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-ink-100">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-brand-50 text-brand-700 border border-brand-200">
+                🏢 기업군별 전형 비교
+              </span>
+              <span class="text-xs text-ink-600 font-medium">[채용 동향 및 주요 공고 참고 종합]</span>
+            </div>
+            <h3 data-cn-fh class="text-base sm:text-lg font-bold text-ink-900 mb-2">
+              설계사 vs 대형 시공사 vs SOC 공기업 채용 승부처
+            </h3>
+            <div class="space-y-2.5 text-xs text-ink-600 leading-relaxed">
+              <div class="p-3 rounded-xl bg-ink-50/70">
+                <p class="font-bold text-ink-900 mb-0.5">📐 상위 엔지니어링 설계사 (도화, 유신, 건화 등)</p>
+                <p>· <strong>평가 핵심:</strong> 전공 학점(역학 성적), 졸업작품/캡스톤 계산서 포트폴리오, 전공 구술면접(구조·지반 공학 기본 원리 및 문제해결 역량을 심층 검증).</p>
+              </div>
+              <div class="p-3 rounded-xl bg-ink-50/70">
+                <p class="font-bold text-ink-900 mb-0.5">🏗️ 대형 종합건설사 (삼성물산·현대·GS·현대엔지니어링·대우·DL 등 2026 시평 상위권)</p>
+                <p>· <strong>평가 핵심:</strong> 인적성 검사, 영어 말하기(오픽 IM2~IH / 토스 130+), 건설안전기사 쌍기사 우대, 현장실습 및 협업 소통 경험.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-ink-50/70">
+                <p class="font-bold text-ink-900 mb-0.5">🏛️ 주요 SOC 공기업 (도로공사, LH, K-water, 철도공단)</p>
+                <p>· <strong>평가 핵심:</strong> 토목기사 및 관련 자격·한국사·어학 가점(기관별 인정 기사 범위, 배점 상한, 서류 배수 기준 상이), NCS 직업기초 + 전공필기(토목공학 전 과목: 응용역학, 측량학, 수리수문학, 철근콘크리트, 토질및기초, 상하수도 등) 점수가 실질 당락 결정.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Intel Card 2: 기사 발표일과 공채 마감일 불일치 대처법 -->
+        <div data-cn-fold class="reveal bg-white rounded-2xl sm:rounded-3xl border border-ink-100 p-5 sm:p-6 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-ink-100">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                📅 기사 발표 vs 공채 시차
+              </span>
+              <span class="text-xs text-ink-600 font-medium">[실전 꿀팁]</span>
+            </div>
+            <h3 data-cn-fh class="text-base sm:text-lg font-bold text-ink-900 mb-2">
+              기사 발표일과 공채 자격 인정일, 순서가 왜 중요할까? &amp; 한능검 일정
+            </h3>
+            <p class="text-[13.5px] sm:text-sm text-ink-600 mb-3 leading-relaxed">
+              공채는 <strong>공고의 인정 기준일까지 최종 합격이 발표된 자격증</strong>만 인정합니다. 2026년 토목기사 3회 발표일은 12월 18일이라, 9월에 마감된 도로공사(9.22)·LH(9.28 기준) 하반기 공채에는 쓸 수 없었습니다. 2027년에도 같은 일이 생기지 않게 발표일부터 확인하세요 (<a href="#/learn/exam" class="text-brand-600 hover:underline font-bold">2027 토목기사 시험일정 →</a>).
+            </p>
+            <ul class="space-y-2 text-xs text-ink-600 leading-relaxed list-disc pl-4">
+              <li>
+                <strong>12월에 최종 합격했다면:</strong> 2027년 상반기 공채와 2027년 공무원 가산점부터 쓸 수 있습니다. 2월에 공고가 계획된 코레일은 자격증이 서류 점수(토목 60점)에 들어갑니다.
+              </li>
+              <li>
+                <strong>2027년 1회에 도전한다면:</strong> 최종 발표가 6월 4일 또는 11일이라 상반기 공채보다는 하반기 공채에 맞는 일정입니다.
+              </li>
+              <li>
+                <strong>2027년 국가직 9급(3.27 필기) 대비 한능검 실전 일정:</strong> 2027년 국가직 9급은 <strong>2027년 3월 26일까지 발표된 한능검 심화 3급 이상</strong> 성적을 인정합니다. 지금 준비한다면 <strong>2027년 제82회 심화(시험일 2027년 2월 13일 · 정기접수 1월 12일~19일 17시 · 발표 2월 26일)</strong>에 응시해 사전 확보하세요 (<a href="https://www.history.go.kr/board/boardDetail.do?itemId=000000066240&itemIndex=0&menuId=000000000944&totalCount=128" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-bold">국사편찬위원회 한능검 일정 <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>).
+              </li>
+              <li>
+                <strong>자격증 입력란 허위·오기재 방지 원칙:</strong> 입사지원 시스템에 '취득예정' 선택 옵션이 명시된 경우에만 해당 체크를 활용하세요. 공고 인정기준일 이후 발표 예정인 자격증을 임의 입력하면 허위 기재로 불이익을 받을 수 있습니다.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Intel Card 3: 설계사 vs 시공사 부서별 핵심 산출물 -->
+        <div data-cn-fold class="reveal bg-white rounded-2xl sm:rounded-3xl border border-ink-100 p-5 sm:p-6 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-ink-100">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">
+                📁 실무 산출물
+              </span>
+              <span class="text-xs text-ink-600 font-medium">[면접 필수 상식]</span>
+            </div>
+            <h3 data-cn-fh class="text-base sm:text-lg font-bold text-ink-900 mb-2">
+              설계사와 시공사는 매일 어떤 납품도서를 작성하는가?
+            </h3>
+            <div class="space-y-2 text-xs text-ink-600 leading-relaxed">
+              <div class="p-2.5 rounded-xl bg-ink-50">
+                <p class="font-bold text-indigo-800">📐 설계사 주요 납품도서:</p>
+                <p class="mt-0.5">· <strong>구조계산서:</strong> 하중조합 및 부재 단면력 검토 수식 보고서</p>
+                <p>· <strong>설계도면(CAD):</strong> 평면선형도, 종·횡단면도, 구조물 상세 배근도</p>
+                <p>· <strong>수량산출서 &amp; 내역서:</strong> 공종별 자재·노무 물량 및 공사비 내역</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-ink-50">
+                <p class="font-bold text-rose-800">🏗️ 시공사 주요 실무 산출물:</p>
+                <p class="mt-0.5">· <strong>시공계획서:</strong> 공종별 인원·장비 투입 및 세부 시공절차서</p>
+                <p>· <strong>일일작업일보 &amp; 공정표:</strong> 일일 투입 현황 및 주간/월간 WBS 진도율</p>
+                <p>· <strong>기성청구서 &amp; 준공도서:</strong> 발주처 월별 공사대금 청구 및 준공 도면</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
       <!-- [v7.4 CHAPTER NAV FOOTER] -->
       
       <!-- [v8.0 OFFICIAL BOOKMARKS MAP: 검증된 1차 공학·채용 공공 포털 북마크 지도] -->
-      <div id="official-bookmarks-map" class="reveal mt-10 rounded-2xl sm:rounded-3xl border border-sky-200 bg-white p-5 sm:p-7 shadow-soft">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-sky-100 pb-4 mb-5">
+      <div id="official-bookmarks-map" data-cn-fold class="reveal mt-10 rounded-2xl sm:rounded-3xl border border-sky-200 bg-white p-5 sm:p-7 shadow-soft">
+        <div data-cn-fh class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-sky-100 pb-4 mb-5">
           <div class="flex items-center gap-3">
             <span class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-700 text-lg font-bold shadow-xs">
               <i class="fa-solid fa-compass"></i>
@@ -6798,7 +6836,7 @@
         <table class="cn-table">
           <thead><tr><th>시기</th><th>주로 열리는 채용</th><th>미리 할 일</th></tr></thead>
           <tbody>
-            <tr><td>1~3월</td><td>공기업 상반기 공고 시작, 국가직 9급 필기(2027년은 3월 27일)</td><td>어학·한국사 성적 확보, 기사 1회 필기</td></tr>
+            <tr><td>1~3월</td><td>공기업 상반기 공고 시작(코레일은 2월 계획), 국가직 9급 필기(2027년은 3월 27일)</td><td>어학·한국사 성적 확보, 기사 1회 필기</td></tr>
             <tr><td>4~6월</td><td>공기업 상반기 필기·면접, 지방직 9급, 체험형 인턴</td><td>NCS 모의고사, 자기소개서 기본본 완성</td></tr>
             <tr><td>7~8월</td><td>7급 PSAT(2027년은 7월 10일), 하반기 공고 준비</td><td>기사 실기, 하반기 지원 회사 목록 만들기</td></tr>
             <tr><td>9~11월</td><td>대형 건설사·공기업 하반기 공채 집중, 설계사 공채</td><td>서류 마감 달력 관리, 면접 스터디</td></tr>
@@ -8370,7 +8408,7 @@
         <div class="mt-2 pt-2 border-t border-ink-200/60 space-y-1">
           <div class="flex items-center justify-between">
             <span class="font-bold text-ink-700">현재 화면: <span id="feedback-meta-url" class="font-mono text-brand-600 break-all">#/</span></span>
-            <span class="px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-extrabold text-3xs">v13.6</span>
+            <span class="px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-extrabold text-3xs">v13.7</span>
           </div>
           <div class="text-ink-400 text-3xs break-all" id="feedback-meta-ua">기기 정보 감지 중...</div>
         </div>
@@ -8468,7 +8506,7 @@
           <p class="text-[15px] font-extrabold text-ink-900">Civil Navigator</p>
           <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-[11px] font-bold shadow-2xs">
             <span class="flex h-1.5 w-1.5 rounded-full bg-brand-600"></span>
-            <span>v13.6 (전수 점검판)</span>
+            <span>v13.7 (채용 정보 갱신)</span>
           </span>
         </div>
         <p class="mt-1.5 text-[13px] text-ink-400">토목공학과 학부생을 위한 진로 가이드맵</p>
@@ -8547,10 +8585,10 @@
           <div class="pt-2 border-t border-ink-200/60">
             <strong class="text-ink-900 block mb-1">• 배포 버전 및 운영 기준 (Deployment &amp; Operational Standards):</strong>
             <div class="p-3 rounded-xl bg-slate-50 border border-ink-200/70 text-[11.5px] sm:text-xs text-ink-700 grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-2">
-              <div><strong>• 대표 배포본 및 파일 구성:</strong> 대표 배포본 <code>Civil_Navigator_v10.0.html</code> 고정 (작업본 <code>civil_navigator.html</code> · 한글 제목본 · 구버전 호환 별칭 <code>Civil_Navigator_v3.5.html</code> 바이트 단위 동일 동기화)</div>
-              <div><strong>• 프로그램 수정일 / 콘텐츠 확인 범위:</strong> 코드·화면 수정 2026.11.05 / 공고·법령·일정 원문 확인 2026.11.05 (2027 기사·공무원·한능검 일정, 시공능력평가, 업계 동향 추가 확인 2026.12.16) / ALIO 직무·보수 공시 확인 2026.11.05</div>
+              <div><strong>• 대표 배포본 및 파일 구성:</strong> 웹사이트 <code>https://llok024-oss.github.io/civil-navigator/</code> (index.html과 css·js·data 폴더로 구성)</div>
+              <div><strong>• 프로그램 수정일 / 콘텐츠 확인 범위:</strong> 코드·화면 수정 2026.12.27 / 공고·법령·일정 원문 확인 2026.11.05 (2027 기사·공무원·한능검 일정, 시공능력평가, 업계 동향 추가 확인 2026.12.16 · 코레일 채용 변경, 공무원 보수 입법예고 확인 2026.12.27) / ALIO 직무·보수 공시 확인 2026.11.05</div>
               <div><strong>• 백업 호환 및 이전 안내:</strong> v9.1 ~ v10.0 백업 하위호환 변환 지원 (구버전 상세 미포함 CPM 기록 자동 변환 · 파일 경로/접속 주소 변경 시 [기록 파일 저장] 후 [기록 불러오기]로 이전 권장 · <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" target="_blank" rel="noopener noreferrer" class="text-brand-700 underline font-bold">MDN 저장소 정책</a>)</div>
-              <div><strong>• 주 이용자 및 목적:</strong> 입학 준비생·학부 재학생·취업준비생 통합 진로·실습·채용요건 점검 가이드 (2026 하반기 공고 점검 + 2027 시험일정·개편 반영)</div>
+              <div><strong>• 주 이용자 및 목적:</strong> 입학 준비생·학부 재학생·취업준비생 통합 진로·실습·채용요건 점검 가이드 (2026 하반기 공고 점검 + 2027 시험일정·개편·코레일 채용 변경 반영)</div>
               <div><strong>• 공고 갱신 주기:</strong> 상·하반기 공채 및 공무원 시험일정·계획 공고 발표 시 원문 즉시 대조 (공고번호별 확인 상태 분리 저장)</div>
               <div><strong>• 오프라인 및 외부 CDN 지원 범위:</strong> 핵심 본문·진로설문·공고점검·실습채점·백업복원은 인터넷 연결 없이 100% 동작 (Critical CSS 및 시스템 폰트 내장 / 오프라인 시 외부 CDN 아이콘(Font Awesome)과 수식 조판(KaTeX)만 텍스트·유니코드 수식으로 대체 표시)</div>
             </div>
@@ -8559,6 +8597,7 @@
           <div class="pt-2 border-t border-ink-200/60">
             <strong class="text-ink-900 block mb-1">• 버전 및 개편 이력 (Version History &amp; Changelog):</strong>
             <ul class="space-y-1.5 pl-2 text-ink-600 text-xs sm:text-[12.5px]">
+              <li>• <strong>v13.7 (2026.12.27 · 채용 정보 갱신):</strong> 코레일 토목 일반 추가(채용요건 진단·비교표·업계 동향·자주 찾는 질문) — 2027 상반기 서류전형 변경 사전예고 반영, 지난 일정 문구 정리(LH 하반기 전형, 기사 3회 발표), 2027 공무원 보수 입법예고 반영, 휴대폰에서 채용 기준 비교표를 맨 위로 올리고 나머지는 접기, 채용요건 진단 입력 중 결과 요약 막대, 쓰지 않는 파일 정리</li>
               <li>• <strong>v13.6 (2026.12.17 · 전수 점검):</strong> 모든 화면·창·버튼을 실제 배포 주소 구조(/civil-navigator/)로 점검 — 채용요건 진단 '보수 및 처우 요약' 글자가 어두운 상자에 묻혀 안 보이던 문제, 내 준비 계획 1단계 번호가 안 보이던 문제, 없는 하위 주소의 이동 경로가 비던 문제 수정 · 직무 상세 이동 경로를 상단 탭 이름과 맞춤 · 흐린 글자 대비 보강, 휴대폰의 작은 링크·버튼 누르는 영역 확대, 문단 줄 간격 1.6, 상자 속 상자 여백 축소</li>
               <li>• <strong>v13.5 (2026.12.16 · 모바일 개선):</strong> 휴대폰으로 직접 써 보며 측정한 불편 수정 — 검색창 내용이 잘리고 닫기 버튼이 화면 밖으로 나가던 문제, 휴대폰 본문 글자를 12px 위주에서 14~15.5px로 키우고 메뉴(☰)에 글자 크기(작게·보통·크게) 추가, 아래로 읽을 때 상단 메뉴·떠 있는 버튼 자동 숨김(위로 올리면 다시 표시, 입력 중에도 숨김), 확인일 줄은 일정·채용 화면에만, 휴대폰에서 하위 탭과 겹치는 이동 경로·목차 줄과 제목 위 중복 꼬리표 숨김, 섹션 위 여백 축소, 떠 있는 버튼은 2.5초 멈추면 다시 숨고 '목차'는 아이콘만, 실기 연습 화면 버튼·안내 글자도 키움</li>
               <li>• <strong>v13.4 (2026.12.16 · 마무리 수정):</strong> 외부 피드백을 직접 재현해 확인된 문제만 수정 — 홈 정보 확인일 갱신, 기술면접 '3선' 부제 불일치, 선배 후기 영역의 제작자용 문구를 '후기 모집·보내기'로 교체, 휴대폰(360~412px) 상단 4탭이 한 줄에 모두 보이게, 빠르게 화면을 넘길 때 '최근 본 화면' 이름이 한 칸씩 밀리던 문제, 숨긴 고정 목차에 이전 화면 항목이 남던 문제, '2026 채용 기준' 탭 이름을 '채용 기준 비교'로 정리</li>
@@ -8823,14 +8862,14 @@
 </div>
 
 <!-- ============================ JAVASCRIPT ============================ -->
-<script src="data/practical-db.js?v=5cfab98ef6"></script>
-<script src="data/schedule.js?v=5cfab98ef6"></script>
-<script src="js/app.js?v=5cfab98ef6"></script>
+<script src="data/practical-db.js?v=ffba5abd67"></script>
+<script src="data/schedule.js?v=ffba5abd67"></script>
+<script src="js/app.js?v=ffba5abd67"></script>
 
-<script src="js/calc.js?v=5cfab98ef6"></script>
-<script src="js/nav.js?v=5cfab98ef6"></script>
-<script src="js/maldda.js?v=5cfab98ef6"></script>
-<script src="js/config.js?v=5cfab98ef6"></script>
-<script src="js/pwa.js?v=5cfab98ef6"></script>
+<script src="js/calc.js?v=ffba5abd67"></script>
+<script src="js/nav.js?v=ffba5abd67"></script>
+<script src="js/maldda.js?v=ffba5abd67"></script>
+<script src="js/config.js?v=ffba5abd67"></script>
+<script src="js/pwa.js?v=ffba5abd67"></script>
 </body>
 </html>

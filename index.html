@@ -1,6 +1,6 @@
 <!--
 =================================================================================
-  Civil Navigator · 토목공학과 학부생을 위한 진로 가이드맵 (v13.7 채용 정보 갱신판 | 프로그램 수정일: 2026.12.27 | 콘텐츠 확인일: 2026.12.16 | 백업 스키마 버전: 9.1 호환)
+  Civil Navigator · 토목공학과 학부생을 위한 진로 가이드맵 (v14.0 전수 점검판 | 프로그램 수정일: 2026.12.29 | 콘텐츠 확인일: 2026.12.16 (바뀐 항목은 화면에 따로 표시) | 백업 스키마 버전: 9.1 호환)
   Engineering Career Navigator for Civil Engineering Undergraduates
   
   [프로젝트 소개 및 운영 기준]
@@ -16,7 +16,7 @@
 <meta charset="UTF-8" />
   <meta name="description" content="토목공학과 학생을 위한 진로 비교, 토목기사 실기 말따먹기·계산문제 연습, 채용요건 점검, 기술면접 준비를 한곳에 모은 무료 학습 가이드" />
   <meta name="theme-color" content="#3182f6" />
-  <link rel="manifest" href="manifest.webmanifest?v=ffba5abd67" />
+  <link rel="manifest" href="manifest.webmanifest?v=3948bb0911" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -35,10 +35,10 @@
   <link rel="canonical" href="https://llok024-oss.github.io/civil-navigator/" />
   <meta name="twitter:card" content="summary_large_image" />
   <!-- Critical Inline Fallback CSS (WCAG & CDN Resilience) -->
-  <link rel="stylesheet" href="css/base.css?v=ffba5abd67" />
+  <link rel="stylesheet" href="css/base.css?v=3948bb0911" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Civil Navigator | 토목공학 진로 & 기사 실기 내비게이터</title>
-  <!-- [Release Metadata: Civil Navigator v13.7] -->
+  <!-- [Release Metadata: Civil Navigator v14.0] -->
   <meta name="author" content="이석호 (Civil Navigator)" />
   <meta name="copyright" content="Copyright (c) 2026 이석호 · Civil Navigator. All rights reserved." />
   <meta name="robots" content="noarchive" />
@@ -49,14 +49,14 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <!-- Font Awesome 6.4.0 Free (CSS: MIT, 아이콘: CC BY 4.0, 폰트: SIL OFL 1.1) · 오프라인에서도 아이콘이 보이도록 내장 -->
-  <link rel="stylesheet" href="css/icons.css?v=ffba5abd67" />
+  <link rel="stylesheet" href="css/icons.css?v=3948bb0911" />
   <!-- KaTeX for accessible engineering math rendering -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <!-- [v10.9 Production CSS] Pre-built Tailwind v3 + @tailwindcss/forms static stylesheet (Tailwind Play CDN removed) -->
-  <link rel="stylesheet" href="css/app.css?v=ffba5abd67" />
-  <link rel="stylesheet" href="css/site.css?v=ffba5abd67" />
+  <link rel="stylesheet" href="css/app.css?v=3948bb0911" />
+  <link rel="stylesheet" href="css/site.css?v=3948bb0911" />
 </head>
 
 <body class="bg-white text-ink-900 font-sans antialiased selection:bg-brand-500 selection:text-white overflow-x-hidden">
@@ -75,7 +75,7 @@
       <span class="flex flex-col leading-tight">
         <span class="flex items-center gap-1.5">
           <span class="text-[16px] sm:text-[17px] font-extrabold tracking-tight text-ink-900 whitespace-nowrap">Civil Navigator</span>
-          <span class="rounded-full bg-brand-50 px-1.5 py-0.5 text-[10px] font-extrabold text-brand-600 border border-brand-100 shrink-0">v13.7</span>
+          <span class="rounded-full bg-brand-50 px-1.5 py-0.5 text-[10px] font-extrabold text-brand-600 border border-brand-100 shrink-0">v14.0</span>
         </span>
         <span class="mt-0.5 hidden text-xs font-medium text-ink-600 whitespace-nowrap sm:block">토목공학 올인원 커리어 내비게이터</span>
       </span>
@@ -230,9 +230,10 @@
         </form>
         <nav class="cn-qstart reveal" aria-label="바로 시작">
           <a id="cn-qs-prac" class="cn-qs cn-qs-main" href="#/learn/practical#prac-workspace-card"><span aria-hidden="true">✍️</span><b>실기 문제 풀기</b><small id="cn-qs-prac-sub"><span class="dyn-total-q-count">315</span>문항</small></a>
-          <a class="cn-qs" href="#/learn/calc"><span aria-hidden="true">🧮</span><b>계산문제 5제</b><small>35개 유형</small></a>
+          <a class="cn-qs" href="#/learn/calc"><span aria-hidden="true">🧮</span><b>계산문제 5제</b><small>55개 유형</small></a>
           <a class="cn-qs" href="#/prep/checklist"><span aria-hidden="true">🎯</span><b>채용요건 진단</b><small>공기업·공무원</small></a>
         </nav>
+        <a id="cn-plan-line" class="cn-plan-line" href="#/learn/exam#cn-examplan" hidden></a>
         <div class="cn-hchips reveal" aria-label="자주 찾는 검색어">
           <button type="button" onclick="window.cnHomeSearch('토목기사 시험')">토목기사 시험</button>
           <button type="button" onclick="window.cnHomeSearch('9급')">9급 토목직</button>
@@ -247,29 +248,23 @@
 
         <!-- [v10.1 REFACTORED] 재방문자 단일 통합 작업 이어하기 허브 (Problem ⑤) -->
         <div id="hero-saved-work-banner" class="reveal mt-6 mx-auto max-w-2xl hidden p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-amber-50/95 border border-amber-300 shadow-soft text-left">
-          <div class="flex items-center justify-between gap-2 mb-2.5 pb-2 border-b border-amber-200/80">
-            <div class="flex items-center gap-2">
-              <span id="hero-storage-badge" class="storage-status-badge"></span>
-              <span class="text-xs sm:text-[13px] font-black text-amber-950 flex items-center gap-1.5">
-                <i class="fa-solid fa-clock-rotate-left text-amber-600"></i>
-                <span id="hero-resume-card-title">내 최근 작업 이어하기</span>
-              </span>
-            </div>
-            <span class="text-[11px] sm:text-xs text-amber-800 font-bold">저장된 기록 보관 중</span>
+          <div class="cn-resume-h">
+            <span class="text-sm font-black text-amber-950 flex items-center gap-1.5"><i class="fa-solid fa-clock-rotate-left text-amber-600"></i><span id="hero-resume-card-title">이어서 하기</span></span>
+            <span id="hero-storage-badge" class="storage-status-badge"></span>
           </div>
           
           <div id="hero-resume-status" class="text-xs sm:text-[13.5px] text-ink-800 leading-relaxed mb-3.5">
             최근 작성한 실습 결과와 저장해 둔 이번 주 준비 계획으로 바로 복귀합니다.
           </div>
 
-          <div class="flex flex-wrap items-center gap-2.5 pt-1" id="hero-saved-work-btns">
+          <div class="cn-resume-b flex flex-wrap items-center gap-2.5 pt-1" id="hero-saved-work-btns">
             <button type="button" onclick="resumeLastActivity()" class="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-extrabold transition shadow-xs cursor-pointer">
               <i class="fa-solid fa-clock-rotate-left text-xs"></i>
               <span id="hero-resume-btn-label">이번 주 계획 이어하기</span>
             </button>
                         <button type="button" onclick="resumePracticalExam()" class="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-extrabold transition shadow-xs cursor-pointer">
               <i class="fa-solid fa-pen-ruler text-xs"></i>
-              <span>✍️ 토목기사 실기 이어풀기</span>
+              <span>실기 이어 풀기</span>
             </button>
           </div>
         </div>
@@ -316,7 +311,7 @@
             </div>
             <h3 class="text-base sm:text-lg font-black text-ink-900 mb-1.5 group-hover:text-brand-600 transition-colors">오늘 공부하기</h3>
             <p class="text-xs sm:text-[13.5px] text-ink-600 leading-relaxed mb-4">
-              토목기사 실기 말따먹기 <span class="dyn-total-q-count">315</span>제와 계산문제 35개 유형을 오늘의 문제, 오답·헷갈림 복습으로 반복합니다.
+              토목기사 실기 말따먹기 <span class="dyn-total-q-count">315</span>제와 계산문제 55개 유형을 오늘의 문제, 오답·헷갈림 복습으로 반복합니다.
             </p>
           </div>
           <div class="space-y-2 pt-3 border-t border-ink-100/70">
@@ -403,7 +398,7 @@
         <p class="cn-faq-sub">질문을 누르면 짧은 답과 자세히 볼 화면이 나옵니다.</p>
         <div class="cn-faq-grid">
           <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/learn/exam">토목기사 시험은 어떻게 나오나요?</summary><div class="cn-faq-a"><p>필기는 6과목 객관식(과목당 20문항, CBT)이고 과목당 40점 이상·평균 60점 이상이면 합격입니다. 실기는 '토목설계 및 시공실무' 필답형 3시간, 100점 만점에 60점 이상이며 말따먹기(서술형)와 계산문제가 함께 나옵니다.</p><a href="#/learn/exam" class="cn-faq-go">기사 시험 안내 자세히 보기 →</a></div></details>
-          <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/learn/practical">실기 공부는 어디서부터 하나요?</summary><div class="cn-faq-a"><p>말따먹기(서술형) 315제는 평일엔 오늘의 10제, 주말엔 '회차별 실전모드'로 한 회차를 끝까지 풀고 한 번에 채점해 보세요. 이동 중에는 '암기 카드'로 오답만 넘겨 보면 됩니다. 계산문제는 토질·공정관리·토공 유형부터 '오늘의 5제'로 손에 익히세요.</p><a href="#/learn/practical" class="cn-faq-go">말따먹기 연습 자세히 보기 →</a></div></details>
+          <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/learn/practical">실기 공부는 어디서부터 하나요?</summary><div class="cn-faq-a"><p>말따먹기(서술형) 315제는 평일엔 오늘의 10제, 주말엔 '회차별 실전모드'로 한 회차를 끝까지 풀고 한 번에 채점해 보세요. 이동 중에는 '암기 카드'로 오답만 넘겨 보면 됩니다. 계산문제는 토질·공정관리·토공 유형부터 '오늘의 5제'로 손에 익히세요. 시험일을 고르면 하루에 몇 문항씩 풀지 계산해 주는 계획표도 있습니다.</p><a href="#/learn/exam#cn-examplan" class="cn-faq-go">시험일까지 계획 세우기 →</a></div></details>
           <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/prep/intel">9급 토목직 시험 과목은? (2027년부터)</summary><div class="cn-faq-a"><p>국어·영어·응용역학개론·토목설계 4과목, 과목당 25문항(총 100문항, 110분)입니다. 한국사는 한능검 심화 3급 이상 성적으로 대체되며, 2027 국가직 9급은 2027.03.26까지 발표된 성적을 인정합니다.</p><a href="#/prep/intel" class="cn-faq-go">채용 기준 비교표 자세히 보기 →</a></div></details>
           <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/prep/checklist">공기업(코레일·도로공사·LH)은 어학 점수가 얼마나 필요하나요?</summary><div class="cn-faq-a"><p>코레일은 2027 상반기부터 토목 서류 100점 중 40점이 어학이고 TOEIC 850점이 만점입니다(사전예고 기준). 2026 하반기 한국도로공사 5급 일반전형은 TOEIC 700·TEPS 264·TOEIC Speaking IM2·영어 OPIc IM1 중 1개 이상이 지원 조건이었습니다. LH 5급은 어학이 서류 70점 배점입니다. 공고마다 바뀌니 채용요건 진단에서 기관별로 확인하세요.</p><a href="#/prep/checklist" class="cn-faq-go">채용요건 진단 자세히 보기 →</a></div></details>
           <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/careers/paths">설계사·시공사·공기업은 무엇이 다른가요?</summary><div class="cn-faq-a"><p>설계사는 본사에서 구조·수리 계산과 도면·내역을 만들고, 시공사는 현장에 상주하며 공정·품질·안전을 관리합니다. 공기업·공무원은 발주처로 사업을 계획·발주·감독하고, 감리는 발주자를 대신해 시공을 검측합니다.</p><a href="#/careers/paths" class="cn-faq-go">4대 진로 비교 자세히 보기 →</a></div></details>
@@ -433,8 +428,8 @@
       
       <div class="flex items-center justify-between pb-3 mb-4 border-b border-ink-100">
         <div class="flex items-center gap-2">
-          <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 font-bold text-xs border border-rose-200">VS BATTLE</span>
-          <h3 id="vs-modal-title" class="text-base sm:text-lg font-black text-ink-900">진로 비교</h3>
+          <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 font-bold text-xs border border-rose-200">1:1 비교</span>
+          <h3 id="vs-modal-title" class="text-base sm:text-lg font-black text-ink-900">두 진로 나란히 보기</h3>
         </div>
         <button type="button" onclick="closeVSModal()" aria-label="진로 비교 닫기" class="h-8 w-8 rounded-full bg-ink-50 hover:bg-ink-100 text-ink-400 hover:text-ink-900 transition flex items-center justify-center cursor-pointer">
           <i class="fa-solid fa-xmark text-sm" aria-hidden="true"></i>
@@ -509,7 +504,7 @@
         <p class="text-sm sm:text-base font-semibold text-brand-600 mt-1" id="dept-view-tagline">"숫자 하나가 안전율을 바꾸는 역학의 꽃"</p>
         <div class="mt-3 p-3.5 rounded-xl bg-ink-50/70 border border-ink-100 text-xs sm:text-[13.5px] text-ink-700 flex items-center gap-2">
           <i class="fa-solid fa-compass text-brand-500 text-sm shrink-0"></i>
-          <span><strong>학습 목적:</strong> 하는 일, 필요한 선수 과목, 실무 프로그램, 4대 직무 지표, 선배 조언 및 첫 추천 실습을 체계적으로 확인합니다.</span>
+          <span><strong>학습 목적:</strong> 하는 일, 필요한 선수 과목, 실무 프로그램, 3대 직무 지표, 선배 조언 및 첫 추천 실습을 체계적으로 확인합니다.</span>
         </div>
         <p class="mt-2 text-[11.5px] text-ink-400 leading-relaxed">※ 본 가이드에 제시된 학점, 자격증 권장 요건, 연봉 범위는 최근 공고 경향 및 실무 참고 자료(작성자 요약·추정)이며, 지원 기업·직무·공고별로 상이합니다.</p>
       </div>
@@ -868,7 +863,7 @@
           <span class="flex items-center gap-2">
             <span class="text-brand-600">📌</span>
             <span>데이터 산정 기준 및 공식 출처 · 핵심 실무 용어 안내</span>
-            <span class="hidden sm:inline-block px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 text-[11px] font-bold border border-brand-200">2026.11 기준</span>
+            <span class="hidden sm:inline-block px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 text-[11px] font-bold border border-brand-200">2026년 기준</span>
           </span>
           <span class="text-[11px] text-ink-500 group-open:text-brand-600 flex items-center gap-1 font-semibold">
             <span>출처·용어 펼치기</span>
@@ -991,7 +986,7 @@
                   <span>근무 환경</span>
                 </dt>
                 <dd class="mt-1.5 space-y-1 text-ink-700 leading-relaxed">
-                  <p>• <strong>근무지:</strong> 공무원은 지자체청사 또는 국토관리청(세종/권역), 공기업은 전국 본사 및 지사·현장사업단</p>
+                  <p>• <strong>근무지:</strong> 국가직은 국토교통부 본부(세종)·지방국토관리청, 지방직은 시·도청과 시·군·구청 / 공기업은 본사와 전국 지사·현장사업단</p>
                   <p>• <strong>이동 주기:</strong> 공무원 1~2년 순환보직, 공기업 2~3년 전국 단위 순환</p>
                   <p>• <strong>숙소 지원:</strong> 공기업은 지방/현장 근무 시 사택 또는 합숙소 지원 (공무원은 소속 지자체·기관 기준에 따름)</p>
                 </dd>
@@ -1024,9 +1019,9 @@
                   </div>
                   <div class="rounded-xl bg-ink-50/70 p-2.5 border border-ink-100">
                     <span class="font-bold text-ink-900 text-[11.5px] block mb-1">🏢 공기업 (주요 SOC 공공기관)</span>
-                    <p class="text-[11.5px]">• <strong>필수 지원 요건:</strong> 토목기사 자격증 필수, 기준 어학성적 (토익 700~850+ 선, 기관별 상이)</p>
+                    <p class="text-[11.5px]">• <strong>지원 요건 (기관마다 다름):</strong> 도로공사는 토목기사+어학(TOEIC 700 등) 필수, LH는 인정 기사 9종 중 1개 필수, 코레일·K-water는 필수 자격이 없는 대신 어학·자격증 점수로 서류 순위를 매김</p>
                     <p class="text-[11.5px]">• <strong>필기 전형:</strong> 전공필기(기사 필기 주요 과목) + NCS 직업기초능력평가</p>
-                    <p class="text-[11.5px]">• <strong>우대 가산점:</strong> 한국사능력검정시험, 컴퓨터활용능력, 한국어 등 (기관별 공고 확인)</p>
+                    <p class="text-[11.5px]">• <strong>가점 자격:</strong> 한국사능력검정시험, 컴퓨터활용능력 등 (기관별 배점은 공고 확인)</p>
                   </div>
                 </dd>
               </div>
@@ -1089,7 +1084,7 @@
                   <span>근무 환경</span>
                 </dt>
                 <dd class="mt-1.5 space-y-1 text-ink-700 leading-relaxed">
-                  <p>• <strong>근무지:</strong> 수도권(양재, 안양, 송파 등) 본사 사무실 중심 내근</p>
+                  <p>• <strong>근무지:</strong> 주요 종합설계사는 대부분 서울·수도권 본사 사무실 근무 (지방 지사·합동사무실 근무도 있음)</p>
                   <p>• <strong>이동 주기:</strong> 기본 사무실 상주 (현장 이동 없음, 단 과업별 현지조사 및 설계자문 기술지원 출장 수반)</p>
                   <p>• <strong>숙소 지원:</strong> 수도권 거주 원칙 (원거리 입사자 일부 주거보조 수당 또는 기숙사 지원 여부는 회사별 상이)</p>
                 </dd>
@@ -1116,7 +1111,7 @@
                 <dd class="mt-1.5 space-y-2 text-ink-700 leading-relaxed">
                   <div class="rounded-xl bg-ink-50/70 p-2.5 border border-ink-100">
                     <span class="font-bold text-ink-900 text-[11.5px] block mb-1">📋 지원 조건 (기본 요건)</span>
-                    <p class="text-[11.5px]">• <strong>자격 요건:</strong> 토목기사 자격증 필수, 토목공학 전공 학위</p>
+                    <p class="text-[11.5px]">• <strong>자격 요건:</strong> 토목공학 관련 전공 학위 + 토목기사 (회사에 따라 필수 또는 우대)</p>
                     <p class="text-[11.5px]">• <strong>학점 경향:</strong> 상위 종합엔지니어링사는 전공 학점(3.5+ 선)과 역학 이수 내역을 중점 검토</p>
                   </div>
                   <div class="rounded-xl bg-ink-50/70 p-2.5 border border-ink-100">
@@ -1219,8 +1214,8 @@
                 <dd class="mt-1.5 space-y-2 text-ink-700 leading-relaxed">
                   <div class="rounded-xl bg-ink-50/70 p-2.5 border border-ink-100">
                     <span class="font-bold text-ink-900 text-[11.5px] block mb-1">📋 지원 조건 (대형 건설사 기준)</span>
-                    <p class="text-[11.5px]">• <strong>자격 요건:</strong> 토목기사 자격증 필수</p>
-                    <p class="text-[11.5px]">• <strong>어학 요건:</strong> 스피킹 성적 필수 (오픽 IM2~IH / 토익스피킹 130~140+ 선, 회사별 상이)</p>
+                    <p class="text-[11.5px]">• <strong>자격 요건:</strong> 관련 전공 학위 + 토목기사 (회사에 따라 필수 또는 우대)</p>
+                    <p class="text-[11.5px]">• <strong>어학 요건:</strong> 회사마다 다름 (예: 현대건설 2026년 공고는 TOEIC 700 · TOEIC Speaking 120 · OPIc IM2 중 1개)</p>
                   </div>
                   <div class="rounded-xl bg-ink-50/70 p-2.5 border border-ink-100">
                     <span class="font-bold text-ink-900 text-[11.5px] block mb-1">⭐ 도움이 되는 경험 (권장 사항)</span>
@@ -1314,7 +1309,7 @@
                 <dd class="mt-1.5 space-y-2 text-ink-700 leading-relaxed">
                   <div class="rounded-xl bg-ink-50/70 p-2.5 border border-ink-100">
                     <span class="font-bold text-ink-900 text-[11.5px] block mb-1">📋 지원 조건 (기본 요건)</span>
-                    <p class="text-[11.5px]">• <strong>자격 요건:</strong> 토목기사 자격증 필수, 한국건설기술인협회 초급 경력 신고</p>
+                    <p class="text-[11.5px]">• <strong>자격 요건:</strong> 토목기사가 사실상 기본 (채용 공고 확인), 입사 뒤 건설기술인 경력신고</p>
                     <p class="text-[11.5px]">• <strong>기본 소양:</strong> 토목공사 표준시방서 및 설계도서 독해 역량</p>
                   </div>
                   <div class="rounded-xl bg-ink-50/70 p-2.5 border border-ink-100">
@@ -1358,8 +1353,8 @@
         </article>
       </div>
 <!-- 4대 진로 한눈에 비교 표 (토글) -->
-      <div class="reveal mt-10 overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-soft">
-        <div class="p-5 sm:p-6 flex items-center justify-between cursor-pointer hover:bg-ink-50/60 transition-colors" onclick="toggleComparisonTable()">
+      <div id="cn-life-table" class="reveal mt-10 overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-soft">
+        <div class="cn-hd p-5 sm:p-6 flex items-center justify-between cursor-pointer hover:bg-ink-50/60 transition-colors" onclick="toggleComparisonTable()">
           <div class="flex items-center gap-3">
             <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
               <i class="fa-solid fa-table-list text-sm"></i>
@@ -1487,9 +1482,9 @@
               </summary>
               <div class="mt-3 pt-3 border-t border-ink-100 space-y-2 text-ink-600 leading-relaxed">
                 <div>• <strong>공무원 &amp; 공기업:</strong> 기술직 승진 시 가점 부여 및 전문 역량 인정 (기술직 고위직 승진 시 유리하나 필수는 아님).</div>
-                <div>• <strong>엔지니어링 설계사:</strong> 핵심 기술 경쟁력. 설계 성과품의 책임기술인 참여 및 최종 승인 날인 필수 자격이며, 임원 승진 및 장기 기술 자문의 핵심 관문입니다.</div>
+                <div>• <strong>엔지니어링 설계사:</strong> 핵심 기술 경쟁력. 책임기술인 참여와 입찰 PQ 평가에서 가장 크게 인정받는 자격이고, 임원 승진과 장기 기술 자문의 관문입니다.</div>
                 <div>• <strong>건설 시공사:</strong> 현장소장(현장대리인) 선임 및 기술 임원 승진 시 높은 우대와 자격 수당이 지급됩니다.</div>
-                <div>• <strong>감리 · CM:</strong> 감리단장(수석감리원) 배치를 위한 필수 요건이며, 입찰 PQ(사업수행능력평가) 심사에서 핵심 배점 요소로 가장 높은 수준의 우대를 받습니다.</div>
+                <div>• <strong>감리 · CM:</strong> 감리단장(책임건설사업관리기술인) 선임과 입찰 PQ(사업수행능력평가)에서 크게 유리합니다. 공사 규모별 배치 기준은 법령과 입찰공고에서 확인하세요.</div>
               </div>
             </details>
           </div>
@@ -1504,7 +1499,7 @@
 
       <!-- ============================ 직무별 신입 엔지니어 핵심 실무 예시 (v16 간결화 개편) ============================ -->
       <details id="daily-routine-details" class="group mt-12 sm:mt-16 rounded-3xl border border-brand-200/80 bg-white shadow-soft transition-all overflow-hidden reveal">
-        <summary class="cursor-pointer p-4 sm:p-5 bg-gradient-to-r from-brand-50/70 via-white to-brand-50/70 hover:bg-brand-50/90 font-extrabold text-ink-900 flex items-center justify-between select-none">
+        <summary class="cn-hd cursor-pointer p-4 sm:p-5 bg-gradient-to-r from-brand-50/70 via-white to-brand-50/70 hover:bg-brand-50/90 font-extrabold text-ink-900 flex items-center justify-between select-none">
           <div class="flex items-center gap-3">
             <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-500 text-white text-lg shadow-xs shrink-0">📋</span>
             <div>
@@ -1806,24 +1801,23 @@
           엔지니어링 8대 핵심 설계 분야 탐색기 🔍
         </h2>
         <p class="mt-4 text-[15px] leading-relaxed text-ink-500 sm:text-base">
-          "설계사 간다"는 말은 아무 정보도 주지 않습니다. 같은 회사 안에서도
-          <b class="text-ink-700">도로부, 터널부, 가시설부는 완전히 다른 직업</b>에 가깝습니다.
+          같은 설계사 안에서도 <b class="text-ink-700">도로부, 터널부, 가시설부는 하는 일이 크게 다릅니다.</b>
           학부 시절 재미있었던 과목을 기준으로 내 부서를 찾아보세요.
         </p>
       </div>
 
       <!-- [v7.5 PEDAGOGICAL TOOL 3] 부서 명칭과 실제 업무의 4대 스펙트럼 -->
-      <div class="reveal mt-6 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-[13px] text-ink-700 leading-relaxed">
-        <div class="flex items-center gap-2 font-bold text-ink-900 mb-1.5">
+      <div data-cn-fold class="reveal mt-6 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-[13px] text-ink-700 leading-relaxed">
+        <div data-cn-fh class="flex items-center gap-2 font-bold text-ink-900 mb-1.5">
           <i class="fa-solid fa-diagram-project text-brand-600"></i>
-          <span>[진로 오해 방지 안내] 부서 명칭만으로 석사 필요성이나 단순 관리직 여부를 단정하지 마세요</span>
+          <span>부서 이름만 보고 '석사가 필요하다'거나 '관리만 한다'고 단정하지 마세요</span>
         </div>
         <p class="mb-2">토목엔지니어링 8대 부서 어느 곳이든, 하나의 부서 안에서 수행하는 업무는 다음 4대 영역의 스펙트럼으로 세분화됩니다:</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-[11.5px]">
           <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>1. 기획·타당성 조사:</strong> 교통수요, 경제성(B/C), 환경영향 등 프로젝트 타당성 분석</div>
           <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>2. 수치해석·모델링:</strong> 유한요소(FEM), 수리·수문 통계, 지반 안정성 등 전산 해석</div>
           <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>3. 상세설계·도면·수량:</strong> CAD 배근도, 종횡단면도 작성 및 내역서(물량·공사비) 산출</div>
-          <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>4. 인허가·협의:</strong> 국토부, 지자체, 환경부 등 인허가 협의 및 발주처 성과품 납품</div>
+          <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>4. 인허가·협의:</strong> 국토부, 지자체, 기후에너지환경부(옛 환경부) 등 인허가 협의 및 발주처 성과품 납품</div>
         </div>
         <p class="mt-2 text-ink-500 text-[11px]">※ 따라서 '수자원부니까 전산해석이 없다'거나 '구조부니까 무조건 석사만 가능하다'고 단순화하지 마시고, 채용 공고상의 세부 직무 기술서(JD)와 담당 과업을 반드시 확인하세요.</p>
       </div>
@@ -1839,9 +1833,6 @@
 
       <div class="mt-6 flex items-baseline justify-between">
         <p id="resultCount" class="text-[13.5px] font-semibold text-ink-400"></p>
-        <div class="hidden items-center gap-4 text-[12px] font-medium text-ink-400 sm:flex">
-          <span class="flex items-center gap-1.5"><span class="h-1.5 w-6 rounded-full bg-brand-500"></span>5분할 세그먼트 게이지 (5점 만점)</span>
-        </div>
       </div>
 
       <!-- 부서 카드 그리드 (8개 부서) -->
@@ -1861,8 +1852,8 @@
         </p>
       </div>
 
-      <div class="mt-10 rounded-3xl border border-ink-100 bg-white p-6 sm:p-8 shadow-soft">
-        <h3 class="text-base font-extrabold text-ink-900">📌 직무 지표는 이렇게 읽어주세요</h3>
+      <div data-cn-fold class="mt-10 rounded-3xl border border-ink-100 bg-white p-6 sm:p-8 shadow-soft">
+        <h3 data-cn-fh class="text-base font-extrabold text-ink-900">📌 직무 지표는 이렇게 읽어주세요</h3>
         <div class="mt-4 grid gap-5 text-[13.5px] leading-relaxed text-ink-500 sm:grid-cols-3">
           <p><b class="text-ink-700">야근 강도</b><br />발주처 납품(과업) 마감 직전에 업무가 집중되는 정도. 평상시가 아닌 <b>피크 시즌 기준</b>입니다.</p>
           <p><b class="text-ink-700">기술사 메리트</b><br />기술사 자격 취득 시 수행 실적·PQ 가점·연봉에 반영되는 체감 폭입니다.</p>
@@ -1912,89 +1903,65 @@
           <span>연봉 흐름 &amp; 커리어 수명</span>
         </div>
         <h2 class="text-[22px] sm:text-[36px] font-extrabold tracking-tight text-ink-900">
-          현실적인 연봉 성장과 커리어 수명 곡선
+          초봉부터 정년 이후까지, 진로별 수입 흐름
         </h2>
         <p class="mt-3 text-[15px] sm:text-base text-ink-500">
-          "초봉이 전부는 아닙니다." 5년 차, 10년 차, 그리고 은퇴 이후까지 토목 엔지니어의 인생 곡선은 어떻게 달라질까요?
+          "초봉이 전부는 아닙니다." 5년 차, 10년 차, 그리고 은퇴 이후까지 토목 엔지니어의 수입과 역할이 어떻게 달라지는지 정리했습니다.
         </p>
-        <p class="mt-2 text-[11.5px] text-ink-400">※ 본 연봉 범위 및 성장 추이는 2025~2026년 대형 건설사 사업보고서, 공공기관 알리오(ALIO) 공시, 엔지니어링협회 임금실태조사 및 주요 기업 채용공고를 종합하여 분석한 세전 추정치(성과급·수당 포함 여부에 따라 편차 존재)입니다.</p>
+        <p class="mt-2 text-[11.5px] text-ink-400">※ 시공사·설계사는 2025~2026년 채용 안내와 사업보고서를 참고해 정리한 금액이고, 공기업·공무원은 공시 자료와 봉급표 기준입니다.</p>
       </div>
 
-      <!-- 연차별 성장 타임라인 3단 비교 카드 -->
-      <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-        
+      <!-- [v14.0] 연차별 흐름: 신입(숫자) → 7~12년 차(흐름) → 은퇴 이후(접기) -->
+      <div class="mt-10 grid grid-cols-1 gap-6">
+
         <!-- STAGE 1 -->
-        <div class="reveal bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-ink-100 shadow-soft hover:shadow-lift transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-2.5 py-1 bg-ink-900 text-white rounded-lg text-xs font-bold">STAGE 1</span>
-              <span class="text-xs font-semibold text-ink-400">1~3년 차 신입 사원</span>
+        <div class="cn-pay reveal">
+          <div class="cn-pay-h"><span class="cn-pay-k">1~3년 차</span><h3>신입 때 받는 돈</h3><p>모두 세전 금액입니다. 회사와 현장에 따라 달라집니다.</p></div>
+          <div class="cn-pay-g">
+            <div class="cn-pay-c is-con">
+              <b class="cn-pay-n">🏗️ 대형 시공사</b>
+              <p class="cn-pay-v">5,600만 ~ 6,400만 원</p>
+              <p>현장수당을 더한 한 해 금액 <span class="src-badge src-badge-model">작성자 추정</span></p>
+              <p>기본급은 4,800만~5,300만 원 <span class="src-badge src-badge-practice">2025~2026 업계 참고</span>, 경영성과급은 따로입니다.</p>
+              <p class="cn-pay-m">숙식이 나와 초기에 돈을 모으기 좋습니다.</p>
             </div>
-            <h3 class="text-xl font-extrabold text-ink-900 mb-1">초기 자산 형성기</h3>
-            <p class="text-xs text-ink-400 mb-5">누가 먼저 빠르게 목돈을 모으는가?</p>
-
-            <div class="space-y-3.5">
-              <div class="p-3.5 bg-rose-50/70 border border-rose-100 rounded-2xl">
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-xs font-bold text-rose-800 mb-1.5">
-                  <span class="shrink-0">🏗️ 시공사 (초봉 우위)</span>
-                  <span class="text-xs sm:text-sm font-extrabold text-rose-900">5,600만 ~ 6,400만 선 <span class="text-xs font-normal text-ink-600">(기본급 4,800만~5,300만 · 경영성과급 별도)</span></span>
-                </div>
-                <p class="text-[12px] text-ink-500 leading-relaxed">
-                  <span class="src-badge src-badge-official">2025~2026 업계 참고</span>(10대 건설사 신입 계약 기본급 4,800만~5,300만) + <span class="src-badge src-badge-model">작성자 추정</span>(현장 배치 시 현장수당 합산 세전 총보상 5,600만~6,400만 선, 경영성과급 별도 · 비교표 동일 기준). 현장수당 및 숙식 제공으로 <strong>생활비 지출을 최소화하며 연간 높은 순저축</strong> 가능해 초기 종잣돈 마련에 유리합니다.
-                </p>
-              </div>
-
-              <div class="p-3.5 bg-brand-50/70 border border-brand-100 rounded-2xl">
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-xs font-bold text-brand-800 mb-1.5">
-                  <span class="shrink-0">📐 설계사 (배움의 시기)</span>
-                  <span class="text-xs sm:text-[13px] font-extrabold text-brand-900 break-keep-all break-words">상위 엔지니어링사 4,200만~4,700만 <span class="text-xs font-normal text-ink-600">(기본급 기준, 성과급·OT 별도 / 중견 3,500만~3,900만)</span></span>
-                </div>
-                <p class="text-[12px] text-ink-500 leading-relaxed">
-                  <span class="src-badge src-badge-practice">2025~2026 업계 참고</span>(상위 설계사 기본급 4,200만~4,700만, 성과급·시간외수당 별도 · 비교표 동일 기준). 본사(수도권 등) 사무실 중심 근무로 CAD와 수치해석 프로그램을 배우며 <strong>기술적 기초 체력</strong>을 다집니다.
-                </p>
-              </div>
-
-              <div class="p-3.5 bg-amber-50/70 border border-amber-100 rounded-2xl">
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 text-xs font-bold text-amber-800 mb-1.5">
-                  <span class="shrink-0">🏛️ 공기업 &amp; 공무원</span>
-                  <span class="text-xs sm:text-[13px] font-extrabold text-amber-900 break-keep-all break-words">공기업 초임 3,800만~4,200만(1년차 성과급 제외 · 2년차 성과급 반영 시 4,100만~4,500만) <span class="text-xs font-normal text-ink-600">/ 공무원 9급 1호봉 기본급 월 213.3만(수당 포함 세전 3,200만~3,500만 선 추정)</span></span>
-                </div>
-                <p class="text-[12px] text-ink-500 leading-relaxed">
-                  <span class="src-badge src-badge-disclosure">공식 공시</span>(ALIO 신입초임) · <span class="src-badge src-badge-official">공식 봉급표</span>(2026 공무원보수규정 별표 3) + <span class="src-badge src-badge-model">작성자 추정</span>(수당·성과급 합산). 시공사 대비 초봉은 낮지만 비교적 예측 가능한 일과와 정년 안정성을 확보합니다.
-                </p>
-              </div>
+            <div class="cn-pay-c is-eng">
+              <b class="cn-pay-n">📐 상위 설계사</b>
+              <p class="cn-pay-v">4,200만 ~ 4,700만 원</p>
+              <p>기본급 기준 <span class="src-badge src-badge-practice">2025~2026 업계 참고</span></p>
+              <p>성과급과 시간외수당은 따로이고, 중견 설계사는 3,500만~3,900만 원입니다.</p>
+              <p class="cn-pay-m">본사에서 CAD와 해석 프로그램으로 기술 기본기를 쌓는 시기입니다.</p>
             </div>
-          </div>
-          <div class="mt-5 pt-3 border-t border-ink-100 text-[11.5px] text-ink-400 font-medium">
-            💡 핵심: 시공사의 현장수당 기반 초기 저축력 vs 설계사의 오피스 전문성 vs 공기업의 안정적 호봉 상승
+            <div class="cn-pay-c is-pub">
+              <b class="cn-pay-n">🏛️ 공기업 · 공무원</b>
+              <p class="cn-pay-v">공기업 4,218만 ~ 4,385만 원</p>
+              <p>LH ~ 도로공사 신입 초임, 경영평가 성과급 별도 <span class="src-badge src-badge-disclosure">ALIO 2026년 예산 공시</span></p>
+              <p><b>9급 1호봉 월 213만 3천 원</b>, 수당을 더하면 한 해 약 3,428만 원 <span class="src-badge src-badge-official">2026 봉급표 · 인사혁신처</span></p>
+              <p class="cn-pay-m">초봉은 낮은 편이지만 일과와 정년이 안정적입니다.</p>
+            </div>
           </div>
         </div>
 
-        <!-- STAGE 2 (요약) -->
-        <div class="reveal bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 border-2 border-brand-500 shadow-lift flex flex-col relative overflow-hidden">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-2.5 py-1 bg-brand-500 text-white rounded-lg text-xs font-bold">STAGE 2</span>
-            <span class="text-xs font-semibold text-ink-400">7~12년 차 과·차장급</span>
+        <!-- STAGE 2 -->
+        <div class="cn-pay reveal">
+          <div class="cn-pay-h"><span class="cn-pay-k">7~12년 차</span><h3>기술사와 경험이 갈림길</h3><p>이 시기 연봉은 회사·직급·자격수당 차이가 커서 숫자 대신 흐름만 정리했습니다.</p></div>
+          <div class="cn-pay-g">
+            <div class="cn-pay-c"><b class="cn-pay-n">🏗️ 시공사</b><p>현장 공무·공사팀장 경험과 현장수당이 처우를 좌우합니다. 회사 규모에 따라 편차가 큽니다.</p></div>
+            <div class="cn-pay-c"><b class="cn-pay-n">📐 설계사</b><p>기술사를 따면 책임기술인으로 과업에 참여할 수 있어 처우와 역할이 크게 달라집니다.</p></div>
+            <div class="cn-pay-c"><b class="cn-pay-n">🏛️ 공기업 · 공무원</b><p>호봉과 직급에 따라 예측 가능하게 오릅니다. 실제 금액은 공시와 봉급표로 확인하세요.</p></div>
           </div>
-          <h3 class="text-xl font-extrabold text-ink-900 mb-1">기술사(PE) 분기점</h3>
-          <p class="text-xs text-ink-400 mb-4">이 시기 연봉은 회사·직급·자격수당 차이가 커서 숫자 대신 흐름만 정리합니다.</p>
-          <ul class="space-y-2 text-[13px] text-ink-700 leading-relaxed">
-            <li>• <strong>설계사:</strong> 기술사를 따면 책임기술인으로 과업에 참여할 수 있어 처우와 역할이 크게 달라집니다.</li>
-            <li>• <strong>시공사:</strong> 현장 공무·공사팀장 경험과 현장수당이 처우를 좌우합니다. 회사 규모별 편차가 큽니다.</li>
-            <li>• <strong>공기업·공무원:</strong> 호봉과 직급에 따라 예측 가능하게 오릅니다. 실제 금액은 ALIO 공시와 공무원 봉급표로 확인하세요.</li>
-          </ul>
-          <p class="mt-4 text-[12px] text-ink-500">정확한 숫자가 궁금하면 <a class="underline" href="https://www.alio.go.kr" target="_blank" rel="noopener noreferrer">ALIO</a>(공공기관)와 각 회사 사업보고서(<a class="underline" href="https://dart.fss.or.kr" target="_blank" rel="noopener noreferrer">DART</a>)의 평균 보수를 보세요.</p>
+          <p class="cn-note">정확한 숫자는 <a href="https://www.alio.go.kr" target="_blank" rel="noopener noreferrer">ALIO</a>(공공기관)와 각 회사 사업보고서(<a href="https://dart.fss.or.kr" target="_blank" rel="noopener noreferrer">DART</a>)의 평균 보수에서 볼 수 있습니다.</p>
         </div>
 
         <!-- STAGE 3 -->
-        <div class="reveal mt-8">
+        <div class="reveal">
         <details class="rounded-2xl sm:rounded-3xl border border-ink-200 bg-white shadow-soft overflow-hidden group">
-          <summary class="p-5 sm:p-6 font-extrabold text-ink-900 cursor-pointer flex items-center justify-between bg-slate-50 hover:bg-slate-100 transition-colors select-none">
+          <summary class="cn-hd p-5 sm:p-6 font-extrabold text-ink-900 cursor-pointer flex items-center justify-between bg-slate-50 hover:bg-slate-100 transition-colors select-none">
             <span class="flex items-center gap-2.5 text-base sm:text-lg">
               <i class="fa-solid fa-folder-open text-emerald-600"></i>
-              <span>장기 커리어 &amp; 50~70대 은퇴 후 진로 참고자료 (펼쳐보기)</span>
+              <span>50대 이후: 정년과 그다음 일</span>
             </span>
-            <span class="text-xs text-ink-500 font-semibold group-open:hidden">기술사(PE) 현실 · 감리/자문 · 정년 이후 곡선 ▼</span>
+            <span class="text-xs text-ink-500 font-semibold group-open:hidden">정년 · 감리와 자문 · 분야별 기술사 ▼</span>
           </summary>
           <div class="p-5 sm:p-8 pt-6 border-t border-ink-100 bg-ink-50/20">
             <div class="reveal bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-ink-100 shadow-soft hover:shadow-lift transition flex flex-col justify-between">
@@ -2033,7 +2000,7 @@
                   <span class="text-sm">현장소장/임원 or 감리</span>
                 </div>
                 <p class="text-[12px] text-ink-500 leading-relaxed">
-                  임원 승진 시 수억 원대 연봉이지만 계약직 신분. 50대 이후에는 시공기술사나 안전 자격을 활용하여 감리원, 안전진단사, 또는 전문 공사 자문위원으로 전환하는 경로가 일반적입니다.
+                  임원 승진 시 수억 원대 연봉이지만 계약직 신분. 50대 이후에는 시공기술사나 안전 자격을 활용하여 감리(건설사업관리), 안전진단 기술인, 전문 공사 자문으로 전환하는 경로가 일반적입니다.
                 </p>
               </div>
             </div>
@@ -2064,7 +2031,7 @@
           </span>
           <div>
             <h3 class="text-lg font-extrabold text-ink-900">토목 기술사(Professional Engineer)의 가치와 취득 현실</h3>
-            <p class="text-xs text-ink-400">토목공학계의 '의사/변호사 면허'로 불리는 기술사, 분야별 현실은?</p>
+            <p class="text-xs text-ink-400">국가기술자격 가운데 가장 높은 등급인 기술사, 분야별로 어떻게 다를까요?</p>
           </div>
         </div>
 
@@ -2426,7 +2393,7 @@
               <div class="space-y-2 text-sm sm:text-[14.5px] text-ink-700 leading-relaxed">
                 <div class="p-2 rounded-xl bg-white border border-amber-200/60">
                   <strong class="text-amber-900 block mb-0.5">· 주 10~15시간 가용 시 (시간 제약형):</strong>
-                  동시 다발적 스펙 쌓기 지양. 4학년 1학기 '토목기사 필기 단일 과목'에만 주당 12시간 자습 투입 &rarr; 여름방학 실기 취득 &rarr; 2학기 채용 지원 단계별 집중.
+                  동시 다발적 스펙 쌓기 지양. 4학년 1학기에는 '토목기사 필기' 하나에만 주당 12시간 자습 투입 &rarr; 여름방학 실기 취득 &rarr; 2학기 채용 지원 단계별 집중.
                 </div>
                 <div class="p-2 rounded-xl bg-white border border-amber-200/60">
                   <strong class="text-amber-900 block mb-0.5">· 주 20시간 이상 가용 시 (전업 몰입형):</strong>
@@ -2435,7 +2402,7 @@
               </div>
             </div>
           </div>
-          <span class="text-xs sm:text-[13px] text-brand-700 font-medium mt-3 block">💡 여건이 부족하다고 포기하지 마세요. 가용 시간의 한계 내에서 '한 번에 한 놈씩' 끝내는 전략이 가장 빠릅니다.</span>
+          <span class="text-xs sm:text-[13px] text-brand-700 font-medium mt-3 block">💡 여건이 부족하다고 포기하지 마세요. 쓸 수 있는 시간 안에서 한 번에 하나씩 끝내는 방법이 가장 빠릅니다.</span>
         </div>
 
       </div>
@@ -2567,7 +2534,7 @@
                 </li>
                 <li class="flex items-start gap-1.5">
                   <i class="fa-solid fa-check text-[10px] text-emerald-500 mt-1 shrink-0"></i>
-                  <span><strong>도면 공간 중첩:</strong> 국가공간정보포털(NSDI) 및 V-World 오픈플랫폼의 연속지적도와 도로·단지 CAD 평면선형 도면을 좌표계(GRS80/ITRF2000 등) 변환하여 공간 중첩 분석</span>
+                  <span><strong>도면 공간 중첩:</strong> 브이월드(V-World)에서 내려받은 연속지적도와 도로·단지 CAD 평면선형 도면을 좌표계(GRS80/ITRF2000 등) 변환하여 공간 중첩 분석</span>
                 </li>
                 <li class="flex items-start gap-1.5">
                   <i class="fa-solid fa-check text-[10px] text-emerald-500 mt-1 shrink-0"></i>
@@ -2686,12 +2653,12 @@
       <!-- 4대 피보팅 트랙 카드 그리드 -->
       <div class="reveal mt-8">
         <details class="rounded-2xl sm:rounded-3xl border border-amber-200 bg-white shadow-soft overflow-hidden group">
-          <summary class="p-5 sm:p-6 font-extrabold text-ink-900 cursor-pointer flex items-center justify-between bg-amber-50/60 hover:bg-amber-100/60 transition-colors select-none">
+          <summary class="cn-hd p-5 sm:p-6 font-extrabold text-ink-900 cursor-pointer flex items-center justify-between bg-amber-50/60 hover:bg-amber-100/60 transition-colors select-none">
             <span class="flex items-center gap-2.5 text-base sm:text-lg">
               <i class="fa-solid fa-compass text-amber-600"></i>
-              <span>토목 연계 4대 확장/피보팅 트랙 상세 카드 보기 (펼쳐보기)</span>
+              <span>토목 + 다른 분야 4가지 길 자세히 보기</span>
             </span>
-            <span class="text-xs text-amber-800 font-semibold group-open:hidden">ConTech IT · 인프라 PF · 환경안전 · 변리사/감평사 ▼</span>
+            <span class="text-xs text-amber-800 font-semibold group-open:hidden text-center">스마트건설 IT · 부동산·금융 · 환경안전 · 변리사·감정평가사 ▼</span>
           </summary>
           <div class="p-5 sm:p-8 pt-6 border-t border-amber-100 bg-amber-50/20">
             <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
@@ -2803,7 +2770,7 @@
             </div>
             <div>
               <span class="font-bold text-ink-900">📝 추천 액션:</span>
-              <span class="text-ink-600"> 어학 점수(토익 700+) 선확보, 1차 객관식 과목(민법/경제/회계 등) 인강 수강 및 전업 수험 돌입</span>
+              <span class="text-ink-600"> 영어 성적 먼저 확보(변리사 TOEIC 775점, 감정평가사 TOEIC 700점 이상) → 1차 과목 시작(변리사: 산업재산권법·민법개론·자연과학개론 / 감정평가사: 민법·경제학원론·부동산학원론·감정평가관계법규·회계학). 변리사 2차 선택과목 19개 중에는 콘크리트 및 철근콘크리트공학도 있습니다</span>
             </div>
           </div>
         </article>
@@ -2912,11 +2879,11 @@
           취업 준비 점검
         </h2>
         <p class="mt-2 text-xs sm:text-[13.5px] text-ink-600 leading-relaxed">
-          <strong>[진행 1단계]</strong> 목표 선택 ➔ <strong>[진행 2단계]</strong> 내 상태 입력 ➔ <strong>[진행 3단계]</strong> 채용요건 점검 결과 및 이번 주 과제 도출 순서로 진행하세요.<br>
-          <span class="text-ink-400 text-[11.5px]">※ 본 점검표는 자가 준비용 지표이며, 최종 요건은 기관별 최신 공식 공고문을 확인하시기 바랍니다.</span>
+          가고 싶은 기관을 고르고 지금 가진 것만 체크하세요. <strong>필수 요건 · 점수에 들어가는 것 · 안 봐도 되는 것</strong>을 나눠 알려 드립니다.<br>
+          <span class="text-ink-500 text-[11.5px]">자가 점검용입니다. 지원 전에는 기관의 공고 원문을 꼭 확인하세요.</span>
         </p>
         <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
-          <button type="button" onclick="scrollToSubSection('first-company-checklist')" class="px-3 py-1.5 rounded-xl bg-white text-ink-700 border border-ink-200 hover:bg-brand-50 hover:text-brand-600 transition inline-flex items-center gap-1.5 text-xs font-bold shadow-2xs cursor-pointer">
+          <button type="button" onclick="cnOpenFold('first-company-checklist'); scrollToSubSection('first-company-checklist')" class="px-3 py-1.5 rounded-xl bg-white text-ink-700 border border-ink-200 hover:bg-brand-50 hover:text-brand-600 transition inline-flex items-center gap-1.5 text-xs font-bold shadow-2xs cursor-pointer">
             <span>🏢 첫 회사 선택 체크리스트 바로가기</span>
             <i class="fa-solid fa-arrow-down text-[10px]"></i>
           </button>
@@ -2931,16 +2898,13 @@
         <div class="mb-5 pb-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 class="toss-title">어디에 지원할 예정인가요?</h3>
-            <p class="toss-subtitle">관심 진로 트랙과 목표 기관을 선택하면 필수 자격, 일정, 가산점 요건을 맞춤 점검합니다.</p>
+            <p class="toss-subtitle">기관을 바꾸면 아래 준비 항목의 안내도 함께 바뀝니다.</p>
           </div>
           <span class="self-start sm:self-auto px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 whitespace-nowrap">진행 1단계</span>
         </div>
 
         <!-- 2. 진로 트랙 선택 탭 (모던 칩) -->
         <div class="mb-5 flex flex-wrap items-center gap-1.5 pb-1">
-          <button type="button" onclick="filterSpecTrack('all')" class="spec-track-btn active shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-slate-900 text-white shadow-xs" data-track="all">
-            <span>전체 공통</span>
-          </button>
           <button type="button" onclick="filterSpecTrack('construction')" class="spec-track-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 hover:bg-slate-200 text-slate-700" data-track="construction">
             <span>건설 시공사</span>
           </button>
@@ -2995,16 +2959,9 @@
             </div>
           </div>
 
-          <!-- 선택한 전형의 주요 일정과 공고 상태 (보조 문구) -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 text-xs text-slate-500">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span id="company-ref-badge" class="toss-chip toss-chip-neutral font-semibold">공식 공고 기준</span>
-              <span id="company-check-date" class="text-xs text-slate-500 font-mono">2026 하반기 공고 기준</span>
-            </div>
-            <div class="text-xs text-slate-600 font-medium">
-              <span id="meta-announcement">2026년 하반기 신입사원(5급) 공개채용</span>
-            </div>
-          </div>
+          <!-- [v14.0] 근거 한 줄 -->
+          <p class="cn-src"><span id="company-check-date"></span> <a id="cn-src-link" href="#" target="_blank" rel="noopener noreferrer">공고 보기 ↗</a></p>
+          <span id="company-ref-badge" class="hidden"></span><span id="meta-announcement" class="hidden"></span>
 
           <!-- 숨김 호환 필드 (JS에서 오류 없이 참조할 수 있도록 유지) -->
           <span id="meta-essential" class="hidden"></span>
@@ -3017,7 +2974,7 @@
       <div id="spec-input-section" class="mt-8 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-2">
           <span class="px-2.5 py-0.5 rounded-md bg-brand-50 text-brand-700 text-xs font-black">진행 2단계</span>
-          <h3 class="text-lg sm:text-xl font-bold text-ink-900">내 상태 입력 (보유 스펙 체크)</h3>
+          <h3 class="text-lg sm:text-xl font-bold text-ink-900">지금 내 상태 체크</h3>
         </div>
         <div class="flex items-center gap-2 self-end sm:self-center">
           <button type="button" onclick="copySpecSummary()" class="px-2.5 py-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-xl border border-emerald-200 transition flex items-center gap-1.5 shadow-2xs cursor-pointer">
@@ -3031,215 +2988,122 @@
         </div>
       </div>
 
+      <!-- [v14.0] 목표별 한눈 요약: 필수 · 점수 · 준비 · 안 봄 (js/guide.js가 채움) -->
+      <div id="cn-goal" class="cn-goal" aria-live="polite"></div>
+
       <!-- 체크리스트 항목 그룹 -->
-      <div class="reveal bg-white rounded-2xl sm:rounded-3xl border border-ink-100 p-4 sm:p-6 shadow-soft">
-
-        <div class="space-y-4">
-          <!-- Item 1: 토목기사 자격증 -->
-          <div id="chk_item_civil_eng" data-track-highlight="all,construction,consulting,public,civil_service,safety" class="spec-item p-3.5 rounded-2xl border border-ink-100 hover:border-brand-300 transition-all bg-brand-50/20">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
-                <span class="text-lg">📜</span>
-                <div>
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <label for="sel_civil_eng_state" class="text-base font-bold text-ink-900 cursor-pointer">토목기사 자격 취득 상태</label>
-                    <span class="text-xs font-extrabold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-md">공기업 지원필수 · 공무원 필기가점(5%) · 민간 권장</span>
-                  </div>
-                  <span class="text-xs text-ink-500">자격 종류 일치 여부와 별개로, 공고별 자격 인정 기준일(예: 도로공사 하반기 접수마감일 2026.09.22까지 / LH 하반기 인정기준일 2026.09.28까지[접수마감 9.29 17시와 분리])까지 최종합격 발표 여부를 함께 확인합니다.</span>
-                </div>
-              </div>
-              <select id="sel_civil_eng_state" aria-label="토목기사 자격 취득 상태" onchange="calculateScore()" class="px-3 py-2 rounded-xl bg-white border border-ink-200 text-ink-900 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-brand-500">
-                <option value="none" selected>미취득 (준비 전)</option>
-                <option value="written">필기 합격 (실기 준비 중)</option>
-                <option value="final">실기 응시 (결과 대기)</option>
-                <option value="certified">최종 합격 (자격증 보유)</option>
+      <div class="reveal bg-white rounded-2xl sm:rounded-3xl border border-ink-100 p-3 sm:p-6 shadow-soft">
+        <div class="cn-si-grid" id="cn-si-grid">
+          <div id="chk_item_civil_eng" data-cn-item="civil_eng" class="spec-item cn-si">
+            <div class="cn-si-h"><span class="cn-si-ic" aria-hidden="true">📜</span><label class="cn-si-t" for="sel_civil_eng_state">토목기사</label><span class="cn-si-lv" data-cn-lv></span></div>
+            <p class="cn-si-n" data-cn-note></p>
+            <select id="sel_civil_eng_state" aria-label="토목기사 자격 취득 상태" onchange="calculateScore()" class="cn-si-sel">
+              <option value="none" selected>미취득 (준비 전)</option>
+              <option value="written">필기 합격 (실기 준비 중)</option>
+              <option value="final">실기 응시 (결과 대기)</option>
+              <option value="certified">최종 합격 (자격증 보유)</option>
               </select>
-            </div>
+            <details class="cn-si-d"><summary>기관별로 어떻게 보나요?</summary><ul><li><b>도로공사:</b> 필수. 접수 마감일까지 최종 합격해야 합니다.</li><li><b>LH:</b> 인정 기사 9종 중 하나면 됩니다. 토목기사도 들어갑니다.</li><li><b>코레일:</b> 필수가 아니고 서류 자격증 점수에 들어갑니다.</li><li><b>공무원:</b> 9급은 과목별 만점의 5%, 7급은 2차 전공 과목의 5%를 더해 줍니다.</li><li><b>시공사·설계사:</b> 회사에 따라 필수 또는 우대입니다.</li></ul></details>
           </div>
-
-          <!-- Item 2: 직무 인정/안전 기사 -->
-          <div id="chk_item_safety" data-track-highlight="all,construction,public,civil_service,safety" class="spec-item p-3.5 rounded-2xl border border-ink-100 hover:border-brand-300 transition-all">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
-                <span class="text-lg">🦺</span>
-                <div>
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <label for="sel_safety_type" class="text-base font-bold text-ink-900 cursor-pointer">직무 인정 기사 &middot; 기술사 &middot; 안전 자격</label>
-                    <span class="text-xs font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">LH 지원필수 인정(기사 9종) · 기술사 별도 우대 · 쌍기사</span>
-                  </div>
-                  <span class="text-xs text-ink-500">LH 공식 공고 인정 기사 9종(토목·건설안전·콘크리트·건재기·측량·철도토목·해양공학·지적·응용지질)을 지원하며, 기술사 선택 시 별도 우대전형 원문(12·18·19쪽) 확인을 안내합니다.</span>
-                </div>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <select id="sel_safety_type" aria-label="안전 자격증 보유 종류 선택" onchange="calculateScore()" class="px-3 py-2 rounded-xl bg-white border border-ink-200 text-ink-900 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-brand-500">
-                  <option value="none">안전 자격 없음</option>
-                  <option value="const_safety">건설안전기사 보유</option>
-                  <option value="ind_safety">산업안전기사 보유</option>
-                  <option value="both">건설안전 + 산업안전 보유</option>
-                </select>
-                <label for="sel_add_license" class="sr-only">추가 직무 관련 국가기술자격 선택</label>
-                <select id="sel_add_license" aria-label="추가 직무 관련 국가기술자격 선택" onchange="calculateScore()" class="w-full max-w-full px-3 py-2 rounded-xl bg-white border border-ink-200 text-ink-900 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-brand-500">
-                  <option value="none">기타 직무자격 없음</option>
-                  <optgroup label="[기사] LH·공기업·공무원 토목 직무 인정 국가기술자격">
-                    <option value="eng_con">콘크리트기사</option>
-                    <option value="eng_mat">건설재료시험기사</option>
-                    <option value="eng_sur">측량및지형공간정보기사</option>
-                    <option value="eng_rail">철도토목기사</option>
-                    <option value="eng_ocean">해양공학기사</option>
-                    <option value="eng_cadastre">지적기사</option>
-                    <option value="eng_geol">응용지질기사</option>
-                  </optgroup>
-                  <optgroup label="[기술사] 토목·건설 분야 최고 국가기술자격 (별도 우대전형 원문 확인)">
-                    <option value="pe_civil">토목·건설 분야 기술사 (LH 등 인정종목·별도 우대전형 공고 원문 확인)</option>
-                  </optgroup>
-                  <optgroup label="[산업기사 및 기타] 공인 직무 자격">
-                    <option value="ind_civil">토목산업기사</option>
-                    <option value="ind_mat">건설재료시험산업기사</option>
-                    <option value="other">기타 전공 직무자격</option>
-                  </optgroup>
-                  <option id="opt_add_legacy_reselect" value="legacy_need_reselect" disabled hidden>⚠️ 이전 자격 기록이 있습니다 — 종목을 다시 확인해 주세요</option>
-                </select>
-              </div>
-            </div>
+          <div id="chk_item_safety" data-cn-item="safety" class="spec-item cn-si">
+            <div class="cn-si-h"><span class="cn-si-ic" aria-hidden="true">🦺</span><label class="cn-si-t" for="sel_safety_type">안전기사 · 그 밖의 기술자격</label><span class="cn-si-lv" data-cn-lv></span></div>
+            <p class="cn-si-n" data-cn-note></p>
+            <div class="cn-si-two"><select id="sel_safety_type" aria-label="안전 자격증 보유 종류 선택" onchange="calculateScore()" class="cn-si-sel">
+              <option value="none">안전 자격 없음</option>
+              <option value="const_safety">건설안전기사 보유</option>
+              <option value="ind_safety">산업안전기사 보유</option>
+              <option value="both">건설안전 + 산업안전 보유</option>
+              </select><label for="sel_add_license" class="sr-only">추가 기술자격</label><select id="sel_add_license" aria-label="추가 직무 관련 국가기술자격 선택" onchange="calculateScore()" class="cn-si-sel">
+              <option value="none">추가 자격 없음</option>
+              <optgroup label="기사 (LH 인정 종목)">
+              <option value="eng_con">콘크리트기사</option>
+              <option value="eng_mat">건설재료시험기사</option>
+              <option value="eng_sur">측량및지형공간정보기사</option>
+              <option value="eng_rail">철도토목기사</option>
+              <option value="eng_ocean">해양공학기사</option>
+              <option value="eng_cadastre">지적기사</option>
+              <option value="eng_geol">응용지질기사</option>
+              </optgroup>
+              <optgroup label="기술사">
+              <option value="pe_civil">토목·건설 분야 기술사</option>
+              </optgroup>
+              <optgroup label="산업기사 · 기타">
+              <option value="ind_civil">토목산업기사</option>
+              <option value="ind_mat">건설재료시험산업기사</option>
+              <option value="other">기타 전공 직무자격</option>
+              </optgroup>
+              <option id="opt_add_legacy_reselect" value="legacy_need_reselect" disabled hidden>⚠️ 이전 자격 기록이 있습니다 — 종목을 다시 확인해 주세요</option>
+              </select></div>
+            <details class="cn-si-d"><summary>기관별로 어떻게 보나요?</summary><ul><li><b>LH 인정 기사 9종:</b> 토목 · 건설안전 · 콘크리트 · 건설재료시험 · 측량및지형공간정보 · 철도토목 · 해양공학 · 지적 · 응용지질. 산업안전기사는 들어가지 않습니다.</li><li><b>코레일:</b> 안전 자격증 1개, 토목 직무 자격증 2개 안에서 점수를 줍니다. 철도토목기사는 철도 직무 점수로 따로 계산합니다.</li><li><b>기술사:</b> LH는 별도 우대 조건이 있습니다(2026 하반기 공고 12·18·19쪽).</li><li><b>안전관리자:</b> 산업안전보건법 시행령 별표 4의 자격(안전기사, 안전 관련 학위 등)이 있어야 선임됩니다.</li></ul></details>
           </div>
-
-          <!-- Item 2-B: 자격 취득일·어학 유효기간 확인 상태 (자격 종류 일치와 취득일·유효기간 분리 판정 · 공고번호별 저장) -->
-          <div id="chk_item_cutoff_verify" data-track-highlight="all,public,civil_service" class="spec-item p-3.5 rounded-2xl border border-amber-200/80 hover:border-amber-400 transition-all bg-amber-50/30">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
-                <span class="text-lg">📅</span>
-                <div>
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <label for="sel_cutoff_verify" class="text-base font-bold text-ink-900 cursor-pointer">자격 취득일 &middot; 어학 유효기간 기준일 확인 (공고번호별 저장)</label>
-                    <span class="text-xs font-extrabold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">종류 일치 vs 기준일 충족 분리</span>
-                  </div>
-                  <span class="text-xs text-ink-600">공고별 인정기준일(도로공사 하반기 접수마감일 <strong>2026.09.22까지</strong> 취득·발표 / LH 하반기 <strong>2026.09.28까지</strong> 취득·발표[접수마감 9.29 17시와 분리] / 2027 국가직 9급 한능검 <strong>2027.03.26까지</strong> 발표분 / 2027 국가직 7급 영어·한능검 공채 접수마감일 <strong>2027.07.16까지</strong> 발표분) 직접 대조 여부 (공고번호·회차·자격 변경 시 미확인으로 자동 초기화됨)</span>
-                </div>
-              </div>
-              <select id="sel_cutoff_verify" aria-label="자격 취득일 및 어학 유효기간 기준일 확인 상태" onchange="onCutoffVerifyChange()" class="px-3 py-2 rounded-xl bg-white border border-amber-300 text-ink-900 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500">
-                <option value="unverified" selected>기준일·유효기간 미확인 (추가 확인 필요로 표시)</option>
-                <option value="verified">사용자 확인 완료 (현재 공고번호 기준일·취득일·유효기간 직접 대조 완료)</option>
+          <div id="chk_item_toeic" data-cn-item="toeic" class="spec-item cn-si">
+            <div class="cn-si-h"><span class="cn-si-ic" aria-hidden="true">🔤</span><span class="cn-si-t">토익 등 영어 성적</span><span class="cn-si-lv" data-cn-lv></span></div>
+            <p class="cn-si-n" data-cn-note></p>
+            <label class="cn-si-ck"><input type="checkbox" class="spec-chk" data-score="15" id="chk_toeic" onchange="calculateScore()" /><span>기준 점수 이상 있어요 <small>TOEIC 700 · TEPS 264(7급은 340) · G-TELP 65 등</small></span></label>
+            <div class="cn-si-sc"><label for="cn-toeic-score">토익 점수를 넣으면 서류 점수로 바꿔 드려요</label><input type="number" id="cn-toeic-score" inputmode="numeric" min="0" max="990" step="5" placeholder="예: 780" autocomplete="off"><p id="cn-toeic-out" class="cn-si-out" hidden></p></div>
+            <details class="cn-si-d"><summary>기관별로 어떻게 보나요?</summary><ul><li><b>코레일(2027 상반기부터):</b> 서류 100점 중 40점. 850점 이상이면 만점, 그 아래는 점수 ÷ 850 × 40.</li><li><b>LH:</b> 서류 100점 중 70점. 점수 ÷ 990 × 70이고, 성적이 없거나 565점 미만이면 기본 28점.</li><li><b>도로공사(일반전형):</b> TOEIC 700 · TEPS 264 · TOEIC Speaking IM2 · 영어 OPIc IM1 중 하나가 필수.</li><li><b>7급 공무원:</b> TOEIC 700 · TEPS 340 · G-TELP 65 등이 필수. 2027년 국가직은 7월 16일까지 발표된 성적만 인정.</li></ul></details>
+          </div>
+          <div id="chk_item_speaking" data-cn-item="speaking" class="spec-item cn-si">
+            <div class="cn-si-h"><span class="cn-si-ic" aria-hidden="true">🗣️</span><span class="cn-si-t">영어 말하기 성적</span><span class="cn-si-lv" data-cn-lv></span></div>
+            <p class="cn-si-n" data-cn-note></p>
+            <label class="cn-si-ck"><input type="checkbox" class="spec-chk" data-score="10" id="chk_speaking" onchange="calculateScore()" /><span>말하기 성적이 있어요 <small>TOEIC Speaking IM2 · OPIc IM1 이상</small></span></label>
+            <details class="cn-si-d"><summary>기관별로 어떻게 보나요?</summary><ul><li><b>도로공사(일반전형):</b> TOEIC Speaking IM2 또는 영어 OPIc IM1이면 토익 없이도 됩니다.</li><li><b>시공사:</b> 회사마다 다릅니다. 현대건설 2026년 공고는 TOEIC 700 · TOEIC Speaking 120 · OPIc IM2 중 하나였습니다.</li></ul></details>
+          </div>
+          <div id="chk_item_history" data-cn-item="history" class="spec-item cn-si">
+            <div class="cn-si-h"><span class="cn-si-ic" aria-hidden="true">🇰🇷</span><label class="cn-si-t" for="sel_history">한국사능력검정시험</label><span class="cn-si-lv" data-cn-lv></span></div>
+            <p class="cn-si-n" data-cn-note></p>
+            <select id="sel_history" aria-label="한국사능력검정시험 급수 선택" onchange="calculateScore()" class="cn-si-sel">
+              <option value="none">급수 없음</option>
+              <option value="lv3">심화 3급</option>
+              <option value="lv2">심화 2급</option>
+              <option value="lv1">심화 1급</option>
+              <option value="need_reselect" hidden>⚠️ 기존 한국사 기록 — 급수를 다시 선택해 주세요</option>
               </select>
-            </div>
+            <details class="cn-si-d"><summary>기관별로 어떻게 보나요?</summary><ul><li><b>9급 공무원:</b> 2027년부터 심화 3급 이상이 필수입니다. 국가직은 3월 26일까지 발표된 성적만 인정합니다.</li><li><b>7급 공무원:</b> 2급 이상이 필수입니다. 국가직은 7월 16일까지 발표된 성적까지 인정합니다.</li><li><b>LH:</b> 2급 이상이면 배점 만점입니다(1급과 같음).</li><li><b>다음 시험:</b> 제82회 심화 2027년 2월 13일 · 접수 1월 12일~19일 17시 · 발표 2월 26일</li></ul></details>
           </div>
-
-          <!-- Item 3: 공인어학 (TOEIC / TEPS 등) -->
-          <label id="chk_item_toeic" data-track-highlight="all,consulting,public,civil_service" class="spec-item flex items-start gap-3 p-3.5 rounded-2xl border border-ink-100 hover:border-brand-300 cursor-pointer hover:bg-brand-50/20 transition-all">
-            <input type="checkbox" class="spec-chk mt-1 w-4 h-4 accent-brand-600 rounded" data-score="15" id="chk_toeic" onchange="calculateScore()" />
-            <div class="flex-1">
-              <div class="flex items-center justify-between flex-wrap gap-1">
-                <span class="text-base font-bold text-ink-900">공인어학 성적 보유 (TOEIC 700+ · TEPS 264/340+ · G-TELP 65+ 등)</span>
-                <span class="text-xs font-extrabold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">도공·7급 지원필수 / LH 서류평가(70점)</span>
-              </div>
-              <p class="text-sm sm:text-[14.5px] text-ink-700 mt-1 leading-relaxed">· <strong>한국도로공사 5급(일반전형):</strong> <strong>TOEIC 700 · TEPS 264 · TOEIC Speaking IM2 · 영어 OPIc IM1 중 1개 이상</strong> 보유 시 충족 (하단 스피킹 체크 시에도 도로공사 어학 요건 자동 충족 처리)<br>· <strong>국가·지방직 7급 공채:</strong> TOEIC 700+ / TEPS 340+ / G-TELP 65+ 등 필수 (2027년 국가직 7급 일반토목은 <strong>공채 접수 마감일인 2027.07.16까지 발표된 성적</strong> 인정)<br>· <strong>LH 5급(서류 70점 배점):</strong> 어학 565점은 서류 배점의 환산 기준(토익 환산점수 ÷ 990 × 70)이며, <strong>미제출(또는 565점 미만) 시에도 기본 28점이 부여</strong>되어 지원 가능 (인정기준일 <strong>2026.09.28까지</strong> 발표 및 최종합격 발표일[공고상 12.17]까지 유효 또는 사전등록 확인 필수)</p>
-            </div>
-          </label>
-
-          <!-- Item 4: 영어 말하기 (스피킹) -->
-          <label id="chk_item_speaking" data-track-highlight="all,construction,consulting,public,safety" class="spec-item flex items-start gap-3 p-3.5 rounded-2xl border border-ink-100 hover:border-brand-300 cursor-pointer hover:bg-brand-50/20 transition-all">
-            <input type="checkbox" class="spec-chk mt-1 w-4 h-4 accent-brand-600 rounded" data-score="10" id="chk_speaking" onchange="calculateScore()" />
-            <div class="flex-1">
-              <div class="flex items-center justify-between flex-wrap gap-1">
-                <span class="text-base font-bold text-ink-900">영어 말하기 성적 (TOEIC Speaking IM2+ / 영어 OPIc IM1·IM2+)</span>
-                <span class="text-xs font-extrabold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">한국도로공사 일반전형 어학 인정 · 시공사 필수/우대</span>
-              </div>
-              <p class="text-sm sm:text-[14.5px] text-ink-700 mt-1 leading-relaxed">· <strong>한국도로공사 5급(일반전형):</strong> <strong>TOEIC Speaking IM2 이상 또는 영어 OPIc IM1 이상</strong>을 정식 인정하므로, 토익 없이 본 항목만 체크해도 도로공사 어학 자격이 충족됩니다.<br>· <strong>주요 대형 시공사:</strong> 현대·포스코·대우·DL이앤씨 등 서류 필수 또는 면접 가점 요건</p>
-            </div>
-          </label>
-
-          <!-- Item 5: 한국사능력검정시험 -->
-          <div id="chk_item_history" data-track-highlight="all,public,civil_service" class="spec-item p-3.5 rounded-2xl border border-ink-100 hover:border-brand-300 transition-all">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
-                <span class="text-lg">🇰🇷</span>
-                <div>
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <label for="sel_history" class="text-base font-bold text-ink-900 cursor-pointer">한국사능력검정시험 (한능검)</label>
-                    <span class="text-xs font-extrabold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-md">2027 9급(3급+)·7급(2급+) 필수대체 · 공기업 가점</span>
-                  </div>
-                  <span class="text-xs text-ink-500">2027 국가직 9급(3.26까지 발표된 3급+) · 2027 국가직 7급(공채 접수마감일 7.16까지 발표된 2급+) · LH(9.28까지 발표된 2급+ 만점) · [일정] 제82회 심화 2027.02.13(정기접수 1.12~1.19 17시 · 발표 2.26) · 제81회는 종료</span>
-                </div>
-              </div>
-              <select id="sel_history" aria-label="한국사능력검정시험 급수 선택" onchange="calculateScore()" class="px-3 py-2 rounded-xl bg-white border border-ink-200 text-ink-900 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-brand-500">
-                <option value="none">급수 없음</option>
-                <option value="lv3">심화 3급 (2027 국가·지방직 9급 한국사 필수대체 충족)</option>
-                <option value="lv2">심화 2급 (LH 서류 가점 만점 · 7급/9급 공채 필수대체 충족)</option>
-                <option value="lv1">심화 1급 (LH 서류 가점 만점 · 도로공사 필기 부가가점 · 7급/9급 필수대체)</option>
-                <option value="need_reselect" hidden>⚠️ 기존 한국사 기록 — 급수를 다시 선택해 주세요</option>
+          <div id="chk_item_com" data-cn-item="com" class="spec-item cn-si">
+            <div class="cn-si-h"><span class="cn-si-ic" aria-hidden="true">💻</span><label class="cn-si-t" for="sel_com">컴퓨터활용능력</label><span class="cn-si-lv" data-cn-lv></span></div>
+            <p class="cn-si-n" data-cn-note></p>
+            <select id="sel_com" aria-label="컴퓨터활용능력 및 IT 자격 선택" onchange="calculateScore()" class="cn-si-sel">
+              <option value="none">자격증 없음</option>
+              <option value="com_2">컴퓨터활용능력 2급</option>
+              <option value="com_1">컴퓨터활용능력 1급 또는 사무자동화산업기사</option>
+              <option id="opt_com_legacy_reselect" value="need_reselect">⚠️ 기존 IT 자격 보유 기록 — 컴활 1급/사무자동화 중 재선택해 주세요</option>
               </select>
-            </div>
+            <details class="cn-si-d"><summary>기관별로 어떻게 보나요?</summary><ul><li><b>LH:</b> 1급·2급 모두 배점을 줍니다.</li><li><b>도로공사:</b> 필기 부가가점 대상인지 공고 붙임에서 확인하세요.</li><li><b>코레일:</b> 한국사와 컴활은 합쳐서 1개만 점수에 들어갑니다.</li><li><b>공무원:</b> 컴활 가산점은 없어졌습니다.</li></ul></details>
           </div>
-
-          <!-- Item 6: 컴퓨터활용능력 (1급 및 2급 선택 지원) -->
-          <div id="chk_item_com" data-track-highlight="all,public" class="spec-item p-3.5 rounded-2xl border border-ink-100 hover:border-brand-300 transition-all">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
-                <span class="text-lg">💻</span>
-                <div>
-                  <div class="flex items-center gap-2">
-                    <label for="sel_com" class="text-base font-bold text-ink-900 cursor-pointer">컴퓨터활용능력 (사무·IT 가점)</label>
-                    <span class="text-xs font-extrabold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-md">공기업 가점</span>
-                  </div>
-                  <span class="text-xs text-ink-500">LH(1·2급 모두 서류 IT배점 인정), 도로공사(필기전형 부가가점 공고 별첨 확인)</span>
-                </div>
-              </div>
-              <select id="sel_com" aria-label="컴퓨터활용능력 및 IT 자격 선택" onchange="calculateScore()" class="px-3 py-2 rounded-xl bg-white border border-ink-200 text-ink-900 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-brand-500">
-                <option value="none">자격증 없음</option>
-                <option value="com_2">컴퓨터활용능력 2급 (LH 서류 IT 배점 인정)</option>
-                <option value="com_1">컴퓨터활용능력 1급 / 사무자동화산업기사 (LH 서류 IT배점 · 도공 필기 부가가점 확인)</option>
-                <option id="opt_com_legacy_reselect" value="need_reselect">⚠️ 기존 IT 자격 보유 기록 — 컴활 1급/사무자동화 중 재선택해 주세요</option>
+          <div id="chk_item_gpa" data-cn-item="gpa" class="spec-item cn-si">
+            <div class="cn-si-h"><span class="cn-si-ic" aria-hidden="true">🎓</span><span class="cn-si-t">전공 학점</span><span class="cn-si-lv" data-cn-lv></span></div>
+            <p class="cn-si-n" data-cn-note></p>
+            <label class="cn-si-ck"><input type="checkbox" class="spec-chk" data-score="10" id="chk_gpa" onchange="calculateScore()" /><span>전공 학점 3.5 이상이에요 <small>4.5 만점</small></span></label>
+            <details class="cn-si-d"><summary>기관별로 어떻게 보나요?</summary><ul><li><b>설계사:</b> 전공 학점과 역학 과목 성적을 보는 곳이 많습니다.</li><li><b>공기업·공무원:</b> 학점을 보지 않습니다(블라인드 채용·필기 선발).</li></ul></details>
+          </div>
+          <div id="chk_item_major_theory" data-cn-item="major_theory" class="spec-item cn-si">
+            <div class="cn-si-h"><span class="cn-si-ic" aria-hidden="true">📐</span><span class="cn-si-t">전공 기본기</span><span class="cn-si-lv" data-cn-lv></span></div>
+            <p class="cn-si-n" data-cn-note></p>
+            <label class="cn-si-ck"><input type="checkbox" class="spec-chk" data-score="15" id="chk_major_theory" onchange="calculateScore()" /><span>응용역학·토질·수리·철콘의 기본 개념과 공식을 말로 설명할 수 있어요</span></label><a class="cn-si-go" href="#/prep/interview">기술면접 질문으로 확인해 보기 →</a>
+          </div>
+          <div id="chk_item_tool" data-cn-item="tool" class="spec-item cn-si">
+            <div class="cn-si-h"><span class="cn-si-ic" aria-hidden="true">🖥️</span><span class="cn-si-t">CAD · 해석 프로그램</span><span class="cn-si-lv" data-cn-lv></span></div>
+            <p class="cn-si-n" data-cn-note></p>
+            <label class="cn-si-ck"><input type="checkbox" class="spec-chk" data-score="15" id="chk_tool" onchange="calculateScore()" /><span>도면이나 해석 결과물이 있어요 <small>AutoCAD · Civil 3D · MIDAS 등</small></span></label><a class="cn-si-go" href="#/learn/course">포트폴리오 만드는 순서 보기 →</a>
+          </div>
+          <div id="chk_item_intern" data-cn-item="intern" class="spec-item cn-si">
+            <div class="cn-si-h"><span class="cn-si-ic" aria-hidden="true">👷</span><span class="cn-si-t">현장실습 · 인턴 · 프로젝트</span><span class="cn-si-lv" data-cn-lv></span></div>
+            <p class="cn-si-n" data-cn-note></p>
+            <label class="cn-si-ck"><input type="checkbox" class="spec-chk" data-score="10" id="chk_intern" onchange="calculateScore()" /><span>4주 이상 실습이나 직무 프로젝트를 해 봤어요</span></label><a class="cn-si-go" href="#/prep/docs">경험 정리표 받기 →</a>
+          </div>
+          <div id="chk_item_cutoff_verify" data-cn-item="cutoff_verify" class="spec-item cn-si">
+            <div class="cn-si-h"><span class="cn-si-ic" aria-hidden="true">📅</span><label class="cn-si-t" for="sel_cutoff_verify">자격·성적 인정 기준일</label><span class="cn-si-lv" data-cn-lv></span></div>
+            <p class="cn-si-n" data-cn-note></p>
+            <select id="sel_cutoff_verify" aria-label="자격 취득일 및 어학 유효기간 기준일 확인 상태" onchange="onCutoffVerifyChange()" class="cn-si-sel">
+              <option value="unverified" selected>아직 확인하지 않았어요</option>
+              <option value="verified">공고 원문에서 기준일·유효기간을 확인했어요</option>
               </select>
-            </div>
+            <details class="cn-si-d"><summary>기관별로 어떻게 보나요?</summary><ul><li><b>도로공사(지난 공고):</b> 접수 마감일 2026년 9월 22일까지 최종 합격한 자격만 인정.</li><li><b>LH(지난 공고):</b> 2026년 9월 28일까지 발표된 자격·어학만 인정(접수 마감은 9월 29일 17시).</li><li>새 공고가 나오면 이 확인 표시는 자동으로 풀립니다.</li></ul></details>
           </div>
-
-          <!-- Item 7: 학부 전공 학점 -->
-          <label id="chk_item_gpa" data-track-highlight="all,construction,consulting,civil_service,safety" class="spec-item flex items-start gap-3 p-3.5 rounded-2xl border border-ink-100 hover:border-brand-300 cursor-pointer hover:bg-brand-50/20 transition-all">
-            <input type="checkbox" class="spec-chk mt-1 w-4 h-4 accent-brand-600 rounded" data-score="10" id="chk_gpa" onchange="calculateScore()" />
-            <div class="flex-1">
-              <div class="flex items-center justify-between">
-                <span class="text-base font-bold text-ink-900">전공 학점 3.5 이상 (4.5 만점 기준)</span>
-                <span class="text-xs font-extrabold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-md">민간 설계·시공</span>
-              </div>
-              <p class="text-sm sm:text-[14.5px] text-ink-700 mt-1 leading-relaxed">· <strong>설계사:</strong> 전공 이수 충실도 평가 기본 지표<br>· <strong>블라인드 공기업:</strong> 서류 평가 시 학점 미반영</p>
-            </div>
-          </label>
-
-          <!-- Item 8: 전공 이론 이해도 -->
-          <label id="chk_item_major_theory" data-track-highlight="all,construction,consulting,public,civil_service" class="spec-item flex items-start gap-3 p-3.5 rounded-2xl border border-ink-100 hover:border-brand-300 cursor-pointer hover:bg-brand-50/20 transition-all">
-            <input type="checkbox" class="spec-chk mt-1 w-4 h-4 accent-brand-600 rounded" data-score="15" id="chk_major_theory" onchange="calculateScore()" />
-            <div class="flex-1">
-              <div class="flex items-center justify-between">
-                <span class="text-base font-bold text-ink-900">4대 역학 기본 개념 및 공식 설명 가능</span>
-                <span class="text-xs font-extrabold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-md">전공면접 필수</span>
-              </div>
-              <p class="text-sm sm:text-[14.5px] text-ink-700 mt-1 leading-relaxed">· <strong>엔지니어링 설계사:</strong> 4대 역학 전공 구술면접 평가 기본기<br>· <strong>시공사:</strong> 학부 성실성 및 전공 적합성 지표</p>
-            </div>
-          </label>
-
-          <!-- Item 9: 설계 툴/포트폴리오 -->
-          <label id="chk_item_tool" data-track-highlight="all,consulting" class="spec-item flex items-start gap-3 p-3.5 rounded-2xl border border-ink-100 hover:border-brand-300 cursor-pointer hover:bg-brand-50/20 transition-all">
-            <input type="checkbox" class="spec-chk mt-1 w-4 h-4 accent-brand-600 rounded" data-score="15" id="chk_tool" onchange="calculateScore()" />
-            <div class="flex-1">
-              <div class="flex items-center justify-between">
-                <span class="text-base font-bold text-ink-900">CAD / MIDAS / 수치해석 툴 활용 경험 및 포트폴리오</span>
-                <span class="text-xs font-extrabold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-md">설계사 핵심</span>
-              </div>
-              <p class="text-sm sm:text-[14.5px] text-ink-700 mt-1 leading-relaxed">· <strong>설계사:</strong> 교량/지반 수치해석 툴 경험 및 캡스톤 계산서/도면 PDF 포트폴리오</p>
-            </div>
-          </label>
-
-          <!-- Item 10: 현장실습/인턴 -->
-          <label id="chk_item_intern" data-track-highlight="all,construction,consulting,safety" class="spec-item flex items-start gap-3 p-3.5 rounded-2xl border border-ink-100 hover:border-brand-300 cursor-pointer hover:bg-brand-50/20 transition-all">
-            <input type="checkbox" class="spec-chk mt-1 w-4 h-4 accent-brand-600 rounded" data-score="10" id="chk_intern" onchange="calculateScore()" />
-            <div class="flex-1">
-              <div class="flex items-center justify-between">
-                <span class="text-base font-bold text-ink-900">현장실습(인턴십) 4주 이상 이수 또는 직무 프로젝트 경험</span>
-                <span class="text-xs font-extrabold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-md">실무 스토리</span>
-              </div>
-              <p class="text-sm sm:text-[14.5px] text-ink-700 mt-1 leading-relaxed">· <strong>시공/설계사:</strong> 현장 노무 통솔 경험 및 팀워크 증빙 STAR 면접 에피소드</p>
-            </div>
-          </label>
         </div>
+        <button type="button" id="cn-si-more" class="cn-si-more" hidden></button>
       </div>
 
       <!-- 점검 결과 보기 CTA 버튼 -->
@@ -3287,9 +3151,11 @@
           <div id="track-status-summary" class="text-base sm:text-[17px] font-bold text-slate-900 leading-snug mb-4">
             목표 기관 공고 기준 지원 자격을 선택한 입력값으로 대조하고 있습니다.
           </div>
+          <!-- [v14.0] 갖춘 것 · 남은 것 (js/guide.js가 채움) -->
+          <div id="cn-have" class="cn-have"></div>
 
           <!-- 4대 상태 구분 그리드 -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-3.5 border-t border-slate-200/70">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 pt-3.5 border-t border-slate-200/70">
             <!-- 1. 지원 자격 (개인 필수 요건) -->
             <div class="p-3 rounded-xl bg-white border border-slate-200/60 flex flex-col justify-between">
               <span class="text-[11px] font-semibold text-slate-500 mb-1.5">① 지원 자격 (필수)</span>
@@ -3368,9 +3234,9 @@
 
         <!-- ④ 세부 점검 목록 (기존 3열 카드를 단정한 세로 목록으로 전환) -->
         <details class="mt-8 mb-6 cn-fold">
-          <summary class="flex items-center justify-between gap-2 mb-3 cursor-pointer">
-            <h4 class="text-sm font-bold text-slate-900">세부 점검 목록 <span class="cn-fold-hint">펼쳐 보기 ▾</span></h4>
-            <span class="text-xs font-normal text-slate-400">필수 조건 · 가산점 · 시험 과목</span>
+          <summary class="cn-dsum">
+            <h4>자세한 기준과 공고 원문 링크</h4>
+            <span class="cn-fold-hint">펼쳐 보기 ▾</span>
           </summary>
           <div class="toss-list-group">
             <!-- 1. 필수 지원 조건 -->
@@ -3448,7 +3314,7 @@
 
         <!-- 하단 자체 점검 안내 -->
         <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs text-slate-400">
-          <span>※ 체크리스트 지수는 자체 점검용이며, 실제 지원요건은 목표 기관의 공식 채용공고를 확인하세요.</span>
+          <span>※ 자가 점검용입니다. 실제 지원 요건은 목표 기관의 채용공고에서 확인하세요.</span>
           <span class="text-slate-500 font-semibold">Civil Navigator</span>
         </div>
       </div>
@@ -3488,7 +3354,7 @@
         <summary class="cursor-pointer font-extrabold text-base sm:text-lg text-ink-900 flex items-center justify-between list-none select-none">
           <div class="flex items-center gap-2.5">
             <span class="px-2.5 py-0.5 rounded-md bg-ink-100 text-ink-700 text-xs font-black">5단계</span>
-            <span>📚 참고 자료 &amp; 토목기사 과목별 모의 진단 (선배 조언 · 기사 계산기)</span>
+            <span>토목기사 필기 점수 진단 · 자격증 준비 순서</span>
           </div>
           <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-xl border border-brand-200 group-open:bg-ink-100 group-open:text-ink-700 transition">
             <span class="group-open:hidden">펼쳐보기 <i class="fa-solid fa-chevron-down text-[10px] ml-1"></i></span>
@@ -3509,14 +3375,14 @@
                   <i class="fa-solid fa-mobile-screen-button text-emerald-600"></i>
                   <span>토목기사 실기 '말따먹기' 3주 회독법</span>
                 </span>
-                두꺼운 기출 문제집 대신 <b>Quizlet(퀴즐렛) 암기장</b>이나 <b>말따먹기 모바일 웹앱</b>을 활용하세요. 통학 버스·지하철 자투리 시간에 10개년 단답형을 스마트폰으로 반복 회독하는 것이 가장 빠르고 확실합니다.
+                이 사이트의 <a href="#/learn/practical" class="text-brand-700 underline font-bold">말따먹기 연습(315문항)</a>을 통학 시간에 매일 10문제씩 풀고, 틀린 문제만 다시 보세요. 1회독은 전체를 훑고, 2·3회독은 오답과 헷갈림만 보면 시간이 크게 줄어듭니다.
               </div>
               <div class="bg-white/90 rounded-2xl p-3.5 sm:p-4 border border-emerald-100 shadow-2xs">
                 <span class="font-extrabold text-emerald-800 flex items-center gap-1.5 mb-1.5 text-xs sm:text-sm">
                   <i class="fa-solid fa-award text-emerald-600"></i>
                   <span>건설재료시험기사(건재기) 쌍기사 추천</span>
                 </span>
-                토목기사 필기/실기(토질 및 콘크리트 공학)와 출제 범위 및 이론적 베이스가 상당 부분 중복됩니다! 공기업 서류 전형에서 토목기사와 함께 복수 인정되거나 우대 가점 대상으로 인정받는 대표 자격증입니다. (기관별 자격 중복 인정 여부 확인 필수)<br><span class="text-xs sm:text-[13px] text-emerald-900 block mt-1.5 leading-relaxed">※ 실기 작업형(슈미트해머 반발도, 공기량 시험 등)은 학교 실험실 장비나 사설 특강을 활용해 감점 없이 안정적으로 합격할 수 있습니다.</span>
+                토목기사 필기/실기(토질 및 콘크리트 공학)와 출제 범위 및 이론적 베이스가 상당 부분 중복됩니다! 공기업 서류 전형에서 토목기사와 함께 복수 인정되거나 우대 가점 대상으로 인정받는 대표 자격증입니다. (기관별 자격 중복 인정 여부 확인 필수)<br><span class="text-xs sm:text-[13px] text-emerald-900 block mt-1.5 leading-relaxed">※ 실기에 작업형(시험 기구를 직접 다루는 평가)이 포함되는지, 어떤 시험이 나오는지는 해마다 Q-Net 출제기준에서 확인하고 학교 실험실에서 미리 연습하세요.</span>
               </div>
             </div>
           </div>
@@ -3647,8 +3513,8 @@
       <!-- ====================================================================
        * [3~4학년 핵심] 첫 회사 · 첫 부서 선택 5대 체크리스트 (지원 전 & 입사 조건 점검)
        * ==================================================================== -->
-      <div id="first-company-checklist" class="reveal mt-10 scroll-mt-24 bg-ink-900 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-lift overflow-hidden text-left">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-4 border-b border-ink-800">
+      <div id="first-company-checklist" data-cn-fold class="reveal mt-10 scroll-mt-24 bg-ink-900 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-lift overflow-hidden text-left">
+        <div data-cn-fh class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-4 border-b border-ink-800">
           <div class="flex items-center gap-2.5">
             <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-500 text-white text-sm font-black">🏢</span>
             <div>
@@ -3765,7 +3631,7 @@
           토목 취준생을 위한 맞춤 채용 준비 정보
         </h2>
         <p class="mt-2 text-[13.5px] sm:text-sm text-ink-500">
-          채용 방식 비교, 자격증 발표일 대처 요령, 부서별 납품 산출물, 포트폴리오 AI 투명성까지 실무 노하우를 확인하세요.
+          기관별 채용 기준, 자격증 발표일과 공채 날짜 맞추기, 업계 동향, 공식 사이트를 한 화면에서 확인하세요.
         </p>
       </div>
 
@@ -3777,9 +3643,9 @@
               📊 2026년 공고 · 2027 변경 예고
             </span>
             <h3 class="text-base sm:text-xl font-extrabold text-ink-900 mt-1">
-              주요 SOC 공기업 · 공무원 &amp; 사기업 실제 채용공고 요건 정밀 비교
+              공무원 · 공기업 · 민간 채용 기준 비교표
             </h3>
-            <p class="text-sm sm:text-[14.5px] text-ink-700 mt-1 leading-relaxed">실제 채용 공고 원문(인사혁신처 국가직/지방직, 코레일, LH, 도로공사, K-water 등) 기준의 필수 요건, 가점 상한, 필기 범위를 대조한 팩트 지표</p>
+            <p class="text-sm sm:text-[14.5px] text-ink-700 mt-1 leading-relaxed">채용 공고 원문에서 필수 요건, 서류 점수와 가점, 필기 범위를 뽑아 나란히 정리했습니다. 공고가 바뀌면 숫자도 바뀌니 지원 전에 원문을 확인하세요.</p>
           </div>
           <span class="text-xs text-ink-600 shrink-0">※ 연도·차수별 세부 변동 가능</span>
         </div>
@@ -3789,7 +3655,7 @@
           <i class="fa-solid fa-circle-info text-blue-600 mt-0.5 shrink-0"></i>
           <div>
             <strong>[주의] 공무원과 공기업의 채용 전형 차이:</strong>
-            <span class="text-blue-800"> 9급 토목직 공무원은 서류 전형(학력·어학·스펙 정량 심사) 없이 <strong>1차 필기시험과 2차 면접시험</strong>을 거쳐 최종 선발하며(기사 가산점 반영), 공기업(어학 배수 + NCS + 전공 필기 + 면접)과 전형 체계가 다릅니다. 두 경로의 전형 요소를 분리하여 학습 전략을 세우세요.</span>
+            <span class="text-blue-800"> 9급 토목직 공무원은 서류 전형(학력·어학·스펙 정량 심사) 없이 <strong>필기시험(1·2차 병합)과 면접시험(3차)</strong>을 거쳐 최종 선발하며(기사 가산점 반영), 공기업(어학 배수 + NCS + 전공 필기 + 면접)과 전형 체계가 다릅니다. 둘을 같이 준비한다면 겹치는 전공 과목부터 시작하세요.</span>
           </div>
         </div>
 
@@ -3939,7 +3805,7 @@
                   본사(김천) 및<br>전국 지역본부·지사 순환
                 </td>
               </tr>
-              <tr class="hover:bg-ink-50/40 transition">
+              <tr id="intel-kwater" class="hover:bg-ink-50/40 transition">
                 <td class="py-3.5 px-3.5 font-bold text-ink-900">
                   <div class="flex items-center gap-1.5">
                     <span class="text-base">💧</span>
@@ -4026,7 +3892,7 @@
           <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-50 text-brand-700 text-sm font-black shadow-xs">📰</span>
           <div>
             <h4 class="text-sm sm:text-base font-extrabold text-ink-900">2027 토목 업계 동향 브리핑</h4>
-            <p class="text-xs sm:text-sm text-ink-600">면접 시사 질문과 지원 기업 조사에 쓸 수 있는 최근 발표만 모았습니다. (2026.12.16 확인 · 코레일·공무원 보수 12.27 확인)</p>
+            <p class="text-xs sm:text-sm text-ink-600">면접 시사 질문과 지원 기업 조사에 쓸 수 있는 최근 발표만 모았습니다. (2026.12.16 확인 · 코레일·공무원 보수 12.27, 기술사·박람회 12.29 확인)</p>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -4055,6 +3921,16 @@
             <p class="text-ink-700 text-[11.5px] leading-relaxed">2027년 상반기부터 어학과 자격증 점수를 더해 채용 인원의 10배수 이내만 서류에 합격합니다. 토목은 어학 40점(TOEIC 850점 만점)·자격증 60점이고, 자기소개서는 필기 합격자만 냅니다. 2월에 상반기 신입 1,600명 공고가 계획돼 있지만, 인원·일정·배점은 공고에서 최종 확정됩니다.</p>
             <p class="text-[11px] text-ink-500">출처: <a href="https://info.korail.com/info/selectBbsNttView.do?key=733&amp;bbsNo=198&amp;nttNo=27302&amp;searchCtgry=&amp;searchCnd=all&amp;searchKrwd=&amp;integrDeptCode=&amp;pageIndex=1" target="_blank" rel="noopener noreferrer" class="underline">코레일 사전예고 게시물</a> · <a href="https://www.addto.co.kr/contents/%EC%BD%94%EB%A0%88%EC%9D%BC-2027%EB%85%84-%EC%84%9C%EB%A5%98%EC%A0%84%ED%98%95-%EB%B3%80%EA%B2%BD-%EC%B4%9D%EC%A0%95%EB%A6%AC" target="_blank" rel="noopener noreferrer" class="underline">변경 내용 정리</a> · <a href="https://campusdown.com/career/korail-recruitment-ncs-talent-2026-notice-guide-1073" target="_blank" rel="noopener noreferrer" class="underline">채용 총정리</a></p>
           </div>
+          <div id="pe-rule-2027" class="p-3.5 rounded-xl bg-violet-50 border border-violet-100 space-y-1">
+            <span class="font-extrabold text-violet-800 block text-[13px]">📜 기술사 응시자격 완화 (2027년 시험부터)</span>
+            <p class="text-ink-700 text-[11.5px] leading-relaxed">2026.12.15 국무회의에서 국가기술자격법 시행령 개정안이 의결됐습니다. 필요한 실무 경력이 4년제 관련학과 졸업은 6년 → 5년, 3년제는 7년 → 6년, 2년제는 8년 → 7년, 경력만으로는 9년 → 8년으로 줄어듭니다. 기사 취득 뒤 4년, 산업기사 취득 뒤 5년은 그대로라, 여전히 토목기사를 먼저 따는 길이 가장 빠릅니다.</p>
+            <p class="text-[11px] text-ink-500">출처: <a href="https://www.etoday.co.kr/news/view/2660862" target="_blank" rel="noopener noreferrer" class="underline">이투데이</a> · <a href="https://www.kado.net/news/articleView.html?idxno=2091497" target="_blank" rel="noopener noreferrer" class="underline">강원도민일보</a> (2026.12.29 확인)</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-100 space-y-1">
+            <span class="font-extrabold text-teal-800 block text-[13px]">🎪 2027 공공기관 채용정보박람회</span>
+            <p class="text-ink-700 text-[11.5px] leading-relaxed">2027.1.19(화)~1.21(목) 서울 양재 aT센터에서 열립니다. 10시~18시이고 마지막 날은 17시까지입니다. 기관별 상담과 채용설명회가 있으니, 가고 싶은 기관의 상담 시간을 누리집에서 먼저 확인하세요.</p>
+            <p class="text-[11px] text-ink-500">출처: <a href="https://publicjob.kr" target="_blank" rel="noopener noreferrer" class="underline">박람회 공식 누리집</a> (2026.12.29 확인)</p>
+          </div>
           <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-100 space-y-1 sm:col-span-2">
             <span class="font-extrabold text-rose-800 block text-[13px]">🧾 2027 공무원 보수</span>
             <p class="text-ink-700 text-[11.5px] leading-relaxed">인사혁신처와 행정안전부가 12월 22일 총보수 3.9% 인상안을 입법예고했습니다. 9급 1호봉을 포함한 호봉별 봉급표는 12월 29일로 예정된 국무회의 의결 뒤 확정됩니다. 그 전까지 이 사이트의 보수 금액은 모두 2026년 기준입니다.</p>
@@ -4066,7 +3942,7 @@
       <!-- [v7.5 PEDAGOGICAL TOOL 1] 공학 채용공고 4단계 분석 프레임워크 -->
 
 
-      <!-- [v8.0 INTERACTIVE TOOL 3] 오퍼·입사조건 비교표 & 월 실질 가처분소득 계산기 -->
+      
       
 
       <div data-cn-fold class="reveal mb-8 p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-brand-200 shadow-soft">
@@ -4271,7 +4147,7 @@
             </div>
             <h4 class="text-[15px] font-bold text-ink-900 mb-1 group-hover:text-amber-700 transition">대한토목학회 (KSCE)</h4>
             <p class="text-[13.5px] sm:text-sm text-ink-600 leading-relaxed">
-              전국 대학생 토목구조물 모형경진대회, KSCE 정기학술대회, 스마트건설 챌린지 공모전 정보 및 토목 저널 학부생 할인 구독.
+              대학생 토목구조물 모형 경진대회와 정기학술대회 소식, 학회지·논문집. 대회 일정과 참가 자격은 학회 공지에서 확인하세요.
             </p>
           </div>
 
@@ -4279,7 +4155,7 @@
           <div class="rounded-xl border border-ink-100 bg-slate-50/70 p-4 hover:border-sky-300 transition group">
             <div class="flex items-center justify-between mb-2">
               <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 text-[11px] font-bold">건설경력관리</span>
-              <a href="https://www.homenet.kocea.or.kr" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-purple-600 hover:text-purple-800 flex items-center gap-1">
+              <a href="https://www.kocea.or.kr" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-purple-600 hover:text-purple-800 flex items-center gap-1">
                 <span>방문하기</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
             </div>
@@ -4330,22 +4206,25 @@
           기술면접 &amp; 전공 구술 핵심 질문
         </h2>
         <p class="mt-2 text-[13.5px] sm:text-sm text-ink-500">
-          실제 시공사·설계사 기술면접과 공기업 전공필기에서 가장 자주 묻는 질문과 <strong>합격을 부르는 핵심 키워드</strong>를 모았습니다.
+          전공 기본 질문과 상황면접 질문을 모았습니다. 답을 외우기보다 <strong>핵심 키워드와 말할 순서</strong>를 잡고 소리 내어 연습하세요.
         </p>
       </div>
 
-      <!-- [v6.0 NEW] 전공·면접 자료실 4대 테마 퀵 인덱스 바 -->
-      <div class="mb-8 p-3.5 sm:p-4 rounded-2xl bg-ink-50/80 border border-ink-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded-full bg-brand-500 text-white font-extrabold text-[11px]">자료실 목차</span>
-          <span class="text-xs sm:text-[13px] font-bold text-ink-800">원하는 주제를 클릭하여 즉시 이동하세요:</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
-          <a href="#/prep#interview-cheatsheet" onclick="scrollToSubSection('interview-cheatsheet', 'smooth'); return false;" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-brand-50 text-ink-800 border border-ink-200 shadow-2xs transition">📝 면접 Q&amp;A (11선)</a>
-          <a href="#/learn/beam" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-brand-50 text-brand-700 border border-brand-200 shadow-2xs transition cursor-pointer inline-flex items-center">📐 KDS 단순보 실습</a>
-          <a href="#/learn#grad-school-guide" onclick="switchMainTab('learn', 'grad-school-guide'); return false;" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 shadow-2xs transition cursor-pointer inline-flex items-center">🎓 대학원 점검표</a>
-          <a href="#/careers#lifelong-career-guide" onclick="switchMainTab('careers', 'lifelong-career-guide'); return false;" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-2xs transition">📈 30년 평생 커리어</a>
-        </div>
+      <!-- [v14.0] 이 화면 바로가기 -->
+      <nav class="cn-jump" aria-label="기술면접 화면 바로가기">
+        <a href="#/prep/interview#cn-talk">🎤 말하기 연습</a>
+        <a href="#/prep/interview#interview-faq-10">📝 전공 구술 11개</a>
+        <a href="#/prep/interview#interview-question-bank">🗂️ 부서별 질문 36개</a>
+        <a href="#/prep/interview#situational-interview-guide">🤝 상황면접 5개</a>
+        <a href="#/prep/interview#future-tech-interview">🔭 스마트건설 · 탄소중립 3개</a>
+        <a href="#/prep/interview#freshman-qa">💬 진로 고민 Q&amp;A</a>
+      </nav>
+
+      <!-- [v14.0] 말하기 연습: 아래 화면의 질문을 그대로 뽑아 씀 (js/guide.js) -->
+      <div id="cn-talk" class="cn-card cn-talk">
+        <h3 class="cn-h3">🎤 면접 말하기 연습</h3>
+        <p class="cn-lead">질문을 하나 뽑아 소리 내어 답해 보세요. 시간이 끝나면 핵심 키워드와 비교합니다.</p>
+        <div id="cn-talk-body"><p class="cn-note">연습 화면을 불러오는 중입니다.</p></div>
       </div>
 
       <!-- 카테고리 필터 버튼 -->
@@ -4627,7 +4506,7 @@
           <button type="button" aria-expanded="false" onclick="toggleQA(this)" class="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-3 sm:gap-4 hover:bg-ink-50/60 transition-colors">
             <div class="flex flex-col items-start gap-1.5 min-w-0 flex-1">
               <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-rose-50 text-rose-800 border border-rose-200">시공사</span>
-              <h4 class="text-sm sm:text-base font-bold text-ink-900 leading-snug">Q. 중대재해처벌법 시행 이후 건설현장 3대 사망사고 유형과 현장 엔지니어의 안전 대책은?</h4>
+              <h4 class="text-sm sm:text-base font-bold text-ink-900 leading-snug">Q. 중대재해처벌법 시행 이후 강조되는 3대 사고유형과 현장 엔지니어의 안전 대책은?</h4>
             </div>
             <i class="fa-solid fa-chevron-down text-ink-400 text-xs transition-transform duration-300 shrink-0"></i>
           </button>
@@ -4639,7 +4518,7 @@
                 <span>핵심 답변 (1~2문장 요약)</span>
               </div>
               <p class="text-xs sm:text-[13.5px] text-ink-800 leading-relaxed font-medium">
-                건설현장 사고사망자의 약 절반(약 50%)을 차지하는 <strong>'추락(떨어짐)'</strong>을 비롯해 <strong>'끼임·맞음'</strong>이 3대 핵심 사고이며, 아침 TBM의 실질적 안전시설 점검과 법적 <strong>'근로자 작업중지권'</strong>을 확실히 보장해야 합니다.
+                건설업 사고사망자의 약 절반은 <strong>떨어짐(추락)</strong>에서 나옵니다. 고용노동부가 3대 사고유형으로 꼽는 <strong>떨어짐·끼임·부딪힘</strong>을 먼저 막도록, 아침 TBM에서 안전시설을 눈으로 확인하고 <strong>근로자의 작업중지권</strong>을 보장하겠습니다.
               </p>
             </div>
 
@@ -4654,8 +4533,8 @@
               <div class="flex items-start gap-2 p-2 sm:p-2.5 rounded-lg bg-white border border-ink-100">
                 <span class="flex h-5 w-5 items-center justify-center rounded-full bg-brand-100 text-brand-700 text-xs font-black shrink-0 mt-0.5">1</span>
                 <div class="min-w-0">
-                  <span class="font-bold text-ink-900 block sm:inline mr-1">3대 사고 통계:</span>
-                  <span class="text-ink-600">떨어짐(추락, 약 50% 비중), 끼임, 부딪힘(맞음) 통계 제시</span>
+                  <span class="font-bold text-ink-900 block sm:inline mr-1">3대 사고유형:</span>
+                  <span class="text-ink-600">떨어짐(건설업 사고사망의 약 절반), 끼임, 부딪힘</span>
                 </div>
               </div>
               <div class="flex items-start gap-2 p-2 sm:p-2.5 rounded-lg bg-white border border-ink-100">
@@ -4698,7 +4577,7 @@
                 <span>면접관 평가 포인트 &amp; 핵심 기준</span>
               </div>
               <p class="leading-relaxed">
-                추락·끼임·맞음(3대 사고), TBM 실효성, 위험성평가 근로자 참여, 작업중지권 보장
+                떨어짐·끼임·부딪힘(3대 사고유형), TBM 실효성, 위험성평가 근로자 참여, 작업중지권 보장
               </p>
             </div>
           </div>
@@ -4953,7 +4832,7 @@
               </summary>
               <div class="p-3.5 sm:p-4 text-xs sm:text-[13.5px] text-ink-700 leading-relaxed border-t border-ink-100 bg-white">
                 <p class="mb-2 leading-relaxed">
-      과거 <strong>허용응력설계법(ASD)</strong>은 탄성역학 이론을 기반으로 사용 하중에 의해 부재에 발생하는 작용응력이 재료의 기준강도를 단일 안전율(F<sub>s</sub>)로 나눈 허용응력을 초과하지 않도록 제한하는 고전적 방식입니다. 반면 현대 국가건설기준 체계에서는 교량 분야의 <strong>교량 하중조합(KDS 24 12 11)</strong>, <strong>교량 설계하중(KDS 24 12 21)</strong>, <strong>콘크리트교 한계상태설계(KDS 24 14 21:2025)</strong> 및 일반 콘크리트 구조물의 <strong>KDS 14 20 00 강도설계법·한계상태설계법</strong>을 적용하여 <strong>하중계수(γ)</strong>와 <strong>강도감소계수(φ)</strong>를 확률론적 신뢰도에 기반하여 분리 적용합니다 (<a href="https://www.kcsc.re.kr/StandardCode/Viewer" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-bold">국가건설기준 코드 목록 ↗</a>).
+      과거 <strong>허용응력설계법(ASD)</strong>은 탄성역학 이론을 기반으로 사용 하중에 의해 부재에 발생하는 작용응력이 재료의 기준강도를 단일 안전율(F<sub>s</sub>)로 나눈 허용응력을 초과하지 않도록 제한하는 고전적 방식입니다. 반면 현대 국가건설기준 체계에서는 교량 분야의 <strong>교량 하중조합(KDS 24 12 11)</strong>, <strong>교량 설계하중(KDS 24 12 21)</strong>, <strong>콘크리트교 한계상태설계(KDS 24 14 21:2025)</strong> 및 일반 콘크리트 구조물의 <strong>KDS 14 20 00(강도설계법)</strong>을 적용하여 <strong>하중계수(γ)</strong>와 <strong>강도감소계수(φ)</strong>를 확률론적 신뢰도에 기반하여 분리 적용합니다 (<a href="https://www.kcsc.re.kr/StandardCode/Viewer" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-bold">국가건설기준 코드 목록 ↗</a>).
     </p>
     <p class="leading-relaxed mb-2">
       특히 <strong>KDS 14 20 00(콘크리트구조설계기준)</strong>에 따르면, 강도감소계수(φ)는 단순 재료별이 아닌 <strong>단면의 파괴 거동 및 연성/취성 특성</strong>에 따라 다음과 같이 합리적으로 세분화되어 적용됩니다:
@@ -5166,7 +5045,7 @@
                 <span>핵심 답변 (1~2문장 요약)</span>
               </div>
               <p class="text-xs sm:text-[13.5px] text-ink-800 leading-relaxed font-medium">
-                직선에서 원곡선 진입 시 원심력의 급격한 변화를 완화하기 위해 곡률이 선형 비례(<strong>R · L = A²</strong>)하는 완화곡선을 두며, 역학적 기준(저크 ≤ 0.4 m/s³), 조작성 기준(주행시간 2~3초), 시각적 편경사 전이 기준을 적용합니다.
+                직선에서 원곡선 진입 시 원심력의 급격한 변화를 완화하기 위해 곡률이 선형 비례(<strong>R · L = A²</strong>)하는 완화곡선을 두며, 원심가속도 변화율, 핸들 조작 시간(보통 2초 이상 주행), 편경사·확폭 전이를 기준으로 길이를 정합니다.
               </p>
             </div>
 
@@ -5196,7 +5075,7 @@
                 <span class="flex h-5 w-5 items-center justify-center rounded-full bg-brand-100 text-brand-700 text-xs font-black shrink-0 mt-0.5">3</span>
                 <div class="min-w-0">
                   <span class="font-bold text-ink-900 block sm:inline mr-1">3대 설계 기준:</span>
-                  <span class="text-ink-600">역학적(저크 ≤ 0.4 m/s³), 조작성(주행 2~3초 이상), 시각적·편경사 전이</span>
+                  <span class="text-ink-600">원심가속도 변화율, 조작 시간(보통 2초 이상 주행), 편경사·확폭 전이</span>
                 </div>
               </div>
               </div>
@@ -5219,8 +5098,8 @@
       <strong>3대 설계 기준:</strong>
     </p>
     <ul class="list-disc pl-5 space-y-1.5 text-ink-700 leading-relaxed">
-      <li><strong>역학적 기준 (원심력 완화):</strong> 국토교통부 「도로의 구조·시설 기준에 관한 규칙 해설」에 따라, 차량이 완화곡선을 통과할 때 발생하는 횡방향 가속도의 시간당 변화율(저크 Jerk 또는 가가속도, 통상 기호 P)을 승차감과 주행 쾌적성을 위해 <strong>0.4 m/s³ 이하</strong>(설계속도에 따라 통상 0.3~0.5 m/s³ 범위)로 제한하여 최소 완화곡선 길이를 산정합니다.</li>
-      <li><strong>조작성 기준 (핸들 조작 시간):</strong> 설계속도로 주행하는 운전자가 무리 없이 조향 핸들을 조작할 수 있도록 <strong>최소 2~3초(권장 3초 이상, L = V · t / 3.6)</strong>의 주행시간에 해당하는 길이를 확보합니다.</li>
+      <li><strong>역학적 기준 (원심력 완화):</strong> 국토교통부 「도로의 구조·시설 기준에 관한 규칙 해설」에 따라, 차량이 완화곡선을 지날 때 생기는 원심가속도의 시간당 변화율(저크)이 허용값을 넘지 않도록 완화곡선 길이를 정합니다(L = V³/(3.6³·P·R)). 허용값 P는 해설의 값을 확인해서 쓰세요.</li>
+      <li><strong>조작성 기준 (핸들 조작 시간):</strong> 설계속도로 주행하는 운전자가 무리 없이 조향 핸들을 조작할 수 있도록 <strong>보통 2초 이상(L = V · t / 3.6)</strong> 달리는 길이를 확보합니다. 설계속도 60 km/h 이상인 도로는 규칙 제23조에 따라 평면곡선부에 완화곡선을 두어야 합니다.</li>
       <li><strong>시각적·구조적 기준 (편경사 전이):</strong> 운전자에게 도로 선형의 굴절감을 주지 않고 매끄러운 원근감을 제공하며, 직선의 횡단경사에서 원곡선의 최대 <strong>편경사(Superelevation) 및 확폭(Widening)을 점진적으로 설치하는 전이 구간</strong>으로 활용합니다.</li>
     </ul>
               </div>
@@ -5233,7 +5112,7 @@
                 <span>면접관 평가 포인트 &amp; 최신 도로배수 기준 개정(2026.10.02 고시) 연계</span>
               </div>
               <p class="leading-relaxed">
-                R·L = A², 원심력 급변 완화(저크 Jerk ≤ 0.4 m/s³), 편경사(Superelevation) 및 확폭 전이 · <strong>[최신 실무 면접 포인트: 2026.10.02 고시 도로배수설계기준 개정]</strong> 편경사 변곡점(S=0%) 체수 방지와 더불어, 극한호우 대비 <strong>지역별 강우 특성과 설계빈도 상향 반영</strong> 및 <strong>1·2종 지하차도의 침수위험 검토(집수정·배수펌프 용량 및 진입차단시설 연계)</strong>를 함께 언급하면 실무 고득점 답변이 됩니다 (<a href="https://kcsc.re.kr/board/notdetail/9891" target="_blank" rel="noopener noreferrer" class="text-brand-700 underline font-bold">도로설계기준 개정 고시(2026.10.02) ↗</a>).
+                R·L = A², 원심력 급변 완화(원심가속도 변화율 제한), 편경사(Superelevation) 및 확폭 전이 · <strong>[최신 실무 면접 포인트: 2026.10.02 고시 도로배수설계기준 개정]</strong> 편경사 변곡점(S=0%) 체수 방지와 더불어, 극한호우 대비 <strong>지역별 강우 특성과 설계빈도 상향 반영</strong> 및 <strong>1·2종 지하차도의 침수위험 검토(집수정·배수펌프 용량 및 진입차단시설 연계)</strong>를 함께 언급하면 실무 고득점 답변이 됩니다 (<a href="https://kcsc.re.kr/board/notdetail/9891" target="_blank" rel="noopener noreferrer" class="text-brand-700 underline font-bold">도로설계기준 개정 고시(2026.10.02) ↗</a>).
               </p>
             </div>
           </div>
@@ -5317,7 +5196,7 @@
     </ul>
     <p class="leading-relaxed">
       <strong>방재·수질 융합 CSOs 종합 제어 및 도로배수 기준 개정(2026.10.02 고시) 반영:</strong><br>
-      강우 초기 고농도 오염수를 저류하고 도심 침수를 동시 방어하는 <strong>대심도 빗물저류배수시설(방재터널) 및 초기우수 저류조</strong> 확충, 오염도 비례 실시간 차집제어(RTC), 투수성 포장·식생체류지 등 <strong>저영향개발(LID)</strong> 기법을 적용합니다. 아울러 <strong>2026년 10월 2일 고시된 도로배수설계기준 개정(KDS 44 40 00 등)</strong>에 따라 기후변화로 인한 <strong>지역별 강우 특성과 상향된 설계빈도</strong>를 반영하고, 극한호우 시 인명피해 예방을 위해 <strong>1·2종 지하차도의 침수위험 검토(유역 유입량 산정, 배수펌프·집수정 용량 및 침수 시 자동 진입차단설비 연계)</strong>를 의무화하여 도로·수자원 통합 방재 설계를 수행합니다 (<a href="https://kcsc.re.kr/board/notdetail/9891" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-bold">도로설계기준 개정 고시 ↗</a>).
+      강우 초기 고농도 오염수를 저류하고 도심 침수를 동시 방어하는 <strong>대심도 빗물저류배수시설(방재터널) 및 초기우수 저류조</strong> 확충, 오염도 비례 실시간 차집제어(RTC), 투수성 포장·식생체류지 등 <strong>저영향개발(LID)</strong> 기법을 적용합니다. 아울러 <strong>2026년 10월 2일 고시된 도로배수설계기준 개정(KDS 44 40 00 등)</strong>에 따라 기후변화로 인한 <strong>지역별 강우 특성과 상향된 설계빈도</strong>를 반영하고, 1·2종 지하차도는 <strong>침수위험(유입량, 배수펌프·집수정 용량, 진입차단시설)</strong>을 함께 검토하는 방향으로 설계합니다. 정확한 적용 범위는 고시 원문에서 확인하세요 (<a href="https://kcsc.re.kr/board/notdetail/9891" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-bold">도로설계기준 개정 고시 ↗</a>).
     </p>
               </div>
             </details>
@@ -5388,10 +5267,8 @@
                 <li><strong>석사 학위 우대·선호 분야:</strong> <strong>[토목구조부(교량/특수구조 해석), 지반부(FEM 수치해석/지하안전평가), 국책 연구원]</strong>. 
                   고난도 비선형 해석이나 내진 성능평가 등 전산 수치해석 업무 비중이 높은 특정 포지션에서는 채용 공고상 석사 학위를 우대(일부 연구직 필수)하는 경향이 있습니다. 
                   다만 동일 부서 내에서도 기본계획, 실시설계 도면 작도, 수량산출 등 실무 엔지니어링 업무는 학부 졸업자도 널리 진입하여 핵심 역량을 발휘하고 있으므로 '부서 전체가 석사 필수'라고 일반화할 수는 없습니다.</li>
-                <li><strong>기술사 응시자격 법령 기준 (현행 대표 경로 vs 일부 경력 요건 단축 입법예고안 구분):</strong> 
-                  현재 적용 중인 국가기술자격법 시행령 [별표 4의2]의 대표적인 응시 경로는 <strong>[기사 취득 후 동일·유사 직무분야 실무 4년]</strong> 또는 <strong>[관련학과 4년제 대졸 후 실무 6년]</strong>입니다. 
-                  이와 별개로 고용노동부가 공고한 <strong>일부 경력 요건 단축 입법예고안(국가기술자격법 시행령 일부개정령안, 의견수렴 2026년 11월 9일까지 · <a href="https://opinion.lawmaking.go.kr/gcom/ogLmPp/88876" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-bold">고용노동부 입법예고 원문 ↗</a>)</strong>은 현재 입법예고 단계이므로, 최종 공포·시행 전까지는 현행 법령 기준(기사+4년 / 4년제 대졸+6년)과 구분하여 확인해야 하며 개인별 실무경력 인정 범위는 한국산업인력공단 Q-Net 자격심사를 통해 확정됩니다.
-                  대학원 석사 과정 이수 기간의 경력 인정 여부 역시 전공 적합성 및 산학 연구과제 증빙에 따라 심사되므로, 대학원 진학의 본질은 고급 수치해석 역량과 학문적 문제해결 능력 배양에 두어야 합니다.</li>
+                <li><strong>기술사 응시자격 (2027년 시험부터 완화):</strong> 대표 경로는 <strong>[기사 취득 후 동일·유사 직무분야 실무 4년]</strong>(그대로)과 <strong>[관련학과 4년제 졸업 후 실무 5년]</strong>(기존 6년)입니다. 국가기술자격법 시행령 개정안이 2026년 12월 15일 국무회의에서 의결돼 2027년에 시행하는 시험부터 적용됩니다. 3년제 전문대 졸업은 7년→6년, 2년제는 8년→7년, 기능사 취득 후는 7년→6년, 경력만으로는 9년→8년으로 줄고, 산업기사 취득 후 5년은 그대로입니다 (<a href="https://www.etoday.co.kr/news/view/2660862" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-bold">개정 보도(이투데이) ↗</a> · <a href="https://www.kado.net/news/articleView.html?idxno=2091497" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-bold">강원도민일보 ↗</a>). 개인별 경력 인정 범위는 Q-Net 응시자격 심사에서 확정됩니다.
+                  석사 과정 기간이 경력으로 인정되는지도 심사 대상이므로, 대학원은 자격 요건보다 고급 해석 역량과 연구 경험을 얻는 곳으로 보고 결정하세요.</li>
                 <li><strong>설계·시공 실무 트랙의 업무 스펙트럼:</strong> <strong>[시공사, 도로부, 철도부, 상하수도부, 수자원부, 공기업, 감리(CM)]</strong>. 
                   이들 분야 역시 단순 현장 관리뿐만 아니라 노선 선형 계산, 수리·수문 통계 해석, 토공 배분 계획 등 고도의 공학적 분석이 수반됩니다. 
                   학부 취업 후 현장과 설계 실무를 직접 경험하며 기사 자격 기반의 실무 경력을 축적하는 것이 기술사(토목시공·도로및공항·수자원개발·상하수도 등) 준비에 매우 효과적인 정석 경로 중 하나입니다.</li>
@@ -5576,25 +5453,25 @@
               <div class="mt-4 pt-3 border-t border-slate-200 space-y-2 text-xs sm:text-[13px] text-ink-700 leading-relaxed">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                   <div class="p-2.5 rounded-xl bg-purple-50/60 border border-purple-100">
-                    <strong class="text-purple-900 block mb-0.5">1. 확인할 사실·기준 (Fact &amp; Standard):</strong>
+                    <strong class="text-purple-900 block mb-0.5">① 확인할 사실·기준</strong>
                     <span>건설기술진흥법 시행령 및 KCS 표준시방서상 '공급원 승인서(자재 승인서)' 및 공인 시험성적서(KS 밀시트/Mill Sheet) 대조 확인.</span>
                   </div>
                   <div class="p-2.5 rounded-xl bg-purple-50/60 border border-purple-100">
-                    <strong class="text-purple-900 block mb-0.5">2. 즉시 보고할 위험 (Immediate Risk):</strong>
+                    <strong class="text-purple-900 block mb-0.5">② 즉시 보고할 위험</strong>
                     <span>미검증 강재/골재 사용 시 향후 구조적 내력 저하 및 균열 발생, 준공 후 법적 책임 소지 발생 위험 즉시 인지.</span>
                   </div>
                 </div>
                 <div class="p-2.5 rounded-xl bg-white border border-slate-200">
-                  <strong class="text-ink-900 block mb-0.5">3. 소통 순서 (Chain of Communication):</strong>
+                  <strong class="text-ink-900 block mb-0.5">③ 소통할 순서</strong>
                   <span>시공사 자재담당자에게 현장 반입 중지 구두 고지 &rarr; 감리단 선임 CM/책임감리원에게 즉시 현장 사진과 함께 대면 보고 &rarr; 공식 작업중지 지시서 검토.</span>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                   <div class="p-2.5 rounded-xl bg-slate-100 border border-slate-200">
-                    <strong class="text-ink-900 block mb-0.5">4. 문서 기록 (Documentation):</strong>
+                    <strong class="text-ink-900 block mb-0.5">④ 문서로 남길 내용</strong>
                     <span>반입 일시, 차량 번호, 송장(Invoice), 사진 대지, 감리 일지(Daily Log)에 누락 없이 사실 그대로 기록.</span>
                   </div>
                   <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950">
-                    <strong class="text-amber-900 block mb-0.5">5. 신입의 권한 범위 (Scope of Authority):</strong>
+                    <strong class="text-amber-900 block mb-0.5">⑤ 신입의 권한 한계</strong>
                     <span>시공사와의 개인적 실랑이나 독단적 반품 명령 지양 &rarr; 책임감리원의 '반입 보류 및 공문 발송' 결재선 준수.</span>
                   </div>
                 </div>
@@ -5685,7 +5562,7 @@
                     <ul class="text-ink-600 space-y-1">
                       <li>• <strong>크레인 작업반경별 정격하중:</strong> 인양 높이 및 지브 길이에 따른 전도 모멘트 검토</li>
                       <li>• <strong>동적하중계수($1.2\sim 1.5$ 고려 사례):</strong> 크레인 권상·선회 가속도에 의한 인장 균열 방지(현장 양중계획서 기준 준수)</li>
-                      <li>• <strong>풍하중 관리:</strong> 순간풍속 $10\text{ m/s}$ 초과 시 타워크레인 설치·수리 등 중지, $15\text{ m/s}$ 초과 시 운전작업 중지(산업안전보건기준에 관한 규칙 제383조) 및 현장 안전관리계획서 기준 확인</li>
+                      <li>• <strong>풍하중 관리:</strong> 순간풍속 $10\text{ m/s}$ 초과 시 타워크레인 설치·수리 등 중지, $15\text{ m/s}$ 초과 시 운전작업 중지(산업안전보건기준에 관한 규칙 제37조제2항) 및 현장 안전관리계획서 기준 확인</li>
                     </ul>
                   </div>
                   <div class="bg-white p-3 rounded-lg border border-ink-100">
@@ -5782,7 +5659,7 @@
         <details class="cn-qb" open><summary>구조 (교량·구조물) · 8문항</summary>
           <ol>
             <li><b>철근콘크리트에서 철근과 콘크리트가 함께 거동할 수 있는 이유는?</b><span>부착력 · 열팽창계수 비슷함 · 콘크리트의 알칼리성이 철근 부식 방지 → 그래서 피복두께가 중요</span></li>
-            <li><b>과소철근보와 과다철근보의 차이는?</b><span>인장철근 먼저 항복(연성, 사전 경고) vs 콘크리트 먼저 압괴(취성) → 설계는 연성 파괴 유도, 최대·최소 철근비 제한</span></li>
+            <li><b>과소철근보와 과다철근보의 차이는?</b><span>인장철근 먼저 항복(연성, 사전 경고) vs 콘크리트 먼저 압괴(취성) → 설계는 연성 파괴 유도 (최소 허용변형률·최소 철근량 규정)</span></li>
             <li><b>처짐을 줄이려면 보의 폭과 높이 중 무엇을 늘리는가?</b><span>I = bh³/12 → 높이의 세제곱 비례 → 높이가 훨씬 효과적, 대신 층고·형하공간 제약</span></li>
             <li><b>프리스트레스트 콘크리트(PSC)의 원리는?</b><span>미리 압축력 도입 → 사용하중의 인장 상쇄 → 균열 억제·장경간 가능, 긴장력 손실(크리프·건조수축·릴랙세이션) 고려</span></li>
             <li><b>교량 하중에는 어떤 것들이 있나?</b><span>고정하중 · 활하중(차량) · 충격 · 풍하중 · 지진 · 온도 → 하중조합으로 가장 불리한 경우 검토</span></li>
@@ -6179,18 +6056,14 @@
       <!-- [v7.4 CHAPTER NAV FOOTER] -->
       
       <!-- [v8.0 SOFTWARE 5 MINI PRACTICAL TEMPLATES: 5대 핵심 소프트웨어 실무 미니 실습 템플릿] -->
-      <div id="software-mini-templates" class="reveal mt-10 rounded-2xl sm:rounded-3xl border border-indigo-200 bg-white p-5 sm:p-7 shadow-soft">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-indigo-100 pb-4 mb-5">
+      <div id="software-mini-templates" data-cn-fold class="reveal mt-10 rounded-2xl sm:rounded-3xl border border-indigo-200 bg-white p-5 sm:p-7 shadow-soft">
+        <div data-cn-fh class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-indigo-100 pb-4 mb-5">
           <div class="flex items-center gap-3">
             <span class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-700 text-lg font-bold shadow-xs">
               <i class="fa-solid fa-laptop-code"></i>
             </span>
             <div>
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-xs font-bold">소프트웨어 실무 템플릿</span>
-                <span class="text-xs text-ink-400 font-medium">직무별 추천 실습 도구 및 검산 가이드</span>
-              </div>
-              <h3 class="text-[17px] sm:text-[20px] font-extrabold text-ink-900 mt-0.5">토목 직무별 추천 실습 도구 및 검산 기준 가이드</h3>
+              <h3 class="text-[17px] sm:text-[20px] font-extrabold text-ink-900">직무별 추천 실습 도구와 검산 기준</h3>
             </div>
           </div>
           <div class="text-xs text-ink-500 bg-indigo-50/50 px-3 py-1.5 rounded-lg border border-indigo-100 self-start sm:self-auto">
@@ -6248,12 +6121,12 @@
               </div>
               <h4 class="text-[15px] font-bold text-ink-900 mb-1.5">Excel 철근콘크리트 단면 계산서</h4>
               <p class="text-[13.5px] sm:text-sm text-ink-600 leading-relaxed mb-3">
-                <strong>추천 실습 주제:</strong> $b, d, f_{ck}, f_y, A_s$ 입력 시 등가응력깊이 $a$, 설계휨강도 $\phi M_n$, 철근비 한계 자동 판정 시트를 제작합니다.
+                <strong>추천 실습 주제:</strong> $b, d, f_{ck}, f_y, A_s$ 입력 시 등가응력깊이 $a$, 설계휨강도 $\phi M_n$, 최소 철근량과 인장철근 변형률을 자동 판정하는 시트를 만듭니다.
               </p>
             </div>
             <div class="p-3 rounded-lg bg-white border border-ink-100 text-[12px] sm:text-[12.5px] text-ink-700 space-y-1.5">
               <div><strong>📄 예상 산출물:</strong> 정돈된 양식의 RC 단면 공학 계산서 (A4 1페이지 출력용 서식)</div>
-              <div><strong>⚖️ 검산 기준:</strong> $\rho_{\min} \le \rho \le \rho_{\max}$ 조건문 자동 판정 및 수계산 공식과 셀 수식 100% 일치</div>
+              <div><strong>⚖️ 검산 기준:</strong> $\phi M_n \ge 1.2 M_{cr}$(최소 철근량)과 인장철근 변형률이 최소 허용변형률 이상인지 자동 판정(KDS 14 20 20), 손계산 값과 셀 결과가 같은지 비교</div>
             </div>
           </div>
 
@@ -6526,7 +6399,7 @@
     <div class="cn-wrap">
       <p class="cn-eyebrow">기사 공부 · 실기 계산문제</p>
       <h2 id="cn-calc-title" class="cn-h2">토목기사 실기 계산문제 연습</h2>
-      <p class="cn-lead">말따먹기(서술형)와 함께 실기 점수의 큰 몫을 차지하는 계산문제를 숫자를 바꿔 가며 연습합니다. 토질·기초, 콘크리트, 토공·건설기계, 공정관리, 물량산출, 구조·역학 35개 유형이 있고, 소문항마다 따로 채점합니다.</p>
+      <p class="cn-lead">말따먹기(서술형)와 함께 실기 점수의 큰 몫을 차지하는 계산문제를 숫자를 바꿔 가며 연습합니다. 토질·기초, 콘크리트, 토공·건설기계, 공정·품질관리, 물량산출, 구조·역학, 도로·수문·암반까지 55개 유형이 있고, 소문항마다 따로 채점합니다.</p>
 
       <div class="cn-card cc-head">
         <div id="cc-progress" class="cc-progress"></div>
@@ -6537,15 +6410,15 @@
         <div id="cc-qcard" class="cn-card cc-qcard scroll-mt-24">
           <div id="cc-qbody" aria-live="polite"><p class="cn-muted">문제를 불러오는 중입니다…</p></div>
         </div>
-        <aside class="cn-card cc-side" aria-labelledby="cc-side-title">
-          <h3 id="cc-side-title" class="cn-h4">유형별 현황</h3>
+        <aside class="cn-card cc-side" data-cn-fold aria-labelledby="cc-side-title">
+          <h3 id="cc-side-title" data-cn-fh class="cn-h4">유형별 현황 · 골라 풀기</h3>
           <p class="cn-muted cc-side-help">누르면 그 유형만 연습합니다. 숫자는 맞힌 수/푼 수입니다.</p>
           <div id="cc-side-list" class="cc-side-list"></div>
         </aside>
       </div>
 
       <details class="cn-card cc-sheet">
-        <summary class="cc-sheet-sum">계산문제 공식 모음 (35개 유형)</summary>
+        <summary class="cc-sheet-sum">계산문제 공식 모음 (55개 유형)</summary>
         <div id="cc-formulas" class="cc-formulas"></div>
       </details>
 
@@ -6616,8 +6489,15 @@
           <li>원서접수는 첫날 10:00부터 마지막 날 18:00까지, 합격 발표는 발표일 09:00입니다.</li>
           <li>최종 발표는 종목에 따라 1차 또는 2차 날짜에 나옵니다. 토목기사가 어느 날인지는 큐넷 공고에서 확인하세요.</li>
           <li>* 3회 필답형은 종목별로 11.6과 11.14로 나눠 치릅니다. 수험표와 공고 별첨에서 내 날짜를 확인하세요.</li>
+          <li>2회 실기일 7.10(토)은 7급 1차 시험인 PSAT 기본과 같은 날입니다. 둘 다 준비한다면 기사는 1회나 3회로 잡으세요.</li>
         </ul>
         <p class="cn-note">출처: <a href="https://q-net.or.kr/man004.do?ARTL_SEQ=5283125&amp;BOARD_ID=Q001&amp;gId=&amp;gSite=Q&amp;id=man00402" target="_blank" rel="noopener noreferrer">Q-Net 2027년도 국가기술자격검정 시행계획 공고 ↗</a> · 일정은 바뀔 수 있으니 접수 전 다시 확인하세요.</p>
+      </div>
+
+      <!-- [v14.0] 시험일까지 계획 (js/guide.js) -->
+      <div class="cn-card cn-pl" id="cn-examplan">
+        <h3 class="cn-h3">시험일까지 공부 계획 세우기</h3>
+        <div id="cn-pl-body"><p class="cn-note">계획 화면을 불러오는 중입니다.</p></div>
       </div>
 
       <div class="cn-grid2">
@@ -6642,7 +6522,7 @@
           <p class="cn-note">과목별 예상 점수를 넣어 과락을 점검하려면 <a href="#/prep/checklist#civil-pe-planner">토목기사 6과목 점수 진단</a>을 쓰세요.</p>
         </div>
       </div>
-      <div class="cn-card">
+      <div class="cn-card" id="exam-day">
         <h3 class="cn-h3">시험장 체크리스트</h3>
         <ul class="cn-list cn-cols">
           <li>공단 인정 신분증</li><li>허용 기종 공학용 계산기 (리셋 상태)</li><li>검은색 필기구 여러 자루 (실기)</li><li>수험표·시험장 위치·입실 시간</li><li>답안 정정 방법은 시험 당일 '수험자 유의사항'을 따르기</li><li>손목시계 (스마트워치 불가)</li>
@@ -6687,7 +6567,7 @@
           <ul class="cn-list">
             <li><b>STA. 0+120:</b> 시점에서 120 m 지점 (0 km + 120 m).</li>
             <li><b>EL. 25.30:</b> 기준면에서 높이 25.30 m.</li>
-            <li><b>D13@200:</b> 공칭지름 13 mm 이형철근을 200 mm 간격으로 배치.</li>
+            <li><b>D13@200:</b> 호칭 D13(공칭지름 12.7 mm) 이형철근을 200 mm 간격으로 배치.</li>
             <li><b>H = 4.5 m, 1:1.5:</b> 높이 4.5 m, 비탈면 경사 세로 1 : 가로 1.5.</li>
             <li><b>피복두께:</b> 콘크리트 표면에서 철근 표면까지의 거리. 내구성과 직결됩니다.</li>
             <li><b>축척 1:50:</b> 도면 1 mm가 실제 50 mm. 스캔·출력본은 축척이 틀어질 수 있어 치수 숫자를 우선합니다.</li>
@@ -6722,7 +6602,7 @@
           <dt>위험성평가</dt><dd>작업별 위험요인을 찾고 줄이는 대책을 세우는 절차.</dd>
           <dt>절토·성토</dt><dd>땅을 깎는 것과 쌓는 것.</dd>
           <dt>유토곡선(토적곡선)</dt><dd>누적 토량을 그린 곡선. 흙을 어디서 어디로 옮길지 정함.</dd>
-          <dt>토량변화율 L·C</dt><dd>흐트러질 때 늘어나는 비율(L), 다질 때 줄어드는 비율(C).</dd>
+          <dt>토량변화율 L·C</dt><dd>자연 상태 부피를 1로 볼 때 흐트러진 상태의 부피비(L)와 다져진 상태의 부피비(C). 흙은 보통 L>1, C<1이고 암석은 C도 1보다 클 수 있음.</dd>
           <dt>가시설·흙막이</dt><dd>굴착하는 동안만 쓰는 임시 구조물. 엄지말뚝·띠장·버팀대 등.</dd>
           <dt>교대·교각</dt><dd>다리 양 끝의 받침 구조물(교대)과 중간 기둥(교각).</dd>
           <dt>상부공·하부공</dt><dd>다리의 상판·거더(상부)와 교대·교각·기초(하부).</dd>
@@ -6813,7 +6693,7 @@
         <p class="cn-note">소리 내어 60초 안에 끝나는지 재 보세요. 300자 안팎이면 대개 1분입니다.</p>
       </div>
 
-      <h3 class="cn-h3">NCS·인적성 필기 준비</h3>
+      <h3 class="cn-h3" id="cn-docs-ncs">NCS·인적성 필기 준비</h3>
       <div class="cn-grid2">
         <div class="cn-card">
           <ul class="cn-list">
@@ -6840,7 +6720,7 @@
             <tr><td>4~6월</td><td>공기업 상반기 필기·면접, 지방직 9급, 체험형 인턴</td><td>NCS 모의고사, 자기소개서 기본본 완성</td></tr>
             <tr><td>7~8월</td><td>7급 PSAT(2027년은 7월 10일), 하반기 공고 준비</td><td>기사 실기, 하반기 지원 회사 목록 만들기</td></tr>
             <tr><td>9~11월</td><td>대형 건설사·공기업 하반기 공채 집중, 설계사 공채</td><td>서류 마감 달력 관리, 면접 스터디</td></tr>
-            <tr><td>12월</td><td>기사 3회 최종발표, 일부 최종합격 발표</td><td>내년 상반기 자격 인정 기준일 확인</td></tr>
+            <tr><td>12월</td><td>기사 3회 최종발표, 일부 최종합격 발표, LH 체험형 인턴 접수(12월 말~1월 초)</td><td>내년 상반기 자격 인정 기준일 확인</td></tr>
           </tbody>
         </table>
       </div>
@@ -6871,7 +6751,7 @@
       <div class="cn-card">
         <ul class="cn-checklist" id="cn-firstjob-list">
           <li><label><input type="checkbox" data-k="career"> <b>건설기술인 경력신고 기관 확인·신고:</b> 소속 회사 업종에 따라 신고 기관이 다릅니다(건설기술인협회, 엔지니어링협회 등). 인사·총무팀에 어디로 신고하는지 묻고 처리하세요. (<a href="https://molit.go.kr/USR/policyTarget/dtl.jsp?idx=104" target="_blank" rel="noopener noreferrer">국토부 안내</a>)</label></li>
-          <li><label><input type="checkbox" data-k="edu"> <b>법정 교육 일정 확인:</b> 건설기술인은 건설기술진흥법에 따른 기본교육·최초교육 등을 받아야 하며, 정당한 사유 없이 받지 않으면 과태료 대상이 될 수 있습니다. 회사가 정해 주는 교육 일정을 놓치지 마세요.</label></li>
+          <li><label><input type="checkbox" data-k="edu"> <b>법정 교육 일정 확인:</b> 건설기술인은 업무를 처음 하기 전에 <b>기본교육 35시간</b>과 <b>최초교육</b>을 받아야 합니다. 최초교육은 설계·시공과 품질관리 업무가 35시간, 건설사업관리 업무가 초·중급 기준 70시간입니다. 정당한 이유 없이 받지 않으면 과태료(50만 원 이하)가 나올 수 있으니, 언제 받는지 회사에 물어보세요. (건설기술 진흥법 시행령 별표 3)</label></li>
           <li><label><input type="checkbox" data-k="sec"> <b>보안 규정 읽기:</b> 성과품·도면·발주처 자료의 외부 반출 금지 범위를 확인합니다. 개인 포트폴리오에 회사 자료를 쓰지 않습니다.</label></li>
           <li><label><input type="checkbox" data-k="std"> <b>사내 표준 익히기:</b> 계산서 양식, 도면 레이어·축척 규칙, 파일 이름 규칙, 자주 쓰는 KDS·KCS 목록.</label></li>
           <li><label><input type="checkbox" data-k="tool"> <b>업무 도구 세팅:</b> CAD·해석 프로그램 라이선스, 단위계 기본값(kN·m 등)을 사수와 같은 설정으로 맞추기.</label></li>
@@ -7128,7 +7008,7 @@
             </div>
             <h4 class="text-[14px] font-bold text-ink-900 mb-1">SFD &amp; BMD 다이어그램 완벽 작도</h4>
             <p class="text-[13.5px] sm:text-sm text-ink-600 leading-relaxed mb-2">
-              하중-전단력-모멘트 간 미적분 관계($\frac{dV}{dx} = -w(x)$, $\frac{dM}{dx} = V(x) \implies \frac{d^2M}{dx^2} = -w(x)$)를 숙지하고 우향하향 양(+)의 부호 규약을 완벽히 체화합니다.
+              하중-전단력-모멘트 간 미적분 관계($\frac{dV}{dx} = -w(x)$, $\frac{dM}{dx} = V(x) \implies \frac{d^2M}{dx^2} = -w(x)$)를 숙지하고 전단력 부호(보의 왼쪽 부분에서 위로 향하면 +)와 휨모멘트 부호(아래가 늘어나면 +)를 정해 두고 끝까지 같은 약속으로 씁니다.
             </p>
             <div class="text-[11px] text-emerald-800 bg-emerald-50/80 p-2 rounded border border-emerald-100">
               <strong>핵심 미션:</strong> 내민보 및 삼각등분포하중 BMD 5개 직접 작도
@@ -7404,7 +7284,7 @@
             </div>
             <h4 class="font-extrabold text-ink-900 text-[16px] sm:text-[17px] mb-2 leading-snug">🌉 다리는 어떻게 무게를 버틸까?</h4>
             <p class="text-[14px] sm:text-[14.5px] text-ink-700 leading-relaxed mb-3">
-              차량과 열차의 무게, 바람과 지진의 힘을 견딜 수 있도록 다리의 뼈대를 역학적으로 계산하여 100년 이상 무너지지 않도록 설계합니다.
+              차량과 열차의 무게, 바람과 지진의 힘을 견딜 수 있도록 다리의 뼈대를 역학적으로 계산하여 오랜 기간(중요한 교량은 설계수명 100년) 안전하게 버티도록 설계합니다.
             </p>
             <details class="group mt-auto mb-3 border-t border-ink-200/50 pt-2 text-left">
               <summary class="text-2xs sm:text-xs text-ink-500 font-bold cursor-pointer hover:text-brand-600 select-none flex items-center justify-between">
@@ -7717,7 +7597,7 @@
                   <td class="p-2.5 font-extrabold text-ink-900">♻️ 환경공학</td>
                   <td class="p-2.5">수질 정화, 대기오염 제어, 폐기물 자원화, 토양 복원 등 <strong>오염 처리 화학·생물 공정</strong></td>
                   <td class="p-2.5">수질환경화학, 대기오염제어, 폐기물처리공학, 환경미생물학, 환경영향평가</td>
-                  <td class="p-2.5">환경부·환경공단, 수자원공사 수질직, 대기업 환경안전(EHS)팀, 환경 플랜트 기업</td>
+                  <td class="p-2.5">기후에너지환경부(옛 환경부)·한국환경공단, 수자원공사 수질직, 대기업 환경안전(EHS)팀, 환경 플랜트 기업</td>
                 </tr>
               </tbody>
             </table>
@@ -7919,10 +7799,10 @@
         <div class="mt-3 p-3 rounded-xl bg-blue-50/80 border border-blue-200/90 text-xs text-blue-950 flex items-start gap-2.5 leading-relaxed">
           <span class="text-base shrink-0">💻</span>
           <div>
-            <div class="font-extrabold text-blue-900">현재 기기·브라우저(로컬 스토리지)에 안전하게 저장됩니다</div>
+            <div class="font-extrabold text-blue-900">기록은 이 브라우저에만 저장됩니다</div>
             <div class="text-[11.5px] text-blue-800 mt-0.5 space-y-1">
-              <p>외부 서버로 전송되지 않아 개인정보가 안전하지만, <strong>스마트폰과 학교·실습실 PC 간에는 자동으로 동기화되지 않습니다.</strong></p>
-              <p>📌 <strong>버전 업데이트·파일 이동·접속 주소 변경 안내:</strong> 브라우저 보안 정책상 웹 주소(Origin)가 바뀌거나 로컬 HTML 파일의 저장 폴더·파일명이 달라지면 저장소가 분리될 수 있습니다(<a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" target="_blank" rel="noopener noreferrer" class="underline font-bold text-blue-900 hover:text-brand-700">MDN localStorage 명세 <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>). 새 버전 파일을 열거나 기기를 옮길 때는 기존 화면에서 <strong>[기록 파일 저장(.json)]</strong>으로 내보낸 뒤, 새 환경에서 <strong>[기록 불러오기]</strong>로 복원하세요(구버전 정상 백업 자동 호환).</p>
+              <p>외부 서버로 보내지 않습니다. 대신 <strong>휴대폰과 PC의 기록은 저절로 합쳐지지 않습니다.</strong></p>
+              <p>📌 <strong>다른 기기로 옮기기:</strong> 지금 기기에서 <strong>기록 파일 저장</strong>을 누르고, 새 기기에서 이 창을 열어 <strong>기록 불러오기</strong>로 그 파일을 고르세요. 브라우저 기록을 지우면 풀이 기록도 사라지니 가끔 저장해 두세요.</p>
             </div>
           </div>
         </div>
@@ -8207,7 +8087,7 @@
     <div class="flex items-start justify-between pb-4 border-b border-ink-100">
       <div>
         <div class="flex items-center gap-2 mb-1">
-          <span class="px-2.5 py-0.5 rounded-md bg-brand-600 text-white font-extrabold text-xs">지도교수·취업상담용 📄</span>
+          <span class="px-2.5 py-0.5 rounded-md bg-brand-600 text-white font-extrabold text-xs whitespace-nowrap">상담용 📄</span>
           <span class="text-xs font-semibold text-ink-500">개인 준비 현황 포트폴리오</span>
         </div>
         <h3 id="consultation-modal-title" class="text-lg sm:text-2xl font-black text-ink-900 tracking-tight">
@@ -8388,7 +8268,7 @@
           <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 text-amber-600 font-black text-sm">💬</span>
           <h2 id="feedback-modal-title" class="text-lg sm:text-xl font-extrabold text-ink-900">불편한 점 / 정보 오류 제보</h2>
         </div>
-        <p class="text-xs text-ink-500 mt-1">제주대 토목공학과 및 일자리센터 검토 시 발견한 개선점이나 오류를 알려주세요.</p>
+        <p class="text-xs text-ink-500 mt-1">틀린 정보나 불편한 점을 알려 주세요. 확인한 뒤 고치겠습니다.</p>
       </div>
       <button type="button" onclick="closeFeedbackModal()" class="text-ink-400 hover:text-ink-700 p-1.5 rounded-xl hover:bg-ink-100 transition cursor-pointer" aria-label="모달 닫기">
         <i class="fa-solid fa-xmark text-lg"></i>
@@ -8408,7 +8288,7 @@
         <div class="mt-2 pt-2 border-t border-ink-200/60 space-y-1">
           <div class="flex items-center justify-between">
             <span class="font-bold text-ink-700">현재 화면: <span id="feedback-meta-url" class="font-mono text-brand-600 break-all">#/</span></span>
-            <span class="px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-extrabold text-3xs">v13.7</span>
+            <span class="px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-extrabold text-3xs">v14.0</span>
           </div>
           <div class="text-ink-400 text-3xs break-all" id="feedback-meta-ua">기기 정보 감지 중...</div>
         </div>
@@ -8454,7 +8334,7 @@
       <!-- 제보자 정보 (선택, 요구사항 1 반영) -->
       <div>
         <label for="feedback-sender" class="block text-xs font-bold text-ink-700 mb-1">3. 제보자 성함/소속 (선택)</label>
-        <input type="text" id="feedback-sender" placeholder="예: 제주대 3학년 / 일자리센터 상담사 / 익명" class="w-full rounded-xl border border-ink-200 px-3 py-2 text-xs text-ink-800 placeholder:text-ink-400 focus:border-brand-500 focus:outline-none" />
+        <input type="text" id="feedback-sender" placeholder="예: 토목과 3학년 / 취업지원센터 / 익명" class="w-full rounded-xl border border-ink-200 px-3 py-2 text-xs text-ink-800 placeholder:text-ink-400 focus:border-brand-500 focus:outline-none" />
       </div>
 
       <!-- 메일 전송 및 복사 사용 안내문 (요구사항 5, 6 반영) -->
@@ -8497,142 +8377,50 @@
 </div>
 
 <!-- ============================ FOOTER ============================ -->
-<footer class="border-t border-ink-100 bg-white py-12">
-  <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-      <div>
-        <div class="flex items-center gap-2">
-          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-500 text-white font-bold text-xs">CN</span>
-          <p class="text-[15px] font-extrabold text-ink-900">Civil Navigator</p>
-          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-[11px] font-bold shadow-2xs">
-            <span class="flex h-1.5 w-1.5 rounded-full bg-brand-600"></span>
-            <span>v13.7 (채용 정보 갱신)</span>
-          </span>
-        </div>
-        <p class="mt-1.5 text-[13px] text-ink-400">토목공학과 학부생을 위한 진로 가이드맵</p>
+<footer class="cn-ft">
+  <div class="cn-ft-in">
+    <div class="cn-ft-top">
+      <div class="cn-ft-brand">
+        <p><span class="cn-ft-logo" aria-hidden="true">CN</span><b>Civil Navigator</b><span class="cn-ft-ver">v14.0</span></p>
+        <p>토목공학과 학부생을 위한 진로 가이드맵</p>
       </div>
-      <p class="max-w-md text-[12.5px] leading-relaxed text-ink-400">
-        본 사이트는 학부생이 제작한 비영리 정보 정리 자료입니다. 채용 요건·근무 조건은 각 기관/기업의
-        공식 채용 공고를 반드시 확인해 주세요.
-      </p>
-      <div class="mt-3 flex items-center gap-2">
-        <button type="button" onclick="openFeedbackModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-ink-200 bg-ink-50 text-xs font-bold text-ink-700 hover:bg-ink-100 transition cursor-pointer">
-          <i class="fa-solid fa-comment-dots text-amber-500"></i>
-          <span>💬 불편한 점 / 정보 오류 제보</span>
-        </button>
+      <p class="cn-ft-note">학부생이 만든 비영리 정보 정리 자료입니다. 지원하기 전에는 기관·회사의 공식 채용 공고를 꼭 확인하세요.</p>
+      <div class="cn-ft-btns">
+        <button type="button" onclick="openFeedbackModal()">💬 오류 · 불편한 점 알리기</button>
+        <button type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})">맨 위로 ↑</button>
       </div>
     </div>
-    <!-- 저작권 및 이용조건 체계 안내 (v5.6 제작자·서비스명·이용조건 및 수정 이력 보관) -->
-    <div class="mt-8 border-t border-ink-100 pt-6">
-      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div class="space-y-2 text-[14px] text-ink-700 w-full">
-          <p class="font-extrabold text-ink-900 flex items-center gap-2 text-base">
-            <i class="fa-solid fa-shield-halved text-brand-600 text-base"></i>
-            <span>© 2026 <strong id="copyright-owner" class="text-ink-900 font-black">이석호</strong> · Civil Navigator (토목공학과 학부생을 위한 진로 가이드맵) <span class="font-normal text-ink-500">· 화면 구성과 자체 작성 글 기준</span></span>
-          </p>
-          <div class="grid gap-3 sm:grid-cols-3 max-w-5xl pt-2 text-xs sm:text-[13.5px] leading-relaxed">
-            <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
-              <span class="font-bold text-emerald-800 block mb-1">✔ 개인 학습 &amp; 원문 링크 공유 환영</span>
-              <p class="text-emerald-950">학부생 개인 학습, 전공 스터디, 원문 링크(URL) 공유 및 출처가 표시된 요약 복사는 언제나 자유롭게 환영합니다.</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80">
-              <span class="font-bold text-amber-800 block mb-1">⚠ 재배포 및 상업적 이용 제한</span>
-              <p class="text-amber-950">출처 왜곡 및 무단 전재를 방지하기 위해 전체 파일 재배포, 수정본 배포, 상업적(영리) 이용은 제작자에게 문의해 주세요.</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-ink-200/80">
-              <span class="font-bold text-ink-800 block mb-1">📌 외부 출처 및 오픈소스 라이선스</span>
-              <p class="text-ink-700">국가건설기준(KDS/KCS), ALIO, 인사혁신처 등 외부 인용 자료와 오픈소스는 각 원출처의 권리와 라이선스를 준수합니다.</p>
-            </div>
-          </div>
-        </div>
-        <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="shrink-0 text-xs text-brand-600 font-extrabold hover:underline flex items-center gap-1 self-start sm:self-center">
-          <span>맨 위로 가기</span>
-          <i class="fa-solid fa-arrow-up text-xs"></i>
-        </button>
-      </div>
+    <p class="cn-ft-c">© 2026 <strong id="copyright-owner">이석호</strong> · Civil Navigator · 화면 구성과 자체 작성 글 기준</p>
 
-      <!-- 상세 출처, 라이선스 및 버전 개편 이력 (Changelog) -->
-      <details class="group mt-5 rounded-2xl border border-ink-100 bg-ink-50/50 p-3.5 sm:p-4 text-xs text-ink-600">
-        <summary class="cursor-pointer font-bold text-ink-700 hover:text-brand-600 flex items-center justify-between select-none">
-          <span class="flex items-center gap-1.5">
-            <i class="fa-solid fa-circle-info text-brand-500"></i>
-            <span>상세 출처, 외부 라이브러리 라이선스 및 버전별 개편 이력 (Changelog)</span>
-          </span>
-          <span class="text-xs text-ink-600 font-medium flex items-center gap-1">
-            <span>자세히 보기</span>
-            <i class="fa-solid fa-chevron-down transition-transform duration-200 group-open:rotate-180 text-xs"></i>
-          </span>
-        </summary>
-<div class="mt-3 mb-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-ink-600 leading-relaxed"><strong>AI 활용 및 검증 범위:</strong> 본 가이드맵 제작 시 AI 활용 영역 &amp; 공학적 검증 선언 본 프로젝트는 취업 포트폴리오 제출 시의 진실성과 전문성을 위해 AI 도구 활용 범위와 직접 수행한 공학적 검증의 경계를 명확히 밝힙니다: · AI 도구 보조 영역: 방대한 웹 레이아웃 반응형 마크업 구조화, 퀴즈 6축 유클리드 거리 매칭 알고리즘 수식 코드 구현 보조. · 공식 채용요강 및 국가건설기준(KDS/KCS) 대조 영역: 국토교통부 국가건설기준(KDS 14 20 콘크리트구조기준, KCS 14 20 42 매스콘크리트공사) 조항 및 ALIO 공공기관 공시, 주요 기업 채용요강을 대조하여 학부생의 진로 탐색을 돕기 위해 작성된 비영리 학습 가이드입니다.</div>
-        <div class="mt-3.5 pt-3 border-t border-ink-200/60 space-y-3 leading-relaxed text-xs sm:text-[13px] text-ink-700">
-          <div>
-            <strong class="text-ink-900 block mb-0.5">• 본인 창작 및 기획 영역:</strong>
-            토목공학 학부생 진로 갈림길 5대 축 분석 프레임워크, 12문항 자기주도 진로 진단 모델 및 TOP 3 매칭 알고리즘, 취업 준비도 자가점검표, 실무 1쪽 계산서 실습 워크시트 구조 기획 및 전체 UI/UX 인터랙션 설계 (제작: 이석호).
-          </div>
-          <div>
-            <strong class="text-ink-900 block mb-0.5">• 공공 데이터 및 외부 공식 인용 출처:</strong>
-            국가건설기준센터(KDS/KCS 표준시방서 및 설계기준), 알리오(ALIO) 공공기관 통합공시 및 통계, DART 전자공시시스템(각 사 사업보고서), 한국산업인력공단 Q-Net 국가기술자격 통계. (※ 인용된 공공 및 기업 정보의 권리는 해당 기관/기업에 귀속됩니다.)
-          </div>
-          <div>
-            <strong class="text-ink-900 block mb-0.5">• 오픈소스 및 외부 라이브러리 라이선스:</strong>
-            Tailwind CSS (MIT License), Font Awesome Free (CC BY 4.0 / SIL OFL 1.1 / MIT), Pretendard 글꼴 (SIL Open Font License 1.1), KaTeX 0.16 (MIT License). 각 오픈소스의 라이선스 조건에 따라 적용됩니다.
-          </div>
-          <div>
-            <strong class="text-ink-900 block mb-0.5">• AI 보조 도구 활용 및 기준 확인 기준일:</strong>
-            본 가이드의 코드 구조화, 오탈자 검수, 수치 시뮬레이션 코드 검증 및 가독성 최적화 과정에서 생성형 AI 보조 도구를 활용하였습니다. 공학적 설계기준(KDS 14 20 30 콘크리트구조 사용성 설계기준, KDS 24 12 11 교량 하중조합, KDS 24 12 21 교량 설계하중, KDS 24 14 21:2025 콘크리트교 한계상태설계 및 2026.10.02 고시 도로배수 기준 개정 등)은 국가건설기준센터 고시 기준(2026.11.05 확인)을 참조하였으며, 2027년도 국가직·지방직 7급·9급 시험 일정 및 개편 사항은 인사혁신처(2026.11.05 일정 공개)·행정안전부 공식 발표 원문을, 주요 공기업 채용 조건 및 초임은 2026년 하반기 공식 채용 요강(한국도로공사 하반기·LH 하반기) 및 ALIO 기관별 공시(2026.11.05 확인)를 기준으로 대조·편집하였습니다.
-          </div>
-          <!-- [v10.0 NEW] 운영 및 배포 기준 명세 (Operational & Deployment Standards) -->
-          <div class="pt-2 border-t border-ink-200/60">
-            <strong class="text-ink-900 block mb-1">• 배포 버전 및 운영 기준 (Deployment &amp; Operational Standards):</strong>
-            <div class="p-3 rounded-xl bg-slate-50 border border-ink-200/70 text-[11.5px] sm:text-xs text-ink-700 grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-2">
-              <div><strong>• 대표 배포본 및 파일 구성:</strong> 웹사이트 <code>https://llok024-oss.github.io/civil-navigator/</code> (index.html과 css·js·data 폴더로 구성)</div>
-              <div><strong>• 프로그램 수정일 / 콘텐츠 확인 범위:</strong> 코드·화면 수정 2026.12.27 / 공고·법령·일정 원문 확인 2026.11.05 (2027 기사·공무원·한능검 일정, 시공능력평가, 업계 동향 추가 확인 2026.12.16 · 코레일 채용 변경, 공무원 보수 입법예고 확인 2026.12.27) / ALIO 직무·보수 공시 확인 2026.11.05</div>
-              <div><strong>• 백업 호환 및 이전 안내:</strong> v9.1 ~ v10.0 백업 하위호환 변환 지원 (구버전 상세 미포함 CPM 기록 자동 변환 · 파일 경로/접속 주소 변경 시 [기록 파일 저장] 후 [기록 불러오기]로 이전 권장 · <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" target="_blank" rel="noopener noreferrer" class="text-brand-700 underline font-bold">MDN 저장소 정책</a>)</div>
-              <div><strong>• 주 이용자 및 목적:</strong> 입학 준비생·학부 재학생·취업준비생 통합 진로·실습·채용요건 점검 가이드 (2026 하반기 공고 점검 + 2027 시험일정·개편·코레일 채용 변경 반영)</div>
-              <div><strong>• 공고 갱신 주기:</strong> 상·하반기 공채 및 공무원 시험일정·계획 공고 발표 시 원문 즉시 대조 (공고번호별 확인 상태 분리 저장)</div>
-              <div><strong>• 오프라인 및 외부 CDN 지원 범위:</strong> 핵심 본문·진로설문·공고점검·실습채점·백업복원은 인터넷 연결 없이 100% 동작 (Critical CSS 및 시스템 폰트 내장 / 오프라인 시 외부 CDN 아이콘(Font Awesome)과 수식 조판(KaTeX)만 텍스트·유니코드 수식으로 대체 표시)</div>
-            </div>
-          </div>
-          <!-- [v5.6 NEW] 버전 및 개편 이력 보관 블록 -->
-          <div class="pt-2 border-t border-ink-200/60">
-            <strong class="text-ink-900 block mb-1">• 버전 및 개편 이력 (Version History &amp; Changelog):</strong>
-            <ul class="space-y-1.5 pl-2 text-ink-600 text-xs sm:text-[12.5px]">
-              <li>• <strong>v13.7 (2026.12.27 · 채용 정보 갱신):</strong> 코레일 토목 일반 추가(채용요건 진단·비교표·업계 동향·자주 찾는 질문) — 2027 상반기 서류전형 변경 사전예고 반영, 지난 일정 문구 정리(LH 하반기 전형, 기사 3회 발표), 2027 공무원 보수 입법예고 반영, 휴대폰에서 채용 기준 비교표를 맨 위로 올리고 나머지는 접기, 채용요건 진단 입력 중 결과 요약 막대, 쓰지 않는 파일 정리</li>
-              <li>• <strong>v13.6 (2026.12.17 · 전수 점검):</strong> 모든 화면·창·버튼을 실제 배포 주소 구조(/civil-navigator/)로 점검 — 채용요건 진단 '보수 및 처우 요약' 글자가 어두운 상자에 묻혀 안 보이던 문제, 내 준비 계획 1단계 번호가 안 보이던 문제, 없는 하위 주소의 이동 경로가 비던 문제 수정 · 직무 상세 이동 경로를 상단 탭 이름과 맞춤 · 흐린 글자 대비 보강, 휴대폰의 작은 링크·버튼 누르는 영역 확대, 문단 줄 간격 1.6, 상자 속 상자 여백 축소</li>
-              <li>• <strong>v13.5 (2026.12.16 · 모바일 개선):</strong> 휴대폰으로 직접 써 보며 측정한 불편 수정 — 검색창 내용이 잘리고 닫기 버튼이 화면 밖으로 나가던 문제, 휴대폰 본문 글자를 12px 위주에서 14~15.5px로 키우고 메뉴(☰)에 글자 크기(작게·보통·크게) 추가, 아래로 읽을 때 상단 메뉴·떠 있는 버튼 자동 숨김(위로 올리면 다시 표시, 입력 중에도 숨김), 확인일 줄은 일정·채용 화면에만, 휴대폰에서 하위 탭과 겹치는 이동 경로·목차 줄과 제목 위 중복 꼬리표 숨김, 섹션 위 여백 축소, 떠 있는 버튼은 2.5초 멈추면 다시 숨고 '목차'는 아이콘만, 실기 연습 화면 버튼·안내 글자도 키움</li>
-              <li>• <strong>v13.4 (2026.12.16 · 마무리 수정):</strong> 외부 피드백을 직접 재현해 확인된 문제만 수정 — 홈 정보 확인일 갱신, 기술면접 '3선' 부제 불일치, 선배 후기 영역의 제작자용 문구를 '후기 모집·보내기'로 교체, 휴대폰(360~412px) 상단 4탭이 한 줄에 모두 보이게, 빠르게 화면을 넘길 때 '최근 본 화면' 이름이 한 칸씩 밀리던 문제, 숨긴 고정 목차에 이전 화면 항목이 남던 문제, '2026 채용 기준' 탭 이름을 '채용 기준 비교'로 정리</li>
-              <li>• <strong>v13.3 (2026.12.16 · 2027 정보 반영):</strong> 2027 토목기사 시험일정과 2025년 합격률(시험 안내), 국가직 9급 원서접수·PSAT 기본 접수·지방직 9급·7급 일정·한능검 83~86회(홈 '다가오는 일정'·채용요건 진단), 2026 시공능력평가 순위, 2027 국토부 예산·건설경기 전망·공공기관 개편·공무원 보수 동향(채용 준비 정보). 공식 발표 또는 서로 다른 출처 두 곳 이상에서 같은 값이 확인된 내용만 반영</li>
-              <li>• <strong>v13.2 (2026.12.16 · QA·편의성):</strong> 휴대폰 뒤로가기로 열린 창 닫기, 아이폰에서 답안칸을 누르면 화면이 확대되던 문제 해결, 저장 기록이 손상돼도 화면이 멈추지 않게, 문항 데이터를 못 받으면 안내와 다시 불러오기, 홈 첫 화면 '바로 시작'(실기·계산·채용요건, 푼 기록이 있으면 이어 풀기), 머리글 버튼 터치 영역 44px, 없는 주소는 홈으로, 뒤로가기 때 읽던 위치 복원(지원 브라우저), 느린 회선 첫 방문 '불러오는 중' 표시</li>
-              <li>• <strong>v13.1 (2026.12.15 · 사이트 점검):</strong> 휴대폰 첫 화면 표시 속도 개선(숨길 화면을 처음부터 숨김, 수식 변환은 보이는 화면만), 화면별 브라우저 탭 제목, 첫 방문 안내 막대가 버튼을 가리던 문제 해결(자주 찾는 질문으로 이동), 새 버전을 올린 뒤 최대 10분 동안 옛 버전이 열리던 문제 해결, 공유 미리보기 주소 보정, 작은 글씨 색 대비·화면 읽기 프로그램 표시 보강, 지난 일정 문구 정리</li>
-              <li>• <strong>v13.0 (2026.12.15 · 말따먹기 학습 도구):</strong> 말따먹기 웹앱의 회차별 원본 데이터를 대조해 회차별 실제 출제 문구 35건 추가·대표 문구 교정(16·36·45번)·216번 '정의' 소문항 복원, 맞춤 랜덤(문제 수·범위·암기 제외), 빈출 n회 이상 진도 이어풀기, 회차별 해설모드·실전모드(끝에 한 번에 채점·경과 시간·답안 자동 저장), 암기 카드(알았어요/몰랐어요), 오답 골라 풀기, 확실히 암기, 나만의 학습세트·자동 취약문제 세트, 학습 통계·시험 이력(다시 풀기·오답만 다시)·일별 학습 그래프</li>
-              <li>• <strong>v12.0 (2026.12.15 · 탐색 편의·계산문제 개편):</strong> 계산문제 35개 유형(소문항 채점·오늘의 5제·틀린 문제 같은 숫자로 다시 풀기·헷갈림·유형별 정답률·공식 힌트·공식 모음), 홈 검색창·자주 찾는 질문·최근 본 화면, 화면 목차·맨 위로·링크 복사, 모바일 비교표 카드화, 검색 동의어·붙여쓰기 무시·정확도 개선, 바로가기 후 위로 튕기던 문제·보이지 않던 버튼/탭/알림·좌측으로 밀린 블록 수정, 내 기록에 실기 풀이 기록 추가</li>
-              <li>• <strong>v11.0 (2026.12.14 · 사용자 테스트 반영):</strong> 실기 문항 중복 병합(347→315)·출제 빈도 재계산, 예상문제(기출 아님) 구분, 그림 의존·본문 누락 문항 재작성, 오답·오타·과목 분류 수정, 핵심 키워드 전면 재생성, 채점기 동의어·반의어·띄어쓰기 나열 인식, 정의·설명형 자가 판정, 실기 전체 검색, 모바일 문제 우선 배치, 빠른 검색 본문·문항 색인, 문항별 오류 제보, 한능검 82회 일정 반영, 실기 계산형 연습(12유형)·기사 시험 안내·도면·용어 기초·자소서·NCS·채용 달력·입사 첫 달·기술면접 36선 추가, 아이콘 내장(오프라인)·수식 대체 표시, 정보 확인일 표시</li>
-              <li>• <strong>v10.0 ( 2026.11.05 — 2027 Civil Service Schedule &amp; 2026 H2 Public Corp Precision Update):</strong> 2026.11.05 기준 최신 발표 일정·하반기 공고·수치·판정 아키텍처 전면 반영 (① <strong>2027 국가·지방직 9급:</strong> 국가직 필기 2027.03.27 및 한능검 심화 3급+ 3.26까지 발표분 인정 반영, 국가·지방직 공통 4과목 각 25문항·총 100문항·110분 개편 및 한능검 제82회[2027.02.13, 접수 1.12~1.19] 일정 연동, ② <strong>2027 국가·지방직 7급:</strong> 국가직 PSAT 기본 7.10과 공채 원서접수 7.12~16 분리 안내 및 일반토목 영어·한능검 인정 기준일 7.16 변경 반영, 지방직 국어 PSAT 기본 대체 명시, ③ <strong>한국도로공사 5급 토목:</strong> 2026 하반기·9.22 접수마감 공고[일반 16명·교통 8명]로 기본 회차 갱신 및 일반전형 어학 4종[TOEIC 700·TEPS 264·토스 IM2·OPIc IM1] 중 택1 자가진단 판정 연동, ④ <strong>LH 5급 토목:</strong> 접수마감 9.29 17시와 자격·어학 인정기준 9.28까지 분리[‘9.28 이전’ 표기를 ‘9.28까지’로 전수 교정], 전국 22명·수도권 22명 모집 및 최종발표 12.17 예정·‘접수 마감·전형 진행 중’ 상태 명시, ⑤ <strong>초임 비교표:</strong> ALIO 기관별 공시[도로공사 4,236.9만→4,385만 원 / LH 4,118.4만→4,218.4만 원, 대졸 사무직 표준 산정]와 토목 채용공고상 처우를 별도 행으로 분리하고 9급 1호봉 기본급 월 213.3만 원 및 수당 포함 연 3,428만 원 수준[인사혁신처 발표] 출처 명시, ⑥ <strong>토목기사·기술사·KDS:</strong> 2026 정기 3회 토목기사 최종발표 12.18 09시[하반기 도공·LH 인정일 이후 시차 명시], 기술사 현행 경로[기사+4년/4년제+6년]와 입법예고안[11.9까지 의견수렴] 구분, 교량 KDS 24 12 11[하중조합]·24 12 21[설계하중]·24 14 21:2025[콘크리트교 LSD] 정정 및 2026.10.02 고시 도로배수 기준 개정[지역별 강우·설계빈도, 1·2종 지하차도 침수위험 검토] 반영, ⑦ <strong>자가진단 아키텍처:</strong> ‘내가 입력한 조건이 일치함’과 ‘해당 회차에 실제로 지원할 수 있음’을 별도 배지로 분리하고, 기준일 확인 상태를 공고번호[noticeId] 단위로 저장하며 비교표·자가진단·준비 계획이 단일 공고 데이터를 읽도록 통합)</li>
-              <li>• <strong>v9.8 (UI/UX &amp; Responsive Layout Polish):</strong> 좁은 화면 및 브라우저 확대 시 텍스트 줄바꿈·레이아웃 안정성 개선 (① 상단 메뉴 및 '내 기록'·'피드백' 버튼 whitespace-nowrap 및 컨테이너 max-w-7xl 확장, ② Tailwind 유틸리티(ink-850, 2xs, 3xs, screens.xs, spacing.4.5, py-0.2, break-keep-all) 테마 및 CSS 정의, ③ 모바일 헤더 3대 액션 버튼 36px 통일 및 그룹화, ④ 직무 상세 팝업 헤더 반응형 2단 분기 및 부서명 말줄임(truncate) 제거, ⑤ 90일 계획표 3단계 카드의 태블릿 1열 보호(lg:grid-cols-3) 및 메모 입력창 전체 너비 확장, ⑥ 진로 직접 비교(VS) 5대 평가 기준 1:1 대조 행(Row) 공유를 통한 양측 Y축 정렬 및 font-mono 제거, ⑦ 목표 기관 선택 상자 2행 분리 및 버튼 문구 컴팩트화)</li>
-              <li>• <strong>v9.7 (Non-Major Intro UX &amp; Information Hierarchy Redesign):</strong> 비전공자 및 저학년을 위한 생활 속 토목 안내 모달 전면 개편 (① 질문 타이틀 강조 및 괄호 제거 클린 배지 체계화, ② 2~3줄 핵심 역할 요약과 모바일 점진적 공개(collapsible &lt;details&gt;) 도입, ③ 44px 터치 보장 버튼 및 도로·지하안전 등 세부 직무 명확화, ④ 상단 고정 헤더(sticky top-0) 및 6대 분야/5대 역할 원클릭 퀵 점프 탭 신설, ⑤ 분야(What) vs 직무(Role) 2대 개념 사전 비교 박스 배치, ⑥ 부서 상세 직무 모달 연계 및 [🔙 생활 속 토목으로 돌아가기] 원클릭 복귀 &amp; 이전 탐색 카드 자동 하이라이트 복원)</li>
-              <li>• <strong>v9.6 (Institutional Review Ready):</strong> 제주대 및 일자리센터 검토 대비 정밀화 (① 맞춤 주간 준비 과제 선택 모달(#missing-requirements-modal) 신설 및 실제 공고 판정 연동, ② 내 기록 관심 직무 보관함 인터랙티브 목록화(상세 보기·비교에 담기·보관 해제 3대 액션), ③ 실습 완주 액션 명칭 정합화([📝 이번 주 복습 과제에 추가 & 계획표 이동]) 및 실제 완주 이력(civil_nav_lab_records) 브라우저 저장, ④ 단일 페이지 탭 전환 보장형 계획표 이동 함수(navigateToPlannerSection), ⑤ 외부 기관 검토자용 오류 제보 모달(#feedback-modal) 및 공고 공식 근거 체계 확립)</li>
-              <li>• <strong>v8.5 ~ v9.5 (Feature Expansion &amp; Alignment):</strong> CPM 공정도 학습 엔진 및 주공정선(CP) 진단(v8.5~v8.9), 내 최근 작업 이어하기 퀵 배너 및 내 기록 저장·복원 관리자(v9.0~v9.2), 전역 모달 키보드 접근성(A11y/Focus Trap/ESC) 및 자연어 질의 매핑 검색(v9.3~v9.4), 기업 공고 지원 자격 판독 엔진 및 상담 요약본 내보내기(v9.5)</li>
-              <li>• <strong>v8.4 (Academic Precision &amp; Rigorous Refinements):</strong> 팩트 검토 기반 학술 정밀도 제고 및 10대 세부 로직 개선판 (수문학 합리식 계산 단위 $Q=\frac{1}{3.6}CIA \approx 29.9\text{ m}^3/\text{s}$ 정정, 전역 검색 미존재 앵커 7개 전수 정비 및 스크롤 스파이 동기화, 출처 5단계 신뢰도 표식제([공식], [공시], [추정 모델], [실무 참고], [재확인 필요]) 도입, KCS 14 20 10 일반콘크리트 표준 명칭 및 탈형 기준 정비, 과장 어휘 9종 순화, 모달 4종 포커스 트랩(Tab 순환) 및 이전 위치 복원, 모바일 Sticky 브레드크럼 위치 바 완비)</li>
-              <li>• <strong>v8.3 (Open Beta):</strong> 학술 신뢰도 고도화 및 학부생 공개 베타 오픈 (① 국가직 7급 공채 사실오류 정정: 응시연령 18세 이상(2024년 공무원임용시험령 개정 반영) 및 2차 전문 4과목 물리학개론·응용역학·수리수문학·토질역학 정정, ② 전역 퀵 검색 3대 결함 해소: 공백 분할 다중 키워드 검색 지원, 진로 퀴즈 직접 연동, 동일 해시 재탐색 스무스 스크롤 보장, 32개 인덱스 전면 확충 및 Tab/Enter 키보드 접근성 지원, ③ 출처·근거 투명성 제고: 출처 불명확한 단정적 표현을 업계 실무 참고사항 및 공채 동향 분석으로 정제, ④ 웹 접근성(WCAG 2.1) 고도화: 모달 4종 role="dialog"/aria-modal/aria-labelledby 완비 및 닫기·입력창 aria-label 부여, ⑤ 인페이지 스크롤 스파이(Scroll Spy) 탑재로 실시간 현재 위치 브레드크럼 동적 갱신, ⑥ 모바일 80자 이상 장문 단락 13.5~14px(W3C 200% 확대 대응) 타이포그래피 정비, ⑦ CDN 로딩 지연 대비 Critical Fallback CSS 인라인 탑재)</li>
-              <li>• <strong>v8.2:</strong> 학술 정밀도 고도화 및 전역 검색 탑재 (초정밀 FAB 진동 곡선 VC-E~F/D 수치 정정, 건설기술인 역량지수 교육지수 상한 5점 고시 정정, 콘크리트 표준시방서 KCS 14 20 10 명칭 정정, 채용 메타데이터 자동 초기화 및 공공 vs 민간 분리, 간이 공제율 시뮬레이터 설명 일치화, 전역 퀵 검색창 1차 도입)</li>
-              <li>• <strong>v8.1:</strong> 학술·교육 정밀도 및 인터랙티브 엔진 고도화 리파인먼트 (KaTeX 0.16 수식 엔진 가동, 기사 진단기 0~100점 보정, 간이 공제율 개편 및 세무 면책, 단순보 오답 검산기 완전 초기화)</li>
-              <li>• <strong>v8.0:</strong> 5단계 포괄적 학술·교육 고도화 및 4대 핵심 인터랙티브 도구 구축 (① 단순보 실시간 손계산 오답 진단기, ② 채용공고 4단계 지원 판독기 및 공식 메타데이터 DB, ③ 시공사·설계사 입사조건 비교표 &amp; 실질 월 가처분소득 계산기, ④ 직무별 상황면접 4선, ⑤ 반도체·배터리 FAB 하이테크 트랙, ⑥ 토목기사 6과목 점수 진단·맞춤 학습계획 생성기, ⑦ 군 복무·복학 4주 역학 리셋 로드맵, ⑧ 검증된 1차 공학·채용 북마크 지도, ⑨ 미래 트렌드 기술면접 3선, ⑩ 5대 설계 소프트웨어 미니실무 템플릿 신설)</li>
-              <li>• <strong>v7.5:</strong> 학술적 정밀도 및 공인 기준 검증 고도화 (단순보 처짐 소개 L/250 및 자중 포함 사용하중 통일, 지방직 거주지 요건 예외·완화 규정 반영, 기술사 현행 법령·입법예고 분리, 건설기술진흥법 역량지수·PQ 체계 분리, 교육용 3대 검증 도구 신설, 브라우저 뒤로가기·제스처 스크롤 복원 일원화)</li>
-              <li>• <strong>v7.4:</strong> HTML 태그 구조 무결성 확립 (탐색기·점검표·포트폴리오 div-section 닫힘 불일치 전수 정상화), 목록 복귀 시 정확한 이전 스크롤 좌표 최우선 복원, 상세·실습 화면 고정 탭 메뉴 숨김으로 모바일 뷰 공간 확보, scrollRestoration manual 및 hashchange 단일화로 브라우저 충돌 방지</li>
-              <li>• <strong>v7.3:</strong> 화면 전환 자연스러움 강화 (새 화면 진입 시 auto 즉시 표시 및 .reveal 24px 요동침 제거, 같은 화면 목차만 smooth 스크롤 분기 적용, 직무 상세 열람 후 목록 복귀 카드 위치 복원)</li>
-              <li>• <strong>v7.2:</strong> 내비게이션 경로 무결성 강화 (상단 로고 홈 #/ 연결, 자료실 인덱스 점검표·커리어 앵커 정비), 단순보 탄성해석 실습 단일 소스화(#/learn/beam) 및 전공 학습 요약 카드화, 홈 포털 4대 진로 명칭 정합성 확보, 고정 탭 스크롤 오프셋 동적 보정, 실무 조언 출처 표기 정직화</li>
-              <li>• <strong>v7.1:</strong> 화면 이동 및 내부 목차 스크롤 경로 방어, 홈 포털(#/) 분리로 상세 화면 진입 시 인트로 숨김 처리, 8대 직무 목록 복귀(#/careers#explorer) 연결, 4대 메뉴 콘텐츠 재배치(면접 ➔ 취업 준비, 30년 경력 ➔ 진로 탐색), 단순보 탄성해석 실습 학술 명칭 정합성(KDS 사용성 연계) 확보</li>
-              <li>• <strong>v7.0:</strong> 4대 목적별 화면 분할, HTML5 Hash Router 구축, Breadcrumb 상시 위치 경로 및 8대 직무 독립 가이드 신설</li>
-              <li>• <strong>v6.0:</strong> 점진적 공개(Progressive Disclosure) 도입, 8대 부서 2단계 요약 카드 및 1:1 빠른 진로 비교 배너 신설</li>
-              <li>• <strong>v5.6:</strong> 모바일·웹 타이포그래피 전면 개편(16px 본문, #0F172A / #334155 / #475569 고대비 체계), 복사 결과물 출처·원문 링크 자동 포함, 핵심 창작 도표 제작자 워터마크 표시, 개인 학습·재배포 이용조건 체계화</li>
-              <li>• <strong>v5.0 ~ v5.5:</strong> 7급 공채 원서접수 일정 및 성적등록 지침 정비, 지방직 7급 지필 5과목 분기, 시공사 3단계 준비도 판정 정밀화, safeStorage 세션 메모리 우선 읽기(Cache-Aside) 안정화</li>
-              <li>• <strong>v4.1 ~ v4.9:</strong> 12문항 6축 진로 선호 진단 모델 도입, KDS 14 20 30 기준 단순보 구조설계 실습 키트 연계</li>
-              <li>• <strong>v1.0 ~ v3.5:</strong> 토목공학 4대 메인 진로 비교 및 8대 세부 설계 부서 탐색기 기초 프레임워크 구축</li>
-            </ul>
-          </div>
-        </div>
-      </details>
-    </div>
+    <details class="cn-ft-d">
+      <summary>이용 조건 · 출처 · 변경 이력</summary>
+      <div class="cn-ft-grid">
+        <div><h4>자유롭게 쓰세요</h4><p>개인 학습, 전공 스터디, 링크 공유, 출처를 적은 요약은 언제나 환영합니다.</p></div>
+        <div><h4>먼저 물어봐 주세요</h4><p>전체 파일을 다시 올리거나, 고쳐서 배포하거나, 돈을 받는 일에 쓰려면 제작자에게 문의해 주세요.</p></div>
+        <div><h4>다른 사람의 자료</h4><p>KDS·KCS, ALIO, 인사혁신처 등에서 인용한 자료와 오픈소스의 권리는 각 원출처에 있습니다.</p></div>
+      </div>
+      <h4>정보 출처와 확인한 날</h4>
+      <ul>
+        <li>시험 일정: 한국산업인력공단 2027년 시행계획, 인사혁신처·지방자치단체 원서접수센터·국사편찬위원회 발표 (2026.12.16 확인)</li>
+        <li>채용: 코레일 사전예고(2026.12.27 확인), 한국도로공사·LH 2026 하반기 공고, ALIO 공시 (2026.11.05 확인), 2027 공공기관 채용정보박람회·LH 체험형 청년인턴 접수 (2026.12.29 확인)</li>
+        <li>제도: 기술사 응시자격 완화(2026.12.15 국무회의 의결), 공무원 보수 입법예고 (2026.12.29 확인)</li>
+        <li>설계기준: 국가건설기준센터 KDS·KCS, 「도로의 구조·시설 기준에 관한 규칙」, 「산업안전보건기준에 관한 규칙」. 실제 설계·시공에는 최신 고시 원문을 쓰세요.</li>
+      </ul>
+      <h4>만든 방법</h4>
+      <p>기획과 진로 비교 틀, 설문·점검표 구성, 화면 설계는 제작자(이석호)가 했고, 코드 정리·오탈자 검수·계산 검산·글 다듬기에 생성형 AI를 썼습니다. 화면·계산·채점은 자동 점검으로 확인하지만 틀린 곳이 남아 있을 수 있으니, 발견하면 '오류 알리기'로 알려 주세요.</p>
+      <h4>기록 보관과 오프라인</h4>
+      <p>입력한 내용과 풀이 기록은 지금 쓰는 브라우저에만 저장됩니다. 기기를 바꾸거나 주소가 달라지면 '내 기록 → 기록 파일 저장'으로 옮기세요. 한 번 연 뒤에는 인터넷 없이도 본문·문제 풀이·채점이 됩니다(수식은 글자로 표시).</p>
+      <h4>오픈소스</h4>
+      <p>Tailwind CSS(MIT), Font Awesome Free(CC BY 4.0 · SIL OFL 1.1 · MIT), Pretendard(SIL OFL 1.1), KaTeX(MIT)</p>
+      <h4>최근 변경</h4>
+      <ul class="cn-ft-log">
+        <li><strong>v14.0 (2026.12.29 · 전수 점검):</strong> 모든 글·문항·계산·화면을 다시 확인 — <strong>정보:</strong> 기관별 지원 요건(코레일·K-water는 필수 자격 없음 등), 어학 기준, 법 조항, 설계기준 숫자를 바로잡고 기술사 응시자격 완화·채용박람회·LH 인턴 접수 추가. <strong>문제:</strong> 말따먹기 32문항 수정, 뜻이 같은 서술형 답을 맞게 채점, 계산문제 35 → 55유형. <strong>새 기능:</strong> 시험일까지 공부 계획, 면접 말하기 연습(시간 재기·녹음), 목표별 준비 항목과 토익 환산, 일정 달력에 넣기, 검색하면 바로 답. <strong>고친 불편:</strong> 휴대폰에서 일부 계산문제 표가 화면 밖으로 넘치던 문제, '기준일 확인했어요'가 새로고침하면 풀리던 문제, 기록 불러오기 창에 풀이 기록이 늘 '없음'으로 나오던 문제, 자판이 채점 버튼을 가리던 문제</li>
+        <li><strong>v13.7 (2026.12.27 · 채용 정보 갱신):</strong> 코레일 토목 일반 추가(채용요건 진단·비교표·업계 동향·자주 찾는 질문) — 2027 상반기 서류전형 변경 사전예고 반영, 지난 일정 문구 정리(LH 하반기 전형, 기사 3회 발표), 2027 공무원 보수 입법예고 반영, 휴대폰에서 채용 기준 비교표를 맨 위로 올리고 나머지는 접기, 채용요건 진단 입력 중 결과 요약 막대, 쓰지 않는 파일 정리</li>
+        <li><strong>v13.6 (2026.12.17 · 전수 점검):</strong> 모든 화면·창·버튼을 실제 배포 주소 구조(/civil-navigator/)로 점검 — 채용요건 진단 '보수 및 처우 요약' 글자가 어두운 상자에 묻혀 안 보이던 문제, 내 준비 계획 1단계 번호가 안 보이던 문제, 없는 하위 주소의 이동 경로가 비던 문제 수정 · 직무 상세 이동 경로를 상단 탭 이름과 맞춤 · 흐린 글자 대비 보강, 휴대폰의 작은 링크·버튼 누르는 영역 확대, 문단 줄 간격 1.6, 상자 속 상자 여백 축소</li>
+        <li><strong>v13.5 (2026.12.16 · 모바일 개선):</strong> 휴대폰으로 직접 써 보며 측정한 불편 수정 — 검색창 내용이 잘리고 닫기 버튼이 화면 밖으로 나가던 문제, 휴대폰 본문 글자를 12px 위주에서 14~15.5px로 키우고 메뉴(☰)에 글자 크기(작게·보통·크게) 추가, 아래로 읽을 때 상단 메뉴·떠 있는 버튼 자동 숨김(위로 올리면 다시 표시, 입력 중에도 숨김), 확인일 줄은 일정·채용 화면에만, 휴대폰에서 하위 탭과 겹치는 이동 경로·목차 줄과 제목 위 중복 꼬리표 숨김, 섹션 위 여백 축소, 떠 있는 버튼은 2.5초 멈추면 다시 숨고 '목차'는 아이콘만, 실기 연습 화면 버튼·안내 글자도 키움</li>
+      </ul>
+      <p><a href="https://github.com/llok024-oss/civil-navigator/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">전체 변경 이력 보기 ↗</a></p>
+    </details>
   </div>
 </footer>
 
@@ -8644,7 +8432,7 @@
       <!-- 검색 입력창 헤더 -->
       <div class="flex items-center gap-3 px-4 py-3.5 border-b border-ink-100 bg-slate-50/70">
         <i class="fa-solid fa-magnifying-glass text-brand-600 text-lg" aria-hidden="true"></i>
-        <input type="text" id="global-search-input" aria-label="전역 통합 검색어 입력" oninput="filterGlobalSearch()" placeholder="메뉴·주제·실습 검색 (예: 단순보, 기사진단, 연봉, 공정표, 7급...)" class="flex-1 bg-transparent border-none text-ink-900 placeholder-ink-400 text-sm sm:text-base font-semibold focus:outline-none" autofocus />
+        <input type="text" id="global-search-input" aria-label="전역 통합 검색어 입력" oninput="filterGlobalSearch()" placeholder="무엇이든 찾아보세요 (예: 실기 접수, 코레일, 압밀)" class="flex-1 bg-transparent border-none text-ink-900 placeholder-ink-400 text-sm sm:text-base font-semibold focus:outline-none" autofocus />
         <span class="text-[10.5px] font-mono text-ink-400 border border-ink-200 bg-white px-1.5 py-0.5 rounded shadow-2xs">ESC</span>
         <button type="button" onclick="closeGlobalSearch()" class="text-ink-400 hover:text-ink-700 text-lg p-1 ml-1 cursor-pointer" aria-label="검색창 닫기" title="닫기">
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
@@ -8654,16 +8442,17 @@
       <!-- 추천 태그 뱃지 바 -->
       <div class="px-4 py-2 bg-white border-b border-ink-100 flex items-center gap-1.5 overflow-x-auto text-[11.5px] font-semibold text-ink-500 no-scrollbar">
         <span class="text-ink-400 shrink-0">추천 검색:</span>
-        <button type="button" onclick="setSearchQuery('입학')" class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 shrink-0 font-bold">#입학·학과선택</button>
-        <button type="button" onclick="setSearchQuery('건축')" class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 shrink-0 font-bold">#토목vs건축</button>
-        <button type="button" onclick="setSearchQuery('대학원')" class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 shrink-0 font-bold">#대학원가이드</button>
-        <button type="button" onclick="setSearchQuery('이번 주')" class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 shrink-0 font-bold">#이번 주</button>
-        <button type="button" onclick="setSearchQuery('체크리스트')" class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 shrink-0 font-bold">#체크리스트</button>
-        <button type="button" onclick="setSearchQuery('단순보')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 shrink-0">#단순보</button>
-        <button type="button" onclick="setSearchQuery('기사 진단')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 shrink-0">#기사진단</button>
-        <button type="button" onclick="setSearchQuery('가처분소득')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 shrink-0">#가처분소득</button>
-        <button type="button" onclick="setSearchQuery('상황면접')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 shrink-0 cursor-pointer">#상황면접</button>
-        <button type="button" onclick="setSearchQuery('7급')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 shrink-0 cursor-pointer">#국가직7급</button>
+        <button type="button" onclick="setSearchQuery('시험 일정')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 shrink-0 cursor-pointer">#시험일정</button>
+        <button type="button" onclick="setSearchQuery('말따먹기')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 shrink-0 cursor-pointer">#말따먹기</button>
+        <button type="button" onclick="setSearchQuery('계산문제')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 shrink-0 cursor-pointer">#계산문제</button>
+        <button type="button" onclick="setSearchQuery('코레일')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 shrink-0 cursor-pointer">#코레일</button>
+        <button type="button" onclick="setSearchQuery('9급')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 shrink-0 cursor-pointer">#9급</button>
+        <button type="button" onclick="setSearchQuery('면접')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 shrink-0 cursor-pointer">#면접</button>
+        <button type="button" onclick="setSearchQuery('자소서')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 shrink-0 cursor-pointer">#자소서</button>
+        <button type="button" onclick="setSearchQuery('초봉')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 shrink-0 cursor-pointer">#초봉</button>
+        <button type="button" onclick="setSearchQuery('도면')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 shrink-0 cursor-pointer">#도면</button>
+        <button type="button" onclick="setSearchQuery('대학원')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 shrink-0 cursor-pointer">#대학원</button>
+        <button type="button" onclick="setSearchQuery('입학')" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 shrink-0 cursor-pointer">#입학</button>
       </div>
 
       <!-- 검색 결과 리스트 -->
@@ -8673,7 +8462,7 @@
 
       <!-- 하단 풋터 안내 -->
       <div class="px-4 py-2.5 bg-slate-50 border-t border-ink-100 text-xs text-ink-400 flex items-center justify-between">
-        <span>항목을 클릭하면 해당 화면 및 도구로 즉시 이동합니다</span>
+        <span>누르면 그 화면으로 바로 갑니다</span>
         <span class="font-mono text-[11px] hidden sm:inline">단축키: '/' 또는 Ctrl+K</span>
       </div>
     </div>
@@ -8862,14 +8651,15 @@
 </div>
 
 <!-- ============================ JAVASCRIPT ============================ -->
-<script src="data/practical-db.js?v=ffba5abd67"></script>
-<script src="data/schedule.js?v=ffba5abd67"></script>
-<script src="js/app.js?v=ffba5abd67"></script>
+<script src="data/practical-db.js?v=3948bb0911"></script>
+<script src="data/schedule.js?v=3948bb0911"></script>
+<script src="js/app.js?v=3948bb0911"></script>
 
-<script src="js/calc.js?v=ffba5abd67"></script>
-<script src="js/nav.js?v=ffba5abd67"></script>
-<script src="js/maldda.js?v=ffba5abd67"></script>
-<script src="js/config.js?v=ffba5abd67"></script>
-<script src="js/pwa.js?v=ffba5abd67"></script>
+<script src="js/calc.js?v=3948bb0911"></script>
+<script src="js/guide.js?v=3948bb0911"></script>
+<script src="js/nav.js?v=3948bb0911"></script>
+<script src="js/maldda.js?v=3948bb0911"></script>
+<script src="js/config.js?v=3948bb0911"></script>
+<script src="js/pwa.js?v=3948bb0911"></script>
 </body>
 </html>

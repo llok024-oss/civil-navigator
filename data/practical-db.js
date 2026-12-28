@@ -775,10 +775,10 @@ window.PRACTICAL_EXAM_DB = [
   "rawId": 31,
   "type": "desc",
   "typeLabel": "서술·암기형",
-  "subject": "일반토목시공",
+  "subject": "터널공",
   "title": "여굴을 적게 하고 파단선을 매끈하게 하기 위한 제어발파(controlle...",
   "question": "여굴을 적게 하고 파단선을 매끈하게 하기 위한 제어발파(controlled blasting) 공법의 종류를 4가지만 쓰시오.",
-  "modelAnswer": "1. 라인 드릴링(line drilling) 공법\n2. 쿠션 블라스팅(cushion blasting) 공법\n3. 스무스 블라스팅(smooth blasting) 공법\n4. 프리 스플리팅(pre - splitting) 공법",
+  "modelAnswer": "1. 라인 드릴링(line drilling) 공법\n2. 쿠션 블라스팅(cushion blasting) 공법\n3. 스무스 블라스팅(smooth blasting) 공법\n4. 프리 스플리팅(pre-splitting) 공법",
   "frequency": 6,
   "rounds": [
    "26-2",
@@ -1268,16 +1268,23 @@ window.PRACTICAL_EXAM_DB = [
   "subject": "터널공",
   "title": "터널 보강재인 록볼트(Rock Bolt)를 정착방법에 따라 분류할 때 그...",
   "question": "터널 보강재인 록볼트(Rock Bolt)를 정착방법에 따라 분류할 때 그 종류를 3가지만 쓰시오.",
-  "modelAnswer": "1. 선단정착형\n2. 전면접착법\n3. 혼합형",
+  "modelAnswer": "1. 선단정착형\n2. 전면접착형\n3. 혼합형",
   "frequency": 2,
   "rounds": [
    "21-3",
    "15-2"
   ],
   "minCriteriaRequired": 3,
-  "cheatSheetSummary": "선단정착형 / 전면접착법 / 혼합형",
   "isPdfCore": true,
-  "gradingType": "list"
+  "gradingType": "list",
+  "acceptAlso": {
+   "1": [
+    "전면접착법",
+    "전면접착식",
+    "전면 접착형"
+   ]
+  },
+  "cheatSheetSummary": "선단정착형 / 전면접착형 / 혼합형"
  },
  {
   "id": "prac_maldda_049",
@@ -2098,8 +2105,8 @@ window.PRACTICAL_EXAM_DB = [
   "type": "desc",
   "typeLabel": "서술·암기형",
   "subject": "콘크리트공",
-  "title": "보통콘크리트보다 단위중량이 작은 2t/m^3 이하인 콘크리트를 경량콘크리...",
-  "question": "보통콘크리트보다 단위중량이 작은 2t/m^3 이하인 콘크리트를 경량콘크리트라 하는데, 이러한 경량콘크리트를 제조하는 방법에 따라 크게 3가지로 구분하시오.",
+  "title": "보통콘크리트보다 단위중량이 작은 2 t/m³ 이하인 콘크리트를 경량콘크리...",
+  "question": "보통콘크리트보다 단위중량이 작은 2 t/m³ 이하인 콘크리트를 경량콘크리트라 하는데, 이러한 경량콘크리트를 제조하는 방법에 따라 크게 3가지로 구분하시오.",
   "modelAnswer": "1. 경량골재 콘크리트\n2. 경량기포 콘크리트\n3. 무세골재 콘크리트",
   "frequency": 1,
   "rounds": [
@@ -2573,7 +2580,7 @@ window.PRACTICAL_EXAM_DB = [
   "subject": "교량공",
   "title": "강상자형교(steel box girder bridge)는 얇은 강판을 상...",
   "question": "강상자형교(steel box girder bridge)는 얇은 강판을 상자형 단면으로 결합하여 외력에 저항하는 구조이다. 이러한 강상자형교를 box 단면의 구성형태에 따라 3가지로 분류하시오.",
-  "modelAnswer": "1. 단실박스(single - cell box)\n2. 다실박스(multi - cell box)\n3. 다중박스(multiple single - cell box)",
+  "modelAnswer": "1. 단실박스(single-cell box)\n2. 다실박스(multi-cell box)\n3. 다중박스(multiple single-cell box)",
   "frequency": 3,
   "rounds": [
    "24-2",
@@ -2833,7 +2840,7 @@ window.PRACTICAL_EXAM_DB = [
   "rawId": 125,
   "type": "desc",
   "typeLabel": "서술·암기형",
-  "subject": "토공 및 지반/기초",
+  "subject": "터널공",
   "title": "터널에 사용하고 있는 록볼트(rock bolt)의 인발시험 목적 2가지를...",
   "question": "터널에 사용하고 있는 록볼트(rock bolt)의 인발시험 목적 2가지를 쓰시오.",
   "modelAnswer": "1. 지반과 록볼트의 정착력을 알기 위해서\n2. 볼트의 파단강도를 알기 위해서\n3. 볼트와 충전재의 부착강도를 알기 위해서",
@@ -3010,7 +3017,7 @@ window.PRACTICAL_EXAM_DB = [
   "typeLabel": "서술·암기형",
   "subject": "일반토목시공",
   "title": "유수전환시설은 크게 가물막이 방법과 가배수로를 시공하는 방법으로 나눌 수...",
-  "question": "유수전환시설은 크게 가물막이 방법과 가배수로를 시공하는 방법으로 나눌 수 있다. 이 때 시공방법에 따른 가물막이 방법의 종류 3가지만 쓰시오. 1 전면식 가물막이",
+  "question": "유수전환시설은 크게 가물막이 방법과 가배수로를 시공하는 방법으로 나눌 수 있다. 이 때 시공방법에 따른 가물막이 방법의 종류 3가지만 쓰시오.",
   "modelAnswer": "1. 전면식 가물막이\n2. 부분식 가물막이\n3. 단계 가물막이",
   "frequency": 1,
   "rounds": [
@@ -3180,7 +3187,7 @@ window.PRACTICAL_EXAM_DB = [
   "rawId": 144,
   "type": "desc",
   "typeLabel": "서술·암기형",
-  "subject": "콘크리트공",
+  "subject": "도로 및 포장공",
   "title": "아스팔트 포장의 단점인 소성변형(Rutting)에 대한 저항성이 우수한 ...",
   "question": "아스팔트 포장의 단점인 소성변형(Rutting)에 대한 저항성이 우수한 포장공법으로 아스팔트 바인더(Asphalt Binder) 자체의 물성에 따른 혼합물 개념보다는 골재의 맞물림 효과를 최대로 하여 기존 밀입도 아스팔트 혼합물의 단점을 개선한 공법은?",
   "modelAnswer": "SMA(stone mastic asphalt) 포장공법",
@@ -4095,17 +4102,17 @@ window.PRACTICAL_EXAM_DB = [
   "rawId": 178,
   "type": "desc",
   "typeLabel": "서술·암기형",
-  "subject": "토공 및 지반/기초",
+  "subject": "터널공",
   "title": "터널굴착 시 여굴(over break)량을 감소시키는 방안을 3가지만 쓰...",
   "question": "터널굴착 시 여굴(over break)량을 감소시키는 방안을 3가지만 쓰시오.",
-  "modelAnswer": "1. 천공의 위치, 각도를 정확하게 해 준다.\n2. 지발뇌관을 사용\n3. 조절폭파공법을 적용\n4. 발파 후에 조속한 초기보강을 실시\n5. 연약지반이 예상되는 경우에는 선진그라우팅을 실시\n6. 장약길이를 길게 하고 폭발의 지름을 작게 하여 폭발력을 저하시킨다.",
+  "modelAnswer": "1. 천공의 위치, 각도를 정확하게 해 준다.\n2. 지발뇌관을 사용\n3. 조절폭파공법을 적용\n4. 발파 후에 조속한 초기보강을 실시\n5. 연약지반이 예상되는 경우에는 선진그라우팅을 실시\n6. 장약길이를 길게 하고 폭약의 지름을 작게 하여 폭발력을 저하시킨다.",
   "frequency": 2,
   "rounds": [
    "26-1",
    "20-1"
   ],
   "minCriteriaRequired": 3,
-  "cheatSheetSummary": "천공의 위치, 각도를 정확하게 해 준다 / 지발뇌관을 사용 / 조절폭파공법을 적용 / 발파 후에 조속한 초기보강을 실시 / 연약지반이 예상되는 경우에는 선진그라우팅을 실시 / 장약길이를 길게 하고 폭발의 지름을 작게 하여 폭…",
+  "cheatSheetSummary": "천공의 위치, 각도를 정확하게 해 준다 / 지발뇌관을 사용 / 조절폭파공법을 적용 / 발파 후에 조속한 초기보강을 실시 / 연약지반이 예상되는 경우에는 선진그라우팅을 실시 / 장약길이를 길게 하고 폭약의 지름을 작게 하여 폭발력…",
   "isPdfCore": true,
   "gradingType": "list"
  },
@@ -4270,13 +4277,13 @@ window.PRACTICAL_EXAM_DB = [
   "subject": "토공 및 지반/기초",
   "title": "흙댐(Earth Dam)의 안정조건 3가지를 쓰시오.",
   "question": "흙댐(Earth Dam)의 안정조건 3가지를 쓰시오.",
-  "modelAnswer": "1. 제체에 활동하지 않을 것\n2. 비탈면이 안정되어 있을 것\n3. 기초지반이 압축에 대해서 안전할 것\n4. 제체 및 기초지반이 투수에 안전할 것\n5. 안정적 여유고를 확보하여 저수가 댐 마루를 월류하지 않을 것",
+  "modelAnswer": "1. 제체가 활동하지 않을 것\n2. 비탈면이 안정되어 있을 것\n3. 기초지반이 압축에 대해서 안전할 것\n4. 제체 및 기초지반이 투수에 안전할 것\n5. 안정적 여유고를 확보하여 저수가 댐 마루를 월류하지 않을 것",
   "frequency": 1,
   "rounds": [
    "20-2"
   ],
   "minCriteriaRequired": 3,
-  "cheatSheetSummary": "제체에 활동하지 않을 것 / 비탈면이 안정되어 있을 것 / 기초지반이 압축에 대해서 안전할 것 / 제체 및 기초지반이 투수에 안전할 것 / 안정적 여유고를 확보하여 저수가 댐 마루를 월류하…",
+  "cheatSheetSummary": "제체가 활동하지 않을 것 / 비탈면이 안정되어 있을 것 / 기초지반이 압축에 대해서 안전할 것 / 제체 및 기초지반이 투수에 안전할 것 / 안정적 여유고를 확보하여 저수가 댐 마루를 월류하지 …",
   "isPdfCore": true,
   "gradingType": "list"
  },
@@ -4286,17 +4293,38 @@ window.PRACTICAL_EXAM_DB = [
   "type": "desc",
   "typeLabel": "서술·암기형",
   "subject": "터널공",
-  "title": "NATM 공법을 이용한 터널시공시 막장의 안정과 지하수 처리를 위하여 보...",
-  "question": "NATM 공법을 이용한 터널시공시 막장의 안정과 지하수 처리를 위하여 보조공법의 채택이 필수적이다.\n막장면 안정공법 3가지와 지하수처리대책공법 3가지를 쓰시오.",
-  "modelAnswer": "막장면 숏크리트\n막장면 록볼트\n약액주입공법\n1. 물빼기공\n2. Well point공법\n3. 약액주입공법\n4. 압기공법",
+  "title": "NATM 공법을 이용한 터널 시공 시 막장의 안정과 지하수 처리를 위하여...",
+  "question": "NATM 공법을 이용한 터널 시공 시 막장의 안정과 지하수 처리를 위하여 보조공법의 채택이 필수적이다.\n막장면 안정공법 3가지와 지하수처리대책공법 3가지를 쓰시오.",
+  "modelAnswer": "[막장면 안정공법]\n1. 막장면 숏크리트\n2. 막장면 록볼트\n3. 약액주입공법\n[지하수처리대책공법]\n1. 물빼기공\n2. 웰포인트 공법(well point)\n3. 약액주입공법\n4. 압기공법",
   "frequency": 1,
   "rounds": [
    "20-3"
   ],
-  "minCriteriaRequired": 3,
-  "cheatSheetSummary": "막장면 숏크리트 / 막장면 록볼트 / 약액주입공법 / 물빼기공 / Well point공법 / 약액주입공법",
+  "minCriteriaRequired": 6,
+  "cheatSheetSummary": "막장면 숏크리트 / 막장면 록볼트 / 약액주입공법 / 물빼기공 / 웰포인트 공법 / 약액주입공법 / 압기공법",
   "isPdfCore": true,
-  "gradingType": "list"
+  "gradingType": "list",
+  "groups": [
+   {
+    "label": "막장면 안정",
+    "items": [
+     0,
+     1,
+     2
+    ],
+    "need": 3
+   },
+   {
+    "label": "지하수처리",
+    "items": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "need": 3
+   }
+  ]
  },
  {
   "id": "prac_maldda_190",
@@ -5019,7 +5047,7 @@ window.PRACTICAL_EXAM_DB = [
   "rawId": 234,
   "type": "desc",
   "typeLabel": "서술·암기형",
-  "subject": "콘크리트공",
+  "subject": "교량공",
   "title": "합성형교에서 강재거더와 바닥판 콘크리트 사이에서 각종 하중의 조합에 의해...",
   "question": "합성형교에서 강재거더와 바닥판 콘크리트 사이에서 각종 하중의 조합에 의해서 발생하는 전단력에 저항하기 위해서 설치하는 장치의 이름을 쓰시오.",
   "modelAnswer": "전단연결재(shear connector)",
@@ -5081,18 +5109,35 @@ window.PRACTICAL_EXAM_DB = [
   "rawId": 240,
   "type": "desc",
   "typeLabel": "서술·암기형",
-  "subject": "토공 및 지반/기초",
-  "title": "콘크리트 구조물은 보통 pH 12 ~ 13 정도인 강알칼리성이나 대기 중...",
-  "question": "콘크리트 구조물은 보통 pH 12 ~ 13 정도인 강알칼리성이나 대기 중의 약산성의 탄산가스 등과 결합하여 pH가 8.5 ~ 10 정도로 낮아지는 산성화가 진행되어, 콘크리트 성능저하 및 철근부식에 대한 성능저하를 가져온다. 이런 현상에 대하여 아래의 물음에 답하시오. 이러한 현상을 무엇이라 하는가? 이러한 현상에 대해 구조물 신축시의 대책을 3가지만 쓰시오. 탄산화 현상(중성화 현상)",
-  "modelAnswer": "1. 물 - 시멘트비를 낮게 한다.\n2. 분말도를 낮게 한다.\n3. 혼화제(AE제, AE감수제)를 사용한다.\n4. 충분한 다짐 및 양생을 실시한다.\n5. 충분한 피복두께를 확보한다.",
+  "subject": "콘크리트공",
+  "title": "콘크리트는 보통 pH 12~13 정도의 강알칼리성이지만, 대기 중의 탄산...",
+  "question": "콘크리트는 보통 pH 12~13 정도의 강알칼리성이지만, 대기 중의 탄산가스와 결합하면 pH가 8.5~10 정도로 낮아져 콘크리트 성능이 떨어지고 철근이 부식되기 쉬워진다. 탄산화(중성화)라고 부르는 이 현상에 대해 구조물을 새로 지을 때의 대책을 3가지만 쓰시오.",
+  "modelAnswer": "1. 물-시멘트비를 낮게 한다.\n2. 피복두께를 충분히 확보한다.\n3. 다짐과 양생을 충분히 한다.\n4. 혼화제(AE제, AE감수제)를 사용한다.\n5. 표면을 타일·도료 등으로 마감해 보호한다.",
   "frequency": 1,
   "rounds": [
    "22-3"
   ],
   "minCriteriaRequired": 3,
-  "cheatSheetSummary": "물 - 시멘트비를 낮게 한다 / 분말도를 낮게 한다 / 혼화제를 사용한다 / 충분한 다짐 및 양생을 실시한다 / 충분한 피복두께를 확보한다",
+  "cheatSheetSummary": "물-시멘트비를 낮게 한다 / 피복두께를 충분히 확보한다 / 다짐과 양생을 충분히 한다 / 혼화제를 사용한다 / 표면을 타일·도료 등으로 마감해 보호한다",
   "isPdfCore": true,
-  "gradingType": "list"
+  "gradingType": "list",
+  "acceptAlso": {
+   "0": [
+    "물시멘트비 감소",
+    "물-결합재비를 낮게",
+    "w/c를 낮게"
+   ],
+   "2": [
+    "충분한 다짐 및 양생",
+    "충분한 양생",
+    "충분한 다짐"
+   ],
+   "4": [
+    "표면 마감",
+    "표면 도장",
+    "표면 보호재"
+   ]
+  }
  },
  {
   "id": "prac_maldda_241",
@@ -5138,15 +5183,38 @@ window.PRACTICAL_EXAM_DB = [
   "subject": "터널공",
   "title": "여굴을 적게 하고 파단선을 매끈하게 하기 위한 조절발파 공법(contro...",
   "question": "여굴을 적게 하고 파단선을 매끈하게 하기 위한 조절발파 공법(controlled blasting)에 대한 다음 물음에 답하시오.\n조절발파공법의 목적 2가지를 쓰시오.\n조절발파 공법의 종류를 4가지만 쓰시오.",
-  "modelAnswer": "1. 여굴감소\n2. 발파예정선에 일치하는 발파면을 얻을 수 있다.\n3. 발파면이 고르며 뜬돌 떼기 작업이 감소한다.\n4. 암반의 손상이 적어 낙석의 위험성이 적고, 균열발생이 감소한다.\n5. 암반표면이 강해져 균열발생이 적어 보강의 필요성이 감소한다.\n1. 라인 드릴링(line drilling) 공법\n2. 쿠션 블라스팅(cushion blasting) 공법\n3. 스무스 블라스팅(smooth blasting) 공법\n4. 프리스플리팅(pre - splitting) 공법",
+  "modelAnswer": "[목적]\n1. 여굴 감소\n2. 발파예정선에 일치하는 발파면을 얻을 수 있다.\n3. 발파면이 고르며 뜬돌 떼기 작업이 감소한다.\n4. 암반의 손상이 적어 낙석의 위험성이 적고, 균열발생이 감소한다.\n5. 암반표면이 강해져 균열발생이 적어 보강의 필요성이 감소한다.\n[종류]\n1. 라인 드릴링(line drilling) 공법\n2. 쿠션 블라스팅(cushion blasting) 공법\n3. 스무스 블라스팅(smooth blasting) 공법\n4. 프리스플리팅(pre-splitting) 공법",
   "frequency": 1,
   "rounds": [
    "23-1"
   ],
-  "minCriteriaRequired": 2,
-  "cheatSheetSummary": "여굴감소 / 발파예정선에 일치하는 발파면을 얻을 수 있다 / 발파면이 고르며 뜬돌 떼기 작업이 감소한다 / 암반의 손상이 적어 낙석의 위험성이 적고, 균열발… / 암반표면이 강해져 균열발생이 적어 보강의 필요성이… / 라인 드릴링 공법",
+  "minCriteriaRequired": 6,
+  "cheatSheetSummary": "여굴 감소 / 발파예정선에 일치하는 발파면을 얻을 수 있다 / 발파면이 고르며 뜬돌 떼기 작업이 감소한다 / 암반의 손상이 적어 낙석의 위험성이 적고, 균열발생이… / 암반표면이 강해져 균열발생이 적어 보강의 필요성이 감… / 라인 드릴링 공법 / 쿠션 블라스팅 공법 / 스무스 블라스팅 공법 / 프리스플리팅 공법",
   "isPdfCore": true,
-  "gradingType": "list"
+  "gradingType": "list",
+  "groups": [
+   {
+    "label": "목적",
+    "items": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "need": 2
+   },
+   {
+    "label": "종류",
+    "items": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "need": 4
+   }
+  ]
  },
  {
   "id": "prac_maldda_246",
@@ -5209,8 +5277,8 @@ window.PRACTICAL_EXAM_DB = [
   "type": "desc",
   "typeLabel": "서술·암기형",
   "subject": "교량공",
-  "title": "교량을 상판의 위치에 따라 분류할 때 그 종류를 4가지만 쓰시오. 1, ...",
-  "question": "교량을 상판의 위치에 따라 분류할 때 그 종류를 4가지만 쓰시오. 1, 상로교",
+  "title": "교량을 상판의 위치에 따라 분류할 때 그 종류를 4가지만 쓰시오.",
+  "question": "교량을 상판의 위치에 따라 분류할 때 그 종류를 4가지만 쓰시오.",
   "modelAnswer": "1. 상로교\n2. 중로교\n3. 하로교\n4. 2층교",
   "frequency": 1,
   "rounds": [
@@ -5252,29 +5320,46 @@ window.PRACTICAL_EXAM_DB = [
   "type": "desc",
   "typeLabel": "서술·암기형",
   "subject": "콘크리트공",
-  "title": "매스 콘크리트에 대해서 아래의 물음에 답하시오. 매스 콘크리트에서 온도균...",
-  "question": "매스 콘크리트에 대해서 아래의 물음에 답하시오. 매스 콘크리트에서 온도균열을 제어하기 위해 ( )시멘트를 사용한다. 매스 콘크리트 시공에서 콘크리트의 내부 온도를 제어하기 위해 ( 1 )냉각 방법과 콘크리트의 온도를 제어하기 위해 ( 2 )냉각방법을 사용한다. 중용열",
-  "modelAnswer": "1. 관로식(파이프 쿨링)\n2. 선행식(프리쿨링)",
+  "title": "매스 콘크리트의 온도균열을 줄이는 방법이다. ( ) 안에 알맞은 말을 쓰...",
+  "question": "매스 콘크리트의 온도균열을 줄이는 방법이다. ( ) 안에 알맞은 말을 쓰시오.\n수화열이 적은 ( 1 ) 시멘트를 사용한다.\n콘크리트를 친 뒤 내부 온도를 낮추기 위해 ( 2 ) 냉각 방법을 사용한다.\n콘크리트를 치기 전에 재료의 온도를 낮추기 위해 ( 3 ) 냉각 방법을 사용한다.",
+  "modelAnswer": "1. 중용열\n2. 관로식(파이프 쿨링)\n3. 선행식(프리쿨링)",
   "frequency": 1,
   "rounds": [
    "23-2"
   ],
   "minCriteriaRequired": null,
-  "cheatSheetSummary": "관로식 / 선행식",
+  "cheatSheetSummary": "중용열 / 관로식 / 선행식",
   "isPdfCore": true,
   "gradingType": "paired",
   "slots": [
    {
-    "label": "파이프쿨링",
+    "label": "1번 시멘트",
     "prefixes": [
      "1",
      "①"
     ],
     "subjects": [
+     "시멘트"
+    ],
+    "target": "중용열",
+    "variants": [
+     "중용열",
+     "중용열 포틀랜드",
+     "moderate heat",
+     "저열"
+    ]
+   },
+   {
+    "label": "2번 내부 냉각",
+    "prefixes": [
+     "2",
+     "②"
+    ],
+    "subjects": [
      "관로식",
      "파이프"
     ],
-    "target": "파이프 쿨링(관로식)",
+    "target": "관로식(파이프 쿨링)",
     "variants": [
      "파이프 쿨링",
      "파이프쿨링",
@@ -5283,16 +5368,16 @@ window.PRACTICAL_EXAM_DB = [
     ]
    },
    {
-    "label": "프리쿨링",
+    "label": "3번 재료 냉각",
     "prefixes": [
-     "2",
-     "②"
+     "3",
+     "③"
     ],
     "subjects": [
      "선행식",
      "프리"
     ],
-    "target": "프리쿨링(선행식)",
+    "target": "선행식(프리쿨링)",
     "variants": [
      "프리쿨링",
      "선행식",
@@ -5492,15 +5577,15 @@ window.PRACTICAL_EXAM_DB = [
   "type": "desc",
   "typeLabel": "서술·암기형",
   "subject": "터널공",
-  "title": "내부장약법에서 장약량을 나타내는 식(Hauser식) L = CW^3에서 ...",
-  "question": "내부장약법에서 장약량을 나타내는 식(Hauser식) L = CW^3에서 1자유면인 경우 C(폭파영향계수)에 영향을 미치는 요소 4가지를 쓰시오.",
+  "title": "내부장약법에서 장약량을 나타내는 식(Hauser식) L = C·W³에서 ...",
+  "question": "내부장약법에서 장약량을 나타내는 식(Hauser식) L = C·W³에서 1자유면인 경우 C(폭파영향계수)에 영향을 미치는 요소 4가지를 쓰시오.",
   "modelAnswer": "1. 암석항력계수(g)\n2. 폭파효력계수(e)\n3. 진쇄계수(d)\n4. 약량수정계수(f(w))",
   "frequency": 1,
   "rounds": [
    "24-2"
   ],
   "minCriteriaRequired": 4,
-  "cheatSheetSummary": "암석항력계수 / 폭파효력계수 / 진쇄계수 / 약량수정계수)",
+  "cheatSheetSummary": "암석항력계수(g) / 폭파효력계수(e) / 진쇄계수(d) / 약량수정계수(f(w))",
   "isPdfCore": true,
   "gradingType": "list"
  },
@@ -5598,7 +5683,7 @@ window.PRACTICAL_EXAM_DB = [
   "rawId": 271,
   "type": "desc",
   "typeLabel": "서술·암기형",
-  "subject": "토공 및 지반/기초",
+  "subject": "교량공",
   "title": "아래 교량의 내진설계에 사용되는 정의와 일치되는 용어를 각각 기입하시오....",
   "question": "아래 교량의 내진설계에 사용되는 정의와 일치되는 용어를 각각 기입하시오. 1. 모드 스펙트럼 해석법에서 등가 정적 지진 하중을 구하기 위한 무차원량 2. 평균 재현주기별 지진구역계수의 비 3. 지반상태가 탄성지진응답계수에 미치는 영향을 반영하기 위한 보정계수",
   "modelAnswer": "1. 탄성지진응답계수(elastic seismic response coefficient)\n2. 지진위험도계수\n3. 지반계수(site coefficient)",
@@ -5783,7 +5868,7 @@ window.PRACTICAL_EXAM_DB = [
   "rawId": 279,
   "type": "desc",
   "typeLabel": "서술·암기형",
-  "subject": "토공 및 지반/기초",
+  "subject": "콘크리트공",
   "title": "다음 ( )안에 알맞은 용어를 넣으시오. 장스팬 구조물에 신축줄눈을 설치...",
   "question": "다음 ( )안에 알맞은 용어를 넣으시오. 장스팬 구조물에 신축줄눈을 설치하지 않고, 건조수축을 감소시킬 목적으로 설치하는데, 이것을 ( 1 )이라고 하며, 지반 등 안정된 위치에 있는 바닥판 또는 벽면이 수축에 의하여 표면에 균열이 생길 수 있는데 일정한 곳에서만 일어나도록 유도하는 줄눈을 ( 2 )이라고 한다.",
   "modelAnswer": "1. 지연줄눈(delay joint)\n2. 조절줄눈(control joint)",
@@ -5990,17 +6075,31 @@ window.PRACTICAL_EXAM_DB = [
   "type": "desc",
   "typeLabel": "서술·암기형",
   "subject": "토공 및 지반/기초",
-  "title": "다음 건설기계 장비 중 주어진 설명에 따라 가장 적합한 장비를 한가지 골...",
-  "question": "다음 건설기계 장비 중 주어진 설명에 따라 가장 적합한 장비를 한가지 골라서 쓰시오.\n크램셀, 드래그라인, 모터 그레이더, 파워 셔블\n시공장소가 굴착기계보다 높은 곳을 굴착할 때 사용한다.\n수중에서 소범위의 굴착에 사용되며 깊은 곳을 굴착하는데 사용한다.\n쇼벨에 boom을 달아서 boom��� 길이가 길기때문에 작업반병이 넓고 원형굴착을 하는데 적합하다.\n도로의 지면을 평탄하게 하는 끝손질 작업이나 경사면 라인 정리를 하는 정지용 기계",
-  "modelAnswer": "파워 셔블\n크램셀\n드래그 라인\n모터 그레이더",
+  "title": "다음 설명에 맞는 건설기계를 보기에서 하나씩 골라 쓰시오. 보기: 클램셸...",
+  "question": "다음 설명에 맞는 건설기계를 보기에서 하나씩 골라 쓰시오.\n보기: 클램셸, 드래그라인, 모터 그레이더, 파워 셔블\n시공 장소가 굴착기계보다 높은 곳을 굴착할 때 사용한다.\n수중에서 좁은 범위를 깊게 굴착할 때 사용한다.\n셔블에 붐(boom)을 단 기계로, 붐이 길어 작업반경이 넓고 원형굴착을 하는 데 적합하다.\n도로의 지면을 평탄하게 하는 끝손질 작업이나 경사면을 정리하는 정지용 기계이다.",
+  "modelAnswer": "1. 파워 셔블\n2. 클램셸\n3. 드래그라인\n4. 모터 그레이더",
   "frequency": 1,
   "rounds": [
    "25-2"
   ],
   "minCriteriaRequired": null,
-  "cheatSheetSummary": "파워 셔블 / 크램셀 / 드래그 라인 / 모터 그레이더",
+  "cheatSheetSummary": "파워 셔블 / 클램셸 / 드래그라인 / 모터 그레이더",
   "isPdfCore": true,
-  "gradingType": "list"
+  "gradingType": "list",
+  "acceptAlso": {
+   "0": [
+    "파워쇼벨",
+    "파워 쇼벨"
+   ],
+   "1": [
+    "크램셀",
+    "클램쉘",
+    "크램쉘"
+   ],
+   "2": [
+    "드래그 라인"
+   ]
+  }
  },
  {
   "id": "prac_maldda_291",
@@ -6009,7 +6108,7 @@ window.PRACTICAL_EXAM_DB = [
   "typeLabel": "서술·암기형",
   "subject": "교량공",
   "title": "다음 설명에 맞는 아치교(Arch bridge) 명칭을 쓰시오. 아치축과...",
-  "question": "다음 설명에 맞는 아치교(Arch bridge) 명칭을 쓰시오.\n아치축과 타이로 연결하여 아치리브 강성이 보강형의 강성보다 큰 구조로 예를 들어 한강대교가 있다.\n보강형이 축력과 휨모멘트에 저항하고 아치리브에는 축력이 주로 발생하는 구조로 예를 들어 동작대교가 있다.\n트러스트교와 같은 형태로 지지되는 아치교로서 예를 들어 서강대교가 있다.",
+  "question": "다음 설명에 맞는 아치교(Arch bridge) 명칭을 쓰시오.\n아치축과 타이로 연결하여 아치리브 강성이 보강형의 강성보다 큰 구조로 예를 들어 한강대교가 있다.\n보강형이 축력과 휨모멘트에 저항하고 아치리브에는 축력이 주로 발생하는 구조로 예를 들어 동작대교가 있다.\n트러스교와 같은 형태로 지지되는 아치교로서 예를 들어 서강대교가 있다.",
   "modelAnswer": "타이드 아치(tied arch)\n랭거 아치(langer arch)\n닐센 아치(nielsen arch)",
   "frequency": 1,
   "rounds": [
@@ -6025,7 +6124,7 @@ window.PRACTICAL_EXAM_DB = [
   "rawId": 295,
   "type": "desc",
   "typeLabel": "서술·암기형",
-  "subject": "일반토목시공",
+  "subject": "교량공",
   "title": "다음은 현수교의 가설 공정이다. 가설 순서대로 번호를 쓰시오. 1. 앵커...",
   "question": "다음은 현수교의 가설 공정이다. 가설 순서대로 번호를 쓰시오.\n1. 앵커리지 및 주탑 기초 시공\n2. 케이블밴드 및 행어로프 설치\n3. 주케이블 가설\n4. 주탑 시공\n5. 보강형 가설\n6. 캣워크(작업통로) 설치\n7. 교면포장 및 마무리",
   "modelAnswer": "1 -> 4 -> 6 -> 3 -> 2 -> 5 -> 7",
@@ -6427,16 +6526,31 @@ window.PRACTICAL_EXAM_DB = [
   "type": "desc",
   "typeLabel": "예상문제",
   "subject": "토공 및 지반/기초",
-  "title": "평판재하시험(PBT) 결과를 통해 지반의 항복하중을 결정할 때 고려해야 ...",
-  "question": "평판재하시험(PBT) 결과를 통해 지반의 항복하중을 결정할 때 고려해야 하는 중요 사항 4가지를 쓰시오.",
-  "modelAnswer": "1. 부등침하\n2. 예민비(예민성 점토 여부)\n3. 스케일 이펙트(치수 효과)\n4. 지하수위 변동 사항",
-  "cheatSheetSummary": "부등침하 / 예민비 / 스케일 이펙트 / 지하수위 변동 사항",
+  "title": "평판재하시험(PBT) 결과를 지반의 지지력 산정에 이용할 때 고려해야 할...",
+  "question": "평판재하시험(PBT) 결과를 지반의 지지력 산정에 이용할 때 고려해야 할 사항 4가지를 쓰시오.",
+  "modelAnswer": "1. 부등침하\n2. 예민비(예민성 점토 여부)\n3. 스케일 이펙트(치수 효과)\n4. 지하수위의 위치와 변동\n5. 시험한 지점의 토질 종단",
+  "cheatSheetSummary": "부등침하 / 예민비 / 스케일 이펙트 / 지하수위의 위치와 변동 / 시험한 지점의 토질 종단",
   "frequency": 0,
   "rounds": [],
   "isPdfCore": false,
-  "minCriteriaRequired": 3,
+  "minCriteriaRequired": 4,
   "gradingType": "list",
-  "isExpected": true
+  "isExpected": true,
+  "acceptAlso": {
+   "2": [
+    "scale effect",
+    "크기 효과",
+    "재하판 크기"
+   ],
+   "3": [
+    "지하수위 변동",
+    "지하수위"
+   ],
+   "4": [
+    "토질종단",
+    "지층 구성"
+   ]
+  }
  },
  {
   "id": "prac_maldda_315",
@@ -6446,14 +6560,23 @@ window.PRACTICAL_EXAM_DB = [
   "subject": "일반토목시공",
   "title": "토공사에서 널리 사용되는 대표적인 셔블계 굴착기계의 종류 4가지를 쓰시오...",
   "question": "토공사에서 널리 사용되는 대표적인 셔블계 굴착기계의 종류 4가지를 쓰시오.",
-  "modelAnswer": "1. 백호(Backhoe)\n2. 파워 셔블(Power Shovel)\n3. 드래그라인(Dragline)\n4. 크레인(클램셸)",
-  "cheatSheetSummary": "백호 / 파워 셔블 / 드래그라인 / 크레인",
+  "modelAnswer": "1. 백호(Backhoe)\n2. 파워 셔블(Power Shovel)\n3. 드래그라인(Dragline)\n4. 클램셸(Clamshell)",
+  "cheatSheetSummary": "백호 / 파워 셔블 / 드래그라인 / 클램셸",
   "frequency": 0,
   "rounds": [],
   "isPdfCore": false,
-  "minCriteriaRequired": 3,
+  "minCriteriaRequired": 4,
   "gradingType": "list",
-  "isExpected": true
+  "isExpected": true,
+  "acceptAlso": {
+   "0": [
+    "백호우",
+    "드래그 셔블"
+   ],
+   "1": [
+    "파워쇼벨"
+   ]
+  }
  },
  {
   "id": "prac_maldda_316",
@@ -6468,7 +6591,7 @@ window.PRACTICAL_EXAM_DB = [
   "frequency": 0,
   "rounds": [],
   "isPdfCore": false,
-  "minCriteriaRequired": 3,
+  "minCriteriaRequired": 4,
   "gradingType": "list",
   "isExpected": true
  },
@@ -6611,8 +6734,8 @@ window.PRACTICAL_EXAM_DB = [
   "type": "desc",
   "typeLabel": "예상문제",
   "subject": "터널공",
-  "title": "숏크리트 타설 시 조기 강도 발현 및 급결을 위해 첨가되는 알칼리계 조강...",
-  "question": "숏크리트 타설 시 조기 강도 발현 및 급결을 위해 첨가되는 알칼리계 조강재의 대표적인 종류 3가지를 쓰시오.",
+  "title": "숏크리트 타설 시 빨리 굳게 하려고 넣는 알칼리계 급결제의 대표적인 종류...",
+  "question": "숏크리트 타설 시 빨리 굳게 하려고 넣는 알칼리계 급결제의 대표적인 종류 3가지를 쓰시오.",
   "modelAnswer": "1. 알루민산 소다\n2. 탄산 소다\n3. 규산 소다",
   "cheatSheetSummary": "알루민산 소다 / 탄산 소다 / 규산 소다",
   "frequency": 0,
@@ -6620,7 +6743,22 @@ window.PRACTICAL_EXAM_DB = [
   "isPdfCore": false,
   "minCriteriaRequired": 3,
   "gradingType": "list",
-  "isExpected": true
+  "isExpected": true,
+  "acceptAlso": {
+   "0": [
+    "알루민산나트륨",
+    "알루민산 나트륨"
+   ],
+   "1": [
+    "탄산나트륨",
+    "탄산 나트륨"
+   ],
+   "2": [
+    "규산나트륨",
+    "규산 나트륨",
+    "물유리"
+   ]
+  }
  },
  {
   "id": "prac_maldda_325",
@@ -6661,7 +6799,7 @@ window.PRACTICAL_EXAM_DB = [
   "frequency": 0,
   "rounds": [],
   "isPdfCore": false,
-  "minCriteriaRequired": 3,
+  "minCriteriaRequired": 4,
   "gradingType": "list",
   "isExpected": true
  },
@@ -6712,22 +6850,56 @@ window.PRACTICAL_EXAM_DB = [
   "type": "desc",
   "typeLabel": "예상문제",
   "subject": "터널공",
-  "title": "터널 및 암반 발파에서 폭약의 효력계수(e)를 산정할 때 기준(e=1.0...",
-  "question": "터널 및 암반 발파에서 폭약의 효력계수(e)를 산정할 때 기준(e=1.0)으로 삼는 대표적인 폭약의 명칭을 쓰시오.",
-  "modelAnswer": "다이너마이트 No.1 (교질 다이너마이트 1호)",
-  "cheatSheetSummary": "다이너마이트 No.1",
+  "title": "암석 발파에서 장약량을 구하는 하우저(Hauser) 공식 L = C·W³...",
+  "question": "암석 발파에서 장약량을 구하는 하우저(Hauser) 공식 L = C·W³의 L, C, W가 뜻하는 것을 각각 쓰시오.",
+  "modelAnswer": "L: 장약량(kg)\nC: 폭파계수(발파계수)\nW: 최소저항선(m)",
+  "cheatSheetSummary": "L 장약량 / C 폭파계수 / W 최소저항선",
   "frequency": 0,
   "rounds": [],
   "isPdfCore": false,
-  "minCriteriaRequired": 1,
-  "gradingType": "desc",
-  "acceptAlso": {
-   "0": [
-    "다이너마이트",
-    "교질 다이너마이트"
-   ]
-  },
-  "isExpected": true
+  "minCriteriaRequired": 3,
+  "gradingType": "paired",
+  "isExpected": true,
+  "slots": [
+   {
+    "label": "L",
+    "prefixes": [
+     "L"
+    ],
+    "subjects": [],
+    "target": "장약량",
+    "variants": [
+     "장약량",
+     "폭약량",
+     "화약량"
+    ]
+   },
+   {
+    "label": "C",
+    "prefixes": [
+     "C"
+    ],
+    "subjects": [],
+    "target": "폭파계수",
+    "variants": [
+     "폭파계수",
+     "발파계수",
+     "폭파영향계수"
+    ]
+   },
+   {
+    "label": "W",
+    "prefixes": [
+     "W"
+    ],
+    "subjects": [],
+    "target": "최소저항선",
+    "variants": [
+     "최소저항선",
+     "최소 저항선"
+    ]
+   }
+  ]
  },
  {
   "id": "prac_maldda_330",
@@ -6737,14 +6909,21 @@ window.PRACTICAL_EXAM_DB = [
   "subject": "토공 및 지반/기초",
   "title": "토목섬유 중 직포 및 부직포 지오텍스타일의 대표적인 제조방법 3가지를 쓰...",
   "question": "토목섬유 중 직포 및 부직포 지오텍스타일의 대표적인 제조방법 3가지를 쓰시오.",
-  "modelAnswer": "1. 평직(Woven)\n2. 능직(Twill)\n3. 니들 펀칭(Needle punching)\n4. 스판본드(Spunbond)",
-  "cheatSheetSummary": "평직 / 능직 / 니들 펀칭 / 스판본드",
+  "modelAnswer": "1. 평직(plain weave)\n2. 능직(twill weave)\n3. 니들 펀칭(needle punching)\n4. 스펀본드(spunbond)",
+  "cheatSheetSummary": "평직 / 능직 / 니들 펀칭 / 스펀본드",
   "frequency": 0,
   "rounds": [],
   "isPdfCore": false,
   "minCriteriaRequired": 3,
   "gradingType": "list",
-  "isExpected": true
+  "isExpected": true,
+  "acceptAlso": {
+   "3": [
+    "스판본드",
+    "스펀본딩",
+    "스판본딩"
+   ]
+  }
  },
  {
   "id": "prac_maldda_331",
@@ -6752,10 +6931,10 @@ window.PRACTICAL_EXAM_DB = [
   "type": "desc",
   "typeLabel": "예상문제",
   "subject": "터널공",
-  "title": "도심지 및 인접 구조물 근접 시공 시 소음과 진동 없이 팽창압으로 암반이...",
-  "question": "도심지 및 인접 구조물 근접 시공 시 소음과 진동 없이 팽창압으로 암반이나 콘크리트를 파쇄하는 정적 파쇄제(비폭발성 파쇄약품)의 대표적 명칭을 쓰시오.",
-  "modelAnswer": "컴바이트(콤바이트, 무진동 팽창파쇄제)",
-  "cheatSheetSummary": "컴바이트",
+  "title": "도심지나 구조물 가까이에서 소음과 진동을 줄이기 위해, 천공한 구멍에 팽...",
+  "question": "도심지나 구조물 가까이에서 소음과 진동을 줄이기 위해, 천공한 구멍에 팽창성 재료를 채워 그 팽창압으로 암반이나 콘크리트를 깨는 공법의 이름을 쓰시오.",
+  "modelAnswer": "정적 파쇄공법(팽창성 파쇄공법)",
+  "cheatSheetSummary": "정적 파쇄공법",
   "frequency": 0,
   "rounds": [],
   "isPdfCore": false,
@@ -6763,10 +6942,14 @@ window.PRACTICAL_EXAM_DB = [
   "gradingType": "desc",
   "acceptAlso": {
    "0": [
-    "팽창파쇄제",
+    "정적 파쇄",
     "정적파쇄제",
-    "무진동 파쇄제",
-    "비폭성 파쇄제"
+    "무진동 파쇄공법",
+    "무진동 파쇄",
+    "팽창성 파쇄제",
+    "팽창파쇄",
+    "비폭성 파쇄제",
+    "비폭성 파쇄"
    ]
   },
   "isExpected": true
@@ -6777,16 +6960,43 @@ window.PRACTICAL_EXAM_DB = [
   "type": "desc",
   "typeLabel": "예상문제",
   "subject": "토공 및 지반/기초",
-  "title": "보강토 옹벽 공법이 기존 콘크리트 캔틸레버 옹벽에 비해 공사비 면에서 경...",
-  "question": "보강토 옹벽 공법이 기존 콘크리트 캔틸레버 옹벽에 비해 공사비 면에서 경제적 우위를 갖는 표준 옹벽 높이 범위를 쓰시오.",
-  "modelAnswer": "10m ~ 20m (또는 5m 이상 고옹벽)",
-  "cheatSheetSummary": "10m ~ 20m",
+  "title": "보강토 옹벽이 일반 철근콘크리트 옹벽에 비해 갖는 장점 3가지를 쓰시오.",
+  "question": "보강토 옹벽이 일반 철근콘크리트 옹벽에 비해 갖는 장점 3가지를 쓰시오.",
+  "modelAnswer": "1. 공장에서 만든 부재를 조립하므로 시공이 빠르다.\n2. 하중이 넓게 분산되어 연약한 지반에도 시공할 수 있다.\n3. 옹벽이 높을수록 공사비가 경제적이다.\n4. 구조가 유연해 지진이나 부등침하에 잘 견딘다.\n5. 거푸집과 콘크리트 양생이 거의 필요 없어 소음과 공해가 적다.",
+  "cheatSheetSummary": "시공이 빠름 / 연약지반 시공 가능 / 높을수록 경제적 / 지진·부등침하에 유연 / 소음·공해 적음",
   "frequency": 0,
   "rounds": [],
   "isPdfCore": false,
-  "minCriteriaRequired": 1,
-  "gradingType": "desc",
-  "isExpected": true
+  "minCriteriaRequired": 3,
+  "gradingType": "list",
+  "isExpected": true,
+  "acceptAlso": {
+   "0": [
+    "시공이 빠르다",
+    "공기 단축",
+    "시공속도가 빠르다",
+    "공사기간 단축"
+   ],
+   "1": [
+    "연약지반에도 시공 가능",
+    "기초지반 영향이 적다",
+    "연약지반 시공 가능"
+   ],
+   "2": [
+    "높은 옹벽에서 경제적",
+    "경제적이다",
+    "공사비가 싸다"
+   ],
+   "3": [
+    "내진성이 좋다",
+    "지진에 강하다",
+    "부등침하에 유리하다"
+   ],
+   "4": [
+    "소음 진동이 적다",
+    "공해가 적다"
+   ]
+  }
  },
  {
   "id": "prac_maldda_333",
@@ -6886,7 +7096,7 @@ window.PRACTICAL_EXAM_DB = [
   "frequency": 0,
   "rounds": [],
   "isPdfCore": false,
-  "minCriteriaRequired": 3,
+  "minCriteriaRequired": 4,
   "gradingType": "list",
   "isExpected": true
  },
@@ -6998,10 +7208,10 @@ window.PRACTICAL_EXAM_DB = [
   "type": "desc",
   "typeLabel": "예상문제",
   "subject": "도로 및 포장공",
-  "title": "콘크리트 포장의 파손 형태 중 '펀칭아웃(Punchout)'과 '펌핑(P...",
-  "question": "콘크리트 포장의 파손 형태 중 '펀칭아웃(Punchout)'과 '펌핑(Pumping)' 현상의 발생 원인과 정의를 각각 쓰시오.",
-  "modelAnswer": "1. 펀칭아웃: 연속철근 콘크리트 포장에서 균열 간격이 좁을 때 하중 반복 및 전단 지지력 부족으로 슬래브 블록이 직사각형 모양으로 파락 침하되는 현상\n2. 펌핑: 이음부 아래로 침투한 우수와 노상 세립토가 차량 하중 반복 시 이음부 틈을 통해 지표면으로 뿜어져 나오는 현상",
-  "cheatSheetSummary": "펀칭아웃: 연속철근 콘크리트 포장에서 균열 간격이… / 펌핑: 이음부 아래로 침투한 우수와 노상 세립토가…",
+  "title": "콘크리트 포장의 파손 형태 중 '펀치아웃(punch out)'과 '펌핑(...",
+  "question": "콘크리트 포장의 파손 형태 중 '펀치아웃(punch out)'과 '펌핑(pumping)' 현상의 정의와 발생 원인을 각각 쓰시오.",
+  "modelAnswer": "1. 펀치아웃: 연속철근 콘크리트 포장에서 균열 간격이 좁을 때 하중 반복 및 전단 지지력 부족으로 슬래브 블록이 직사각형 모양으로 파락 침하되는 현상\n2. 펌핑: 이음부 아래로 침투한 우수와 노상 세립토가 차량 하중 반복 시 이음부 틈을 통해 지표면으로 뿜어져 나오는 현상",
+  "cheatSheetSummary": "펀치아웃: 연속철근 콘크리트 포장에서 균열 간격이… / 펌핑: 이음부 아래로 침투한 우수와 노상 세립토가…",
   "frequency": 0,
   "rounds": [],
   "isPdfCore": false,

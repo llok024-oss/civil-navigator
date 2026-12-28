@@ -622,7 +622,11 @@
     }
 
     if (cpmEl) {
-      cpmEl.textContent = (parsed.data && parsed.data.civil_nav_cpm_draft) ? '작성 중인 초안 있음' : '없음';
+      // [v14.0] 없어진 기능의 기록을 찾아 늘 '없음'으로 나오던 문제 수정: 말따먹기·계산문제 풀이 수를 셈
+      const pj = (k) => { try { return JSON.parse((parsed.data || {})[k] || '{}') || {}; } catch (e) { return {}; } };
+      const pr = pj('civil_nav_prac_progress'), cs = pj('civil_nav_calc_stats');
+      const solved = Object.keys(pr).filter(k => pr[k] && pr[k].solved).length, calc = Object.keys(cs).reduce((n, k) => n + ((cs[k] && cs[k].n) || 0), 0);
+      cpmEl.textContent = (solved || calc) ? [solved ? `말따먹기 ${solved}문항` : '', calc ? `계산문제 ${calc}회` : ''].filter(Boolean).join(' · ') : '없음';
     }
 
     const modal = document.getElementById('restore-confirm-modal');
@@ -693,495 +697,14 @@
   /* ==================================================================
    * [TOSS SUITE 1] 초개인화 '3초 마이 커리어 피드' 엔진 (12대 하이퍼 매트릭스)
    * ================================================================== */
-  const FEED_STATE = {
-    status: 'g12',
-    value: 'worklife',
-    style: 'office',
-    hasInteracted: false
-  };
 
   // 12대 정밀 맞춤 솔루션 매트릭스 (가치 4종 x 업무환경 3종 + 학년/상태별 맞춤 액션)
-  const FEED_SOLUTIONS_MAP = {
-    // [1] IT·금융 피보팅 (pivot)
-    'pivot_office': {
-      badge: '판교·강남 테크 기업 상주 💻',
-      matchReason: '코딩 및 3D 데이터 모델링에 관심이 있고 판교·강남권 IT 오피스 근무를 희망하는 성향에 최적화된 경로입니다.',
-      caution: '전통 토목 자격보다 Python 알고리즘, CS 코딩테스트 및 BIM 모델링 툴 포트폴리오를 별도로 구축해야 합니다.',
-      title: 'ConTech & 스마트건설 IT (마이다스IT · BIM · 프롭테크)',
-      salary: {
-        main: '초봉 4,500만 ~ 5,500만 원 수준 (업계 참고 · 작성자 추정치)',
-        sub: 'CS 코딩테스트 개발자 트랙 vs BIM 모델링 테크니션 트랙 구분'
-      },
-      courses: {
-        main: '스마트건설공학 · 공학컴퓨팅 · 수치해석',
-        sub: 'Python 코딩, 3D BIM 데이터 모델링 핵심'
-      },
-      action: {
-        main: 'BIM 운용전문가 or SQLD or Python 포폴',
-        sub_g12: '파이썬 기초 문법 및 3D 모델링 툴(Revit) 독학 추천',
-        sub_g3: '스마트건설 챌린지 공모전 출전 및 BIM 프로젝트 연계',
-        sub_g4: '졸업예정자 기사 취득 및 BIM/DX 포트폴리오로 ConTech·마이다스IT 지원',
-        sub_liberal: '비전공 출신의 차별화 역량을 증명하는 IT 융합 포트폴리오'
-      },
-      warning: {
-        main: '복잡한 수기 계산 대신 코딩과 소프트웨어 개발!',
-        sub: '전통 건설 현장을 떠나 IT 테크 업계로 직행하는 혁신 루트'
-      },
-      tabKey: 'paths',
-      subId: 'pivoting-guide'
-    },
-    'pivot_admin': {
-      badge: '여의도·테헤란로 금융가 디벨로퍼 💼',
-      matchReason: '공학적 도면 독해력과 금융·투자 분석 지식을 융합하여 인프라 민자사업(PPP)이나 부동산 PF를 기획하고자 하는 분께 적합합니다.',
-      caution: '부동산 PF 경기 및 금리 변동에 따른 실적 변동성이 있으며, 금융/재무 지식 및 인턴십 등 실무 역량 검증 과정이 요구됩니다.',
-      title: '부동산 개발(PF 대체투자) & 인프라 금융 사업기획',
-      salary: {
-        main: '초임 4,800만 ~ 5,500만 원 (성과급 별도 · 업계 참고 작성자 추정치)',
-        sub: '증권사 IB, 자산운용사 대체투자팀, 부동산 신탁사'
-      },
-      courses: {
-        main: '공학경제 · 도시계획 · 부동산금융론',
-        sub: '인프라 사업성 평가(B/C 분석), 투자 타당성 모델링'
-      },
-      action: {
-        main: '투자자산운용사(투운사) or CFA Level 1',
-        sub_g12: '경제학 원론 청강 및 DART 공시 사업보고서 분석',
-        sub_g3: '투자자산운용사 등 금융 기초 학습 및 인프라 개발 스터디',
-        sub_g4: '기사/어학 요건 충족 후 대체투자/개발사업 인턴십 및 공채 지원',
-        sub_liberal: '문과적 기획력과 상경계 지식을 토목 전공에 입히는 최고의 피보팅'
-      },
-      warning: {
-        main: '안전모 벗고 여의도 금융가에서 인프라 펀드 운용!',
-        sub: '공학 베이스의 대체투자 분석가는 금융권에서 귀한 대우'
-      },
-      tabKey: 'paths',
-      subId: 'pivoting-guide'
-    },
-    'pivot_site': {
-      badge: '법정 선임 자격 & 안전관리 직무 🛡️',
-      matchReason: '중대재해처벌법 시행 이후 지속되는 건설 안전관리자 법정 선임 요건에 맞춰 안전 전문 커리어를 개척하려는 분께 적합합니다.',
-      caution: '현장 안전사고 발생 시 안전관리자로서의 법적 조사 및 행정 책임 부담이 크며, 현장 근로자와의 안전 수칙 준수 갈등 조율이 일상적입니다.',
-      title: '대기업 건설안전 & 중대재해 ESG 전문직',
-      salary: {
-        main: '초임 4,800만 ~ 5,500만 원 수준 (대기업 공고·업계 참고 작성자 추정치)',
-        sub: '대형 종합건설사 안전직군 전담 공채 or 제조·공공 안전관리자'
-      },
-      courses: {
-        main: '건설안전공학 · 산업안전보건법 · 위험성평가실무',
-        sub: '중대재해처벌법 판례, 현장 패트롤 및 TBM 실무'
-      },
-      action: {
-        main: '건설안전기사 or 산업안전기사 취득',
-        sub_g12: '산업안전보건법 법령 독해 및 안전관리 기본 상식 습득',
-        sub_g3: '산업안전보건법령 및 위험성평가 기초 학습, 4학년 기사 응시자격 확인',
-        sub_g4: '졸업예정자 자격 충족 후 건안기 취득 및 대형 건설사 안전직 공채 지원',
-        sub_liberal: '까다로운 역학 계산보다 법령 해석, 위험성평가 서류 작성 역량이 중요'
-      },
-      warning: {
-        main: '법정 자격 기반의 독립적 안전 커리어 트랙',
-        sub: '건설안전 법령 및 위험성평가 중심 실무로 비전공·복수전공자도 도전 가능한 경로'
-      },
-      tabKey: 'paths',
-      subId: 'paths'
-    },
 
-    // [2] 워라밸 & 정주 여건 (worklife) — 지역 조건(본사/순환/관내)과 근무시간 조건 분리 명시
-    'worklife_office': {
-      badge: '수도권·본사 내근 중심 엔지니어링 💧',
-      matchReason: '[지역 조건] 전국 현장 숙소 순환 대신 수도권 본사 사무실 내근 비중이 높으며, [근무시간 조건] 상하수도·수자원 기본계획 등 비교적 예측 가능한 일정으로 설계를 수행하고자 하는 성향에 적합합니다.',
-      caution: '[근무시간 유의] 과업 납품(마감) 및 인허가 심의 직전에는 집중 야근이 발생할 수 있으며, [지역 유의] 사업 단계에 따라 현장조사·기술지원 출장이 병행됩니다.',
-      title: '엔지니어링 설계사 [상하수도부 · 수자원부]',
-      salary: {
-        main: '초봉 4,200만 ~ 4,700만 원 (2025~2026 상위 엔지니어링사 기본급 기준, 성과급·OT 별도 · 작성자 추정)',
-        sub: '도화, 유신, 건화, 한국종합기술 등 본사 설계실 중심 근무'
-      },
-      courses: {
-        main: '수리학 · 상하수도공학 · 하천공학 · 환경공학',
-        sub: '수질모델링, 하수관망 해석(EPA-SWMM), 수문학'
-      },
-      action: {
-        main: '토목기사 + 상하수도/수리학 전공 역량 확보',
-        sub_g12: '유체역학/수리학 핵심 개념 이해 및 우수 학점 성취',
-        sub_g3: '수리학·상하수도 전공 심화 이수 및 4학년 토목기사 응시자격 점검',
-        sub_g4: '응시자격 충족 후 토목기사 취득 및 수자원·상하수도 포트폴리오 완성',
-        sub_liberal: '사무실 기반 설계·해석 업무 비중이 높고 기본계획 수립 위주로 안정적인 부서 (단, 현장조사·감리 파견 등은 프로젝트별 발생 가능)'
-      },
-      warning: {
-        main: '사무실 중심 설계 업무 비중이 높은 부서 (마감 시즌 야근 구분 확인)',
-        sub: '기본계획 기반 프로젝트 위주이나 사업 단계에 따라 현장조사 및 관계기관 협의 출장 병행'
-      },
-      tabKey: 'explorer',
-      subId: 'explorer'
-    },
-    'worklife_admin': {
-      badge: '법정 정년(60세) 기반 고용 안정성 🏛️',
-      matchReason: '[근무시간·안정성 조건] 법정 정년(60세) 보장과 평시 비교적 규칙적인 일과를 중시하는 분께 적합하며, [지역 조건] 연고지 정주를 원하면 지방직 공무원을, 전국 사업소 순환이 가능하면 SOC 공기업을 구분해 선택할 수 있습니다.',
-      caution: '[지역 유의] 도로공사·LH·K-water 등 주요 SOC 공기업은 2~3년 주기 전국 지사 순환근무가 원칙이며, [근무시간 유의] 우기·설해 비상근무 및 국정감사 시즌 초과근무가 존재합니다.',
-      title: '주요 SOC 공기업 & 국가·지방직 토목직 공무원',
-      salary: {
-        main: '9급 공무원 기본급 월 213.3만 원·수당 포함 연 3,428만 원 수준[인사혁신처 발표] / ALIO 신입 초임(대졸 사무직 공시, 2025 결산→2026 예산): 한국도로공사 4,236.9만→4,385만 원 · LH 4,118.4만→4,218.4만 원 (토목 채용공고상 처우 별도)',
-        sub: '한국도로공사, LH, 한국수자원공사, 국가철도공단, 국토부·지자체 등'
-      },
-      courses: {
-        main: '응용역학 · 수리수문학 · 토질역학 · 철근콘크리트 · 측량학 · 상하수도',
-        sub: '공기업 전공필기(4~6과목) 및 7급(전공 4과목) / 9급 공무원(응용역학·토목설계) 핵심 과목군'
-      },
-      action: {
-        main: '토목기사 + 한국사 1~2급 + 컴활 1급 + 토익 700~800+',
-        sub_g12: '학점 3.0 이상 유지하며 한국사 1급, 컴활 1급 조기 취득',
-        sub_g3: '토목 6대 역학과목 학점 관리 및 공인어학(토익) 성적 미리 확보',
-        sub_g4: '졸업예정자 자격으로 토목기사 취득 및 NCS + 전공 필기 집중 올인',
-        sub_liberal: '복잡한 실무 포트폴리오보다 정량 시험(객관식 필기) 점수로 결판내는 전형'
-      },
-      warning: {
-        main: '사기업 대비 고용 안정성과 예측 가능한 일과 지향 (공기업 순환 vs 지방직 정주 구분)',
-        sub: '우기·동절기 비상근무 및 지자체 민원 응대 스트레스는 현실적 감안 필요'
-      },
-      tabKey: 'paths',
-      subId: 'paths'
-    },
-    'worklife_site': {
-      badge: '발주처 대행 품질·공정 감독 (감리·CM) 📋',
-      matchReason: '[근무시간 조건] 시공사처럼 직접 돌관공사를 수행하기보다 시방서와 도면 기준에 따라 검측·승인하므로 시공사 대비 근무시간이 비교적 규칙적입니다.',
-      caution: '[지역 유의] 공사 현장에 상주하는 감리단 특성상 프로젝트별 전국 현장 이동이 기본이며, [근무시간 유의] 주요 구조물 타설 및 준공 검측 시 연장근무가 발생할 수 있습니다.',
-      title: '건설사업관리 (감리 · CM 검측 엔지니어)',
-      salary: {
-        main: '초임 4,000만 ~ 4,500만 원 선 (대형 CM·감리사 현장 상주 기준 · 작성자 추정치)',
-        sub: '도화, 유신, 건화, 한미글로벌, 희림 등 CM사업본부 신입'
-      },
-      courses: {
-        main: '토목시공학 · 건설품질관리 · 토목재료학 · 측량학',
-        sub: '국가건설기준(KCS) 품질시험기준 및 공정표 독해'
-      },
-      action: {
-        main: '토목기사 + 건설기술인협회 경력관리 등록',
-        sub_g12: '토목재료학, 품질관리, 측량학 기본기 다지기',
-        sub_g3: '품질시험기준(KCS) 및 시공관리 기초 학습, 현장실습 기회 탐색',
-        sub_g4: '졸업예정자 기사 취득 및 메이저 엔지니어링사 CM사업본부 신입 공채 지원',
-        sub_liberal: '복잡한 수학 계산보다 규정 준수, 서류 행정 및 원칙 중심 성향에 매우 적합'
-      },
-      warning: {
-        main: '발주처 대행 품질·공정 검측 중심 업무 (현장 여건별 확인 필요)',
-        sub: '시방서 및 인허가 기준에 따른 서류·도면 검토 위주이나 준공 및 타설 공정에 따른 초과근무 발생 가능'
-      },
-      tabKey: 'paths',
-      subId: 'paths'
-    },
 
-    // [3] 압도적 초봉 & 목돈 마련 (money)
-    'money_site': {
-      badge: '20대 최고 연봉 6,000만 원 안팎 & 종잣돈 집중 💰',
-      matchReason: '초봉 5,000만 후반~6,000만 원 선의 높은 총보상과 현장 숙식 지원 환경을 통해 사회초년생 초기 저축 여력을 집중적으로 확보하고자 하는 도전적 성향에 적합합니다.',
-      caution: '전국 현장 순환 근무, 새벽 7시 TBM 출근, 토요일 격주 근무 등 육체적·환경적 피로도가 수반됩니다.',
-      title: '대형 종합건설사 [현장 공사팀]',
-      salary: {
-        main: '계약 기본급 4,800만~5,300만 원[2025~2026 업계 참고] (현장수당 합산 세전 총보상 5,600만~6,400만 원 선, 경영성과급 별도 · 작성자 추정)',
-        sub: '현대, 대우, GS, 포스코, DL이앤씨 등 시평 상위 종합건설사'
-      },
-      courses: {
-        main: '토목시공학 · 철근콘크리트 · 토질역학 · 구조역학',
-        sub: '가설구조물 설계, 수화열 균열 제어, 현장 안전관리'
-      },
-      action: {
-        main: '토목기사 + 건안기(쌍기사 우대) + 오픽 IM2/토스 130+',
-        sub_g12: '체력 관리, 토스/오픽 말하기 어학 미리 획득',
-        sub_g3: '시공·구조 전공 연계 학습, 오픽/토스 어학 확보 및 4학년 기사 응시자격 확인',
-        sub_g4: '졸업예정자 자격 충족 후 토목기사/건안기 취득 및 하반기 시공 공채 집중 지원',
-        sub_liberal: '체력과 소통력만 있다면 고연봉을 받으며 현장 사령관으로 고속 성장'
-      },
-      warning: {
-        main: '신입 기준 높은 계약 연봉과 현장 숙식 지원으로 초기 저축 여력이 우수함',
-        sub: '전국 현장 순환 근무와 조기 출근 일정을 감내할 수 있는 활동적인 인재에 적합'
-      },
-      tabKey: 'paths',
-      subId: 'paths'
-    },
-    'money_admin': {
-      badge: '공사비·계약을 관리하는 현장 공무·원가 직무 💰',
-      matchReason: '설계변경과 기성 청구, 실행예산 관리를 통해 현장의 원가와 계약 조건을 조율하는 핵심 관리 직무입니다.',
-      caution: '발주처·감리단과의 협상 스트레스 및 방대한 기안 문서·내역서 검토로 인한 업무 집중도가 높습니다.',
-      title: '대형 종합건설사 [현장 공무과 & 본사 견적부]',
-      salary: {
-        main: '계약 기본급 4,800만~5,300만 원[2025~2026 업계 참고] (현장 배치 시 현장수당 합산 세전 총보상 5,600만~6,400만 원 선, 경영성과급 별도 · 작성자 추정)',
-        sub: '대형건설사 본사 견적실 or 대형 현장 공무팀'
-      },
-      courses: {
-        main: '건설적산학 · 공사계약일반조건 · 공학경제',
-        sub: '설계변경, 기성 청구, 실행예산 원가 관리'
-      },
-      action: {
-        main: '토목기사 + Excel 내역서/적산 실무 감각',
-        sub_g12: '공학경제 및 컴퓨터 엑셀 실무 자격증 선행',
-        sub_g3: '수량산출·적산 및 공사계약 관련 표준시방서 기초 스터디',
-        sub_g4: '기사 취득 및 내역서 적산 실무 포트폴리오로 견적·공무 포지션 공략',
-        sub_liberal: '현장 노무 대신 도서·내역서·계약 검토 역량을 발휘하는 포지션'
-      },
-      warning: {
-        main: '발주처와의 설계변경 협의 및 원가 관리를 담당하는 실무 역할',
-        sub: '현장 시공 흐름과 본사 원가·계약 관리를 함께 경험하여 사업관리(PM) 역량 축적에 유리'
-      },
-      tabKey: 'paths',
-      subId: 'paths'
-    },
-    'money_office': {
-      badge: '본사 오피스 중심 사업기획 직무 🏢',
-      matchReason: '도심 본사 오피스 중심에서 인프라 개발사업 기획 및 민자사업(BTO) 타당성을 검토하는 기획 직무입니다 (단, 사업 초기 현장 실사 및 관계기관 출장 수반 가능).',
-      caution: '본사 신입 직접 배치 인원이 매우 제한적이며, 현장 수당이 제외되므로 계약 기본급 위주로 구성됩니다.',
-      title: '대형 건설사 [본사 개발기획팀 & 민자사업(BTO)]',
-      salary: {
-        main: '계약 기본급 4,800만~5,300만 원[2025~2026 업계 참고] (본사 내근 세전 5,000만~5,600만 원 선, 현장수당·경영성과급 별도 · 작성자 추정)',
-        sub: '대형 건설사 본사 사업기획팀 & 민자제안본부'
-      },
-      courses: {
-        main: '민간투자사업(BTO/BTL) · 공학경제 · 도시계획',
-        sub: '타당성 분석 모델링 및 대형 프로젝트 제안서'
-      },
-      action: {
-        main: '토목기사 + 투자분석/데이터 역량',
-        sub_g12: '민자 인프라 사업 뉴스 트렌드 추적 및 경제학 기초',
-        sub_g3: '민자사업(PPP/BTO) 구조 분석 및 건설 비즈니스 모델 스터디',
-        sub_g4: '기사/어학 요건 충족 후 대형 건설사 본사 기획/수주직군 집중 타깃 지원',
-        sub_liberal: '본사 오피스 기반 사업 타당성·제안서 검토 중심 직무 (단, 현장 실사·관계기관 출장 병행 가능)'
-      },
-      warning: {
-        main: '본사 중심 인프라 투자·개발 기획 직무 (사업 초기 현장 실사·출장 여부 확인)',
-        sub: '기술 이해도와 사업 타당성 분석 역량을 함께 요구하는 소수 정예 직무'
-      },
-      tabKey: 'paths',
-      subId: 'paths'
-    },
-
-    // [4] 평생 전문 기술장인 (master)
-    'master_office': {
-      badge: '기술사 취득으로 60대 이후에도 지속되는 기술 전문성 📜',
-      matchReason: 'MIDAS 수치해석 역량을 쌓아 5~7년 내 기술사(PE) 취득 시 평생 전문직으로 활동할 수 있는 장인 트랙입니다.',
-      caution: '신입 시절 방대한 계산서 및 도면 작업으로 야근 빈도가 높으며 초기 연봉 상승폭이 완만합니다.',
-      title: '메이저 설계사 [구조부 교량해석 & 지반부 수치해석]',
-      salary: {
-        main: '신입 기본급 4,200만~4,700만(성과급·OT 별도) → 기술사 보유 책임기술인/임원 단계 시 8,500만~1억+ 선 (기업 규모·직책별 상이, 작성자 추정)',
-        sub: '도화·유신·건화 본사 상주 & 기술 전문 커리어 구축'
-      },
-      courses: {
-        main: '구조역학 · 철근콘크리트 · 토질역학 · 전산역학',
-        sub: 'MIDAS Civil, GTS NX 등 최고급 수치해석 툴'
-      },
-      action: {
-        main: '토목기사 + MIDAS 튜토리얼 1편 마스터',
-        sub_g12: '구조/토질 전공 역학 원리 이해 및 A학점 이상 취득',
-        sub_g3: '구조역학·토질역학 심화 이수 및 MIDAS 등 구조해석 소프트웨어 기초 스터디',
-        sub_g4: '졸업예정자 기사 취득 및 캡스톤 구조계산서 포트폴리오로 메이저 설계사 지원',
-        sub_liberal: '전문 기술 역량을 바탕으로 은퇴 후에도 자문위원 등 유연하게 경력을 이어가는 장인 코스'
-      },
-      warning: {
-        main: '초반 2~3년 야근과 방대한 계산서 검토를 견뎌내면,',
-        sub: '구조·지반 수치해석 검토 및 기술사 도장 날인에 따른 법적 책임과 전문성'
-      },
-      tabKey: 'explorer',
-      subId: 'explorer'
-    },
-    'master_admin': {
-      badge: 'SOC 도로·철도망 설계 총괄 사업PM 🛣️',
-      matchReason: '국가 간선 도로망·철도망 기본계획 및 설계를 주도하며, 대형 프로젝트 사업PM으로서 종합 기술 역량을 발휘할 수 있는 핵심 전문 부서입니다.',
-      caution: '발주처(지자체·공단) 인허가 협의 및 관계 기관 대외 민원 조율 업무가 많아 행정 부담이 큽니다.',
-      title: '메이저 설계사 [도로부 · 철도부 총괄 사업PM]',
-      salary: {
-        main: '신입 기본급 4,200만~4,700만(성과급·OT 별도) → 기술사 보유 총괄PM/임원 단계 시 8,500만~1억+ 선 (기업 규모·성과별 상이, 작성자 추정)',
-        sub: '도화 도로부, 유신 도로부, 한국종합기술 PM'
-      },
-      courses: {
-        main: '도로공학 · 철도공학 · 지자체 도시기본계획',
-        sub: '거시적 선형 계획 및 국토부·지자체 인허가 협의'
-      },
-      action: {
-        main: '토목기사 + AutoCAD / Civil 3D 완성',
-        sub_g12: '국가 철도망/고속도로 기본계획 지도 읽는 눈 기르기',
-        sub_g3: '도로공학·철도공학 전공 심화 수강 및 선형 설계(Civil 3D) 기초 실습',
-        sub_g4: '졸업예정자 기사 취득 및 도로·철도 사업관리 포트폴리오로 설계사 공채 지원',
-        sub_liberal: '노선 계획·인허가 협의·다공종 인터페이스 조율을 수행하는 사업 총괄(PM) 트랙'
-      },
-      warning: {
-        main: '노선 계획과 인허가 협의·다공종 인터페이스를 종합 조율하는 역할',
-        sub: '국가 대형 SOC 도로망·철도망 사업에서 공종 간 협업을 이끄는 사업관리(PM) 역량 축적'
-      },
-      tabKey: 'explorer',
-      subId: 'explorer'
-    },
-    'master_site': {
-      badge: '현장 최고 정점에 서는 수석 엔지니어 🎖️',
-      matchReason: '풍부한 현장 시공 실무 경력과 기술사 자격을 결합하여 60대 이후에도 감리단장·기술자문위원 등 지속적인 전문직 커리어를 모색할 수 있습니다.',
-      caution: '장기적인 지방 현장 체류 경력을 요구하며, 중대재해 발생 시 현장 총괄자로서의 법적 책임이 막중합니다.',
-      title: '특수 토목 전문 기술사 & 최고 수석 감리단장',
-      salary: {
-        main: '신입 4,500만~5,000만 → 시공기술사/현장소장 시 9,000만~1억+ 선 (업계 참고 · 작성자 추정치)',
-        sub: '대형 인프라 현장 총괄 소장 및 수석 건설사업관리기술인(감리)'
-      },
-      courses: {
-        main: '특수시공학 · 토목품질관리 · 건설계약법',
-        sub: '현장 특수 공법 선정 및 안전 품질 최종 승인'
-      },
-      action: {
-        main: '토목기사 + 건재기/건안기 + 실무 경력',
-        sub_g12: '현장 견학 및 시공학 기초 용어 철저 마스터',
-        sub_g3: '전공 전 분야 기본기 다지기 및 기술사 장기 로드맵 수립',
-        sub_g4: '기사 자격 취득 후 실무 경력 4년(기술사 응시요건) 설계 시작',
-        sub_liberal: '현장 실무와 최고 자격을 결합해 은퇴 후에도 전문 경력을 이어가는 진로'
-      },
-      warning: {
-        main: '현장 경험과 최고 권위 자격을 결합한 대체 불가 장인!',
-        sub: '실무경력 누적 후 특급기술인으로서 책임감리단장 또는 현장소장 역임'
-      },
-      tabKey: 'paths',
-      subId: 'paths'
-    }
-  };
-
-  window.setFeedFilter = function(type, val) {
-    FEED_STATE[type] = val;
-    FEED_STATE.hasInteracted = true;
-
-    // 칩 UI 하이라이트 및 접근성(aria-pressed) 갱신
-    const container = document.getElementById('feed-chip-' + type);
-    if (container) {
-      container.querySelectorAll('.feed-filter-chip').forEach(btn => {
-        const isSelected = btn.dataset.val === val;
-        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-        if (isSelected) {
-          btn.className = 'feed-filter-chip active px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-ink-900 text-white border-ink-900 shadow-xs scale-[1.03]';
-        } else {
-          btn.className = 'feed-filter-chip px-3 py-1.5 rounded-xl text-xs font-bold border transition-all bg-white text-ink-600 border-ink-200 hover:bg-ink-50';
-        }
-      });
-    }
-
-    renderTossFeedCard();
-  };
-
-  function renderTossFeedCard() {
-    const cardEl = document.getElementById('tossFeedCard');
-    if (!cardEl) return;
-
-    // 12대 매트릭스 룩업
-    const key = FEED_STATE.value + '_' + FEED_STATE.style;
-    const sol = FEED_SOLUTIONS_MAP[key] || FEED_SOLUTIONS_MAP['worklife_office'];
-
-    // 학년/상태에 맞춘 맞춤 액션 팁 동적 추출 (입학 준비생 pre 상태 지원)
-    const preDefaultTip = '입학 전 고교 수학(미적분·삼각함수·벡터)과 물리(힘의 평형) 기초를 복습하고, 희망 대학 학과 홈페이지에서 교과과정표(이수체계도)를 확인해 보세요.';
-    const actionSub = (FEED_STATE.status === 'pre')
-      ? (sol.action.sub_pre || preDefaultTip)
-      : (sol.action['sub_' + FEED_STATE.status] || sol.action.sub_g4);
-
-    const noticeEl = document.getElementById('tossFeedRuleNotice');
-    const noticeTextEl = document.getElementById('tossFeedRuleNoticeText');
-    const statusLabels = { pre: '입학 준비·예비 신입생', g12: '1~2학년·복학', g3: '3학년 준비', g4: '4학년·취준', liberal: '문과·비전공자' };
-    const valueLabels = { worklife: '워라밸·정주 여건', money: '초기 고수익·보상', master: '전문 기술장인', pivot: 'IT·금융·안전 피보팅' };
-    const styleLabels = { office: '오피스 중심', site: '현장 리더', admin: '공문서·인허가·계약' };
-    if (noticeEl && noticeTextEl) {
-      if (FEED_STATE.hasInteracted) {
-        noticeEl.className = 'mb-3 px-3.5 py-2.5 rounded-xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-900 leading-relaxed flex items-start gap-2';
-        noticeTextEl.innerHTML = '<strong>선택 조건 반영됨 (' + (statusLabels[FEED_STATE.status] || '') + ' · ' + (valueLabels[FEED_STATE.value] || '') + ' · ' + (styleLabels[FEED_STATE.style] || '') + '):</strong> 선택하신 3가지 조건 조합 규칙에 따라 매칭된 진로 정보입니다.';
-      } else {
-        noticeEl.className = 'mb-3 px-3.5 py-2.5 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-amber-900 leading-relaxed flex items-start gap-2';
-        noticeTextEl.innerHTML = '<strong>예시 결과 안내 (기본 선택값: 1~2학년 · 워라밸·정주 여건 · 오피스):</strong> 위 1~3번 조건 버튼을 직접 선택하면, 설정된 조건 규칙에 따라 맞춤 추천 결과가 즉시 갱신됩니다.';
-      }
-    }
-
-    cardEl.innerHTML = `
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 pb-3 border-b border-ink-100/70">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-black border border-emerald-200">${sol.badge}</span>
-          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 text-xs font-bold border border-blue-200/70">
-            <i class="fa-solid fa-check text-[10px]"></i> 선택 조건 매칭 추천
-          </span>
-        </div>
-        <span class="text-xs text-ink-600 font-medium">선택 조건에 따라 실시간 갱신</span>
-      </div>
-
-      <h3 class="text-lg sm:text-xl font-black text-ink-900 leading-snug mb-2.5 break-keep-all break-words">
-        ${sol.title}
-      </h3>
-
-      <!-- [v4.3 NEW] 추천 매칭 근거 및 현실적 고려사항 안내 박스 -->
-      <div class="mb-4 p-3.5 sm:p-4 rounded-2xl bg-ink-50/90 border border-ink-200/70 text-sm leading-relaxed space-y-2">
-        <div class="flex items-start gap-2 text-ink-800">
-          <i class="fa-solid fa-lightbulb text-amber-500 mt-1 shrink-0"></i>
-          <span><strong class="font-bold text-ink-900">추천 매칭 근거:</strong> ${sol.matchReason}</span>
-        </div>
-        <div class="flex items-start gap-2 text-rose-900 text-sm">
-          <i class="fa-solid fa-circle-exclamation text-rose-500 mt-1 shrink-0"></i>
-          <span><strong class="font-bold text-rose-950">현실적 고려사항:</strong> ${sol.caution}</span>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 text-sm">
-        <!-- 1. 현실 예상 연봉 (2줄 구조화) -->
-        <div class="p-3 bg-rose-50/70 border border-rose-100 rounded-xl flex flex-col justify-between min-w-0 overflow-hidden">
-          <span class="font-extrabold text-rose-800 block mb-1 shrink-0">💰 현실 예상 연봉</span>
-          <div class="leading-snug">
-            <p class="text-ink-900 font-extrabold break-keep-all break-words">${sol.salary.main}</p>
-            <p class="text-ink-700 font-medium text-xs sm:text-[13px] mt-1 break-keep break-words">${sol.salary.sub}</p>
-          </div>
-        </div>
-
-        <!-- 2. 수강신청 1순위 전공 (2줄 구조화) -->
-        <div class="p-3 bg-brand-50/70 border border-brand-100 rounded-xl flex flex-col justify-between min-w-0 overflow-hidden">
-          <span class="font-extrabold text-brand-800 block mb-1 shrink-0">📚 수강신청 1순위 전공</span>
-          <div class="leading-snug">
-            <p class="text-ink-900 font-extrabold break-keep-all break-words">${sol.courses.main}</p>
-            <p class="text-ink-700 font-medium text-xs sm:text-[13px] mt-1 break-keep break-words">${sol.courses.sub}</p>
-          </div>
-        </div>
-
-        <!-- 3. 핵심 자격증 추천 로드맵 (2줄 구조화 + 학년별 맞춤 팁) -->
-        <div class="p-3 bg-emerald-50/70 border border-emerald-100 rounded-xl flex flex-col justify-between min-w-0 overflow-hidden">
-          <span class="font-extrabold text-emerald-800 block mb-1 shrink-0">⚡ 핵심 자격증 추천 로드맵</span>
-          <div class="leading-snug">
-            <p class="text-ink-900 font-extrabold break-keep-all break-words">${sol.action.main}</p>
-            <p class="text-ink-700 font-medium text-xs sm:text-[13px] mt-1 break-keep break-words">${actionSub}</p>
-          </div>
-        </div>
-
-        <!-- 4. 선배의 현실적 조언과 당부 (2줄 구조화) -->
-        <div class="p-3 bg-amber-50/70 border border-amber-100 rounded-xl flex flex-col justify-between min-w-0 overflow-hidden">
-          <span class="font-extrabold text-amber-800 block mb-1 shrink-0">💡 선배의 현실적 조언과 당부</span>
-          <div class="leading-snug">
-            <p class="text-ink-900 font-extrabold break-keep-all break-words">${sol.warning.main}</p>
-            <p class="text-amber-900 font-medium text-xs sm:text-[13px] mt-1 break-keep break-words">${sol.warning.sub}</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex items-center justify-between pt-3 border-t border-ink-100/80">
-        <span class="text-xs text-ink-600 font-bold hidden sm:inline">더 자세한 로드맵과 꿀팁이 준비되어 있습니다</span>
-        <button onclick="switchMainTab('${sol.tabKey}', '${sol.subId}')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold shadow-soft transition hover:-translate-y-0.5">
-          <span>이 진로 심층 분석 리포트 보러 가기</span>
-          <i class="fa-solid fa-arrow-right text-[10px]"></i>
-        </button>
-      </div>
-    `;
-  }
 
   /* ==================================================================
    * [TOSS SUITE 2] 학부생 4대 핵심 고민 1초 퀵 내비게이션 (Quick Dilemma Navigator)
    * ================================================================== */
-  window.goToDilemma = function(type) {
-    if (type === 'money') {
-      // 1. 초기 목돈/초봉 극대화: 시공사 진로 및 연봉 수명 곡선으로 안내
-      switchMainTab('paths', 'career-lifecycle');
-      showQuickToast('💰 [초기 목돈 저축] 대형 종합건설사 및 연봉 수명 곡선으로 이동했습니다.');
-    } else if (type === 'location') {
-      // 2. 본사·사무실 내근 비중이 높은 설계 직무: 8대 설계 부서 탐색기로 안내
-      switchMainTab('explorer', 'explorer');
-      showQuickToast('🏢 [본사·사무실 내근 중심] 엔지니어링 8대 핵심 설계 부서로 이동했습니다.');
-    } else if (type === 'stability') {
-      // 3. 워라밸 & 정년: 공기업/공무원 및 2026 채용 팩트 비교표로 안내
-      switchMainTab('prep', 'career-intel');
-      showQuickToast('⚖️ [정년 & 워라밸] 취업 준비 탭의 2026 채용 팩트 비교표로 이동했습니다.');
-    } else if (type === 'pivoting') {
-      // 4. 피보팅/전공 융합: 신산업 다른 분야로 진출하기로 안내
-      switchMainTab('paths', 'pivoting-guide');
-      showQuickToast('🚀 [탈토 & 피보팅] ConTech · 금융 · 안전 ESG 신산업 트랙으로 이동했습니다.');
-    }
-  };
 
   window.showQuickToast = function(msg) {
     let toast = document.getElementById('global-quick-toast');
@@ -1232,7 +755,7 @@
         life: '본사 중심 근무(성과품 납품 집중기 제외 시 비교적 규칙적인 출퇴근)',
         work: '도면 캐드(CAD), 수치해석 모델링(MIDAS), 설계보고서',
         pros: '본사 오피스 출퇴근, 기술사(PE) 취득 시 정년 이후에도 기술자문 활약',
-        pe: '토목기사 필수, 기술사(구조/지반/도로/상하수도)',
+        pe: '토목기사(회사에 따라 필수 또는 우대), 이후 분야별 기술사',
         target: '지방 현장 숙소는 절대 싫고, 컴퓨터 앞에서 기술 역량 쌓으며 평생 전문가로 롱런할 분'
       },
       verdict: '초기 5년간 압도적 목돈을 모으려면 "시공사", 본사에서 기술 자산을 쌓아 정년 이후에도 롱런하려면 "설계사"!'
@@ -1340,7 +863,7 @@
       work: '현장 공정·품질·안전 총괄 관리, 협력업체 노무 지휘, 시공계획서 작성 및 기성 정산',
       env: '전국 현장 숙소 체류, 야근/주말 격주 근무, 현장 중심(80% 이상)',
       courses: '철근콘크리트공학, 토질역학, 건설시공학, 공정관리',
-      prep: '토목기사(필수), 건설안전기사(쌍기사 우대), 한국산업인력공단 실기',
+      prep: '토목기사(회사에 따라 필수 또는 우대), 건설안전기사 우대, 영어 성적(회사별 기준), 현장실습 경험',
       conditions: '시평 순위(10대 건설사 여부), 현장 수당 및 복지, 지방 파견 주기',
       target: '초기 5년간 공격적으로 목돈(시드머니)을 모으고 실물 스케일 현장을 총괄하고 싶은 분'
     },
@@ -1351,7 +874,7 @@
       work: '인프라 타당성 검토, 수치해석 모델링(MIDAS), 전산 구조 계산, 3D CAD/BIM 도면 납품',
       env: '수도권 본사 오피스 상주(90% 이상), 정시 출퇴근(납품 마감 집중기 집중 야근)',
       courses: '응용역학, 구조역학, 철근콘크리트, 전산구조해석',
-      prep: '토목기사 필수, 학점 및 역학 기본기, MIDAS/CAD 사용 경험',
+      prep: '토목기사(회사에 따라 필수 또는 우대), 전공 학점과 역학 기본기, MIDAS·CAD 사용 경험',
       conditions: '기술사(PE) 자격 수당, 부서별(구조/도로/지반/수자원) 업무 강도 차이',
       target: '현장 숙소 생활을 피하고, 수도권 본사에서 전산 모델링 기술 자산을 쌓아 롱런할 분'
     },
@@ -1362,7 +885,7 @@
       work: '국가 인프라 사업 기획·발주, 설계·시공사 감독 관리, 공문서 행정 및 정책 집행',
       env: '본사/지사 권역별 순환근무, 규칙적인 워라밸, 재난 발생 시 비상대기',
       courses: '토목공학 전반, 토목계획학, 수문학, 도로공학',
-      prep: 'NCS 직업기초능력 + 토목 전공필기, 토목기사, 한국사 1급, 토익 750+',
+      prep: 'NCS + 토목 전공필기, 기관별 자격 요건(도로공사 토목기사 필수·LH 기사 9종·코레일과 K-water는 필수 없음), 어학·한국사',
       conditions: '순환 주기(2~3년), 본사 소재지(김천/진주/대전 등), 기관별 고유 사업 영역',
       target: '높은 초봉보다는 법정보장 60세 정년과 고용 안정성, 공공 복지를 최우선하는 분'
     },
@@ -1373,7 +896,7 @@
       work: '인프라 인허가 행정, 지자체 도로·하천 정비 사업 관리, 재난안전 관리 총괄',
       env: '시·군·구청 및 국토부 상주, 법정 정년 보장, 풍수해/제설 비상근무',
       courses: '응용역학, 측량학, 수리수문학, 토목시공학',
-      prep: '공무원 시험 5과목(국어/영어/한국사/응용역학/토목설계) + 기사 가산점 5%',
+      prep: '2027년부터 9급 필기 4과목(국어·영어·응용역학개론·토목설계, 각 25문항) + 한능검 심화 3급 이상 + 토목기사 5% 가산',
       conditions: '국가직(세종/전국 순환) vs 지방직(연고지 정착), 진급 적체 여부',
       target: '연고지 중심 안정적인 정착과 국민을 위한 공직 사명감을 중시하는 분'
     },
@@ -1395,8 +918,8 @@
       work: 'MIDAS Civil 활용 교량 3D 해석, 단면 산정, 내진 설계, 가설 단계별 해석',
       env: '수도권 본사 오피스 근무, 역학 모델링 집중, 도면 검토',
       courses: '응용역학, 구조역학, 동역학, 프리스트레스트콘크리트(PSC)',
-      prep: '역학 A학점 이상, MIDAS Civil 튜토리얼 실습, 구조기술사 목표',
-      conditions: '설계 난이도 높은 만큼 기술적 자부심 및 이직/기술사 메리트 최고',
+      prep: '응용·구조역학 기본기, MIDAS Civil 튜토리얼 실습, 구조계산서 1건 정리, 장기적으로 토목구조기술사',
+      conditions: '해석·계산서 비중이 높고 납품 전 집중 근무가 있음. 토목구조기술사까지 준비할지 함께 고려',
       target: '수학·역학 문제 해결에 흥미가 깊고 토목의 꽃인 대형 교량을 직접 설계하고 싶은 분'
     },
     road: {
@@ -1689,7 +1212,7 @@
         <div class="rounded-2xl p-4 bg-ink-50/80 border border-ink-100">
           <h4 class="text-sm font-extrabold text-ink-900 pb-2 mb-2.5 border-b border-ink-200/70 flex items-center justify-between">
             <span>${data.left.title}</span>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-white text-brand-600 font-bold border border-ink-100">Option A</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-white text-brand-600 font-bold border border-ink-100">A</span>
           </h4>
           <ul class="space-y-2 text-xs">
             <li><strong class="text-ink-900">💵 연봉:</strong> <span class="text-ink-700">${data.left.salary}</span></li>
@@ -1704,7 +1227,7 @@
         <div class="rounded-2xl p-4 bg-brand-50/60 border border-brand-100">
           <h4 class="text-sm font-extrabold text-brand-900 pb-2 mb-2.5 border-b border-brand-200/70 flex items-center justify-between">
             <span>${data.right.title}</span>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-white text-brand-600 font-bold border border-brand-100">Option B</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-white text-brand-600 font-bold border border-brand-100">B</span>
           </h4>
           <ul class="space-y-2 text-xs">
             <li><strong class="text-ink-900">💵 연봉:</strong> <span class="text-ink-700">${data.right.salary}</span></li>
@@ -1767,25 +1290,6 @@
     'closing-cta-section'
   ];
 
-  window.toggleHeroSuite = function() {
-    const content = document.getElementById('heroSuiteContent');
-    const text = document.getElementById('toggleHeroSuiteText');
-    const icon = document.getElementById('toggleHeroSuiteIcon');
-    const btn = document.getElementById('toggleHeroSuiteBtn');
-    if (!content || !text || !icon) return;
-    const isHidden = content.classList.contains('hidden');
-    if (isHidden) {
-      content.classList.remove('hidden');
-      if (btn && typeof btn.setAttribute === 'function') btn.setAttribute('aria-expanded', 'true');
-      text.innerText = '진로 찾기 접기';
-      icon.className = 'fa-solid fa-chevron-up text-[10px] transition-transform duration-200';
-    } else {
-      content.classList.add('hidden');
-      if (btn && typeof btn.setAttribute === 'function') btn.setAttribute('aria-expanded', 'false');
-      text.innerText = '내 상황에 맞는 진로 찾기 펼치기';
-      icon.className = 'fa-solid fa-chevron-down text-[10px] transition-transform duration-200';
-    }
-  };
 
   window.toggleAllCardFacts = function() {
     const details = document.querySelectorAll('#paths article details');
@@ -1827,14 +1331,8 @@
     const el = document.getElementById(cleanId);
     if (!el) return;
 
-    // 상위 접이식(<details>) 영역이 닫혀있는 경우 자동 펼치기
-    let curr = el.parentElement;
-    while (curr) {
-      if (curr.tagName === 'DETAILS' && !curr.open) {
-        curr.open = true;
-      }
-      curr = curr.parentElement;
-    }
+    // 접힌 자리면 먼저 펼치기 (js/nav.js의 cnReveal)
+    if (typeof window.cnReveal === 'function') window.cnReveal(el);
 
     if (checkPrepSubTabAndSwitch(el)) {
       setTimeout(() => scrollToSubSection(cleanId, behavior), 80);
@@ -3075,102 +2573,7 @@
   /* ==========================================================================
    * [v8.0 ENGINE] Tool 3: 실질 월 가처분소득 계산기
    * ========================================================================== */
-  window.calculateDisposableIncome = function() {
-    // 음수 입력 자동 보정 (최소 0 이상)
-    ['calc_gross_salary', 'calc_taxfree', 'calc_rent', 'calc_food', 'calc_commute', 'calc_fixed'].forEach(function(id) {
-      const el = document.getElementById(id);
-      if (el && el.value !== '') {
-        const v = parseFloat(el.value);
-        if (isNaN(v) || v < 0) {
-          el.value = Math.max(0, isNaN(v) ? 0 : v);
-        }
-      }
-    });
 
-    const gross = Math.max(0, parseFloat(document.getElementById('calc_gross_salary')?.value) || 0);
-    const taxfreeEl = document.getElementById('calc_taxfree');
-    let rawTaxfree = Math.max(0, parseFloat(taxfreeEl?.value) || 0);
-    if (gross > 0 && rawTaxfree > gross) {
-      rawTaxfree = gross;
-      if (taxfreeEl) taxfreeEl.value = gross;
-    }
-    const taxfree = rawTaxfree;
-    const rent = Math.max(0, parseFloat(document.getElementById('calc_rent')?.value) || 0);
-    const food = Math.max(0, parseFloat(document.getElementById('calc_food')?.value) || 0);
-    const commute = Math.max(0, parseFloat(document.getElementById('calc_commute')?.value) || 0);
-    const fixed = Math.max(0, parseFloat(document.getElementById('calc_fixed')?.value) || 0);
-
-    // 대한민국 4대보험(약 9.4%) + 근로소득세 간이세액표 누진공제 원리를 반영한 초과누진공제 모델
-    // 구간별 한계공제율 적용으로 급여 상승 시 실수령액의 단조 증가(Monotonic Increase) 보장
-    // 0 ~ 300만 원: 11%
-    // 300 ~ 400만 원: 33만 원 + (300만 원 초과분의 15%)
-    // 400 ~ 500만 원: 48만 원 + (400만 원 초과분의 19%)
-    // 500만 원 초과: 67만 원 + (500만 원 초과분의 24%)
-    const taxable = Math.max(0, gross - taxfree);
-    let tax = 0;
-    if (taxable <= 300) {
-      tax = Math.round(taxable * 0.11);
-    } else if (taxable <= 400) {
-      tax = Math.round(33 + (taxable - 300) * 0.15);
-    } else if (taxable <= 500) {
-      tax = Math.round(48 + (taxable - 400) * 0.19);
-    } else {
-      tax = Math.round(67 + (taxable - 500) * 0.24);
-    }
-
-    const net = Math.max(0, gross - tax);
-    const expenses = rent + food + commute + fixed;
-    const balance = net - expenses; // 실제 월수지 (적자 발생 가능)
-    const disposable = Math.max(0, balance); // 저축 가능 여력 (음수 불가)
-    const annualSavings = disposable * 12;
-
-    document.getElementById('disp_gross').innerText = gross.toLocaleString() + '만 원';
-    document.getElementById('disp_tax').innerText = '- ' + tax.toLocaleString() + '만 원';
-    document.getElementById('disp_net').innerText = net.toLocaleString() + '만 원';
-    document.getElementById('disp_expenses').innerText = '- ' + expenses.toLocaleString() + '만 원';
-
-    const dispFinalEl = document.getElementById('disp_final');
-    const dispAnnualEl = document.getElementById('disp_annual');
-
-    if (balance < 0) {
-      const deficit = Math.abs(balance);
-      dispFinalEl.className = 'text-base sm:text-xl font-black text-rose-600';
-      dispFinalEl.innerText = '- ' + deficit.toLocaleString() + '만 원 (월 적자)';
-      dispAnnualEl.className = 'text-xs sm:text-sm font-bold text-rose-600';
-      dispAnnualEl.innerText = '0만 원 (연간 ' + (deficit * 12).toLocaleString() + '만 원 적자 상태)';
-    } else {
-      dispFinalEl.className = 'text-base sm:text-xl font-black text-emerald-600';
-      dispFinalEl.innerText = disposable.toLocaleString() + '만 원';
-      dispAnnualEl.className = 'text-xs sm:text-sm font-bold text-ink-700';
-      dispAnnualEl.innerText = '약 ' + annualSavings.toLocaleString() + '만 원';
-    }
-  };
-
-  window.setPresetIncome = function(type) {
-    if (type === 'site') {
-      // 대형 시공사: 초봉 5,800만선 (월 480만), 숙식 무료(주거 0, 식비 10), 자차/유류 25, 고정비 30
-      document.getElementById('calc_gross_salary').value = 485;
-      document.getElementById('calc_rent').value = 0;
-      document.getElementById('calc_food').value = 10;
-      document.getElementById('calc_commute').value = 25;
-      document.getElementById('calc_fixed').value = 30;
-    } else if (type === 'design') {
-      // 설계사: 초봉 4,300만선 (월 358만), 서울 자취 월세 65, 식비 45, 대중교통 10, 고정비 30
-      document.getElementById('calc_gross_salary').value = 358;
-      document.getElementById('calc_rent').value = 65;
-      document.getElementById('calc_food').value = 45;
-      document.getElementById('calc_commute').value = 10;
-      document.getElementById('calc_fixed').value = 30;
-    } else if (type === 'public') {
-      // 공기업: 초봉 4,200만선 (월 350만), 사택/기숙사 월 10, 식비 25, 교통 15, 고정비 30
-      document.getElementById('calc_gross_salary').value = 350;
-      document.getElementById('calc_rent').value = 10;
-      document.getElementById('calc_food').value = 25;
-      document.getElementById('calc_commute').value = 15;
-      document.getElementById('calc_fixed').value = 30;
-    }
-    calculateDisposableIncome();
-  };
 
 
     // Backward-compatible switchMainTab bridge
@@ -3282,13 +2685,13 @@
       title: '전공 핵심 질문 점검과 준비도 확인으로 실전 전형을 체계적으로 준비하는 시기',
       seniorTip: '발등에 불 떨어진 취준생 여러분, 서류 마감과 면접 전형이 코앞입니다! 시공사는 현장 적응력과 직무 열정, 설계사는 구조/토질 역학과 프로그램, 공기업은 전공 필기와 NCS가 당락을 가릅니다. 전공 핵심 개념 점검과 취업 준비 점검표로 마지막 빈틈을 확인하세요.',
       actions: [
-        '나의 취준 스펙 계산기로 내 정량 점수(100점 만점) 확인 및 미준비 항목 확인',
-        '지원 기업별(시공/설계/공기업) 전공 핵심 개념 점검 면접 연습문제 12선 완벽 숙지',
+        '채용요건 진단에서 목표 기관을 고르고 부족한 항목 확인하기',
+        '기술면접 질문 36선을 소리 내어 답해 보고, 막히는 질문만 다시 정리하기',
         '자소서에 녹여낼 직무 키워드(BIM, 연약지반, 수화열, 지하연속벽 등) 정리'
       ],
       links: [
         { label: '📝 전공 핵심 면접 연습문제 보기', href: '#interview-cheatsheet', cls: 'bg-brand-500 text-white' },
-        { label: '📊 나의 취준 스펙 계산기', href: '#spec-checklist', cls: 'bg-emerald-600 text-white' }
+        { label: '📊 채용요건 진단', href: '#spec-checklist', cls: 'bg-emerald-600 text-white' }
       ]
     },
     pivot: {
@@ -3302,7 +2705,7 @@
       ],
       links: [
         { label: '💡 탈토 & 피보팅 4대 가이드', href: '#pivoting-guide', cls: 'bg-amber-500 text-white' },
-        { label: '🧭 3대 메인 진로 비교', href: '#paths', cls: 'bg-ink-900 text-white' }
+        { label: '🧭 4대 진로 비교', href: '#paths', cls: 'bg-ink-900 text-white' }
       ]
     }
   };
@@ -3387,8 +2790,8 @@
       note: '설계사 취업 시 가장 문이 넓고, 사업 전체 흐름과 PM 역량을 배우기 좋은 입구 부서입니다.',
       tips: [
         '도로부는 설계사 내에서 프로젝트 총괄(PM)을 맡는 비중이 높아, 사업 종합 관리 역량을 쌓기에 유리하다는 실무 평가가 많습니다. <span class="text-ink-500 font-normal">[작성자 실무 참고 의견 (공식 직무기술서 및 엔지니어링 실무 종합)]</span>',
-        '<strong>[2026.10.02 도로배수설계기준 개정 반영]</strong> 기후변화 대응을 위해 지역별 강우 특성과 설계빈도를 강화하고 1·2종 지하차도의 침수위험 검토를 의무화한 최신 기준(<a href="https://kcsc.re.kr/board/notdetail/9891" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline font-bold">KCSC 도로설계기준 개정 고시 ↗</a>)을 숙지하면 실무 면접에서 큰 강점이 됩니다.',
-        '신입 채용 시 <strong>Civil 3D나 AutoCAD 기본 툴 다뤄본 경험</strong>과 대외활동에서의 조율 능력을 강하게 어필하면 큰 가점을 받습니다.'
+        '<strong>[2026.10.02 도로배수설계기준 개정 반영]</strong> 지역별 강우 특성과 설계빈도를 강화하고 1·2종 지하차도의 침수위험을 검토하도록 한 최신 기준(<a href="https://kcsc.re.kr/board/notdetail/9891" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline font-bold">KCSC 도로설계기준 개정 고시 ↗</a>)을 읽어 두면 면접에서 최신 기준을 아는 지원자로 보입니다.',
+        '신입 채용 시 <strong>Civil 3D나 AutoCAD 기본 툴 다뤄본 경험</strong>과 대외활동에서의 조율 능력을 구체적인 결과물로 보여 주면 좋습니다.'
       ]
     },
     {
@@ -3436,8 +2839,8 @@
       ratings: { night: 5, pe: 5, trip: 2 },
       note: '토목구조기술사는 구조 엔지니어링 분야 최고 수준의 전문 자격이며, 오피스 실내 계산 업무 위주로 출장이 가장 적은 편입니다.',
       tips: [
-        '토목공학계의 대표적인 <strong>"고숙련 기술직"</strong> 부서로 꼽히며, \'토목구조기술사\' 취득 시 임원 승진 및 전문 이직 시장에서 기술적 희소성과 높은 처우 경쟁력을 갖춥니다. <span class="text-ink-500 font-normal">(출처: 한국엔지니어링협회 노임단가 및 이직 동향 분석)</span>',
-        '외근이나 현장 출장이 비교적 적고 컴퓨터 수치해석 및 계산서 작성 위주로 진행되므로 <strong>실내 연구형 근무</strong>를 선호하는 분께 적합합니다. <span class="text-ink-500 font-normal">(출처: 부서별 업무 특성 조사)</span>',
+        '토목공학계의 대표적인 <strong>"고숙련 기술직"</strong> 부서로 꼽히며, \'토목구조기술사\' 취득 시 임원 승진 및 전문 이직 시장에서 기술적 희소성과 높은 처우 경쟁력을 갖춥니다. <span class="text-ink-500 font-normal">[작성자 실무 참고 의견]</span>',
+        '외근이나 현장 출장이 비교적 적고 컴퓨터 수치해석 및 계산서 작성 위주로 진행되므로 <strong>실내 연구형 근무</strong>를 선호하는 분께 적합합니다. <span class="text-ink-500 font-normal">[작성자 실무 참고 의견]</span>',
         '학부 시절 재료/구조역학 학점과 이해도가 실무 면접에서 비중 있게 검토되며, 졸업설계 구조계산서를 포트폴리오로 정리해두면 강력한 강점이 됩니다. <span class="text-ink-500 font-normal">[작성자 실무 참고 의견 (공식 채용 평가 기준 및 실무 면접 경향 종합)]</span>'
       ]
     },
@@ -3508,9 +2911,9 @@
       courses: ['토질역학', '기초공학', '토목시공학', '구조역학'],
       task: '도심 흙막이 가시설(H-Pile+토류판/Strut) 안정성 및 배면 침하 검토',
       ratings: { night: 3, pe: 4, trip: 4 },
-      note: '과업 회전이 빠르고 도심지 지하안전평가 의무화로 일감이 매우 안정적이며, 시공사와의 네트워크가 넓어집니다.',
+      note: '과업 회전이 비교적 빠르고 도심지 지하안전평가 수요가 꾸준하며, 시공사와 함께 일할 기회가 많습니다.',
       tips: [
-        '지하안전관리에 관한 특별법 시행 이후 <strong>지하안전평가 보고서 수요가 급증</strong>하여 일감이 매우 안정적입니다.',
+        '「지하안전관리에 관한 특별법」에 따라 일정 규모 이상 굴착 공사는 <strong>지하안전평가</strong>를 받아야 해서 꾸준한 수요가 있습니다.',
         '프로젝트 호흡이 비교적 짧아 신입 시절에 다양한 현장 케이스를 빠르게 경험하며 실무 감각을 익힐 수 있습니다.',
         '시공사 현장소장 및 공무팀과의 소통이 잦아 현장 감각을 유지하기 좋습니다.'
       ]
@@ -3534,11 +2937,11 @@
       courses: ['수리학', '수문학', '하천공학', '유체역학'],
       task: 'HEC-RAS 1차원 부등류 해석을 활용한 하천 계획홍수위 산정 및 제방고 결정',
       ratings: { night: 3, pe: 4, trip: 3 },
-      note: '타 부서 대비 상대적으로 규칙적인 근무와 워라밸을 갖추고 있으며, 환경부/수자원공사 발주 사업이 주를 이룹니다.',
+      note: '타 부서 대비 상대적으로 규칙적인 근무와 워라밸을 갖추고 있으며, 기후에너지환경부(옛 환경부)·지자체·한국수자원공사 발주 사업이 주를 이룹니다.',
       tips: [
         '설계사 내에서 <strong>상대적으로 야근이 적고 업무 강도가 규칙적인 편</strong>이라 워라밸을 중시하는 분들에게 인기가 높습니다.',
-        '최근 기후변화로 인한 극한호우로 국가적 치수·방재 예산이 급증하여 <strong>향후 사업 전망이 매우 유망</strong>합니다.',
-        '수자원공사(K-water), 환경부 등 공공 발주처와의 협업이 잦아 공기업 이직에도 유리합니다.'
+        '극한호우 대응으로 하천·도시 침수 대책 사업이 이어지고 있어, <strong>수문 통계와 침수 해석 경험</strong>이 강점이 됩니다. 연도별 예산은 정부 발표에서 확인하세요.',
+        '한국수자원공사(K-water), 기후에너지환경부, 지자체 등 공공 발주처와 함께 일할 기회가 많습니다.'
       ]
     },
     {
@@ -3560,7 +2963,7 @@
       ratings: { night: 3, pe: 4, trip: 3 },
       note: '지자체 노후 관로 정비 및 환경 인프라 유지관리 사업의 특성상 경기 변동기에도 비교적 안정적인 발주 기반을 가집니다.',
       tips: [
-        '지자체 노후 관로 정비 및 환경부 국고보조 기반의 지속적인 발주 수요로 일반 개발 사업 대비 경기 변동 리스크가 완화되는 특성이 있으며, 부서 규모와 사업 포트폴리오가 안정적으로 형성되어 있습니다.',
+        '지자체 노후 관로 정비와 국고보조 사업 기반의 지속적인 발주 수요로 일반 개발 사업 대비 경기 변동 리스크가 완화되는 특성이 있으며, 부서 규모와 사업 포트폴리오가 안정적으로 형성되어 있습니다.',
         '지자체 국고보조사업 및 인프라 유지관리 기반으로 <strong>건설 경기 변동기에도 수주 안정성이 상대적으로 높은 편</strong>이나, 성과품 납품 및 발주처 협의 집중 시기에는 업무 편차가 발생할 수 있습니다.',
         '상하수도기술사 취득 시 엔지니어링사 및 공공기관 자문위원으로 60~70대까지 롱런할 수 있습니다.'
       ]
@@ -3592,7 +2995,7 @@
       2: '진급 및 가점 보조',
       3: '승진 가점 및 실무 경쟁력',
       4: '책임기술인 선임 및 부서 관리자 우대',
-      5: '설계 책임기술인 수행 및 사업수행능력평가(PQ) 참여 시 핵심 우대 (건기법 제48조 설계도서 서명·날인 등)'
+      5: '설계 책임기술인 수행 및 사업수행능력평가(PQ) 참여 시 핵심 우대 (건설기술 진흥법 제48조 설계도서 서명·날인 등)'
     },
     trip: {
       1: '사무실 내업 중심',
@@ -3631,17 +3034,16 @@
       <article id="dept-card-${d.id}" class="dept-card group flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl border border-ink-100 bg-white shadow-soft hover:-translate-y-1 hover:border-brand-300 hover:shadow-lift transition-all duration-200" data-cat="${d.cat}">
         <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
           <div>
-            <!-- 헤더 영역 (아이콘 + 부서명 + 카테고리 태그) -->
-            <div class="flex items-start justify-between gap-3 mb-3">
-              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50/80 text-2xl shadow-xs border border-brand-100 transition group-hover:scale-105">${d.icon}</span>
-              <span class="rounded-full bg-ink-50 px-2.5 py-1 text-xs font-bold text-ink-600 border border-ink-200/80">${esc(catLabel)}</span>
+            <!-- 헤더 영역 (아이콘 + 부서명 + 카테고리 태그) · [v14.0] 휴대폰에서는 아이콘 옆에 이름 -->
+            <div class="dc-top">
+              <span class="dc-ic flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50/80 text-2xl shadow-xs border border-brand-100 transition group-hover:scale-105">${d.icon}</span>
+              <span class="dc-tag rounded-full bg-ink-50 px-2.5 py-1 text-xs font-bold text-ink-600 border border-ink-200/80">${esc(catLabel)}</span>
+              <h3 class="dc-name text-lg sm:text-[19px] font-bold tracking-tight text-ink-900">${esc(d.name)}</h3>
+              <p class="dc-tl text-xs sm:text-[13px] font-semibold text-brand-600">${esc(d.tagline)}</p>
             </div>
             
-            <h3 class="text-lg sm:text-[19px] font-bold tracking-tight text-ink-900">${esc(d.name)}</h3>
-            <p class="mt-1 text-xs sm:text-[13px] font-semibold text-brand-600">${esc(d.tagline)}</p>
-            
             <!-- 하는 일 요약 (16px 고대비 규격) -->
-            <div class="mt-3.5 p-3.5 rounded-xl bg-ink-50/70 border border-ink-100">
+            <div class="dc-sum mt-3.5 p-3.5 rounded-xl bg-ink-50/70 border border-ink-100">
               <span class="text-xs font-extrabold text-ink-800 block mb-1">📌 하는 일 요약</span>
               <p class="text-base leading-[1.75] text-ink-700">${esc(d.summary)}</p>
             </div>
@@ -3653,7 +3055,7 @@
             </div>
 
             <!-- 추천 탐색 과제 -->
-            <div class="mt-3.5">
+            <div class="dc-task mt-3.5">
               <span class="text-xs font-extrabold text-emerald-800 flex items-center gap-1 mb-1">
                 <i class="fa-solid fa-compass-drafting text-[11px] text-emerald-600"></i>
                 <span>추천 탐색 과제</span>
@@ -3767,19 +3169,6 @@
   /* ------------------------------------------------------------------
    * 5. 모바일 네비게이션
    * ------------------------------------------------------------------ */
-  window.toggleMobileNav = function(open) {
-    const navToggle = document.getElementById('navToggle');
-    const mobileNav = document.getElementById('mobileNav');
-    if (!mobileNav || !navToggle) return;
-    const shouldOpen = (open !== undefined) ? !!open : mobileNav.classList.contains('hidden');
-    if (shouldOpen) {
-      mobileNav.classList.remove('hidden');
-      navToggle.setAttribute('aria-expanded', 'true');
-    } else {
-      mobileNav.classList.add('hidden');
-      navToggle.setAttribute('aria-expanded', 'false');
-    }
-  };
   const navToggle = document.getElementById('navToggle');
   const mobileNav = document.getElementById('mobileNav');
   navToggle.addEventListener('click', () => {
@@ -3910,7 +3299,7 @@
       applicationStatusBadge: '🔴 해당 회차 접수 마감 (2026.09.22 마감 · 하반기 공고)',
       noticeStatusLabel: '2026년 하반기 신입(5급) 공고 · 9월 22일 접수 마감 (토목 일반 16명·교통 8명 모집)',
       cutoffDate: '2026.09.22',
-      cutoffInfo: '자격·어학 인정 기준: 2026년 하반기 입사지원서 접수 마감일(2026.09.22) 기준 최종 합격(취득) 자격증 및 유효 어학성적(TOEIC 700·TEPS 264·TOEIC Speaking IM2·영어 OPIc IM1 중 1개 이상)에 한함 (※ 2026 정기 3회 토목기사 최종발표[12.18 09시]는 마감일 이후이므로 차기 공채부터 인정)',
+      cutoffInfo: '자격·어학 인정 기준: 2026년 하반기 입사지원서 접수 마감일(2026.09.22) 기준 최종 합격(취득) 자격증 및 유효 어학성적(TOEIC 700·TEPS 264·TOEIC Speaking IM2·영어 OPIc IM1 중 1개 이상)에 한함',
       screeningType: 'eligibility',
       screeningLabel: '서류 적격자 전원 필기 응시 (적부 심사 · 배수 선발 없음)',
       mandatoryLicenses: ['civil_eng'],
@@ -3946,7 +3335,7 @@
       cutoffDate: '2026.09.28',
       finalAnnouncementDate: '2026.12.17',
       quotaInfo: '토목 전국 22명 · 수도권 22명 (합계 44명)',
-      cutoffInfo: '접수 마감(2026.09.29 17시)과 자격·어학 인정 기준(2026.09.28까지) 분리: 자격증은 인정기준일(2026.09.28)까지 최종 합격 발표된 자격에 한함 / 어학은 2026.09.28까지 발표되고 최종합격자 발표일(공고상 2026.12.17)까지 유효하거나 사전등록되어 확인 가능한 성적 (※ 2026 정기 3회 토목기사 최종발표[12.18 09시]는 인정일 이후)',
+      cutoffInfo: '접수 마감(2026.09.29 17시)과 자격·어학 인정 기준(2026.09.28까지) 분리: 자격증은 인정기준일(2026.09.28)까지 최종 합격 발표된 자격에 한함 / 어학은 2026.09.28까지 발표되고 최종합격자 발표일(공고상 2026.12.17)까지 유효하거나 사전등록되어 확인 가능한 성적',
       screeningType: 'ranked_multiplier',
       screeningLabel: '서류 30배수 선발 (어학 70점[565점은 환산 기준, 미제출 시 기본 28점 부여] + 자격증 30점 = 100점 만점 · ※ 인정 기술사는 별도 우대조건 공고 12·18·19쪽 확인)',
       recognizedCivilEngineers: ['civil_eng', 'const_safety', 'eng_con', 'eng_mat', 'eng_sur', 'eng_rail', 'eng_ocean', 'eng_cadastre', 'eng_geol'],
@@ -4001,7 +3390,7 @@
       applicationStatus: 'upcoming_2027',
       applicationStatusBadge: '🔵 2027 일정 공개 (원서접수 3.22~3.26 · 필기 6.19 전국 동시)',
       noticeStatusLabel: '2027년 지방직 9급 일정 공개 (원서접수 2027.03.22~03.26 · 필기 2027.06.19 전국 동시 시행, 1개 지자체만 접수 가능 · 한능검 심화 3급+ 대체 및 4과목 각 25문항 총 100문항·110분)',
-      cutoffInfo: '2027년 지방직 9급 기준: 한국사는 한능검 심화 3급 이상으로 필수 대체(제82회 2027.02.13[접수 1.12~1.19] 활용) / 필기 전일까지 기사·산업기사(5%) 가산점 등록 / 지자체별 거주지 요건 확인(서울시 제한 없음)',
+      cutoffInfo: '2027년 지방직 9급 기준: 한국사는 한능검 심화 3급 이상으로 필수 대체(제82회 2027.02.13[접수 1.12~1.19] 활용) / 필기 전날까지 취득한 기사·산업기사 가산점 5% / 지자체별 거주지 요건 확인(서울시 제한 없음)',
       screeningType: 'no_paper_screening',
       screeningLabel: '서류전형 없음 (한능검 3급+ 기준 충족 및 원서접수자 전원 필기시험 응시 후 면접시험 거쳐 최종합격 결정)',
       prerequisites: {
@@ -4030,7 +3419,7 @@
       applicationStatusBadge: '🔵 2027 일정 공개 (PSAT 기본 7.10 · 공채접수 7.12~16 · 세부공고 1월 초)',
       noticeStatusLabel: '2027년 국가직 7급 일정 공개 (PSAT 기본 원서접수 5월 17~21일·시험 7월 10일과 공채 원서접수 7월 12~16일 별개 운영 · 일반토목 선발인원 등 세부사항은 2027년 1월 초 공고 예정)',
       cutoffDate: '2027.07.16',
-      cutoffInfo: '2027년 국가직 7급 일반토목 기준: PSAT 기본(2027.07.10)과 공채 원서접수(2027.07.12~16)를 별개로 안내하며, 영어·한능검(2급+) 성적 인정 기준은 공채 접수 마감일인 2027년 7월 16일까지 발표된 성적으로 변경 / 2차시험 전일까지 기사(5%)·산업기사(3%) 가산점 등록',
+      cutoffInfo: '2027년 국가직 7급 일반토목 기준: PSAT 기본(2027.07.10)과 공채 원서접수(2027.07.12~16)를 별개로 안내하며, 영어·한능검(2급+) 성적 인정 기준은 공채 접수 마감일인 2027년 7월 16일까지 발표된 성적으로 변경 / 필기(2차) 전날까지 취득한 기사 5%·산업기사 3% 가산점',
       prerequisites: {
         lang: '영어 능력검정시험 (TOEIC 700+ 등 · 공채 접수 마감일인 2027.07.16까지 발표된 성적 인정)',
         history: '한국사능력검정시험 2급 이상 (공채 접수 마감일인 2027.07.16까지 발표된 성적 인정)'
@@ -4216,7 +3605,7 @@
       if (el9Bonus && rules.nat_9 && rules.nat_9.statutoryBonuses) {
         const eng9 = rules.nat_9.statutoryBonuses.engineer?.rate ?? 5;
         const ind9 = rules.nat_9.statutoryBonuses.industrial?.rate ?? 5;
-        el9Bonus.innerHTML = `· <strong>자격증 가산점:</strong> 토목기사 ${eng9}%, 토목산업기사 ${ind9}% 과목별 가산 적용 (필기 전일까지 등록 필수)<br>· ${rules.nat_9.screeningLabel || '서류 정량평가 없음'}, 컴활 가산점 전면 폐지`;
+        el9Bonus.innerHTML = `· <strong>자격증 가산점:</strong> 토목기사 ${eng9}%, 토목산업기사 ${ind9}% 과목별 만점 기준 가산 (필기 전날까지 취득한 자격만 · 입력 기간은 공고 확인)<br>· ${rules.nat_9.screeningLabel || '서류 정량평가 없음'}, 컴활 가산점 전면 폐지`;
       }
       const el7Bonus = document.getElementById('comp-table-7-bonus');
       if (el7Bonus && rules.molit_7 && rules.molit_7.statutoryBonuses) {
@@ -4615,7 +4004,8 @@
         lines.push('추가 직무자격: 종목 재확인 필요 (이전 기록)');
       }
     }
-    lines.push('공인어학: ' + (profile.hasToeic ? '기준 이상 보유(TOEIC 700+ 등)' : (profile.hasSpeaking ? '스피킹 성적 보유' : '미보유/준비 전')));
+    const cnTs = (typeof window.cnToeicScore === 'function') ? window.cnToeicScore() : 0;
+    lines.push('공인어학: ' + (cnTs ? 'TOEIC ' + cnTs + '점' : (profile.hasToeic ? '기준 이상 보유(TOEIC 700+ 등)' : (profile.hasSpeaking ? '스피킹 성적 보유' : '미보유/준비 전'))));
     if (profile.selHistVal && profile.selHistVal !== 'none') {
       lines.push('한국사: ' + histText);
     }
@@ -4713,13 +4103,6 @@
     }
   };
 
-  window.syncCivilEngFromSelect = function() {
-    const chk = document.getElementById('chk_civil_eng');
-    const sel = document.getElementById('sel_civil_eng_state');
-    if (chk && sel) {
-      chk.checked = (sel.value === 'certified');
-    }
-  };
 
   window.syncSafetyFromCheckbox = function() {
     const chk = document.getElementById('chk_safety');
@@ -4733,13 +4116,6 @@
     }
   };
 
-  window.syncSafetyFromSelect = function() {
-    const chk = document.getElementById('chk_safety');
-    const sel = document.getElementById('sel_safety_type');
-    if (chk && sel) {
-      chk.checked = (sel.value !== 'none');
-    }
-  };
 
   // =================================================================
   // [v9.1 NEW] 단일 통합 채용요건 평가 엔진 (evaluateApplication)
@@ -4915,7 +4291,7 @@
         const missing = [];
         if (!hasLic) {
           if (civilEngState === 'final' || civilEngState === 'written') {
-            missing.push(`${exLicLabel}(공고 접수 마감일 기준 최종합격 필수 — 2026 정기 3회 최종발표[12.18 09시]는 하반기 마감일[9.22] 이후이므로 차기 공채 대비)`);
+            missing.push(`${exLicLabel}(접수 마감일까지 최종 합격 발표가 나야 인정)`);
           } else {
             missing.push(`${exLicLabel}(접수 마감일 기준 취득 필수)`);
           }
@@ -5138,11 +4514,11 @@
       } else if (civilEngState === 'final') {
         tierBadgeText = '🟡 인정기준일(9.28까지) 미충족 · 차기 공채 대비';
         tierBadgeClass = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
-        statusSummaryText = '토목기사 실기 결과 대기 중입니다. 2026 정기 3회 최종합격 발표(12월 18일 09시)는 LH 하반기 자격 인정기준일(2026.09.28까지, 접수마감 9.29 17시) 이후이므로 차기 공채 지원 자격으로 활용하세요.';
+        statusSummaryText = '토목기사 실기 결과를 기다리는 중입니다. 최종 합격이 발표된 뒤 나오는 공고부터 지원 자격으로 쓸 수 있습니다.';
         statusSummaryClass = 'text-xs text-amber-300 font-medium mb-2';
         elBadgeText = '실기 결과 대기 (인정일 9.28 대조)';
         elBadgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
-        elDescHtml = '<p class="text-ink-800 font-bold">토목기사 실기 합격 발표를 기다리는 상태입니다.</p><p class="text-xs text-ink-500 mt-1">공식 공고(12쪽) 기준 <strong>2026년 9월 28일까지</strong> 최종 합격이 발표되어야 하반기 지원 필수 자격으로 인정됩니다 (접수 마감 9월 29일 17시와 분리 · 2026 정기 3회 최종발표[12월 18일 09시]는 하반기 인정일 이후이므로 2027년 공채 대비).</p>';
+        elDescHtml = '<p class="text-ink-800 font-bold">토목기사 실기 합격 발표를 기다리는 상태입니다.</p><p class="text-xs text-ink-500 mt-1">공식 공고(12쪽) 기준 <strong>2026년 9월 28일까지</strong> 최종 합격이 발표되어야 하반기 지원 필수 자격으로 인정됩니다.</p>';
       } else {
         tierBadgeText = '🟡 내가 입력한 조건 보완 필요';
         tierBadgeClass = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
@@ -5171,11 +4547,11 @@
         cardPrefDescText = '[서류 평가항목] 공인어학(70점 배점 — 어학 565점은 서류 배점의 환산 기준이고, 미제출·565점 미만 시에도 기본 28점 부여) 외에 한국사 2급 이상(만점 배점) 또는 컴퓨터활용능력(1·2급 IT배점, 모두 9월 28일까지 발표분) 취득 시 서류 점수를 높일 수 있습니다.';
       }
 
-      actBadgeText = isEligible ? '차기 공채 NCS·전공 준비' : (civilEngState === 'final' ? '12.18 기사 발표 확인 및 차기 공채 준비' : '기사 자격증 최종 취득 우선');
+      actBadgeText = isEligible ? '다음 공채 NCS·전공 준비' : (civilEngState === 'final' ? '실기 결과 확인하기' : '기사 자격증 취득 우선');
       actDescText = isEligible
         ? '2026 하반기 공고(토목 전국 22명·수도권 22명)는 9월 29일 17시에 접수가 끝난 회차입니다(공고상 최종합격 발표일 12월 17일). 2027년 공고를 겨냥해 직무전공시험(토목 6과목)과 NCS를 준비하세요.'
         : (civilEngState === 'final'
-            ? '2026 정기 3회 토목기사 최종합격 발표일(12월 18일 09시)은 LH 하반기 자격 인정기준일(9월 28일까지) 이후이므로, 자격 취득 후 차기 공채 지원이 가능합니다.'
+            ? '최종 합격이 발표된 자격만 인정됩니다. 결과를 확인한 뒤 다음 공고를 준비하세요.'
             : '자격증 취득 전이라도 필기시험 과목이 토목기사와 유사하므로 필기 병행 학습 일정을 수립하세요.');
       examDescText = '한국토지주택공사(LH) 5급 토목(전국 22명·수도권 22명, 공고상 최종발표 12.17): 직무지식평가(전공 6과목) + NCS 직업기초능력평가.';
 
@@ -5577,316 +4953,21 @@
       examDescText = '종합엔지니어링사 전형: 서류전형(학점/프로젝트 중시) → 1차 실무진 면접(전공 설계 지식, 도면 이해도) → 2차 임원 면접.';
 
     } else {
-      // ---------------------------------------------------------------------
-      // TRACK-LEVEL EVALUATION (When targetKey is not in TARGET_COMPANY_DB)
-      // ---------------------------------------------------------------------
-      if (track === 'construction') {
-        const hasLang = (hasSpeaking || hasToeic);
-        isEligible = hasCivilEng && hasLang;
-        hasPref = hasSpeaking || hasSafety || hasIntern;
-
-        if (isEligible) {
-          tierBadgeText = '🟢 선택한 준비 항목 보유';
-          tierBadgeClass = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-          statusSummaryText = '선택하신 대형 건설사의 필수 준비 요건(토목기사 + 공인어학 성적)을 확인하셨습니다! (※ 실제 지원요건은 목표 시공사 채용공고 확인)';
-          statusSummaryClass = 'text-xs text-emerald-400 font-medium mb-2';
-          elBadgeText = '선택한 준비 항목 보유';
-          elBadgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
-          elDescHtml = '<p class="text-ink-800 font-bold">토목기사 및 공인어학 성적 기준을 확보했습니다.</p><p class="text-xs text-ink-500 mt-1">대형 시공사 서류전형 지원 기준에 부합합니다.</p>';
-        } else {
-          tierBadgeText = '🟡 추가 준비 권장';
-          tierBadgeClass = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
-          statusSummaryText = '시공/건설 트랙 지원을 위해 토목기사 및 어학성적 확보가 권장됩니다.';
-          statusSummaryClass = 'text-xs text-amber-300 font-medium mb-2';
-          elBadgeText = '추가 준비 권장';
-          elBadgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
-          const missing = [];
-          if (!hasCivilEng) missing.push('토목기사');
-          if (!hasLang) missing.push('공인어학성적');
-          elDescHtml = `<p class="text-ink-800 font-bold">${missing.join(' 및 ')} 확보가 필요합니다.</p><p class="text-xs text-ink-500 mt-1">시공사 채용을 위해 필수 요건을 먼저 완성하세요.</p>`;
-        }
-
-        if (hasPref) {
-          cardPrefBadgeText = '우대요건 다수 확보';
-          cardPrefBadgeClass = 'bg-purple-50 text-purple-700 border-purple-200';
-          const fallbackPrefItems = [];
-          if (hasSpeaking) fallbackPrefItems.push('영어 말하기 성적');
-          if (hasSafety) fallbackPrefItems.push(safetyCertName);
-          if (hasIntern) fallbackPrefItems.push('현장실습 경험');
-          cardPrefDescText = fallbackPrefItems.join(', ') + ' 보유로 시공 트랙 핵심 우대 스펙을 갖추셨습니다.';
-        } else {
-          cardPrefBadgeText = '우대역량 추가 권장';
-          cardPrefBadgeClass = 'bg-ink-100 text-ink-600 border-ink-200';
-          cardPrefDescText = '영어 말하기(OPIc/토스) 및 건설안전기사 취득 시 취업 경쟁력이 크게 높아집니다.';
-        }
-
-        actBadgeText = isEligible ? '시공 실무 프로젝트 정리' : '토목기사 및 어학 집중';
-        actDescText = isEligible
-          ? '자격 요건을 갖추었으므로 현장 실습 경험, 캡스톤 프로젝트 성과를 자기소개서에 녹여내고 면접을 대비하세요.'
-          : '토목기사와 어학성적을 최우선으로 취득하세요.';
-        examDescText = '시공 트랙: 서류전형 → 직무적성검사(GSAT, HMAT 등) → 전공 PT 면접 → 임원 면접.';
-
-      } else if (track === 'consulting') {
-        isEligible = hasCivilEng && hasTool;
-        hasPref = hasGpa || hasSpeaking || hasToeic;
-
-        if (isEligible) {
-          tierBadgeText = '🟢 준비 권장 항목 충족';
-          tierBadgeClass = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-          statusSummaryText = '설계/엔지니어링 트랙의 권장 역량(토목기사 + CAD/설계툴)을 충족하셨습니다!';
-          statusSummaryClass = 'text-xs text-emerald-400 font-medium mb-2';
-          elBadgeText = '설계 권장요건 충족';
-          elBadgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
-          elDescHtml = '<p class="text-ink-800 font-bold">토목기사 및 CAD/BIM 전공 소프트웨어 역량을 갖추었습니다.</p><p class="text-xs text-ink-500 mt-1">엔지니어링사 실무 지원 역량에 부합합니다.</p>';
-        } else {
-          tierBadgeText = '🟡 추가 준비 권장';
-          tierBadgeClass = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
-          statusSummaryText = '설계 트랙 지원을 위해 토목기사와 CAD/설계 소프트웨어 역량 확보가 권장됩니다.';
-          statusSummaryClass = 'text-xs text-amber-300 font-medium mb-2';
-          elBadgeText = '설계역량 보완 권장';
-          elBadgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
-          elDescHtml = '<p class="text-ink-800 font-bold">토목기사 자격증 및 CAD 실습 역량 확보를 추천합니다.</p><p class="text-xs text-ink-500 mt-1">설계 사무소 입사를 위해 필수적인 기본기입니다.</p>';
-        }
-
-        if (hasPref) {
-          cardPrefBadgeText = '학업/어학 우대 확보';
-          cardPrefBadgeClass = 'bg-purple-50 text-purple-700 border-purple-200';
-          cardPrefDescText = '전공 학점(3.5+) 및 어학 성적으로 설계 엔지니어로서의 학업 충실도를 입증할 수 있습니다.';
-        } else {
-          cardPrefBadgeText = '설계 포트폴리오 추천';
-          cardPrefBadgeClass = 'bg-ink-100 text-ink-600 border-ink-200';
-          cardPrefDescText = '캡스톤 디자인 과제나 구조/지반/수자원 해석 보고서를 포트폴리오로 정리하세요.';
-        }
-
-        actBadgeText = isEligible ? '설계 포트폴리오 완성' : '토목기사 및 전공 툴 습득';
-        actDescText = isEligible
-          ? '자격 요건이 충족되었으므로 CAD 도면 작성 및 구조해석 결과물을 포트폴리오로 제작하세요.'
-          : '기사 자격증과 함께 AutoCAD 및 전공 설계 프로그램을 학습하세요.';
-        examDescText = '설계 트랙: 서류전형(학점/프로젝트 포트폴리오) → 기술 면접(전공 심화 질의) → 임원 면접.';
-
-      } else if (track === 'public') {
-        const hasLic = hasCivilEng || isRecognizedEng;
-        const hasLang = hasToeic;
-        isEligible = hasLic && hasLang;
-        hasBonus = (selHistVal === 'lv1' || selHistVal === 'lv2') || hasCom;
-
-        if (isEligible) {
-          tierBadgeText = '🟢 확인 가능 요건 충족';
-          tierBadgeClass = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-          statusSummaryText = '공기업 토목직 트랙의 필수 지원 자격(기사자격 + 어학성적)을 충족하셨습니다!';
-          statusSummaryClass = 'text-xs text-emerald-400 font-medium mb-2';
-          elBadgeText = '대표 지원요건 확인';
-          elBadgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
-          elDescHtml = '<p class="text-ink-800 font-bold">기사 자격증 및 공인어학 성적 기준을 충족했습니다.</p><p class="text-xs text-ink-500 mt-1">주요 공기업(도공, LH, 철도 등) 지원 자격에 부합합니다.</p>';
-        } else {
-          tierBadgeText = '🟡 보완 필요';
-          tierBadgeClass = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
-          statusSummaryText = '공기업 지원을 위해 기사 자격증 및 공인어학(TOEIC) 성적 완성이 필요합니다.';
-          statusSummaryClass = 'text-xs text-amber-300 font-medium mb-2';
-          elBadgeText = '필수요건 보완 필요';
-          elBadgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
-          const missing = [];
-          if (!hasLic) missing.push('토목/안전 기사 자격증');
-          if (!hasLang) missing.push('공인어학성적(TOEIC 등)');
-          elDescHtml = `<p class="text-ink-800 font-bold">${missing.join(' 및 ')} 확보가 필요합니다.</p><p class="text-xs text-ink-500 mt-1">공기업 지원 자격을 먼저 완성하세요.</p>`;
-        }
-
-        if (hasBonus) {
-          cardPrefBadgeText = '서류 가산점 확보';
-          cardPrefBadgeClass = 'bg-purple-50 text-purple-700 border-purple-200';
-          cardPrefDescText = '한국사 1~2급 또는 컴활 1급 보유로 공기업 서류전형 가산점을 확보하셨습니다.';
-        } else {
-          cardPrefBadgeText = '가산점 추가 가능';
-          cardPrefBadgeClass = 'bg-ink-100 text-ink-600 border-ink-200';
-          cardPrefDescText = '한국사능력검정 1~2급, 컴퓨터활용능력 1급 취득 시 서류 가산점을 추가로 얻을 수 있습니다.';
-        }
-
-        actBadgeText = isEligible ? 'NCS 및 전공 필기 집중' : '기사 및 어학 조기 마감';
-        actDescText = isEligible
-          ? '필수 지원 요건이 확인되었으므로 NCS 직업기초능력평가와 전공 필기시험(토목기사 과목) 문제풀이에 집중하세요.'
-          : '서류 자격을 충족할 수 있도록 기사 취득과 토익 점수 취득 일정을 최우선으로 잡으세요.';
-        examDescText = '공기업 전형: 서류전형(자격+어학+가산점) → 필기전형(NCS 직업기초 + 직무수행 전공) → 직무/인성 면접.';
-
-      } else if (track === 'civil_service') {
-        const is7 = (civilSub === 'nat_7' || civilSub === 'loc_7' || compKey === 'molit_7' || compKey === 'seoul_7');
-        if (is7) {
-          const hasLang = hasToeic;
-          const hasHist = (selHistVal === 'lv1' || selHistVal === 'lv2');
-          isEligible = hasLang && hasHist;
-          const hasEngBonus = hasCivilEng || isRecognizedEng;
-          const hasIndBonus = isRecognizedInd;
-          hasBonus = hasEngBonus || hasIndBonus;
-          hasPref = false; // 공무원 7급 공개경쟁채용은 대학 학점 등 비공식 우대조건 없음
-
-          if (isEligible) {
-            tierBadgeText = '🟢 1차 PSAT 응시요건 충족';
-            tierBadgeClass = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-            statusSummaryText = '7급 토목직 1차 검정제 요건(영어 검정능력평가 + 한국사 2급 이상)을 충족하셨습니다!';
-            statusSummaryClass = 'text-xs text-emerald-400 font-medium mb-2';
-            elBadgeText = '1차 사전검정요건 충족';
-            elBadgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
-            elDescHtml = '<p class="text-ink-800 font-bold">영어 대체점수 및 한국사 2급 이상을 확보했습니다.</p><p class="text-xs text-ink-500 mt-1">1차 PSAT(공직적격성평가) 응시자격을 완료했습니다. (※ 제1차시험 전일까지 성적이 공식 발표되어 유효하고 정해진 기한 내에 정상 등록되어야 최종 인정)</p>';
-          } else {
-            tierBadgeText = '🟡 응시요건 보완 필요';
-            tierBadgeClass = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
-            statusSummaryText = '7급 공무원 1차 응시를 위한 영어 성적(TOEIC 700점 등) 및 한능검 2급 이상 취득이 필요합니다.';
-            statusSummaryClass = 'text-xs text-amber-300 font-medium mb-2';
-            elBadgeText = '사전검정요건 보완 필요';
-            elBadgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
-            const missing = [];
-            if (!hasLang) missing.push('영어 대체점수(TOEIC 700+ 등)');
-            if (!hasHist) {
-              if (selHistVal === 'lv3') missing.push('한국사능력검정 2급 이상(현재 3급 보유: 2급 이상 승급 필요)');
-              else missing.push('한국사능력검정 2급 이상');
-            }
-            elDescHtml = `<p class="text-ink-800 font-bold">${missing.join(' 및 ')} 확보가 필요합니다.</p><p class="text-xs text-ink-500 mt-1">검정시험 기준점수·등급과 제1차시험 전일까지 발표되는 성적 발표일·공식 등록기한을 사전 확인하세요.</p>`;
-          }
-
-          if (hasEngBonus) {
-            cardPrefBadgeText = '2차 전문과목 가산점 (기사 5%)';
-            cardPrefBadgeClass = 'bg-purple-50 text-purple-700 border-purple-200';
-            cardPrefDescText = (civilSub === 'loc_7')
-              ? '토목기사 보유로 2026년 지방직 7급 지필 5과목 시험 만점의 5% 가산점을 받습니다.'
-              : '토목기사 보유로 국가직 7급 2차 전문 4과목(물리학개론, 응용역학, 수리수문학, 토질역학) 만점의 5% 가산점을 받습니다.';
-          } else if (hasIndBonus) {
-            cardPrefBadgeText = '2차 전문과목 가산점 (산업기사 3%)';
-            cardPrefBadgeClass = 'bg-purple-50 text-purple-700 border-purple-200';
-            cardPrefDescText = '토목/건재 산업기사 보유로 7급 2차 전문과목 만점의 3% 가산점을 받습니다 (기사 취득 시 5%로 상향 가능).';
-          } else {
-            cardPrefBadgeText = '2차 가산점 미확보 (기사 5% / 산업기사 3%)';
-            cardPrefBadgeClass = 'bg-ink-100 text-ink-600 border-ink-200';
-            cardPrefDescText = '7급 토목직에서도 기사 5%(산업기사 3%) 가산점이 당락에 큰 영향을 미치므로 기사 자격 취득을 권장합니다.';
-          }
-
-          actBadgeText = isEligible ? 'PSAT 및 2차 전공 집중' : '영어·한국사 사전 성적 마감';
-          actDescText = isEligible
-            ? '사전 검정요건이 완료되었으므로 언어논리·자료해석·상황판단 PSAT 모의고사와 2차 4과목 기본이론 정립에 집중하세요.'
-            : '토익 700점과 한능검 2급을 최우선으로 완료하여 수험 리스크를 제거하세요.';
-          examDescText = '7급 토목직: 1차 PSAT(언어논리, 자료해석, 상황판단) → 2차 전문과목(응용역학, 수리학, 토질역학, 철근콘크리트) → 3차 면접.';
-
-        } else {
-          // 9급 토목직: 서울시, 지방직, 국가직
-          hasBonus = hasCivilEng || isRecognizedEng || isRecognizedInd;
-          isEligible = true;
-          hasPref = false; // 공무원 9급 공개경쟁채용은 대학 학점 등 비공식 우대조건 없음
-
-          tierBadgeText = hasBonus ? '🟢 법정 가산점 확보 5%' : '🟡 가산점 미보유 (0%)';
-          tierBadgeClass = hasBonus ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
-          statusSummaryText = hasBonus
-            ? '공무원 9급 토목직 합격에 결정적인 법정 직렬 가산점(토목/안전 기사 5%)을 확보하셨습니다!'
-            : '9급 토목직은 합격자 대다수가 기사 가산점(5%)을 보유하므로 가산점 확보가 매우 중요합니다.';
-          statusSummaryClass = hasBonus ? 'text-xs text-emerald-400 font-medium mb-2' : 'text-xs text-amber-300 font-medium mb-2';
-
-          elBadgeText = hasBonus ? '법정 가산점 확보 (5%)' : '가산점 미보유 (0%)';
-          elBadgeClass = hasBonus ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200';
-          const gen9LawLinkHtml = '<p class="text-xs text-ink-600 mt-1.5 pt-1.5 border-t border-ink-200/60">• <strong>최종합격 결정 기준:</strong> 1·2차 필기(필기 성적+법정 가산점) 합격자 선발 후 <strong>3차 면접시험 평정</strong>을 거쳐 최종합격자를 결정합니다 (<a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1019351471" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-bold">[공식 최종합격 결정 기준(지방공무원 임용령 제50조의3)] ↗</a>).</p>';
-          elDescHtml = (hasBonus
-            ? '<p class="text-ink-800 font-bold">기사 자격증 5% 가산점 적용 대상입니다.</p><p class="text-xs text-ink-500 mt-1">공무원 시험에서 5점은 평균 1문항 이상의 절대적인 경쟁력입니다.</p>'
-            : '<p class="text-ink-800 font-bold">자격증 미보유 상태입니다.</p><p class="text-xs text-ink-500 mt-1">토목기사 또는 건설안전기사 취득 시 각 과목 만점의 5% 가산점을 받습니다.</p>') + gen9LawLinkHtml;
-
-          cardPrefBadgeText = '서류 우대 없음 (필기 선발)';
-          cardPrefBadgeClass = 'bg-ink-700 text-slate-300 border border-ink-600';
-          cardPrefDescText = '공무원 9급 공개경쟁채용은 대학 학점·어학 등 비공식 서류 우대조건은 반영되지 않으며, 1·2차 필기시험(필기 성적+법정 가산점) 합격자 선발 후 3차 면접시험 평정(지방공무원 임용령 제50조의3 등 공식 최종합격 결정 기준)을 거쳐 최종합격자가 결정됩니다.';
-
-          actBadgeText = hasBonus ? '응용역학·토목설계 기출 회독 & 면접 준비' : '토목기사 필기 병행 준비';
-          actDescText = hasBonus
-            ? '가산점을 이미 확보했으므로 국어·영어·한국사 공통과목과 응용역학개론, 토목설계 전공 2과목 기출 5개년 회독 및 3차 면접 준비에 전념하세요.'
-            : '자격증 없이 필기만으로 5점을 극복하기는 매우 어려우므로 기사 취득과 공무원 전공 기출 병행을 권장합니다.';
-          examDescText = '9급 토목직 전형: 1·2차 병합 필기시험(국어, 영어, 한국사, 응용역학개론, 토목설계 5과목 · 과목당 20문항 총 100문항, 110분 + 법정 가산점) → 3차 면접시험(최종합격 결정).';
-        }
-
-      } else if (track === 'safety') {
-        isEligible = hasSafety;
-        needsVerify = true;
-        hasPref = hasSpeaking || hasIntern || hasGpa;
-        const safetyLawLinksHtml = '<div class="mt-2 pt-1.5 border-t border-ink-200/60 flex flex-wrap gap-3 text-[11px] font-bold">' +
-          '<a href="https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&lsId=003786" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline">[산안법 시행령(별표 4) 법령] ↗</a>' +
-          '<a href="https://law.go.kr/lbook/lbFileDownload.do?flExt=pdf&lbookConflSeq=100139&lbookSeq=100665" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline">[안전관리자 자격 기준(PDF)] ↗</a>' +
-          '<a href="https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=159691383&gubun=" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline">[진단기관 등록기준·기술인력(시설물안전법 시행령 별표 11)] ↗</a>' +
-          '</div>';
-
-        if (hasSafety && hasCivilEng) {
-          tierBadgeText = '🟢 안전관리자 자격 확인 · 🟡 진단기관 등록기준 추가 확인';
-          tierBadgeClass = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-          statusSummaryText = `${safetyCertName} 및 토목기사 보유: 안전관리자 선임 자격(산안법 시행령 별표 4)은 확인되나, 시설물 진단기관 기술인력(시설물안전법 시행령 별표 11 기관 등록기준)은 등록 분야·기술등급·법정 교육 등 추가 조건을 별도 확인해야 합니다.`;
-          statusSummaryClass = 'text-xs text-emerald-400 font-medium mb-2';
-          elBadgeText = '안전관리자 가능 / 진단 등록기준 확인';
-          elBadgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
-          elDescHtml = `<p class="text-ink-800 font-bold">${safetyCertName} + 토목기사 보유 (직무별 법정 추가 조건 구분 확인 필수)</p>` +
-            '<p class="text-xs text-ink-500 mt-1">• <strong>안전관리자 선임(산안법 시행령 별표 4):</strong> 안전기사 보유로 법정 선임 자격 기준에 해당하나 사업장 업종·규모별 선임 기준을 확인하세요.<br>• <strong>안전진단전문기관 등록기준 기술인력(시설물안전법 시행령 별표 11):</strong> 자격증만으로 자동 충족되지 않으며, 해당 기관의 <strong>등록 분야(교량·터널, 수리시설, 항만, 건축 등), 건설기술인 기술등급, 정밀안전진단 법정 교육 이수</strong> 등 추가 조건을 확인해야 합니다.</p>' + safetyLawLinksHtml;
-        } else if (hasSafety && !hasCivilEng) {
-          tierBadgeText = '🟢 안전관리자 자격 확인 · 🟡 진단기관 등록기준 별도 확인';
-          tierBadgeClass = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-          statusSummaryText = `${safetyCertName} 보유: 안전관리자 선임 자격(산안법 시행령 별표 4)에는 해당하나, 시설물 안전진단전문기관 기술인력(시설물안전법 시행령 별표 11 기관 등록기준) 지원 시에는 토목 관련 자격·등록 분야·건설기술인 기술등급·법정 교육 등 추가 조건을 별도 확인해야 합니다.`;
-          statusSummaryClass = 'text-xs text-emerald-400 font-medium mb-2';
-          elBadgeText = '안전관리자 가능 / 진단 별도 확인';
-          elBadgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
-          elDescHtml = `<p class="text-ink-800 font-bold">${safetyCertName} 보유 (안전관리자 선임 가능 · 시설물 진단은 별도 요건 확인 필요)</p>` +
-            `<p class="text-xs text-ink-500 mt-1">• <strong>안전관리자 선임(산안법 시행령 별표 4):</strong> ${safetyCertName} 보유로 안전관리자 법정 선임 자격에 해당합니다.<br>• <strong>안전진단전문기관 등록기준 기술인력(시설물안전법 시행령 별표 11):</strong> 토목 분야 진단기관은 토목기사 등 관련 건설기술인 자격과 <strong>해당 등록 분야(교량·터널/수리/항만 등), 기술등급, 법정 안전진단 교육 이수</strong> 요건을 별도로 요구하므로 추가 확인이 필요합니다.</p>` + safetyLawLinksHtml;
-        } else if (!hasSafety && hasCivilEng) {
-          tierBadgeText = '🟡 입력 정보로는 확인되지 않음 (안전관리자 타 경로·진단 등록기준 확인)';
-          tierBadgeClass = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
-          statusSummaryText = '현재 선택된 항목(토목기사 단독)만으로는 안전관리자 선임 자격이 입력 정보로는 확인되지 않으며(안전 관련 학위·실무경력 등 산안법 시행령 별표 4의 다른 인정 경로는 별도 확인 필요), 시설물 진단기관 기술인력(시설물안전법 시행령 별표 11 기관 등록기준)도 등록 분야·기술등급·법정 교육 등 추가 조건을 확인해야 합니다.';
-          statusSummaryClass = 'text-xs text-amber-300 font-medium mb-2';
-          elBadgeText = '입력 정보로는 확인되지 않음';
-          elBadgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
-          elDescHtml = '<p class="text-ink-800 font-bold">입력 정보로는 확인되지 않음 (안전관리자 타 인정 경로 및 진단기관 등록기준 별도 확인 필요)</p>' +
-            '<p class="text-xs text-ink-500 mt-1">• <strong>안전관리자 선임(산안법 시행령 별표 4):</strong> 안전기사를 선택하지 않아 <strong>입력 정보로는 확인되지 않음</strong> 상태입니다. 토목기사만으로는 선임 자격이 직접 확인되지 않으나, 안전공학 등 <strong>안전 관련 학위 취득, 산업기사+실무경력, 건설기술인 실무경력+양성교육</strong> 등 다른 법정 인정 경로 해당 여부를 확인하세요.<br>• <strong>안전진단전문기관 등록기준 기술인력(시설물안전법 시행령 별표 11):</strong> 토목기사 자격만으로 요건이 자동 완결되지 않으며, <strong>해당 등록 분야(교량·터널, 수리시설, 항만 등), 건설기술인 기술등급, 정밀안전진단 법정 교육 이수</strong> 등 추가 조건을 반드시 확인해야 합니다.</p>' + safetyLawLinksHtml;
-        } else {
-          tierBadgeText = '🟡 입력 정보로는 확인되지 않음 (직무별 법정 자격·인정 경로 확인 필요)';
-          tierBadgeClass = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
-          statusSummaryText = '현재 선택된 자격증 정보가 없어 안전관리자 선임 자격 및 진단기관 기술인력 해당 여부가 입력 정보로는 확인되지 않습니다. 안전 관련 학위 등 다른 인정 경로(산안법 시행령 별표 4) 또는 진단기관 등록기준(시설물안전법 시행령 별표 11)을 확인하세요.';
-          statusSummaryClass = 'text-xs text-amber-300 font-medium mb-2';
-          elBadgeText = '입력 정보로는 확인되지 않음';
-          elBadgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
-          elDescHtml = '<p class="text-ink-800 font-bold">입력 정보로는 확인되지 않음 (안전 관련 학위 등 타 인정 경로 및 직무별 등록기준 확인 필요)</p>' +
-            '<p class="text-xs text-ink-500 mt-1">• <strong>안전관리자 선임(산안법 시행령 별표 4):</strong> 건설안전·산업안전기사 미선택 시 <strong>입력 정보로는 확인되지 않음</strong>으로 표시됩니다(안전 관련 학위 취득, 산업기사+실무경력 등 다른 법정 인정 경로 해당 시 선임 가능).<br>• <strong>안전진단전문기관 등록기준 기술인력(시설물안전법 시행령 별표 11):</strong> 토목기사 등 관련 자격 및 <strong>해당 등록 분야·기술등급·법정 교육</strong> 조건 확인 필요</p>' + safetyLawLinksHtml;
-        }
-
-        if (hasPref) {
-          cardPrefBadgeText = '직무/실무 우대 확보';
-          cardPrefBadgeClass = 'bg-purple-50 text-purple-700 border-purple-200';
-          cardPrefDescText = '어학 성적, 현장실습 경험 등을 갖추어 대형 건설사 안전팀 및 공공기관 안전처 지원에 유리합니다.';
-        } else {
-          cardPrefBadgeText = '안전·진단 법령 및 등록기준 숙지 권장';
-          cardPrefBadgeClass = 'bg-ink-100 text-ink-600 border-ink-200';
-          cardPrefDescText = '안전관리자는 산업안전보건법 시행령 [별표 4]를, 시설물 진단은 시설물안전법 시행령 [별표 11](안전진단전문기관 등록기준·기술인력)을 구분해 숙지하세요.';
-        }
-
-        actBadgeText = hasSafety ? (hasCivilEng ? '직무별 추가 법정조건 대조 & 실무면접 대비' : '시설물진단 희망 시 토목기사·기술등급 확인') : (hasCivilEng ? '안전관리자 인정경로·안전기사 확인 & 진단 등록기준 대조' : '안전관리자 자격 기준·진단 등록기준 확인');
-        actDescText = hasSafety
-          ? '안전관리자 선임 자격은 확인되나, 시설물 진단기관 지원 시에는 해당 등록 분야·건설기술인 기술등급·법정 교육 요건(시설물안전법 시행령 별표 11)을 공고문과 법령 별표에서 추가로 대조하세요.'
-          : (hasCivilEng
-              ? '입력된 정보(토목기사)만으로는 안전관리자 선임 자격이 확인되지 않으므로 안전 관련 학위 등 다른 인정 경로(산안법 시행령 별표 4) 또는 안전기사 취득을 검토하고, 진단기관 지원 시에는 별표 11의 등록 분야·기술등급·교육 조건을 확인하세요.'
-              : '안전관리자 자격 기준(산안법 시행령 별표 4: 안전기사 또는 안전 관련 학위 등)과 안전진단전문기관 등록기준(시설물안전법 시행령 별표 11: 토목기사 등 기술인력 기준) 중 목표 직무의 요건을 먼저 확인하세요.');
-        examDescText = '안전·진단 트랙: 서류전형(안전관리자 선임 자격[산안법 시행령 별표 4] vs 진단기관 등록기준 기술인력[시설물안전법 시행령 별표 11: 분야·기술등급·교육] 구분 심사) → 인적성 → 직무면접.';
-
-      } else {
-        // track === 'all'
-        isEligible = hasCivilEng || isRecognizedEng;
-        tierBadgeText = isEligible ? '🟢 토목 핵심 역량 확인' : '🟡 핵심 요건 준비 권장';
-        tierBadgeClass = isEligible ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
-        statusSummaryText = isEligible
-          ? '토목 전공의 핵심 자격증을 보유하고 계십니다. 상단에서 목표 기업 또는 트랙을 선택해 맞춤 분석을 확인하세요.'
-          : '토목 전공 취업 준비를 위해 토목기사 및 어학성적 취득을 우선적으로 권장합니다.';
-        statusSummaryClass = isEligible ? 'text-xs text-emerald-400 font-medium mb-2' : 'text-xs text-amber-300 font-medium mb-2';
-
-        elBadgeText = isEligible ? '토목 핵심역량 충족' : '기본역량 보완 권장';
-        elBadgeClass = isEligible ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200';
-        elDescHtml = isEligible
-          ? '<p class="text-ink-800 font-bold">토목 직무 핵심 자격을 보유하고 있습니다.</p><p class="text-xs text-ink-500 mt-1">상단에서 관심 트랙(시공, 설계, 공기업, 공무원 등)을 선택해 세부 요건을 점검하세요.</p>'
-          : '<p class="text-ink-800 font-bold">기본 스펙 준비 단계입니다.</p><p class="text-xs text-ink-500 mt-1">토목기사 및 공인어학 성적을 조기에 확보하는 것을 권장합니다.</p>';
-
-        cardPrefBadgeText = '전체 요건 종합';
-        cardPrefBadgeClass = 'bg-ink-100 text-ink-600 border-ink-200';
-        cardPrefDescText = '목표 직무에 따라 우대 조건(어학 말하기, 전공 툴, 한국사 등)이 상이하므로 상단 트랙 필터를 활용하세요.';
-
-        actBadgeText = isEligible ? '세부 목표 기업 선택' : '핵심 스펙 완성 계획';
-        actDescText = isEligible
-          ? '관심 있는 진로 트랙이나 기업을 선택하면 더 구체적인 맞춤형 필기/서류 합격 가이드가 제공됩니다.'
-          : '토목기사와 어학 점수 취득을 1순위 과제로 삼아 집중 준비하세요.';
-        examDescText = '트랙별 전형 방식 안내: 상단 필터에서 시공, 설계, 공기업, 공무원을 클릭하면 직무별 필기 및 면접 구성이 맞춤 표시됩니다.';
-      }
+      // [v14.0] 목표 기관을 고르지 않은 경우: 기관마다 기준이 달라 판정하지 않고 고르도록 안내
+      isEligible = false;
+      tierBadgeText = '⚪ 목표 기관을 골라 주세요';
+      tierBadgeClass = 'bg-slate-700 text-slate-200 border border-slate-600';
+      statusSummaryText = '위에서 목표 기관·전형을 고르면 필수 요건과 점수에 들어가는 항목을 비교해 드립니다.';
+      statusSummaryClass = 'text-xs text-amber-300 font-medium mb-2';
+      elBadgeText = '목표 기관 선택 필요';
+      elBadgeClass = 'bg-ink-100 text-ink-600 border-ink-200';
+      elDescHtml = '<p class="text-xs text-ink-500 mt-1">기관마다 필수 자격과 점수 기준이 다릅니다.</p>';
+      cardPrefBadgeText = '기관별 기준 확인';
+      cardPrefBadgeClass = 'bg-ink-100 text-ink-600 border-ink-200';
+      cardPrefDescText = '목표 기관을 고르면 점수에 들어가는 자격증을 보여 드립니다.';
+      actBadgeText = '목표 기관 고르기';
+      actDescText = '1단계에서 가고 싶은 기관을 하나 고르세요. 나중에 바꿔도 입력한 내용은 그대로 남습니다.';
+      examDescText = '기관마다 필기 과목이 다릅니다. 목표 기관을 먼저 골라 주세요.';
     }
 
     return {
@@ -6058,7 +5139,8 @@
     const activeComp = targetDb[compKey];
     if (targetBadgeEl) {
       if (activeRule) {
-        targetBadgeEl.innerText = `${activeRule.year || '2026'}년 ${activeRule.name} — ${activeRule.series || ''}`;
+        const goalName = window.CN_GOAL_GUIDE && window.CN_GOAL_GUIDE[compKey] && window.CN_GOAL_GUIDE[compKey].name;
+        targetBadgeEl.innerText = goalName || `${activeRule.name} ${activeRule.series || ''}`;
       } else if (activeComp) {
         targetBadgeEl.innerText = activeComp.name;
       } else {
@@ -6066,7 +5148,10 @@
       }
     }
     if (cutoffInfoEl) {
-      if (activeRule && activeRule.cutoffInfo) {
+      const goal = window.CN_GOAL_GUIDE && window.CN_GOAL_GUIDE[compKey];
+      if (goal) {
+        cutoffInfoEl.innerText = '📅 ' + goal.when;
+      } else if (activeRule && activeRule.cutoffInfo) {
         cutoffInfoEl.innerText = activeRule.cutoffInfo;
       } else if (activeComp && activeComp.date) {
         cutoffInfoEl.innerText = '기준 확인: ' + activeComp.date;
@@ -6077,7 +5162,8 @@
 
     // [v9.1 Single-Computation Architecture]
     // evaluateApplication computes the single canonical verdict for upper and lower cards
-    const verdict = evaluateApplication(profile, compKey, track, effectiveCivilSub);
+    let verdict = evaluateApplication(profile, compKey, track, effectiveCivilSub);
+    if (typeof window.cnPlainVerdict === 'function') verdict = window.cnPlainVerdict(verdict, compKey, profile);   // [v14.0] 쉬운 말 결과
 
     if (tierBadge) {
       tierBadge.className = `px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm ${verdict.tierBadgeClass}`;
@@ -6107,6 +5193,8 @@
 
     // Dynamic Readiness & Advice Cards (Pure presentation renderer)
     evaluateSpecReadiness(track, effectiveCivilSub, profile, compKey, verdict);
+    if (typeof window.cnRenderHave === 'function') window.cnRenderHave(verdict);
+    if (typeof window.cnApplyGoal === 'function') window.cnApplyGoal();
 
     // Save checklist state to safeStorage (Skip if app is resetting data or booting)
     try {
@@ -6136,8 +5224,9 @@
       if (selCutoffEl) {
         safeStorage.setItem('civil_nav_cutoff_verify', selCutoffEl.value);
         if (selCutoffEl.value === 'verified' && compSelector && compSelector.value) {
-          window._cutoffVerifiedTargetKey = compSelector.value;
-          safeStorage.setItem('civil_nav_cutoff_verify_target', compSelector.value);
+          const noticeKey = window.getNoticeVerificationKey(compSelector.value);   // 공고 번호로 저장 (읽을 때도 같은 열쇠로 비교)
+          window._cutoffVerifiedTargetKey = noticeKey;
+          safeStorage.setItem('civil_nav_cutoff_verify_target', noticeKey);
         } else if (selCutoffEl.value !== 'verified') {
           window._cutoffVerifiedTargetKey = null;
           safeStorage.removeItem('civil_nav_cutoff_verify_target');
@@ -6303,27 +5392,13 @@ function evaluateSpecReadiness(track, civilSub, s, compKey, verdict) {
     actTitle.innerText = rawTitle;
   }
   if (actBadge) {
-    actBadge.innerText = v.isEligible ? '역량 강화' : '보완 필요';
+    actBadge.innerText = v.actStateText || (v.isEligible ? '역량 강화' : '보완 필요');
   }
   if (actDesc) {
     actDesc.innerText = rawDesc;
   }
   if (actDeadline) {
-    // 기한 파싱 (날짜, 회차 등이 포함되어 있는지 확인)
-    const dateMatch = rawDesc.match(/(\d{4}년\s*\d{1,2}월\s*\d{1,2}일|\d{1,2}월\s*\d{1,2}일까지|\d{1,2}\.\d{1,2}|제\d+회[^)]*)/);
-    if (dateMatch && compKey !== 'korail') {
-      actDeadline.innerText = `기한: ${dateMatch[0]} 발표 및 제출 인정 기준 대조`;
-    } else if (compKey === 'ex_corp') {
-      actDeadline.innerText = '기한: 2026 하반기(9.22 접수마감) · 차기 채용공고 원서접수 마감일';
-    } else if (compKey === 'korail') {
-      actDeadline.innerText = '기한: 2027 상반기 공고(2월 계획)의 자격 인정 기준일 전';
-    } else if (compKey === 'lh_corp') {
-      actDeadline.innerText = '기한: 2026 하반기(9.29 17시 마감) · 차기 채용공고 원서접수 마감일';
-    } else if (compKey === 'nat_9') {
-      actDeadline.innerText = '기한: 2027.03.26(필기 전일)까지 발표된 성적 한함';
-    } else {
-      actDeadline.innerText = '기한: 원서접수 마감일 및 서류 제출 기준일';
-    }
+    actDeadline.innerText = v.actDeadlineText || '기한: 원서접수 마감일 및 서류 제출 기준일';
   }
 
   // 계획표 추가 상태 동기화
@@ -6353,6 +5428,7 @@ function evaluateSpecReadiness(track, civilSub, s, compKey, verdict) {
       examPrepBadge.className = 'toss-chip toss-chip-neutral';
       examPrepBadge.innerText = '전형 과목 확인';
     }
+    if (v.examBadgeText) examPrepBadge.innerText = v.examBadgeText;
   }
 
   // 5) 점검 요약 4대 상태 칩 클래스 정돈
@@ -6373,10 +5449,10 @@ function evaluateSpecReadiness(track, civilSub, s, compKey, verdict) {
   if (bonusBadge) {
     if (v.hasBonus) {
       bonusBadge.className = 'toss-chip toss-chip-info';
-      bonusBadge.innerText = '가산점 5% 확보';
+      bonusBadge.innerText = v.bonusBadgeText || '점수 항목 보유';
     } else {
       bonusBadge.className = 'toss-chip toss-chip-neutral';
-      bonusBadge.innerText = '가점 미보유 (선택)';
+      bonusBadge.innerText = v.bonusBadgeText || '가점 없음 (선택)';
     }
   }
 
@@ -6417,24 +5493,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     const b2 = document.getElementById('track-name-badge');
     if (b2) b2.innerText = badgeText;
 
-    const items = document.querySelectorAll('.spec-item');
-    items.forEach(item => {
-      const trackHighlight = item.getAttribute('data-track-highlight') || '';
-      const targetList = trackHighlight.split(',').map(s => s.trim()).filter(Boolean);
-      const isRelevant = (track === 'all') ? true : targetList.includes(track);
-
-      if (isRelevant) {
-        item.classList.remove('opacity-40', 'grayscale');
-        if (track === 'all') {
-          item.classList.remove('ring-2', 'ring-brand-500/20', 'bg-brand-50/20');
-        } else {
-          item.classList.add('ring-2', 'ring-brand-500/20', 'bg-brand-50/20');
-        }
-      } else {
-        item.classList.add('opacity-40', 'grayscale');
-        item.classList.remove('ring-2', 'ring-brand-500/20', 'bg-brand-50/20');
-      }
-    });
+    if (typeof window.cnApplyGoal === 'function') window.cnApplyGoal();   // [v14.0] 목표별 필수·점수·안 봄 표시
   };
 
   window.filterCivilSubTrack = function(sub) {
@@ -6603,7 +5662,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       isPastReference: false,
       announcement: '2027년도 국가직 9급 공채 확정 (원서접수 2027.01.25~01.29 · 필기 2027.03.27) / 시설직류(일반토목)',
       essential: '[지원 필수조건] 18세 이상 (학력·경력·자격 무관, 전국 거주지 제한 없음)',
-      paper: '서류전형 없음 (원서접수자 전원 1차 지필시험 응시 / 가산점 자격 필기시험 전일까지 등록)',
+      paper: '서류전형 없음 (원서접수자 전원 필기시험 응시 / 가산점은 필기 전날까지 취득한 자격만)',
       licenses: '[필기 가점] 법정 가산점: 토목기사 5%, 토목산업기사 5% (공무원임용시험령 기준 9급 시설직렬 과목별 5% 동일 부여)',
       exam: '1·2차 병합 필기 4과목 (국어, 영어, 응용역학개론, 토목설계 · 과목당 25문항 총 100문항, 110분) + 한국사 한능검(심화 3급 이상, 2027.03.26까지 발표분) 대체',
       unconfirmed: '[2027 확정 일정] 원서접수 2027.01.25~01.29, 필기시험 2027.03.27, 최종 합격 2027.06.16. 한국사는 한능검 심화 3급 이상(2027.03.26까지 발표 성적)으로 대체. 나머지 4과목 각 25문항, 총 100문항·110분 개편. (한능검 제82회 2027.02.13, 정기접수 1.12~1.19)',
@@ -6611,7 +5670,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       date: '2027년 국가직 시험일정 발표 기준 (2026.11.05 발표 · 확인: mpm.go.kr)',
       salaryDetails: {
         baseSalary: '[대상: 9급 1호봉 신입 / 현금보수] 기본급 월 2,133,000원 (12개월 25,596,000원) / [수당 포함 총보수] 인사혁신처 발표 9급 신입 표준 연 3,428만 원 수준',
-        allowances: '정액급식비(월 16만 원), 직급보조비(17.5만), 명절휴가비·시간외근무수당 등 합산 실수령 약 220만~245만 원/월',
+        allowances: '정액급식비·직급보조비·명절휴가비·시간외근무수당 등이 더해집니다 (금액은 공무원수당 등에 관한 규정에서 확인)',
         dormSupport: '[지원혜택] 부처 배정 지역에 따라 공무원 임대주택 또는 독신자 숙소 신청 가능',
         source: '[근거: 공식 법령 및 보도자료] 인사혁신처 2026년도 공무원보수규정 및 청년공무원 보수 보도자료',
         note: '2026년 금액입니다. 2027년 봉급표는 12월 29일 국무회의 의결 뒤 확정될 예정입니다(총보수 3.9% 인상안). 기본급 외 정근수당, 명절휴가비, 성과상여금(연 1회) 등이 지급되며 2026년 기준 연 보수 3,428만 원 수준입니다.'
@@ -6632,7 +5691,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       isPastReference: false,
       announcement: '2027년도 서울특별시·지방공무원 9급 임용시험 (원서접수 2027.03.22~03.26 · 필기 2027.06.19 · 4과목 100문항·110분 + 한능검 대체) / 일반토목 9급',
       essential: '[지원 필수조건] 18세 이상 (서울시는 거주지 제한 없음 / 타 지자체는 당해 1.1. 이전 주소지 또는 합산 3년 거주 요건 확인)',
-      paper: '서류전형 없음 (원서접수자 전원 지필시험장 응시 / 필기시험 전일까지 자격증 유효 등록)',
+      paper: '서류전형 없음 (원서접수자 전원 필기시험 응시 / 가산점은 필기 전날까지 취득한 자격만)',
       licenses: '[필기 가점] 법정 가산점: 토목기사 5%, 토목산업기사 5% (지방공무원 임용시험령 기준 9급 시설직렬 과목별 5% 동일 부여)',
       exam: '1·2차 병합 필기 4과목 (국어, 영어, 응용역학개론, 토목설계 · 과목당 25문항 총 100문항, 110분) + 한국사 한능검(심화 3급 이상) 대체',
       unconfirmed: '[2027 지방직 9급 개편 확정] 2027년부터 지방직 9급도 필기 4과목(각 25문항, 총 100문항 110분)으로 개편되고 한국사는 한능검 3급 이상으로 대체 확정. 2027년 일정: 원서접수 3.22~3.26, 필기 6.19(전국 동시, 1개 지자체만 접수). 거주지 요건은 지자체 공고 확인 필수.',
@@ -6640,7 +5699,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       date: '2027년 개편 확정안 기준 (확인 2026.11.05)',
       salaryDetails: {
         baseSalary: '[대상: 9급 1호봉 신입 / 현금보수] 기본급 월 2,133,000원 (12개월 25,596,000원) / [수당 포함 총보수] 인사혁신처 발표 9급 신입 표준 연 3,428만 원 수준',
-        allowances: '정액급식비(월 16만 원), 직급보조비(17.5만), 정액수당, 명절휴가비·시간외근무수당 등 합산 시 실수령 약 220만~245만 원/월',
+        allowances: '정액급식비·직급보조비·명절휴가비·시간외근무수당 등이 더해집니다 (금액은 지방공무원 수당 규정에서 확인)',
         dormSupport: '[지원혜택] 지자체 관사 지원은 원칙적으로 제한적 (연고지 지자체 정주 근무 기본)',
         source: '[근거: 공식 법령 및 보도자료] 인사혁신처 2026년도 공무원보수규정 및 청년공무원 보수 보도자료',
         note: '기본급 외 직무수당, 정근수당가산금, 성과상여금(연 1회) 등이 지급됩니다.'
@@ -6668,8 +5727,8 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       link: 'https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&cntId=4360&mode=view',
       date: '2027년 국가직 시험일정 발표 기준 (2026.11.05 발표 · 확인: mpm.go.kr)',
       salaryDetails: {
-        baseSalary: '[대상: 7급 1호봉 신입 / 현금보수] 기본급 월 2,317,100원 (12개월 기본급 합계 27,805,200원 · 인사혁신처 2026 공무원보수규정 [별표 3]) / 수당 포함 총보수 추정 세전 약 3,500만~3,900만 원',
-        allowances: '정액급식비(월 16만 원), 직급보조비(18.5만), 명절휴가비·전문직무수당 등 합산 세전 약 250만~280만 원/월',
+        baseSalary: '[대상: 7급 1호봉 신입 / 현금보수] 기본급 월 2,317,100원 (12개월 기본급 합계 27,805,200원 · 인사혁신처 2026 공무원보수규정 [별표 3]) / 수당 포함 연 3,500만~3,900만 원 안팎(작성자 추정)',
+        allowances: '정액급식비·직급보조비·명절휴가비 등이 더해집니다 (금액은 공무원수당 등에 관한 규정에서 확인)',
         dormSupport: '[지원혜택] 세종 정부청사 및 중앙부처 배정 시 공무원 임대주택 또는 세종시 이전기관 전세자금 연계',
         source: '[근거: 공식 법령 기반] 인사혁신처 2026년도 공무원보수규정 및 공무원수당 등에 관한 규정',
         note: '국토부 등 기술직 공무원은 현장 파견 또는 출장 시 별도 출장여비가 지급됩니다.'
@@ -6697,8 +5756,8 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       link: 'https://local.gosi.go.kr',
       date: '2027년 지방직 개편 확정 기준 (확인 2026.11.05)',
       salaryDetails: {
-        baseSalary: '[대상: 7급 1호봉 신입 / 현금보수] 기본급 월 2,317,100원 (12개월 기본급 합계 27,805,200원 · 인사혁신처 2026 공무원보수규정 [별표 3]) / 수당 포함 총보수 추정 세전 약 3,500만~3,900만 원',
-        allowances: '정액급식비(월 16만 원), 직급보조비(18.5만), 기술정보수당 등 합산 세전 약 250만~280만 원/월',
+        baseSalary: '[대상: 7급 1호봉 신입 / 현금보수] 기본급 월 2,317,100원 (12개월 기본급 합계 27,805,200원 · 인사혁신처 2026 공무원보수규정 [별표 3]) / 수당 포함 연 3,500만~3,900만 원 안팎(작성자 추정)',
+        allowances: '정액급식비·직급보조비·명절휴가비 등이 더해집니다 (금액은 지방공무원 수당 규정에서 확인)',
         dormSupport: '[지원혜택] 해당 시·도 관내 순환근무 기본 (도청 및 시·군·구청 배정)',
         source: '[근거: 공식 법령 기반] 지방공무원 보수규정 및 지방공무원 수당 등에 관한 규정',
         note: '2027년부터 국어 과목이 PSAT 기본으로 대체됩니다. 2027년 원서접수 7.12~7.16, 필기 10.16.'
@@ -6713,8 +5772,8 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       noticeName: '2026년 상·하반기 신입사원 공개채용 (기업별 공고)',
       yearRound: false,
       series: '토목시공·토목기술',
-      officialNoticeUrl: 'https://www.constructionworker.co.kr',
-      docBasis: '주요 10대 건설사 최근 2개년 대졸 공채 공고문 종합 요약 (채용공고별 상이)',
+      officialNoticeUrl: 'https://www.work24.go.kr',
+      docBasis: '공개된 시공사 채용공고의 경향을 정리한 참고 자료입니다. 회사와 연도마다 다르니 지원할 회사의 공고를 확인하세요.',
       checkDate: '2026.11.03',
       isPastReference: true,
       announcement: '주요 대형 시공사 대졸 공채 / 대표 채용 준비 예시 (업계 경향 참고치)',
@@ -6723,7 +5782,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       licenses: '권장 준비: 토목기사 / 직무 우대: 건설안전기사 (안전관리 역량 중시 경향)',
       exam: '회사별 인적성검사 (수리·추리·공간지각) 및 현장 직무 적합도 면접',
       unconfirmed: '현장 배치 시 숙식 제공 범위 및 국내·해외 전국 발령 조건 (기업별 공고 확인 필수)',
-      link: 'https://www.constructionworker.co.kr',
+      link: 'https://www.work24.go.kr',
       date: '대표 채용 준비 예시 (기업·연도별 공고 확인 필수 · 2026.11.03 정리)',
       salaryDetails: {
         baseSalary: '[대상: 2025~2026 10대 건설사 대졸 신입 / 현금보수] 계약 기본급 4,800만~5,300만 원 (본사 내근 세전 5,000만~5,600만 원 선 / 현장 배치 시 현장수당 합산 세전 총보상 5,600만~6,400만 원 내외, 경영성과급 별도 · 비교표 동일 기준)',
@@ -6742,7 +5801,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       noticeName: '2026년도 신입 엔지니어 공채 및 수시채용',
       yearRound: false,
       series: '도로·공항 / 구조 / 지반 / 수자원 / 철도부',
-      officialNoticeUrl: 'https://www.koccon.or.kr',
+      officialNoticeUrl: 'https://www.work24.go.kr',
       docBasis: '한국엔지니어링협회 공시 및 주요 설계사 공채 요강 종합 (채용공고별 상이)',
       checkDate: '2026.11.03',
       isPastReference: true,
@@ -6752,7 +5811,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       licenses: '권장 준비: 토목기사 / 직무 우대: MIDAS Civil, AutoCAD, Civil 3D 활용 역량',
       exam: '전공 필기/약술 면접 (단순보/라멘 부재력도 작도 및 설계기준 기초)',
       unconfirmed: '부서별 석사 우대/필수 여부 및 도면 작도 실기 테스트 실시 유무 (기업별 공고 확인 필수)',
-      link: 'https://www.koccon.or.kr',
+      link: 'https://www.work24.go.kr',
       date: '대표 채용 준비 예시 (기업·연도별 공고 확인 필수 · 2026.11.03 정리)',
       salaryDetails: {
         baseSalary: '[대상: 2025~2026 상위 엔지니어링사 학사 신입 / 현금보수] 계약 기본급·고정수당 합산 세전 약 4,200만~4,700만 원 선 (프로젝트 성과급·OT 별도 · 비교표 동일 기준)',
@@ -6834,23 +5893,9 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         elRefBadge.innerText = comp.sourceType || '공식 공고 원문 기준';
       }
     }
-    if (elDat && comp.sourceLabel) {
-      elDat.innerText = comp.sourceLabel;
-    }
-
-    const roundBadgeEl = document.getElementById('round-availability-badge');
-    if (roundBadgeEl) {
-      const rules = (typeof RECRUIT_RULES !== 'undefined') ? RECRUIT_RULES : (window.RECRUIT_RULES || {});
-      const r = rules[compKey];
-      if (r && r.applicationStatusBadge) {
-        let badgeCls = 'bg-slate-700 text-slate-200 border border-slate-600';
-        if (r.applicationStatus === 'closed') badgeCls = 'bg-rose-500/20 text-rose-300 border border-rose-500/40';
-        else if (r.applicationStatus === 'closed_in_progress') badgeCls = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
-        else if (r.applicationStatus === 'upcoming_2027') badgeCls = 'bg-blue-500/20 text-blue-300 border border-blue-500/40';
-        roundBadgeEl.className = `px-2.5 py-1 rounded-lg text-xs sm:text-sm font-black ${badgeCls}`;
-        roundBadgeEl.innerText = r.applicationStatusBadge;
-      }
-    }
+    if (elDat) elDat.innerText = (comp.isOfficial === false ? '근거: 업계 경향 참고 (회사마다 다름)' : '근거: ' + (comp.noticeName || comp.name)) + (comp.checkDate ? ' · 확인 ' + comp.checkDate : '');
+    const elSrcLink = document.getElementById('cn-src-link');
+    if (elSrcLink && comp.link) { elSrcLink.href = comp.link; elSrcLink.textContent = comp.isOfficial === false ? '채용공고 찾아보기 ↗' : '공고 보기 ↗'; }
 
     if (elSalBox && comp.salaryDetails) {
       // [v13.6] 어두운 상자 + '밝은 바탕용 진한 회색' 강제 규칙이 겹쳐 글자가 안 보이던 문제 → 밝은 상자
@@ -6870,7 +5915,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     const compKey = sel ? sel.value : 'ex_corp';
     if (!window._isAppBooting) {
       const selCutoff = document.getElementById('sel_cutoff_verify');
-      if (selCutoff && window._cutoffVerifiedTargetKey && window._cutoffVerifiedTargetKey !== compKey) {
+      if (selCutoff && window._cutoffVerifiedTargetKey && window._cutoffVerifiedTargetKey !== window.getNoticeVerificationKey(compKey)) {
         selCutoff.value = 'unverified';
         window._cutoffVerifiedTargetKey = null;
         window._cutoffVerifiedSpecSig = null;
@@ -7232,6 +6277,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       if (selCom) selCom.value = 'none';
       const selCutoff = document.getElementById('sel_cutoff_verify');
       if (selCutoff) selCutoff.value = 'unverified';
+      if (typeof window.cnResetToeic === 'function') window.cnResetToeic();
       calculateScore();
       if (typeof window.updateStorageStatusIndicator === 'function') {
         window.updateStorageStatusIndicator();
@@ -7443,9 +6489,10 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       const finalCompKey = (selCompFinal && selCompFinal.value) ? selCompFinal.value : 'ex_corp';
       const selCutoff = document.getElementById('sel_cutoff_verify');
       if (selCutoff) {
-        if (savedCutoffVerify === 'verified' && savedCutoffTarget && savedCutoffTarget === finalCompKey) {
+        const finalNoticeKey = window.getNoticeVerificationKey(finalCompKey);
+        if (savedCutoffVerify === 'verified' && savedCutoffTarget && savedCutoffTarget === finalNoticeKey) {
           selCutoff.value = 'verified';
-          window._cutoffVerifiedTargetKey = finalCompKey;
+          window._cutoffVerifiedTargetKey = finalNoticeKey;
         } else {
           selCutoff.value = 'unverified';
           window._cutoffVerifiedTargetKey = null;
@@ -7459,6 +6506,8 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       if (typeof window.syncTargetCompanyMetaUI === 'function') {
         window.syncTargetCompanyMetaUI(finalCompKey);
       }
+      // [v14.0] 분야를 고른 적이 없으면, 지금 선택된 기관의 분야 탭을 켜 둠 (저장은 하지 않음)
+      if (window.currentSpecTrack === 'all' && typeof window.onTargetCompanyChange === 'function') window.onTargetCompanyChange();
     } finally {
       window._isAppBooting = false;
     }
@@ -7762,8 +6811,8 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
               cat: 'required',
               catLabel: '일정 확인',
               catColor: 'amber',
-              text: '토목기사 실기 합격 발표일 및 한국도로공사 자격 인정 마감일정(서류 마감일 2026.09.22) 사전 대조',
-              desc: '한국도로공사 지원 필수: 결과 대기 중이므로 합격자 발표일이 공고 자격 인정 기준일 이전인지 확인',
+              text: '토목기사 실기 최종 발표일이 다음 한국도로공사 공고의 접수 마감일보다 앞서는지 확인',
+              desc: '지원 필수 자격입니다. 지난 공고(2026 하반기)는 접수 마감일 9.22까지 최종 합격한 자격만 인정했습니다',
               source: '공고 일정 대조'
             });
           } else {
@@ -7808,8 +6857,8 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
               cat: 'required',
               catLabel: '일정 확인',
               catColor: 'amber',
-              text: '토목기사 실기 합격 발표일 및 LH 한국토지주택공사 자격 인정기준일(2026.09.28까지) 사전 대조',
-              desc: 'LH 지원 필수: 실기 최종 합격 발표일이 공고 인정기준일(2026.09.28까지, 12쪽) 이전인지 확인',
+              text: '토목기사 실기 최종 발표일이 다음 LH 공고의 자격 인정 기준일보다 앞서는지 확인',
+              desc: '지원 필수 자격입니다. 지난 공고(2026 하반기)는 9.28까지 최종 합격 발표된 자격만 인정했습니다',
               source: '공고 일정 대조'
             });
           } else if (profile.addLicGrade === 'industrial') {
@@ -7844,7 +6893,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
               cat: 'required',
               catLabel: '지원 필수',
               catColor: 'rose',
-              text: '토목기사(6과목 120문항) 또는 건설안전기사(5과목 100문항) 필기 1회분 모의 풀이 및 과락 점검 (LH 인정 기사 9종·기술사 대비)',
+              text: '토목기사 또는 건설안전기사 필기 1회분을 시간 재고 풀고 과목별 점수 적기 (LH 인정 기사 9종 대비)',
               desc: '한국토지주택공사(LH) 공채 지원 필수 직무자격(기사 9종 또는 기술사) 충족',
               source: '채용요건 보완'
             });
@@ -7857,7 +6906,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
             catLabel: '지원 필수',
             catColor: 'rose',
             text: '공인어학(TOEIC 700점 이상 등 대체성적) 성적 사전등록 제출 완료',
-            desc: '7급 공채 필수 응시자격: 1차시험 전일까지 유효 성적 발표 및 사전등록 필수',
+            desc: '7급 공채 필수 응시자격: 2027 국가직은 공채 접수 마감일(7.16)까지 발표된 성적 인정, 지방직은 시·도 공고 기준일 확인',
             source: '채용요건 보완'
           });
         }
@@ -7868,7 +6917,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
               catLabel: '지원 필수',
               catColor: 'rose',
               text: '한국사능력검정시험 심화(3급 ➔ 2급 이상 승급) 성적 확보 및 사전등록',
-              desc: '7급 공채 필수 응시자격: 현재 3급 보유 상태이므로 1차시험 전일까지 2급 이상으로 성적 승급 필요',
+              desc: '7급은 2급 이상이 필요합니다. 2027 국가직은 공채 접수 마감일(7.16)까지 발표된 성적까지 인정, 지방직은 시·도 공고 확인',
               source: '채용요건 보완'
             });
           } else {
@@ -7877,7 +6926,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
               catLabel: '지원 필수',
               catColor: 'rose',
               text: '한국사능력검정시험 심화(2급 이상) 성적 사전등록 제출 완료',
-              desc: '7급 공채 필수 응시자격: 1차시험 전일까지 유효 성적 공식 사전등록 필요',
+              desc: '7급 공채 필수 응시자격: 2027 국가직은 공채 접수 마감일(7.16)까지 발표된 성적 인정, 지방직은 시·도 공고 기준일 확인',
               source: '채용요건 보완'
             });
           }
@@ -7997,7 +7046,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           cat: 'bonus',
           catLabel: isExCorp ? '필기 부가가점' : '가점·우대',
           catColor: 'purple',
-          text: '건설안전기사 1개년 기출 1회분(100제) 채점 및 오답 체크 (가점·쌍기사 대비)',
+          text: '건설안전기사 필기 기출 1회분 풀고 과목별 점수 적기 (가점·쌍기사 대비)',
           desc: isExCorp
             ? '한국도로공사 필기전형 부가가점(공고 별첨 기준표 확인) 및 주요 SOC 공기업 안전 직무 우대 대비'
             : (targetName + ' 서류전형 직무 가산점 및 안전 직무 우대 확보'),
@@ -8094,9 +7143,9 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         cat: 'verify',
         catLabel: '기준일 확인',
         catColor: 'amber',
-        text: 'LH 공식 공고문(12·14쪽) 인정기준일(2026.09.28) 이전 자격 최종합격 발표 여부 및 어학 유효기간(최종합격 발표일까지 유효·사전등록) 대조',
-        desc: '자격 종류 일치와 별개로 취득일·발표일(2026.09.28 기준) 및 어학 유효기간 충족 여부를 확인해야 최종 적격 판정이 가능합니다',
-        source: 'LH 공고문 12·14쪽'
+        text: '다음 LH 공고가 나오면 자격 인정 기준일과 어학 유효기간을 공고 원문에서 확인하기',
+        desc: '지난 공고(2026 하반기)는 9.28까지 발표된 자격·어학만 인정하고, 어학은 최종 합격 발표일까지 유효해야 했습니다',
+        source: 'LH 2026 하반기 공고문 12·14쪽'
       });
     } else if (compKey === 'ex_corp' && !profile.cutoffVerified) {
       categorizedTasks.push({
@@ -8661,7 +7710,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       prePlan90: [
         '고교 수학(정적분을 활용한 단면적·부피 계산 및 함수 그래프 해석) 및 물리 기초 복습',
         '지원 희망 대학 토목공학과 교육과정(이수체계도)에서 건설시공·공정관리 과목 편성 비교',
-        '교량 CPM 공정표 과제 가이드를 통해 대형 공사의 일정 계획 원리를 미리 이해해 두면'
+        '교량 CPM 공정표 과제 가이드를 통해 대형 공사의 일정 계획 원리를 미리 이해해 두기'
       ],
       nextAction: '1~2학년: CAD 도면 독해 및 엑셀 적산 기초 익히기 / 3~4학년: 토목기사 취득, 국토부 표준시방서 및 공사계약일반조건 핵심 조항 스터디',
       plan90: [
@@ -9334,7 +8383,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     // - 미경험 응답: 해당 문항만 점수 산출에서 제외
     // - 결과 안내: 실제 제공한 과제와 동일한 내용 표시
     const savedQuizAud = safeStorage.getItem('civil_quiz_audience');
-    const effectiveQuizAud = savedQuizAud || window.currentQuizAudience || ((typeof FEED_STATE !== 'undefined' && (FEED_STATE.status === 'pre' || FEED_STATE.grade === 'pre')) ? 'pre' : 'univ');
+    const effectiveQuizAud = savedQuizAud || window.currentQuizAudience || 'univ';
     const isPreStudent = (effectiveQuizAud === 'pre');
     const btnPreHeader = document.getElementById('quiz-aud-btn-pre');
     const btnUnivHeader = document.getElementById('quiz-aud-btn-univ');
@@ -9588,9 +8637,6 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     } else if (typeof switchMainTab === 'function') {
       switchMainTab('careers', null, false);
     }
-    if (typeof renderTossFeedCard === 'function') {
-      renderTossFeedCard();
-    }
     if (typeof selectGradeTab === 'function') {
       selectGradeTab('g12');
     }
@@ -9659,7 +8705,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       ],
       senior: [
         { time: '08:45', icon: '📰', title: '출근 & 국회/국토부 정책 동향 모니터링', desc: 'SOC 예산 국회 상임위 통과 현황 및 신규 노선 타당성조사 점검' },
-        { time: '10:00', icon: '📊', title: '총사업비 변경(기재부 사전협의) 서류 주관', desc: '물가변동(ESC) 및 공기 연장에 따른 예산 승인 총괄' },
+        { time: '10:00', icon: '📊', title: '총사업비 변경(재정당국 협의) 서류 주관', desc: '물가변동(ESC) 및 공기 연장에 따른 예산 승인 총괄' },
         { time: '14:00', icon: '⚖️', title: '감사원 감사 & 국회 국정감사 질의서 대비', desc: '과거 3년간 발주한 토목공사 설계변경 및 입찰 적격성 증빙 완비' },
         { time: '16:30', icon: '🤝', title: '팀원 직무 면담 및 공사감독관 현장 배치 조율', desc: '신입 기사들 업무 애로사항 청취 및 관할 지사 인력 안배' },
         { time: '18:00', icon: '🌿', title: '법정 정년 기반의 안정적 일상과 저녁 여가', desc: '예측 가능한 정규 근무와 법정 정년(60세)을 바탕으로 장기적 커리어 영위 (비상근무 편성 시 예외)' }
@@ -9687,34 +8733,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     }
   };
 
-  window.switchRoutineTrack = function(track) {
-    currentRoutineTrack = track;
-    ['con', 'eng', 'pub', 'cm'].forEach(t => {
-      const btn = document.getElementById('rt-tab-' + t);
-      if (btn) {
-        if (t === track) {
-          btn.className = 'rt-track-btn flex-1 min-w-[100px] py-2 px-3 rounded-xl text-xs font-bold transition-all bg-white text-ink-900 shadow-xs';
-        } else {
-          btn.className = 'rt-track-btn flex-1 min-w-[100px] py-2 px-3 rounded-xl text-xs font-bold transition-all text-ink-600 hover:text-ink-900';
-        }
-      }
-    });
-    renderRoutineTimeline();
-  };
 
-  window.switchRoutineRank = function(rank) {
-    currentRoutineRank = rank;
-    const btnFresh = document.getElementById('rt-rank-fresh');
-    const btnSenior = document.getElementById('rt-rank-senior');
-    if (rank === 'fresh') {
-      btnFresh.className = 'rt-rank-btn py-1.5 px-4 rounded-lg bg-brand-500 text-white shadow-xs transition-all';
-      btnSenior.className = 'rt-rank-btn py-1.5 px-4 rounded-lg text-ink-600 hover:text-ink-900 transition-all';
-    } else {
-      btnFresh.className = 'rt-rank-btn py-1.5 px-4 rounded-lg text-ink-600 hover:text-ink-900 transition-all';
-      btnSenior.className = 'rt-rank-btn py-1.5 px-4 rounded-lg bg-brand-500 text-white shadow-xs transition-all';
-    }
-    renderRoutineTimeline();
-  };
 
   function renderRoutineTimeline() {
     const container = document.getElementById('routineTimelineContainer');
@@ -9777,16 +8796,6 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
   }
   window.escapeHtml = escapeHtml;
 
-  function parseStrictInteger(rawVal) {
-    if (rawVal === undefined || rawVal === null) return null;
-    const str = String(rawVal).trim();
-    if (str === '') return null;
-    if (!/^-?\d+$/.test(str)) return null;
-    const num = Number(str);
-    if (!Number.isInteger(num)) return null;
-    return num;
-  }
-  window.parseStrictInteger = parseStrictInteger;
 
   const TRACK_NAMES = {
     con: '🏗️ 대형 건설 시공사 (현장·공무)',
@@ -9822,7 +8831,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           title: '기사 실기 토공·기초 10문제 복습하기',
           desc: '토목기사 실기 빈출 문제 중 토공 및 기초공사 단원을 집중 복습합니다.',
           criteria: '토공·기초 핵심 기출 10문제 풀이 및 오답 공식 3개 오답노트 작성',
-          example: '작성 틀: [문제] 토량변화율 및 운반토량 계산 / [원인] L, C 계수 적용 혼동 / [해결 공식] Q = q * (60/Cm) * E'
+          example: '작성 틀: [문제] 토량변화율 및 운반토량 계산 / [원인] L, C 계수 적용 혼동 / [해결 공식] Q = 60·q·f·E / Cm (Cm은 분, f는 구하려는 토량 상태에 맞춤)'
         },
         {
           id: 'con_p1_ncs_role',
@@ -9852,7 +8861,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           title: '도면 기초 기호 및 현장 용어 점검하기',
           desc: '단면도, 배근도 기초 기호와 현장 시공 용어 10개를 점검합니다.',
           criteria: '철근 배근도 기호(주철근, 배력철근, 피복두께) 및 현장 용어 10개 카드 정리',
-          example: '작성 틀: [도면] D25 @150 (지름 25mm 이형철근을 150mm 간격 배근) / [피복두께] 흙에 접하는 부분 80mm 기준'
+          example: '작성 틀: [도면] D25 @150 (호칭 D25 이형철근을 150mm 간격으로 배근) / [피복두께] 흙에 접해 타설한 뒤 영구히 묻히는 면 75mm (KDS 14 20 50)'
         }
       ],
       p3: [
@@ -9861,7 +8870,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           title: '전공·실습 경험 1건 STAR 정리하기',
           desc: '캡스톤 디자인, 실험실습, 또는 수업 프로젝트 경험을 구조화하여 정리합니다.',
           criteria: '문제-역할-방법-결과-한계 5단계 경험 정리서 1건 작성',
-          example: '작성 틀: [상황] 교내 모형교량 하중 경진대회 / [역할] 트러스 접합부 좌굴 해석 담당 / [방법] 트러스 부재비 재산정 / [결과] 처짐 18% 감소 / [한계] 실물 스케일의 온도변형 미반영',
+          example: '작성 틀: [상황] 교내 모형교량 하중 경진대회 / [역할] 트러스 압축부재 좌굴 검토 담당 / [방법] 압축부재 길이를 줄이는 배치로 변경 / [결과] 처짐 18% 감소 / [한계] 실물 스케일의 온도변형 미반영',
           altPath: '※ 인턴이나 현장실습 경험이 없더라도 학과 전공실험(콘크리트 배합시험, 토질 실습), 캡스톤 설계, 팀 과제를 이 틀로 정리하면 충분히 강력한 스토리가 됩니다.'
         },
         {
@@ -9869,7 +8878,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           title: '현장 돌발상황 면접 1분 답변 준비하기',
           desc: '악천후 타설 중단이나 감리단 지적 등 현장 돌발상황 기출 질문을 대비합니다.',
           criteria: '상황 판단(품질·안전 우선 원칙) 1분 구술 답변 스크립트 작성',
-          example: '작성 틀: [상황] 콘크리트 타설 중 갑작스러운 폭우 발생 시 대처 / [핵심 답변] 즉시 타설 중단 및 콜드조인트 방지용 시공이음 설치 후 발주청·감리단 신속 보고'
+          example: '작성 틀: [상황] 콘크리트 타설 중 갑작스러운 폭우 발생 시 대처 / [핵심 답변] 타설을 멈추고 타설면을 덮어 물이 들어가지 않게 함 → 이어칠 자리에 시공이음을 둠 → 감리단에 바로 보고'
         },
         {
           id: 'con_p3_apply_draft',
@@ -9964,14 +8973,14 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           title: '목표 공기업 최신 채용공고 2개 분석하기',
           desc: '알리오(ALIO)에서 도로공사, K-water, 철도공단 등 채용공고를 확인합니다.',
           criteria: '목표 공기업 2곳의 전형 단계, 서류 배수, 필기 과목 대조표 작성',
-          example: '작성 틀: [기업] 한국도로공사, 한국수자원공사 / [서류] 토목기사 필수, 토익 700+, 한국사 1급 가점 / [필기] 전공(응용·토질·수리·철콘 등 50문항) + NCS 50문항'
+          example: '작성 틀: [기업] 한국도로공사, 한국수자원공사 / [서류] 도로공사는 토목기사와 어학 기준 필수, K-water는 지원 자격 제한 없이 어학·자격증 점수로 선발 / [필기] 과목과 문항 수는 공고에 적힌 대로'
         },
         {
           id: 'pub_p1_bonus_sheet',
           title: '가산점 자격증 인정 기준표 작성하기',
           desc: '토목기사, 한국사능력검정, 컴활, 어학 등 공기업별 가점표를 정리합니다.',
           criteria: '본인 현재 보유 가점 및 취득 필요 가산점 체크리스트 작성',
-          example: '작성 틀: [보유 자격] 토목기사(필수), 한국사 1급(+5점), 컴활 1급(+3점) / [합산 점수] 서류 가점 만점 확보 여부 확인'
+          example: '작성 틀: [보유 자격] 토목기사, 한국사 1급, 컴활 1급 / [기관별 점수] 공고의 배점표를 그대로 옮겨 적기 / [다음 행동] 빈 항목 가운데 가장 빨리 딸 수 있는 것부터'
         },
         {
           id: 'pub_p1_lang_plan',
@@ -10035,14 +9044,14 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         {
           id: 'cm_p1_cert_req',
           title: '초급 기술인 요건 및 협회 신고 절차 확인하기',
-          desc: '한국건설기술인협회 경력신고 방법과 초급 기술인 수첩 발급 요건을 확인합니다.',
-          criteria: '협회 최초 교육 이수 및 경력신고 서류 체크리스트 작성',
-          example: '작성 틀: [요건] 토목공학 전공 학사 + 토목기사 자격 취득 ➔ 건설기술인 기본교육 및 전문교육(각 35시간) 이수 ➔ 초급 수첩 발급'
+          desc: '한국건설기술인협회 경력신고 방법과 초급 기술인 등급 요건을 확인합니다.',
+          criteria: '경력신고 서류와 교육 일정 체크리스트 작성',
+          example: '작성 틀: [요건] 토목공학 전공 학사 + 토목기사 → 역량지수로 초급 확인 / [절차] 협회에 경력신고 → 등급 산정 → 업무를 맡기 전 기본교육(35시간)과 최초교육 일정 잡기'
         },
         {
           id: 'cm_p1_major_cm',
           title: '주요 CM사 및 사업관리 기술인 역할 파악하기',
-          desc: '도화CM, 한미글로벌 등 사업관리기술인의 주요 검측 및 감독 업무를 파악합니다.',
+          desc: '한미글로벌, 도화엔지니어링 등 사업관리기술인의 주요 검측 및 감독 업무를 파악합니다.',
           criteria: '발주청 대행 검측, 품질·공정·안전 관리 업무 3가지 요약 메모',
           example: '작성 틀: [검측 업무] 콘크리트 타설 전 철근 배근 간격 및 피복두께 검측 / [공정 관리] 시공사 일일 진도율과 실행 공정표 대조'
         },
@@ -10051,7 +9060,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           title: '건진법상 품질관리계획 수립 요건 정리하기',
           desc: '건설기술진흥법상 품질관리계획서 수립 대상과 검측 절차를 정리합니다.',
           criteria: '품질관리계획 수립 대상 공사 규모 및 검측 절차 요약 노트 작성',
-          example: '작성 틀: [수립 대상] 총공사비 500억 이상 또는 연면적 3만m2 이상 다중이용건축물 / [절차] 시공사 검측요청서 접수 ➔ 현장 확인 ➔ 시정조치 또는 승인통보'
+          example: '작성 틀: [수립 대상] 감독 권한대행 등 건설사업관리 대상이면서 총공사비 500억 원 이상인 공사, 연면적 3만㎡ 이상 다중이용 건축물, 계약에서 정한 공사 (건설기술 진흥법 시행령 제89조) / [절차] 시공사 검측요청서 접수 ➔ 현장 확인 ➔ 시정조치 또는 승인통보'
         }
       ],
       p2: [
@@ -10060,7 +9069,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           title: '현장 품질시험 빈도 및 합격 기준 정리하기',
           desc: '콘크리트 압축강도, 슬럼프, 평판재하시험 등의 시험 빈도를 정리합니다.',
           criteria: '주요 자재 품질시험 빈도 및 불합격 시 조치 기준표 작성',
-          example: '작성 틀: [압축강도] 150m3당 1조(3개 공시체) 제작, 28일 강도 시험 / [불합격 조치] 비파괴시험(슈미트해머) 또는 코어 채취 검사 후 재시공 명령'
+          example: '작성 틀: [압축강도] 레미콘 납품 검사는 150㎥마다 1회(KS F 4009), 현장 품질검사는 하루 1회 또는 120㎥마다 1회(KCS 14 20 10) · 1회는 공시체 3개 평균, 재령 28일 / [불합격 조치] 코어 채취 등으로 구조물 강도를 다시 확인하고 보강·재시공 검토'
         },
         {
           id: 'cm_p2_cpm_draw',
@@ -10140,8 +9149,8 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           title: '토목 전공 프로젝트 타깃 관점 재해석하기',
           desc: '학부 역학/설계 과제를 데이터, 안전, 또는 사업성 관점으로 재정리합니다.',
           criteria: '문제 정의 - 데이터 활용 - 기대 효과 포함 1페이지 요약서 작성',
-          example: '작성 틀: [과제] 교량 처짐 해석 과제 ➔ [재해석] 센서 데이터 기반 교량 실시간 처짐 예측 알고리즘 설계 관점으로 포장',
-          altPath: '※ IT나 금융 전문 프로젝트가 없어도, 학부 역학 과제에서 엑셀 수식 모델링이나 그래프 분석을 한 경험을 "데이터 기반 공학적 의사결정"으로 재정리하면 훌륭한 융합 스토리가 됩니다.'
+          example: '작성 틀: [과제] 교량 처짐 해석 과제 ➔ [다시 정리] 하중·단면 조건을 바꿔 가며 처짐을 엑셀로 비교하고 그래프로 보여 준 과정 (실제로 한 일만 쓰기)',
+          altPath: '※ IT나 금융 전문 프로젝트가 없어도, 학부 역학 과제에서 엑셀 수식 모델링이나 그래프 분석을 한 경험이 있으면 충분합니다. 하지 않은 일을 덧붙이지 말고, 어떤 데이터를 어떻게 비교해 무엇을 정했는지 쓰세요.'
         },
         {
           id: 'pivot_p2_tool_practice',
@@ -10439,18 +9448,6 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     if (typeof updateHeroResumeStatus === 'function') updateHeroResumeStatus();
   };
 
-  window.togglePlannerCheck = function(arg1, arg2, arg3) {
-    let taskId;
-    if (arguments.length >= 3) {
-      const track = arg1, pIdx = arg2, tIdx = arg3;
-      const tObj = getPlannerTask(track, pIdx, tIdx);
-      taskId = tObj ? tObj.id : (track + '_p' + pIdx + '_' + tIdx);
-    } else {
-      taskId = (typeof arg1 === 'object' && arg1 !== null) ? (arg1.id || arg1) : arg1;
-    }
-    const current = safeStorage.getItem('civil_nav_plan_task_' + taskId) === 'true';
-    window.setPlannerCheck(taskId, !current);
-  };
 
   window.resetPlannerChecks = function() {
     if (confirm('현재 진로의 12주 실행 계획 체크 및 메모를 모두 초기화하시겠습니까?')) {
@@ -11206,8 +10203,10 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       else if (lastView && lastView.startsWith('#/compare')) lastTitle = '진로 탐색 & 4대 비교';
       else if (lastView && lastView.startsWith('#/learn/practical')) lastTitle = '토목기사 실기 연습';
       else if (lastView && lastView.startsWith('#/prep')) lastTitle = '취업 준비 로드맵';
-      else lastTitle = '이전 열람 페이지';
+      else lastTitle = '이전에 본 화면';
     }
+    const cnLabel = lastView && typeof window.cnRouteLabel === 'function' ? window.cnRouteLabel(lastView) : '';   // 위쪽 메뉴와 같은 이름으로
+    if (cnLabel) lastTitle = cnLabel;
 
     // 상태 결정
     if (activeFocusTrack || checkedTrack) {
@@ -11242,8 +10241,8 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       return {
         type: 'history',
         title: '이어서 하기',
-        statusHtml: '최근 확인한 <strong>' + escapeHtml(resolvedTitle) + '</strong> 페이지로 바로 이동합니다.',
-        btnLabel: '최근 본 페이지 이어보기',
+        statusHtml: '최근 본 화면: <strong>' + escapeHtml(resolvedTitle) + '</strong>',
+        btnLabel: '최근 본 화면 열기',
         targetTrack: safeStorage.getItem('civil_nav_active_planner_track') || 'con',
         hasCpmDraft: false,
         execute: () => { window.location.hash = resolvedTarget; }
@@ -11317,12 +10316,6 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
   window.resumeLastActivity = resumeLastActivity;
 
   // [v13.0] '이번 주 준비 계획 열기' 버튼도 동일한 단일 진실 소스를 사용
-  function resumeLastPlanner() {
-    const action = resolveHeroResumeState();
-    const track = (action && action.targetTrack) ? action.targetTrack : (safeStorage.getItem('civil_nav_active_planner_track') || 'con');
-    navigateToPlanner(track);
-  }
-  window.resumeLastPlanner = resumeLastPlanner;
 
   // (v21: resumeCpmDraft removed)
   window.resumeCpmDraft = function() {};
@@ -11582,60 +10575,6 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
   };
 
 
-  window.copyStarterKitTemplate = function() {
-    const isWeb = typeof window !== 'undefined' && window.location && window.location.href && !window.location.href.startsWith('file:');
-    const urlStr = isWeb ? window.location.href : 'Civil Navigator (토목공학과 학부생을 위한 진로 가이드맵)';
-    const tpl = `[구조설계 실습 1쪽 과제] 비균열 선형탄성 보의 반력·모멘트·처짐 계산서
-출처: Civil Navigator | 제작: 이석호 | 원문 주소: ${urlStr}
-작성자: [            ]  /  일자: [            ]
-
-1. 제공 설계 조건 및 참고 설계기준
-- 실무 확장 시 참고할 설계기준: KDS 14 20 30 콘크리트구조 사용성 설계기준 (조항: 4.2 처짐 검토)
-- 경간 (L): 6.0 m (단순지지)
-- 설계 등분포하중 (w): 20.0 kN/m (보 자중을 포함한 사용하중 가정, 비교 계산 시 동일 유지)
-- 단면 제원 (b x h): 300 mm x 500 mm
-- 콘크리트 탄성계수 (Ec): 25,000 MPa (2.5 x 10^7 kN/m^2)
-- 본 연습에서 가정한 비교 기준값: L / 250 = 24.0 mm (※ KDS 실무 허용처짐과 구분되는 학습용 비교 가정치)
-
-2. 계산 과정 (직접 계산하여 빈칸을 채우세요)
-(1) 단면 2차 모멘트 (I):
-    I = bh^3 / 12 = [                    ] m^4 (= [                    ] mm^4)
-(2) 지점 반력 및 최대 전단력 (V_max):
-    R_A = R_B = V_max = wL / 2 = [                    ] kN
-(3) 중앙부 최대 휨모멘트 (M_max):
-    M_max = wL^2 / 8 = [                    ] kN·m
-(4) 중앙부 최대 탄성 처짐 (delta_max):
-    delta_max = 5wL^4 / (384 * Ec * I) = [                    ] mm
-
-(5) [개념 이해 점검 추가 과제] 보의 높이를 500 mm에서 600 mm로 변경할 경우:
-    - 변경된 단면 2차 모멘트 (I_600): [                    ] m^4
-    - 변경된 최대 탄성 처짐 (delta_600): [                    ] mm
-    - 처짐 변화율 및 단면 높이(h)와 처짐 간의 관계 설명:
-      [                                                              ]
-
-3. 결과 비교 및 공학적 고찰 (해석과 설계의 차이)
-- 계산된 탄성 처짐과 가정된 비교 기준값(24.0 mm) 대조:
-  [                                                              ]
-- [본 계산으로 확인한 것] 비균열 선형탄성 보의 부재력 및 순간 탄성 처짐:
-  [                                                              ]
-- [실무 RC 설계 시 추가 확인해야 할 것] 휨 균열(I_e), 크리프·건조수축 장기처짐, 철근 배근(A_s):
-  [                                                              ]
-
---------------------------------------------------
-출처: Civil Navigator | 제작: 이석호
-원문 주소: ${urlStr}
-※ 개인 학습을 위한 활용과 원문 링크 공유를 환영합니다.
---------------------------------------------------`;
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(tpl).then(() => {
-        alert('📋 1쪽 실습 빈칸 양식이 클립보드에 복사되었습니다!\n한글, 워드 또는 노션에 붙여넣어 직접 계산을 채워보세요.');
-      }).catch(() => (window.fallbackCopy ? window.fallbackCopy(tpl) : fallbackCopy(tpl)));
-    } else {
-      if (window.fallbackCopy) window.fallbackCopy(tpl);
-      else fallbackCopy(tpl);
-    }
-  };
 
   // =========================================================================
   // [v8.0 CIVIL PE PLANNER JAVASCRIPT ENGINE]
@@ -11706,7 +10645,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     var s6 = sanitizePeScore(parseFloat(document.getElementById('pe-sub6')?.value) || 0);
 
     var scores = [
-      { name: '응용역학', score: s1, keyTip: '단순보·켄틸레버 반력/SFD/BMD 3대 기본형 + 처짐 공식 5개 암기 + 모멘트분배법 2주 집중' },
+      { name: '응용역학', score: s1, keyTip: '단순보·캔틸레버 반력/SFD/BMD 3대 기본형 + 처짐 공식 5개 암기 + 모멘트분배법 2주 집중' },
       { name: '측량학', score: s2, keyTip: '수준측량 오차조정 + 트래버스 폐합비 + GPS/사진측량 공식 1주 집중' },
       { name: '수리학·수문학', score: s3, keyTip: '정수역학 전수압 + 베르누이 방정식 + 달시 마찰손실 + 합리식 유출량 2주 집중' },
       { name: '철근콘크리트·강구조', score: s4, keyTip: '등가응력블록 a + 설계휨강도 phi*Mn + 전단철근 간격 s + 처짐균열 2주 집중' },
@@ -11877,21 +10816,21 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     { title: '내 준비 계획 (이번 주 할 일 & 12주 준비 예시)', pillar: '내 계획', hash: '#/planner', desc: '시공·설계·주요 SOC 공기업·감리·피보팅 5대 트랙 12주 준비 예시 및 이번 주 할 일 체크리스트', tags: ['이번 주', '이번주', '할 일', '할일', '준비 계획', '준비계획', '체크리스트', '내 계획', '내계획', '액션플래너', '플래너', '로드맵', '진행률'] },
     { title: '단순보 손계산·단위 점검 (기초 역학 복습 & MIDAS 연계)', pillar: '구조 직무(설계) · 기초 복습', hash: '#/learn/beam', desc: '단면2차모멘트, 전단력, 휨모멘트, 처짐 손계산 단위 점검 및 MIDAS 전산해석 상호 검산', tags: ['단순보', '처짐', '모멘트', '전단력', '검산', '단위', 'MIDAS', '보', '구조설계'] },
     { title: '토목기사 6과목 점수 진단 및 맞춤 학습계획', pillar: '취업 준비', hash: '#/prep/checklist#civil-pe-planner', desc: '응용역학·측량·수리·철콘·토질·상하수도 0~100점 과락 진단 및 맞춤 처방전', tags: ['기사', '토목기사', '점수', '과락', '학습계획', '필기', '처방전', '기사진단', '기사 진단', '토목 기사'] },
-    { title: '진로별 연봉 성장 곡선 및 생애소득 분석', pillar: '진로 참고자료', hash: '#/careers/lifecycle', desc: '시공사·설계사·공기업·공무원의 연차별 연봉 추이 및 생애소득 비교 분석', tags: ['연봉', '생애소득', '연봉성장곡선', '실수령액', '시공사연봉', '설계사연봉', '공기업연봉'] },
-    { title: '목표 기관별 채용공고 메타데이터 연동 카드', pillar: '취업 준비', hash: '#/prep/checklist#recruitment-eligibility-checker', desc: '도로공사·LH·국가직/지방직 9·7급 공식 공고 및 시공·설계사 준비 예시 판정', tags: ['채용공고', '도로공사', 'LH', '공무원', '7급', '9급', '국가직 7급', '국가직7급', '대형 시공사', '설계사', '자격요건'] },
+    { title: '진로별 초봉과 연봉 흐름 (시공사·설계사·공기업·공무원)', pillar: '진로 비교', hash: '#/careers/lifecycle', desc: '초임 공시값과 봉급표, 7~12년 차에 달라지는 점, 정년 이후 흐름과 기술사 이야기', tags: ['연봉', '초봉', '월급', '급여', '봉급', '실수령액', '시공사연봉', '설계사연봉', '공기업연봉', '생애주기', '커리어수명', '기술사'] },
+    { title: '목표 기관별 채용 요건 점검', pillar: '취업 준비', hash: '#/prep/checklist#recruitment-eligibility-checker', desc: '코레일·도로공사·LH·국가직/지방직 9급·7급·시공사·설계사 중 하나를 고르면 필수, 점수에 들어가는 것, 안 봐도 되는 것을 나눠 보여 줍니다', tags: ['채용공고', '채용 요건', '코레일', '도로공사', 'LH', '공무원', '7급', '9급', '국가직 7급', '국가직7급', '대형 시공사', '설계사', '자격요건', '스펙'] },
 
     // [핵심 실전 학습 & 기술면접 가이드]
-    { title: 'KDS·KCS 현장 연계 역학 학습 워크시트', pillar: '전공 학습', hash: '#/learn/beam#kds-worksheet', desc: '설계기준(KDS)과 시방서(KCS) 기준 탄성 해석과 현장 거동 비교 고찰', tags: ['KDS', 'KCS', '워크시트', '시방서', '설계기준', '탄성', '균열'] },
-    { title: '실무 도면·구조계산서 6대 자체 검산 점검표', pillar: '전공 학습', hash: '#/learn/beam#checklist-6rules', desc: '단위 일치, 평형조건, 부호규약, 지점반력 합리성 6대 자가 체크리스트', tags: ['검산', '체크리스트', '점검표', '도면', '구조계산서', 'FBD'] },
-    { title: '토목 4대 진로별 실제 상황면접(인성면접) 4선', pillar: '취업 준비', hash: '#/prep/interview#situational-interview-guide', desc: '타설 강행, 구조계산서 오류, 소음 민원, 무단 반입 자재 5차원 소통 가이드', tags: ['상황면접', '인성면접', '면접', '타설', '피복', '감리', '민원', '시험성적서'] },
+    { title: '단순보 손계산 워크시트 (반력 · 모멘트 · 처짐)', pillar: '전공 학습', hash: '#/learn/beam#kds-worksheet', desc: '경간 6 m 단순보를 손으로 계산하고 MIDAS 결과와 비교하는 순서', tags: ['KDS', 'KCS', '워크시트', '시방서', '설계기준', '탄성', '균열', 'MIDAS'] },
+    { title: '구조계산서 자체 검토 체크리스트 6가지', pillar: '전공 학습', hash: '#/learn/beam#checklist-6rules', desc: '단위 일치, 하중 정의, 경계조건, 가정의 한계, 기준 판본, 반력 합 검산', tags: ['검산', '체크리스트', '점검표', '구조계산서', '단위', '반력'] },
+    { title: '토목 4대 진로별 상황면접(인성면접) 5선', pillar: '취업 준비', hash: '#/prep/interview#situational-interview-guide', desc: '타설 강행 요구, 계산서 반려, 소음 민원, 시험성적서 없는 자재 반입 상황에서 확인할 기준 · 보고 · 소통 순서', tags: ['상황면접', '인성면접', '면접', '타설', '피복', '감리', '민원', '시험성적서', '답변법', '구조화'] },
     { title: '미래 건설엔지니어링 심층 기술면접 3선', pillar: '취업 준비', hash: '#/prep/interview#future-tech-interview', desc: 'OSC/모듈러 양중 위험, 스마트토공 드론 측량 오차, 저탄소 배합 및 KCS 표준시방', tags: ['기술면접', '모듈러', 'OSC', '스마트건설', '드론', '측량', 'KCS', '저탄소', '양생'] },
-    { title: '빈출 전공 구술면접 10대 핵심 족보', pillar: '취업 준비', hash: '#/prep/interview#interview-faq-10', desc: '모멘트 분배법, 전단지연, 지지력 파괴 메커니즘, 흙막이 가시설 핵심 문답', tags: ['면접', '구술면접', '족보', '모멘트', '전단지연', '지지력', '흙막이', '기출'] },
-    { title: '기술면접 4대 구조화 분석 프레임워크', pillar: '취업 준비', hash: '#/prep/interview#tech-interview-frameworks', desc: '현상-원인-공학적검토-해결책-사후모니터링 5단계 구조화 답변 공식', tags: ['프레임워크', '면접', '구조화', 'STAR', '답변법', '기술면접'] },
-    { title: '반도체 FAB · 배터리 하이테크 인프라 가이드', pillar: '진로·직무 탐색', hash: '#/careers/pivoting#hitech-infra-track', desc: 'BBN VC-E~VC-F 미진동 제어, 매스 콘크리트 기초, 초순수(UPW) 유틸리티', tags: ['하이테크', 'FAB', '반도체', '배터리', '클린룸', '미진동', 'VC', '초순수', 'UPW'] },
-    { title: '군 복무·장기 휴학생 4주 역학 리셋 가이드', pillar: '학년별 계획', hash: '#/grade#military-mechanics-reset', desc: '자유물체도(FBD), 단면계수, 보 부재력도 28일 단기 공백 극복 로드맵', tags: ['군대', '복학', '휴학', '역학', '리셋', 'FBD', '단면계수', '부재력도'] },
+    { title: '기술면접 · 전공 구술 핵심 질문 11개와 모범 답변', pillar: '취업 준비', hash: '#/prep/interview#interview-faq-10', desc: '매스콘크리트 수화열, 연약지반 개량, 휨모멘트와 전단력, 유효응력, 한계상태설계법, 베르누이, 부정정 구조, 클로소이드, 하수관로 등', tags: ['면접', '기술면접', '구술면접', '전공면접', '모멘트', '수화열', '연약지반', '유효응력', '클로소이드', '하수관로'] },
+    { title: '부서별 기술면접 질문 36선 (키워드 + 말할 순서)', pillar: '취업 준비', hash: '#/prep/interview#interview-question-bank', desc: '구조 8 · 지반 7 · 수자원·상하수도 6 · 도로·교통·측량 5 · 시공·공무·안전 6 · 공기업·공무원 4문항', tags: ['면접', '기술면접', '전공면접', '질문', '구조', '지반', '수자원', '도로', '시공', '공기업', '말하기 연습'] },
+    { title: '반도체·배터리 공장 같은 산업시설 토목', pillar: '진로·직무 탐색', hash: '#/careers/pivoting#hitech-infra-track', desc: '부지조성, 대형 기초(매스콘크리트), 진동 관리, 용수·폐수 시설과 채용공고 검색 요령', tags: ['하이테크', 'FAB', '반도체', '배터리', '플랜트', '산업시설', '진동', '부지조성'] },
+    { title: '복학 전 4주 역학 다시 잡기 (군 복무 · 장기 휴학)', pillar: '학년별 계획', hash: '#/grade#military-mechanics-reset', desc: '1주차 힘의 평형과 자유물체도, 2주차 단면의 성질과 응력부터 하루 60분씩', tags: ['군대', '복학', '복학생', '휴학', '전역', '역학', '리셋', 'FBD', '단면계수'] },
     { title: '토목 직무별 추천 실습 도구 및 검산 가이드 (AutoCAD · MIDAS · Excel · QGIS · Civil 3D)', pillar: '전공 실습 · 직무 도구', hash: '#/learn/course#software-mini-templates', desc: '직무별 관련 도구, 추천 실습 주제, 예상 산출물 및 손계산 상호 검산 기준', tags: ['소프트웨어', '캐드', '마이더스', '엑셀', 'QGIS', 'Civil 3D', 'MIDAS', 'AutoCAD', '검산'] },
-    { title: '전공 포트폴리오 6대 분야 및 3단계 평가 루브릭', pillar: '전공 학습', hash: '#/learn/course#portfolio-rubric', desc: '구조·지반·수자원·도로·BIM·GIS 실무 설계 산출물 구성 및 평가 기준', tags: ['포트폴리오', '루브릭', '평가', '보고서', '도면', '설계성과품'] },
-    { title: '검증된 1차 공학·채용 공식 포털 북마크', pillar: '취업 준비', hash: '#/prep/intel#official-bookmarks-map', desc: 'ALIO, DART, 국가건설기준센터(KCS/KDS), 건설기술인협회(역량지수), 코콘', tags: ['북마크', 'ALIO', 'DART', 'KDS', 'KCS', '건설기술인', '역량지수', '코콘'] },
+    { title: '수업 과제를 취업 포트폴리오로 바꾸는 6대 분야 과제', pillar: '전공 학습', hash: '#/learn/course#portfolio-rubric', desc: '구조·지반·수자원·도로·사업관리·GIS 과제와 1~2쪽 결과물 만드는 원칙', tags: ['포트폴리오', '평가', '보고서', '도면', '설계성과품', '과제'] },
+    { title: '공식 사이트 모음 (큐넷 · 알리오 · 국가건설기준센터 등)', pillar: '취업 준비', hash: '#/prep/intel#official-bookmarks-map', desc: '시험·채용·설계기준 원문을 직접 확인할 수 있는 공공 포털 바로가기', tags: ['북마크', 'ALIO', '알리오', 'DART', 'KDS', 'KCS', 'Q-Net', '큐넷', '건설기술인', '역량지수', '공식 사이트'] },
     { title: '12문항 6축 다면 진로 선호 탐색', pillar: '진로 선호 탐색', hash: '#/quiz', action: 'openQuizModal', desc: '근무지, 수리계산, 현장지향, 워라밸, 전문자격 선호 성향 탐색 및 TOP 3 진로 후보 매칭', tags: ['진로 선호 탐색', '선호 탐색', '진단', '퀴즈', '적성', '선호도', '성향', '6축', '테스트', '진로진단', '진로 퀴즈'] },
 
     // [8대 설계 부서 직무 가이드 - 8대 부서 1:1 정합 동기화]
@@ -11906,13 +10845,12 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     { title: '상하수도 · 환경설비부 직무 가이드', pillar: '진로·직무 탐색', hash: '#/careers/water_supply', desc: '상수 송배수 관망 해석(EPANET), 하수처리장 지하화, 빗물펌프장 및 환경 인프라', tags: ['상하수도', '상수도', '하수도', '수처리', 'EPANET', '관망', '환경'] },
 
     // [종합 커리어 & 로드맵]
-    { title: '토목 엔지니어 연봉 & 커리어 수명 생애주기 곡선', pillar: '진로 참고자료', hash: '#/careers/lifecycle', desc: '시공사, 설계사, 공기업, 공무원 연차별 연봉 성장 및 10년차 기술사 골든크로스', tags: ['연봉', '생애주기', '초봉', '기술사', '골든크로스', '커리어수명', '상승곡선'] },
     { title: '정년 이후 평생 커리어 (감리·안전·진단·평가)', pillar: '진로 참고자료', hash: '#/careers/lifelong', desc: '건설사업관리(감리), 안전점검·정밀안전진단, 지하안전평가, 공공평가위원 로드맵', tags: ['정년', '감리', '안전', '진단', '시니어', '평가위원', '건설사업관리'] },
     { title: '탈토 및 인접 유망 분야 다른 분야로 진출하기', pillar: '진로·직무 탐색', hash: '#/careers/pivoting', desc: '부동산 개발(디벨로퍼), 부동산신탁사, 건설금융(PF), 환경·ESG 컨설팅', tags: ['탈토', '피보팅', '디벨로퍼', '신탁사', 'PF', '금융', 'ESG'] },
     { title: '토목 4대 진로 종합 비교표 (공공 발주처[공기업·공무원] · 설계 · 시공 · CM/감리)', pillar: '진로·직무 탐색', hash: '#/careers/paths', desc: '공공 발주처(SOC 공기업·토목직 공무원), 엔지니어링 설계사, 종합건설 시공사, 건설사업관리(CM·감리) 4대 진로 심층 비교', tags: ['진로', '비교', '시공사', '설계사', '공기업', '공무원', '감리', 'CM', '4대진로'] },
     { title: '학년별 전공 학점 & 포트폴리오 관리 가이드 (입학 전~4학년)', pillar: '학년별 계획', hash: '#/grade', desc: '입학 준비생(고교 수학·물리·교육과정 비교), 1학년 기초, 2학년 3대 역학, 3학년 응용역학/기사, 4학년 취업 공채 전략', tags: ['입학', '입학 준비', '고등학생', '신입생', '1학년', '2학년', '3학년', '4학년', '학점', '포트폴리오', '로드맵', '학년별', '교육과정', '커리큘럼'] },
-    { title: '4학년 최종 합격 90일 카운트다운 로드맵', pillar: '학년별 계획', hash: '#/grade/senior', desc: 'D-90 서류완성, D-60 전공필기/인적성 집중, D-30 모의면접 최종 합격 프로토콜', tags: ['4학년', '90일', '카운트다운', 'D-day', '합격', '취업일정'] },
-    { title: '선배들이 자주 묻는 학부생 현실 FAQ 4선 (학점·대학원·자격증·복수전공)', pillar: '취업 준비', hash: '#/prep/interview#freshman-qa', desc: '학점 3.0 극복법, 대학원(석사) 진학 vs 취업 비교, 민간 자격증 효용성, 건축·비전공·복수전공 진입 전략', tags: ['FAQ', '질문', '학점', '대학원', '석사', '자격증', '비전공자', '복수전공', '건축', '고민'] }
+    { title: '4학년 로드맵 · 이번 주 추천 과제 3가지', pillar: '학년별 계획', hash: '#/grade/senior', desc: '지금 준비 단계와 한 주에 쓸 수 있는 시간을 고르면 이번 주에 할 일을 추천합니다', tags: ['4학년', '졸업예정', '취업 준비', '로드맵', '이번 주'] },
+    { title: '학부생이 많이 묻는 현실 Q&A 4가지 (학점·대학원·자격증·복수전공)', pillar: '취업 준비', hash: '#/prep/interview#freshman-qa', desc: '학점이 낮을 때, 석사 진학과 취업, 사설 자격증, 비전공·복수전공 진입', tags: ['FAQ', '질문', '학점', '대학원', '석사', '자격증', '비전공자', '복수전공', '문과', '건축', '고민'] }
   ];
 
   window._lastActiveSearchElement = null;
@@ -11961,10 +10899,10 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     { pattern: /(수학|물리|미적분|기하|벡터)/i, tags: ['수학', '물리', '입학', '학과 선택', '고등학생', '단순보'] },
     { pattern: /(토목|토목공학).*(뭐|무엇|일이야|하는일|개요|소개|처음|시작|기초)/i, tags: ['생활 속 토목', '입학', '학과 선택', '비교표', '토목이란', '시작 안내'] },
     { pattern: /(현장\s*말고|사무실|내근|실내|오피스|설계|컴퓨터)/i, tags: ['설계사', '엔지니어링', '오피스', 'MIDAS', '수도권'] },
-    { pattern: /(복학|군대|까먹|리셋|역학\s*리셋)/i, tags: ['복학생', '역학 리셋', '응용역학', '손계산', '검산기'] },
+    { pattern: /(복학|군대|까먹|리셋|역학\s*리셋)/i, tags: ['복학생', '응용역학', '손계산', '검산기'] },
     { pattern: /(뭐부터|순서|시작|어떻게\s*준비|취업\s*준비|가이드)/i, tags: ['학년별', '이번 주', '체크리스트', '로드맵', '준비 계획', '할 일'] },
     { pattern: /(물\s*관련|비\s*많이|침수|홍수|하천|수도|상하수도|수자원)/i, tags: ['수자원', '상하수도', '환경', '하천', '댐'] },
-    { pattern: /(연봉|돈|월급|실수령|소득|공제|초봉|가처분)/i, tags: ['가처분소득', '연봉', '실수령액', '공제율', '월급'] },
+    { pattern: /(연봉|돈|월급|실수령|소득|공제|초봉|가처분)/i, tags: ['연봉', '초봉', '실수령액', '월급'] },
     { pattern: /(기사|자격증|쌍기사|필기|실기|과락|처방전)/i, tags: ['토목기사', '기사진단', '안전기사', '과락', '점수'] }
   ];
   window.GLOBAL_SEARCH_INDEX = GLOBAL_SEARCH_INDEX;
@@ -12003,18 +10941,22 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       const sec = document.getElementById(secId);
       if (!sec) return;
       const meta = window.CN_SECTION_ROUTES[secId];
-      sec.querySelectorAll('h2, h3, h4, summary, [data-cn-index]').forEach(h => {
-        const title = (h.textContent || '').replace(/\s+/g, ' ').trim();
-        if (title.length < 4 || title.length > 90) return;
+      sec.querySelectorAll('h2, h3, h4, summary, [data-cn-index], .cn-glossary dt').forEach(h => {
+        let title = (h.textContent || '').replace(/\s+/g, ' ').trim();
+        if (title.length < (h.tagName === 'DT' ? 2 : 4) || title.length > 90 || /모범 답변 전문/.test(title)) return;
+        const dt = h.tagName === 'DT' && !h.hasAttribute('data-cn-index');      // 용어집: 뜻이 검색 결과에 바로 보이게
+        if (dt) title = '용어 · ' + title;
+        const si = h.tagName === 'SUMMARY' && h.closest('.cn-si');          // 준비 항목 카드 안의 설명은 카드 이름을 붙여 구별
+        if (si) { const nm = si.querySelector('.cn-si-t'); if (nm) title = nm.textContent.replace(/\s+/g, ' ').trim() + ': ' + title; }
         let box = h.parentElement;
         for (let i = 0; i < 3 && box && box !== sec; i++) {
           if ((box.textContent || '').length > 400) break;
           box = box.parentElement;
         }
-        const body = (h.hasAttribute('data-cn-index') ? (h.textContent + ' ' + ((h.nextElementSibling || {}).textContent || '')) : ((box || h).textContent || '')).replace(/\s+/g, ' ').trim().slice(0, 1500);
+        const body = (dt ? (h.nextElementSibling || {}).textContent || '' : h.hasAttribute('data-cn-index') ? (h.textContent + ' ' + ((h.nextElementSibling || {}).textContent || '')) : ((box || h).textContent || '')).replace(/\s+/g, ' ').trim().slice(0, 1500);
         if (!h.id) h.id = 'cn-s-' + (n++);
         const href = h.getAttribute('data-cn-href');
-        out.push({ title: title, pillar: meta.label, hash: href || (meta.hash + '#' + h.id), desc: body.replace(title, '').trim().slice(0, 140), body: body, dyn: true, faq: !!href });
+        out.push({ title: title, pillar: meta.label, hash: href || (meta.hash + '#' + h.id), desc: body.replace(title, '').trim().slice(0, 140), body: body, dyn: true, faq: !!href || dt });
       });
     });
     window._cnSearchIdx = out;
@@ -12063,8 +11005,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         if (hitAll && cleanWords.length > 1) score += 10;
         matchedIntentTags.forEach(tag => { if ((title + ' ' + body).includes(String(tag).toLowerCase())) score += 2; });
         if (item.faq) score += 6;
-        const key = item.hash + '|' + title;
-        if (seen.has(key)) return; seen.add(key);
+        if (seen.has(titleC)) return; seen.add(titleC);   // 같은 제목은 한 번만
         let shown = item;
         if (item.dyn && item.body) {
           const terms = [query].concat(cleanWords, synWords).map(t => String(t).toLowerCase()).filter(t => t.length >= 2);
@@ -12090,6 +11031,10 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       }
     }
 
+    // [v14.0] 자주 찾는 말이면 짧은 답과 화면을 맨 위에 (js/guide.js)
+    const quick = query && typeof window.cnQuick === 'function' ? window.cnQuick(query) : [];
+    if (quick.length) matches = quick.concat(matches.filter(m => !quick.some(q => q.hash === m.hash && !m.action)));
+
     if (matches.length === 0) {
       resultsContainer.innerHTML = `
         <div class="p-5 text-center text-ink-500">
@@ -12101,14 +11046,14 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
               <i class="fa-solid fa-chevron-right text-[10px]"></i>
             </button>
             <button type="button" onclick="closeGlobalSearch(); window.location.hash='#/careers';" class="p-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 flex items-center justify-between cursor-pointer">
-              <span>🏛️ 4대 진로 비교표 보기<!-- 5대 진로 비교표 --></span>
+              <span>🏛️ 4대 진로 비교표 보기</span>
               <i class="fa-solid fa-chevron-right text-[10px]"></i>
             </button>
             <button type="button" onclick="closeGlobalSearch(); window.location.hash='#/grade';" class="p-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 flex items-center justify-between cursor-pointer">
               <span>🎓 학년별 맞춤 계획</span>
               <i class="fa-solid fa-chevron-right text-[10px]"></i>
             </button>
-            <button type="button" onclick="closeGlobalSearch(); window.location.hash='#/careers/paths#action-planner';" class="p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 flex items-center justify-between cursor-pointer">
+            <button type="button" onclick="closeGlobalSearch(); window.location.hash='#/planner';" class="p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 flex items-center justify-between cursor-pointer">
               <span>📝 이번 주 할 일 계획표</span>
               <i class="fa-solid fa-chevron-right text-[10px]"></i>
             </button>
@@ -12143,7 +11088,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         <button type="button" onclick="navigateToSearchResult('${item.hash}', '${actionParam}')" class="w-full text-left p-3 rounded-2xl hover:bg-slate-100/90 focus:bg-slate-100/90 focus:ring-2 focus:ring-brand-500 focus:outline-hidden cursor-pointer transition flex items-start justify-between gap-3 group border border-transparent hover:border-ink-200">
           <div class="flex-1 min-w-0">
             <div class="flex flex-wrap items-center gap-1.5 mb-1">
-              <span class="px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 text-[11px] font-bold shrink-0 border border-brand-100">${item.pillar}</span>
+              <span class="${item.quick ? 'cn-qk' : 'px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 text-[11px] font-bold shrink-0 border border-brand-100'}">${item.pillar}</span>
             </div>
             <strong class="text-sm font-bold text-ink-900 group-hover:text-brand-600 group-focus:text-brand-600 leading-snug line-clamp-2 block">${hlTitle}</strong>
             <p class="text-xs text-ink-600 leading-relaxed line-clamp-2 mt-1">${hlDesc}</p>
@@ -12156,6 +11101,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
   };
   window.navigateToSearchResult = function(targetHash, action) {
     closeGlobalSearch();
+    if (action && action.indexOf('quick:') === 0) { if (typeof window.cnQuickAct === 'function') window.cnQuickAct(action.slice(6), targetHash); return; }
     if (action && action.indexOf('prac:') === 0) {
       const term = decodeURIComponent(action.slice(5));
       window.location.hash = '#/learn/practical';
@@ -12439,7 +11385,6 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
   // [v8.1 INITIALIZATION] Calculation tools and Math rendering on load
   document.addEventListener('DOMContentLoaded', function() {
     if (typeof calculateCivilPePlan === 'function') calculateCivilPePlan();
-    if (typeof calculateDisposableIncome === 'function') calculateDisposableIncome();
     if (typeof renderAllMath === 'function') renderAllMath();
   });
 
@@ -12457,13 +11402,6 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
   // =========================================================================
   // [v20 STUB] CPM 실습 기능 제거에 따른 하위 호환 안전 스텁
   // =========================================================================
-  window.resetCpmForm = function() {};
-  window.openCpmModal = function() {};
-  window.closeCpmModal = function() {};
-  window.restoreCpmDraft = function() {};
-  window.saveCpmDraft = function() {};
-  window.handleCpmInputChange = function() {};
-  window.checkCpmAnswers = function() {};
 
 
 
@@ -12672,12 +11610,6 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
   window.returnToCivilIntroModal = returnToCivilIntroModal;
 
   // [v9.3 NEW] 인라인 용어 설명 토글
-  function toggleGlossary(id) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.classList.toggle('hidden');
-  }
-  window.toggleGlossary = toggleGlossary;
 
   window.openMyRecordsModal = openMyRecordsModal;
 
@@ -12839,7 +11771,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
 
     if (bmContainer) {
       if (bookmarkedList.length === 0) {
-        bmContainer.innerHTML = '<div class="flex items-center justify-between gap-3 w-full">' +
+        bmContainer.innerHTML = '<div class="cn-bm-empty flex items-center justify-between gap-3 w-full">' +
           '<div class="flex items-center gap-3">' +
             '<span class="text-2xl">🔖</span>' +
             '<div>' +
@@ -13341,11 +12273,6 @@ window.copyFeedbackContent = function() {
 };
 
 // 기존 함수명 호환성 유지
-function submitFeedback() {
-  const meta = { version: 'v10.0' };
-  return window.sendFeedbackViaMailApp();
-}
-window.submitFeedback = submitFeedback;
 
 
 
@@ -13372,7 +12299,7 @@ const PORTFOLIO_TASK_DATA = {
           <li>단면 2차 모멘트: $I = \\frac{bh^3}{12} = \\frac{0.3 \\times 0.5^3}{12} = 3.125 \\times 10^{-3}\\text{ m}^4$</li>
           <li>휨강성: $EI = 2.5 \\times 10^7 \\times 3.125 \\times 10^{-3} = 78,125\\text{ kN}\\cdot\\text{m}^2$</li>
           <li>중앙 최대 처짐: $\\delta_{\\max} = \\frac{5wL^4}{384EI} = \\frac{5 \\times 20 \\times 6^4}{384 \\times 78,125} = \\mathbf{4.32\\text{ mm}}$</li>
-          <li>KDS 14 20 30 사용성 처짐 검토: $\\Delta_{\\text{limit}} = \\frac{L}{250} = 24.0\\text{ mm} \\implies \\delta_{\\max} \\le \\Delta_{\\text{limit}}$ (만족)</li>
+          <li>처짐 비교(학습용 가정 기준값 $L/250 = 24.0\\text{ mm}$): $\\delta_{\\max} = 4.32\\text{ mm}$ → 만족. 실제 설계는 KDS 14 20 30의 허용처짐($L/180$, $L/360$, $L/480$, $L/240$)을 부재 조건에 맞게 적용합니다.</li>
         </ul>
       </div>
     `,
@@ -13383,7 +12310,7 @@ const PORTFOLIO_TASK_DATA = {
       </ul>
     `,
     careerHtml: `
-      <div><strong>주요 진출처:</strong> 종합엔지니어링 설계사 구조부, 국토안전관리원, 한국시설안전공단, 시공사 기술연구소</div>
+      <div><strong>주요 진출처:</strong> 종합엔지니어링 설계사 구조부, 국토안전관리원(옛 한국시설안전공단), 시공사 기술연구소</div>
       <div class="mt-1"><strong>기술면접 포인트:</strong> "소프트웨어 해석 결과를 무조건 맹신하지 않고, 수계산 평형방정식($\\Sigma V = 0, \\Sigma M = 0$)으로 1차 타당성을 먼저 검증해 본 경험"을 차별화 포인트로 제시하세요.</div>
     `,
     hasLab: true,
@@ -13453,14 +12380,14 @@ const PORTFOLIO_TASK_DATA = {
         </div>
         <strong class="block mt-2 mb-1 text-teal-950 font-bold">2) 매닝 공식 통수능 ($Q_c$) 및 여유고 판정:</strong>
         <div>• 통수단면적: $A_c = 3.5 \\times 2.0 = 7.0\\text{ m}^2$, 윤변 $P = 3.5 + 2(2.0) = 7.5\\text{ m}$ &rarr; 경심 $R = 7.0 / 7.5 \\approx 0.933\\text{ m}$</div>
-        <div>• 평균유속: $V = \\frac{1}{0.015} \\times (0.933)^{2/3} \\times (0.002)^{1/2} \\approx 2.85\\text{ m/s}$ &rarr; 통수능: $Q_c = A_c \\cdot V \\approx \\mathbf{19.95\\text{ m}^3/\\text{s}}$</div>
-        <div class="text-rose-700 font-semibold mt-1">⚠️ 통수능 부족 ($Q_c = 19.95 < Q = 29.9$) &rarr; 수로 폭 확대 또는 통수단면 재검토 필요성 제시</div>
+        <div>• 평균유속: $V = \\frac{1}{0.015} \\times (0.933)^{2/3} \\times (0.002)^{1/2} \\approx 2.85\\text{ m/s}$ &rarr; 통수능: $Q_c = A_c \\cdot V \\approx \\mathbf{19.9\\text{ m}^3/\\text{s}}$</div>
+        <div class="text-rose-700 font-semibold mt-1">⚠️ 통수능 부족 ($Q_c = 19.9 < Q = 29.9$) &rarr; 수로 폭 확대 또는 통수단면 재검토 필요성 제시</div>
       </div>
     `,
     deliverableHtml: `
       <ul class="list-disc list-inside space-y-1">
         <li><strong>A4 1쪽 표준 구성:</strong> ① 소유역 분할도 &rarr; ② 유달시간 및 강우강도 산정표 &rarr; ③ 첨두유출량 계산식 &rarr; ④ H-Q 통수능 곡선 &rarr; ⑤ 단면 조정안</li>
-        <li><strong>작성 팁:</strong> 하천설계기준(KDS 51 00 00)에 따른 유량 규모별 최소 여유고(0.6m~1.0m) 기준 비교표 포함</li>
+        <li><strong>작성 팁:</strong> 하천 제방이라면 계획홍수량별 여유고(200 m³/s 미만 0.6 m 이상, 200~500 m³/s 0.8 m 이상, 500~2,000 m³/s 1.0 m 이상)를 KDS 51 00 00에서 확인해 비교표로 넣기</li>
       </ul>
     `,
     careerHtml: `
@@ -13484,15 +12411,16 @@ const PORTFOLIO_TASK_DATA = {
         <li>설계속도: $V = 80\\text{ km/h}$ (지방지역 일반도로 2차로)</li>
         <li>교각 (Intersection Angle): $IA = 42^\\circ$</li>
         <li>최대 편경사: $e_{\\max} = 6.0\\%$, 노면 횡단경사 $i = 2.0\\%$</li>
-        <li>규정 최소 곡선반경: $R = 350\\text{ m}$ (도로의 구조·시설 기준에 관한 규칙 준용)</li>
-        <li>완화곡선 매개변수: $A = \\sqrt{R \\cdot L}$</li>
+        <li>적용 평면곡선 반지름: $R = 350\\text{ m}$ (규칙 제19조 최소값: 설계속도 80 km/h·최대 편경사 6%일 때 280 m → 만족)</li>
+        <li>적용 완화곡선 길이: $L = 60\\text{ m}$ (설계속도로 약 2.7초 주행)</li>
+        <li>완화곡선 매개변수: $A = \\sqrt{R \\cdot L} = \\sqrt{350 \\times 60} \\approx 144.9\\text{ m}$</li>
       </ul>
       <div class="pt-2 border-t border-slate-200">
         <strong class="block mb-1 text-blue-950 font-bold">핵심 제원 산출식:</strong>
         <ul class="list-disc list-inside space-y-1">
           <li>곡선길이: $CL = R \\cdot IA = 350 \\times \\left(42 \\times \\frac{\\pi}{180}\\right) \\approx \\mathbf{256.56\\text{ m}}$</li>
           <li>접선길이: $TL = R \\cdot \\tan\\left(\\frac{IA}{2}\\right) = 350 \\times \\tan(21^\\circ) \\approx 350 \\times 0.3839 \\approx \\mathbf{134.35\\text{ m}}$</li>
-          <li>완화곡선 최소길이: $L_{\\min} = \\frac{V^3}{46.7 \\cdot R} - 1.27 \\cdot \\frac{V \\cdot i}{e_{\\max}} \\approx \\mathbf{60.0\\text{ m}}$ 이상 확보</li>
+          <li>완화곡선 이정량: $\\Delta R \\approx \\frac{L^2}{24R} = \\frac{60^2}{24 \\times 350} \\approx \\mathbf{0.43\\text{ m}}$</li>\n          <li>완화곡선 점검: 주행시간 $t = \\frac{3.6L}{V} = \\frac{3.6 \\times 60}{80} = 2.7\\text{ s}$ (보통 2초 이상), $\\frac{R}{3} \\le A \\le R$ → $116.7 \\le 144.9 \\le 350$ (만족). 최소 길이는 규칙 제23조 표에서 확인</li>
         </ul>
       </div>
     `,
@@ -13755,7 +12683,6 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
   let isPracticalSessionUnrecoverable = false;
   let currentCustomLabel = '';
   let currentCustomIds = [];
-  window.getActiveQuestionList = function() { return activeQuestionList; };
   Object.defineProperty(window, 'activeQuestionList', {
     get: function() { return activeQuestionList; },
     set: function(v) { activeQuestionList = v; },
@@ -14286,9 +13213,6 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     '장치', '측정', '기준', '시설', '형식', '종류', '방식', '상태', '파괴', '균열', '변형'
   ]);
 
-  function isGenericOnly(s) {
-    return GENERIC_SUFFIXES.has(s);
-  }
 
   function stripTrailingParticles(word) {
     if (!word || word.length <= 1) return word;
@@ -14321,14 +13245,6 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
       .join('');
   }
 
-  function tokenizeText(s) {
-    return String(s || '')
-      .toLowerCase()
-      .replace(/\([^)]*\)|\[[^\]]*\]/g, ' ')
-      .split(/[\s,./:;'"“”‘’\-_/\\\r\n]+/)
-      .map(w => stripTrailingParticles(w.trim()))
-      .filter((x) => x.length > 1 && !['의', '을', '를', '은', '는', '이', '가', '과', '와', '및', '에', '에서', '으로', '로', '도', '만', '것'].includes(x));
-  }
 
   const ANTONYM_PAIRS = [
     ['증가', '감소'], ['증가', '저하'], ['증대', '감소'], ['증대', '저하'],
@@ -14385,6 +13301,8 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     ['프리스플리팅', 'pre-splitting', 'presplitting', '프리 스플리팅'], ['베노토', 'benoto'], ['어스드릴', 'earth drill'],
     ['리버스서큘레이션', 'RCD', '역순환'], ['슬립폼', 'slip form'], ['슬라이딩폼', 'sliding form'],
     ['캔틸레버', 'FCM', '외팔보'], ['이동식 지보', 'MSS'], ['연속압출', '압출공법', 'ILM'], ['프리캐스트 세그먼트', 'PSM'],
+    ['딥웰', 'deep well', '딥 웰'], ['그래블드레인', 'gravel drain', '그래블 드레인', '쇄석드레인'], ['프리보링', 'preboring', 'pre-boring'], ['팩드레인', 'pack drain', '팩 드레인'], ['디워터링', 'dewatering'],
+    ['오픈컷', 'open cut', '오픈 컷'], ['드라이독', 'dry dock', '건선거', '드라이도크'], ['플로팅독', 'floating dock', '부선거', '플로팅도크'], ['아일랜드', 'island'], ['트렌치컷', 'trench cut', '트렌치 컷'], ['암반평점', 'RMR'],
     ['지오텍스타일', 'geotextile'], ['지오그리드', 'geogrid'], ['지오멤브레인', 'geomembrane'], ['지오콤포지트', 'geocomposite'],
     ['평판재하시험', 'PBT', 'PLT'], ['표준관입시험', 'SPT'], ['콘관입시험', 'CPT', '원추관입시험'], ['공내재하시험', '프레셔미터', 'PMT'],
     ['딜라토미터', 'DMT'], ['베인시험', 'vane'], ['액성한계', 'LL'], ['소성한계', 'PL'], ['수축한계', 'SL'],
@@ -14435,7 +13353,8 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     if (!raw) return [];
     const lines = raw.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
     if (lines.length > 1) {
-      const stripped = lines.map(x => x.replace(/^\s*(?:\d+[\.\)]|\([0-9a-zA-Z가-힣]+\)|[①-⑳•\-])\s*/, '').trim()).filter(Boolean);
+      // [v14.0] [목적]처럼 묶음 이름만 적은 줄은 답 항목이 아님
+      const stripped = lines.filter(x => !/^\[[^\]]+\]$/.test(x)).map(x => x.replace(/^\s*(?:\d+[\.\)]|\([0-9a-zA-Z가-힣]+\)|[①-⑳•\-])\s*/, '').trim()).filter(Boolean);
       if (stripped.length) return [...new Set(stripped)];
     }
     return splitOutsideParens(raw, [',', '/']).map(x => x.replace(/^\s*(?:\d+[\.\)]|\([0-9a-zA-Z가-힣]+\)|[①-⑳•\-])\s*/, '').trim()).filter(Boolean);
@@ -14533,9 +13452,127 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     return diceSimilarity(an, un) >= 0.72;
   }
 
-  function matchItem(v, u) {
-    return matchValue(v, u);
+
+  // ---------------------------------------------------------------------
+  // [v14.0] 문장으로 된 답의 너그러운 비교
+  //  예: 모범답안 "물-시멘트비를 낮게 한다" ↔ 내 답 "물시멘트비를 작게" → 같은 답으로 인정
+  //      "침하 방지" ↔ "침하 증가"처럼 뜻이 반대면 인정하지 않음
+  // ---------------------------------------------------------------------
+  const SENT_MARKS = [
+    ['BADQ', /비경제/], ['GOODQ', /[^비]경제적|저렴|(?:^|\s)싸(?:다|서|고|지)|(?:^|\s)싼/],
+    ['NEG', /않|없|못(?:하|한|해)|(?:^|\s)안\s|안 ?된|안 ?되|아니|방지|억제|막(?:는|아|기|을|음|고)|예방|금지|이내|이하|넘지|금물|피(?:할|한다|하고)/],
+    ['HARD', /어렵|어려|곤란|힘들|불가|까다|복잡/], ['EASY', /쉽|쉬|편리|편하|간단|간편|단순|원활|가능/],
+    ['FAST', /빠르|빠른|빠를|빨라|빨리|신속|단축/], ['SLOW', /느리|느린|느려|지연|늦(?:어|다|게|은)/],
+    ['UP', /큼|증가|증대|증진|향상|상승|높|크(?:게|다|고|며|기|면)|클\s|커(?:서|야|지|진)|(?:^|\s)큰|늘(?:리|린|려|어|인)|키(?:운|워|우)|깊(?:게|은|다|고|어)|길(?:게|다|고|어)|넓|두껍|두꺼|많|무겁|무거|올(?:린|려|리|라)|오르|촉진|강화|충분|과대|과다|너무|강(?:하|한|해)\s?/],
+    ['DOWN', /감소|하강|저감|저하|경감|완화|최소|축소|낮|작(?:게|은|다|고|아|을|으|음)|적(?:게|은|다|고|어|을|으|음)|줄(?:이|인|여|어|임)|짧|얇|얕|좁|가볍|가벼|내린|내려|떨어(?:진|져)|약(?:하|한|해)|(?:^|\s)덜\s/],
+    ['GOOD', /좋|양호|우수|뛰어|유리/], ['BAD', /나쁘|나쁜|나쁠|나빠|불량|불리/],
+    ['SAME', /같(?:다|은|고|게)|동일|일정|균일|균질|균등/], ['DIFF', /다르|다른|달라/],
+    ['RISK', /우려|염려|위험/], ['SAFE', /안전/], ['PERP', /직교/], ['PARA', /평행|나란/], ['HINDER', /방해|저해|악화|해친/], ['EXP', /비싸|비싼|고가의/], ['REMOVE', /제거|없앤|없애|걷어/], ['END', /끝난|끝나|완료된|종료/], ['ONGO', /진행/], ['FLAT', /수평/], ['SLOPE', /경사/], ['STEEP', /급(?:하|한|할|경사)/], ['GENTLE', /완만/]
+  ];
+  const MARK_NOUN = new Set(['PERP', 'PARA', 'FLAT', 'SLOPE', 'SAFE', 'ONGO', 'END', 'REMOVE']);   // 낱말 자체가 뜻을 가지는 표시: 낱말 비교에도 씀
+  const MARK_CONFLICT = [['UP', 'DOWN'], ['HARD', 'EASY'], ['FAST', 'SLOW'], ['GOOD', 'BAD'], ['GOODQ', 'BADQ'], ['SAME', 'DIFF'], ['GOODQ', 'UP'], ['BADQ', 'DOWN'], ['EASY', 'SLOW'], ['GOOD', 'HARD'], ['BAD', 'EASY'], ['PERP', 'PARA'], ['SAFE', 'RISK'], ['EXP', 'GOODQ'], ['EXP', 'GOOD'], ['EXP', 'DOWN'], ['END', 'ONGO'], ['FLAT', 'SLOPE'], ['STEEP', 'GENTLE']];
+  const NEG_NEAR = /않|없|못|방지|억제|막|예방|금지|이내|이하|넘지|안 /;
+  const DIR_UP = /증가|증대|증진|향상|상승|높|크(?:게|다|고|며|기|면)|클\s|커(?:서|야|지|진)|(?:^|\s)큰|늘|깊(?:게|은|다|고|어)|길(?:게|다|고|어)|넓|두껍|많/, DIR_DOWN = /감소|저감|저하|경감|완화|최소|축소|낮|작(?:게|은|다|고|아|을|으)|적(?:게|은|다|고|어|을|으)|줄|짧|얇|얕|좁/;
+  // 뜻이 같은 낱말을 한 낱말로 (방향 낱말을 찾기 전에 적용)
+  const SENT_SAME = [
+    [/높이(?=[\s가를의에와로는은]|$)/g, '고저'], [/크기/g, '치수'], [/넓이/g, '면적'], [/흙의 질/g, '흙'],
+    [/용이(?:하다|한|하게|하고|할|하며|함|하도록|하여야|해야)?/g, '쉽다'], [/불확실/g, '확실 없'], [/불균일|불균질|불균등/g, '다르다'], [/비대칭/g, '짝짝이'], [/불안전/g, '위험'], [/급하지\s*않[가-힣]*/g, '완만'], [/불안정/g, '안정 없'], [/불충분/g, '충분 없'], [/불투수/g, '차수'], [/비동결성?/g, '동결 않'],
+    [/착오|잘못(?:된|했을|하여|해서|함)?|틀(?:렸|린|려)[가-힣]*/g, '실수'], [/물\s*[-/·]?\s*(?:시멘트|결합재)\s*비|w\s*\/\s*[cb]/gi, '물시멘트비'],
+    [/(?:근입|관입)\s*깊이|근입심도|묻힘\s*깊이/g, '근입깊이'], [/깊(?:이|게)\s*박[가-힣]*/g, '근입깊이 깊게'], [/널말뚝|시트\s*파일|sheet\s*pile|흙막이\s*(?:벽|공)?|토류벽/g, '흙막이'],
+    [/저면|바닥면?/g, '저면'], [/(?:리바운드|튀어나오는|반발)\s*량?/g, '반발'], [/직각(?:으로)?|수직으로 만/g, '직교'], [/한눈에?/g, '일목요연'], [/제약/g, '제한'], [/작업장|제작\s*장/g, '제작장'],
+    [/(^|\s)구배/g, ' 경사'], [/기울기|기울어/g, '경사'], [/평평|평탄|평면/g, '평탄'], [/떨어뜨리?|떨어지|낙하/g, '낙하'], [/낙석|붕락|낙반/g, '붕락'], [/계속/g, '연속'], [/지수성|차수성/g, '차수성'], [/도포|바르|바른|피복하|칠하/g, '도포'],
+    [/비비기|비빔|비빌|비비는|섞/g, '혼합'], [/토질|흙|토사/g, '흙'], [/공사비|시공비|건설비|비용|가격/g, '공사비'], [/공사\s*기간|공기(?=가|를|\s|$)/g, '공사기간'], [/인건비|노무(?:관리)?비/g, '노무비'],
+    [/이물질|불순물|유해물/g, '이물질'], [/보수|수리(?=[\s가를하]|$)/g, '보수'], [/장비|기계/g, '기계'], [/도심지?|시내/g, '도심'], [/수밀성|방수성?/g, '방수'], [/약품|약액/g, '약액'], [/접착|부착/g, '부착'],
+    [/(?:쳐야|친다|칠 때|쳐서)/g, '타설'], [/소음 ?진동/g, '소음 진동'], [/먼지|분진/g, '분진'], [/잠함병|케이슨병/g, '케이슨병'], [/장애물|장해물/g, '장해물'], [/영하/g, '0 이하'], [/뜬\s*돌|부석/g, '부석'],
+    [/rmr|암반\s*평점/g, '암반평점'], [/(?:제어|조절)\s*(?:발파|폭파)/g, '조절발파'], [/바꾸|바꾼|바꿔|교체|치환/g, '치환'], [/물이?\s*튀[가-힣]*/g, '물튀김'], [/운반\s*도?로/g, '운반로'], [/몰리|집중/g, '집중'], [/부풀[가-힣]*|부풂/g, '팽창'], [/(?:^|\s)끝(?=[이을에\s])/g, ' 선단'], [/남(?:을|는|아)/g, '잔류'], [/자중|사하중/g, '사하중'], [/저발열|저열|수화열이?\s*(?:낮|적|작)[가-힣]*/g, '저발열'], [/제내지?(?:와|과|·|\s)*제?외지?/g, '내외'], [/다루기|다루는|취급/g, '취급'], [/물을?\s*(?:많이\s*)?저장/g, '많은 저수'], [/다니기|주행하기/g, '주행성']
+  ];
+  // 어느 답에나 붙는 말: 비교에서 뺌
+  const SENT_STOP = new Set(['으로', '에서', '에게', '부터', '까지', '이나', '에는', '로는', '시킨다', '시키는', '시켜', '한다', '하다', '된다', '있다', '있을', '있는', '있도록', '것', '것을', '것이', '곳', '곳에', '수', '등', '및', '또는', '때', '경우', '위해', '위한', '위하여', '의한', '의해', '의해서', '대한', '대해', '대해서', '대하여', '통해', '때문에', '방법', '공법', '방식', '설치', '사용', '적용', '실시', '시행', '이용', '작업', '시공시', '타설시', '한', '할', '하고', '하여', '하는', '하기', '되는', '되어', '되도록', '하도록', '정도', '모두', '각', '각각', '잘', '더', '매우', '비교적', '약간', '미리', '충분히', '충분', '확보', '결정', '선정', '산출', '산정', '판정', '확인', '검토', '검사', '측정', '역할', '작용', '효과', '기능', '목적', '영향', '현상', '있어', '필요', '필요하다', '해야', '준다', '가한다', '가하', '재하', '만든다', '만들', '두는', '둔다', '두', '쓴다', '쓰기', '쓰', '넣는다', '넣는', '넣', '박는다', '박는', '박', '난다', '나타날', '나타나', '보일', '보이', '그', '이', '가능', '정확하게', '정확', '정확히', '하게', '처리', '상태', '유지', '형성', '규정', '특성', '성능', '적합성', '적절', '대책', '시설', '따른', '따라', '발생', '생긴다', '생길', '생긴', '소정', '상당', '적당', '적당히', '철저히', '철저', '세움', '세운다', '수립', '전에', '뒤에', '후에', '존재', '이론상', '가지', '이동', '곳일', '장소', '자체']);
+  // 외래어·약어 표기를 한 가지로 (SYNONYM_GROUPS + 문장에 자주 나오는 말)
+  const expandTerms = SYNONYM_GROUPS.concat([['그라우팅', 'grouting'], ['드레인', 'drain'], ['말뚝', '파일(?!링)', 'pile']])
+    .map((g) => [new RegExp('(?:' + g.slice(1).filter((x) => x.length >= 3).map((x) => x.toLowerCase().replace(/[-\s]+/g, '[-\\s]*')).join('|') + ')', 'g'), g[0].toLowerCase().replace(/\s+/g, '')]).filter(([re]) => re.source !== '(?:)');
+  const cutParen = (s) => String(s || '').toLowerCase().replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/[.,;:·"“”'‘’]/g, ' ');
+  function sentNorm(s) { let t = ' ' + cutParen(s) + ' '; expandTerms.forEach(([re, to]) => { t = t.replace(re, to); }); SENT_SAME.forEach(([re, to]) => { t = t.replace(re, ' ' + to + ' '); }); return t.replace(/\s+/g, ' '); }
+  function sentMarks(t) { const m = new Set(); SENT_MARKS.forEach(([k, re]) => { if (re.test(t)) m.add(k); }); return m; }
+  function sentTokens(t) {
+    const out = [];
+    t.split(/[\s\-~/]+/).forEach((w) => {
+      let x = w.replace(/[^가-힣a-z0-9%]/g, ''); if (!x || SENT_STOP.has(x)) return;
+      x = x.replace(/(?:하기가|하기에|하기|하지|하여야|하여|하면|하는|하게|하고|한다|하다|할|해서|해야|시켜서는|시켜서|시켜|시킨다|시키는|시키지|되지|되어|되는|된다|될|되도록|이다|이고|이며)$/, '') || x;
+      if (x.length >= 3) x = x.replace(/(?:에서|으로|부터|까지|에게|로서|로써|들의|과의|와의|이나|이|가|을|를|은|는|의|에|과|와|로|도)$/, '') || x;
+      x = x.replace(/^([물흙폭암보면벽댐관])(?:의|이|가|을|를|은|는|에|과|로)$/, '$1');
+      if (x.length >= 3) x = x.replace(/(?:인|일)$/, '') || x;
+      if (x.length >= 4) x = x.replace(/(?:발생|방지|검사|측정|역할|작용|억제|시설|대책)$/, '') || x;
+      if (!x || SENT_STOP.has(x) || (x.length < 2 && !/^[물흙폭암보면벽댐관]$/.test(x))) return;
+      if (x.length <= 4 && SENT_MARKS.some(([k, re]) => !MARK_NOUN.has(k) && re.test(' ' + x + ' '))) return;   // '낮게·크게·방지' 같은 방향 낱말은 따로 비교
+      out.push(x);
+    });
+    return [...new Set(out)];
   }
+  const GENERIC_HEAD = new Set(['시공', '공사', '지반', '콘크', '재료', '구조', '시험', '작업', '방법', '효과', '상태', '장치', '기준', '발생', '설치', '사용', '시멘']);
+  // 낱말이 얼마나 겹치는지 (0~1)
+  function tokHit(tok, toks, text) {
+    if (toks.includes(tok) || (tok.length >= 2 && text.includes(tok))) return 1;
+    let best = 0;
+    toks.forEach((b) => {
+      if (b.length >= 2 && tok.includes(b)) best = Math.max(best, 0.6, b.length / tok.length);
+      else if (tok.length === 1 && b.length <= 3 && b.includes(tok)) best = Math.max(best, 0.5);
+      else if (tok.length >= 3 && b.length >= 3 && tok.slice(0, 2) === b.slice(0, 2) && !GENERIC_HEAD.has(tok.slice(0, 2))) best = Math.max(best, 0.7);
+    });
+    return best;
+  }
+  const ACTION = /(?:설치|사용|이용|적용|실시|처리|제거|타설|도포|결정|선정|확인|검토|검사|측정|판정|산정|산출|확보|역할|작용|발생|필요|공급|지지|분담|냉각)/;
+  // 점수(0~1). 0이면 다른 답. common: 여러 모범답안에 똑같이 나오는 낱말(문제의 배경 낱말)
+  function sentenceScore(target, input, common) {
+    const plain = String(target).replace(/\([^)]*\)|\[[^\]]*\]/g, ' '), full = [plain];
+    if (/[(\[]/.test(target)) full.push(String(target).replace(/[()[\]]/g, ' '));
+    // '누수를 방지하여 차수성 증진'처럼 두 가지를 이어 적은 답은 한쪽만 맞게 써도 인정
+    const parts = plain.split(/(?:도록|하여|하고|하며|이며|시켜|므로|아서|어서|해서|되어|넓고|높고|적고|좁고|좋고)\s*,?\s+/).map((x) => x.trim()).filter((x) => x.replace(/\s/g, '').length >= 4);
+    let best = 0;
+    full.forEach((t) => { best = Math.max(best, clauseScore(t, input, common)); });
+    if (parts.length >= 2) {
+      // 이어 적은 말의 앞쪽 서술어를 잃지 않게 앞 조각에는 연결어까지 붙여 비교
+      let rest = plain; parts.forEach((p) => { const i = rest.indexOf(p); const seg = i >= 0 ? rest.slice(i, i + p.length + 5) : p; best = Math.max(best, 0.92 * clauseScore(seg, input, common)); if (i >= 0) rest = rest.slice(i + p.length); });
+    }
+    return best;
+  }
+  function clauseScore(target, input, common) {
+    const a = sentNorm(target), b = sentNorm(input), ma = sentMarks(a), mb = sentMarks(b);
+    for (const [x, y] of MARK_CONFLICT) { if ((ma.has(x) && !ma.has(y) && mb.has(y) && !mb.has(x)) || (ma.has(y) && !ma.has(x) && mb.has(x) && !mb.has(y))) return 0; }
+    if (ma.has('NEG') && !mb.has('NEG') && !mb.has('DOWN') && !mb.has('HARD') && !ma.has('HARD')) return 0;   // '~않는다'를 '~한다'로 쓴 답
+    if (mb.has('NEG') && !ma.has('NEG') && !ma.has('DOWN') && !ma.has('HARD') && !ma.has('BADQ')) return 0;
+    if (ma.has('RISK') && mb.has('NEG') && !ma.has('NEG')) return 0;
+    if (mb.has('HINDER') && !ma.has('HINDER')) return 0;
+    if (mb.has('BAD') && !['BAD', 'DOWN', 'NEG', 'HARD', 'BADQ', 'SLOW'].some((m) => ma.has(m))) return 0;
+    if (mb.has('REMOVE') && !ma.has('REMOVE') && !ma.has('NEG')) return 0;
+    const raw = (t) => t.split(/\s+/).map((x) => x.replace(/[^가-힣a-z0-9]/g, '').replace(/(?:일|할|이다|하다)$/, '')).filter((x) => x.length >= 2 && !SENT_STOP.has(x));
+    let ta = sentTokens(a), tb = sentTokens(b); if (!ta.length) ta = raw(a); if (!tb.length) tb = raw(b); if (!ta.length || !tb.length) return 0;
+    const na = a.replace(/\s/g, ''), nb = b.replace(/\s/g, '');
+    const numA = a.match(/\d+(?:\.\d+)?/g) || [], numB = b.match(/\d+(?:\.\d+)?/g) || [];
+    if (numB.length && numA.length && !numB.every((n) => numA.includes(n))) return 0;
+    const own = ta.filter((t) => !common.has(t)), key = own.length ? own : ta;
+    // 같은 낱말 바로 뒤의 방향(늘림·줄임)이 서로 반대면 다른 답
+    const localDir = (txt, tok) => { const i = txt.indexOf(tok); if (i < 0) return ''; const seg = txt.slice(i + tok.length, i + tok.length + 15), u = seg.search(DIR_UP), d = seg.search(DIR_DOWN); return u < 0 && d < 0 ? '' : (d < 0 || (u >= 0 && u < d) ? 'u' : 'd'); };
+    for (const t of tb) { if (t.length < 2) continue; const x = localDir(a, t), y = localDir(b, t); if (x && y && x !== y) return 0; }
+    if (mb.has('NEG') && tb.length === 1 && tb[0].length >= 2 && a.includes(tb[0])) {
+      const tail = (txt) => { const i = txt.indexOf(tb[0]); return i < 0 ? '' : txt.slice(i + tb[0].length, i + tb[0].length + 10); };
+      if (NEG_NEAR.test(tail(b)) && !NEG_NEAR.test(tail(a)) && !DIR_DOWN.test(tail(a))) return 0;
+    }
+    const w = tb.map((t) => (common.has(t) ? 0.3 : (/(?:다|는|던|게)$|.{2}면$/.test(t) ? 0.35 : (/^(?:재료|물질|흙|지반|콘크리트)$/.test(t) ? 0.5 : 1)))), wsum = w.reduce((x, y) => x + y, 0);
+    const cu = tb.reduce((x, t, i) => x + tokHit(t, ta, na) * w[i], 0) / wsum;
+    const shared = [...mb].filter((m) => ma.has(m)).length;
+    const ct = key.reduce((x, t) => x + tokHit(t, tb, nb), 0) / key.length;
+    if (cu < (shared || ct >= 0.5 ? 0.5 : 0.55) || ct <= 0) return 0;
+    const marked = mb.size > 0 || ACTION.test(b) || /(?:다|것|기|함|됨)$/.test(String(input).trim());
+    if (tb.length === 1 && !(shared ? ct >= 0.15 : (marked ? (tb[0].length >= 3 || ct >= 0.3) : ct >= 0.5))) return 0;
+    if (tb.length >= 2 && ct < 0.15) return 0;
+    return Math.min(1, cu * 0.55 + ct * 0.3 + (shared ? 0.15 : 0));
+  }
+  // 여러 모범답안의 절반 이상에 나오는 낱말
+  function commonTokens(answers) { const n = {}; answers.forEach((x) => sentTokens(sentNorm(x)).forEach((t) => { n[t] = (n[t] || 0) + 1; })); return new Set(Object.keys(n).filter((t) => answers.length >= 3 && n[t] >= answers.length / 2)); }
+  // 문장형 답인지: 서술어·방향 낱말이 있거나 긴 답. '커튼 그라우팅' 같은 이름은 해당 없음
+  function isSentenceAnswer(x) { const t = cutParen(x).replace(/\s+/g, ' ').trim(); return /(?:다|것|위해서?|경우|때|방법|함|됨)$/.test(t) || sentMarks(sentNorm(t)).size > 0 || ACTION.test(t) || /\s(?:및|와|과)\s|[가-힣](?:의|을|를|이|가|에|로|은|는)\s/.test(t) || t.replace(/\s/g, '').length >= 11; }
+  window.__sentenceScore = sentenceScore;
 
   function parseRawUserItems(text) {
     const raw = String(text || '').trim();
@@ -14732,6 +13769,29 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
       }
     });
 
+    // [v14.0] 2차: 문장형 답은 뜻이 같은 표현이면 인정 (점수가 높은 짝부터 1:1로)
+    if (q.gradingType !== 'desc' && answers.length >= 2 && usedUserIndices.size < uniqueUserItems.length) {
+      const common = commonTokens(answers), pairs = [];
+      uniqueUserItems.forEach((u, ui) => {
+        if (usedUserIndices.has(ui)) return;
+        const sc = answers.map((ans, ai) => [isSentenceAnswer(ans) ? sentenceScore(ans, u, common) : 0, ai]).filter((x) => x[0] > 0).sort((x, y) => y[0] - x[0]);
+        if (!sc.length) return;
+        const top = sc[0][0];
+        // 이미 맞힌 답을 다른 말로 한 번 더 쓴 경우는 새 답으로 세지 않음
+        if (sc.some(([s, ai]) => s >= top - 0.02 && matchedIndices.has(ai)) && !sc.some(([s, ai]) => s >= top - 0.02 && !matchedIndices.has(ai))) return;
+        sc.forEach(([s, ai]) => { if (!matchedIndices.has(ai) && s >= top - 0.12) pairs.push([s, ai, ui]); });
+      });
+      pairs.sort((x, y) => y[0] - x[0]).forEach(([, ai, ui]) => {
+        if (matchedIndices.has(ai) || usedUserIndices.has(ui)) return;
+        matchedIndices.add(ai); usedUserIndices.add(ui); matched.push(answers[ai]);
+        const k = missed.indexOf(answers[ai]); if (k >= 0) missed.splice(k, 1);
+      });
+    }
+    // [v14.0] 물음이 여러 개인 문제(목적 2가지 + 종류 4가지 등)는 묶음마다 필요한 수를 따로 확인
+    if (Array.isArray(q.groups) && q.groups.length) {
+      const st = q.groups.map(g => ({ label: g.label, need: g.need, got: g.items.filter(i => matchedIndices.has(i)).length }));
+      return { isCorrect: st.every(x => x.got >= x.need), matched, missed, count: st.reduce((a, x) => a + Math.min(x.need, x.got), 0), target: st.reduce((a, x) => a + x.need, 0), groups: st };
+    }
     const needed = q.minCriteriaRequired || extractRequiredCount(q.question);
     const target = needed || answers.length;
     const isCorrect = answers.length >= 2 ? (matchedIndices.size >= target) : (matchedIndices.size > 0);
@@ -15230,8 +14290,6 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     if (qId) savePracticalDraft(qId, val);
   };
 
-  window.handleCalcInput = function() {};
-  window.handleCpmInput = function() {};
 
   // Render Current Question Workspace (최상단 중심 배치)
   function renderCurrentPracticalQuestion() {
@@ -15420,6 +14478,7 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
   html += '  <div class="prac-answer-header">';
   html += '    <label for="prac-input-desc" class="prac-answer-label">답안 입력</label>';
   html += '    <span class="prac-input-guide-text">' + inputHint + '</span>';
+  html += '    <button type="button" class="prac-grade-top" onclick="window.submitPracticalAnswer()">채점</button>';   // [v14.0] 자판이 열려도 보이는 채점 버튼 (휴대폰)
   html += '  </div>';
 
   html += '  ' + typeBannerHtml;
@@ -16131,9 +15190,6 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
   window.jumpToPracticalQuestion = jumpToPracticalQuestion;
   window.getActivePracticalQuestionList = function() { return [...activeQuestionList]; };
   window.getCurrentPracticalMode = function() { return currentMode; };
-  window.getCurrentPracticalRound = function() { return currentRoundFilter; };
-  window.getCurrentPracticalFilterType = function() { return currentFilterType; };
-  window.getCurrentPracticalSearchQuery = function() { return currentSearchQuery; };
   window.prevPracticalQuestion = prevPracticalQuestion;
   window.nextPracticalQuestion = nextPracticalQuestion;
   window.submitPracticalAnswer = submitPracticalAnswer;
@@ -16169,7 +15225,6 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
   window.setPracFontSize = setPracFontSize;
   window.gradeDescAnswer = gradeDescAnswer;
   window.refreshPracticalUI = function() { try { renderCurrentPracticalQuestion(); renderPracticalMatrix(); updatePracticalStatsUI(); updateFilterUIControls(); } catch (e) {} };
-  window.getCurrentPracticalQuestionId = function() { const it = activeQuestionList[currentActiveIndex]; return (it && typeof it === 'object') ? it.id : it; };
   window.resumePracticalSession = resumePracticalSession;
   window.savePracticalSession = savePracticalSession;
 
@@ -16197,4 +15252,3 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
   };
 
   // Safe stub for pruned calculator
-  window.calculateDisposableIncome = function() {};

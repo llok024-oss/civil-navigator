@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = os.path.join(ROOT, 'index.html')
 SW = os.path.join(ROOT, 'sw.js')
 SKIP_DIRS = {'.git', '.github', 'tools', 'tests', 'node_modules'}
-SKIP_FILES = {'sw.js', 'README.md', '.gitignore', '.nojekyll', 'questions.json', 'questions.xlsx'}
+SKIP_FILES = {'sw.js', 'README.md', 'CHANGELOG.md', '.gitignore', '.nojekyll', 'questions.json', 'questions.xlsx'}
 VREF = re.compile(r'((?:href|src)="(?!https?:|//|#|data:|mailto:)[^"?]+)\?v=[^"]*"')
 
 

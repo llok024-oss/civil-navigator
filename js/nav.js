@@ -63,6 +63,7 @@
     if (top && cfg[top[1]] && cfg[top[1]][0]) return cfg[top[1]][0].title;
     return '';
   }
+  window.cnRouteLabel = routeLabel;
   function knownTitles() { const s = new Set(); const cfg = window.SUBPILL_CONFIG || {}; for (const k in cfg) (cfg[k] || []).forEach(x => { if (x && x.title) s.add(x.title); }); return s; }
   function recordRecent() {
     const r = routeOf(location.hash);
@@ -220,6 +221,21 @@
   // ---------- [v13.7] 휴대폰: 긴 상자 접기 · 비교표 기관별 접기 · 진단 결과 요약 막대 ----------
   const foldBtn = (open) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cn-fold-b'; b.setAttribute('aria-expanded', String(open)); b.textContent = open ? '접기' : '펼치기'; return b; };
   function setFold(box, b, open) { box.classList.toggle('is-open', open); b.setAttribute('aria-expanded', String(open)); b.textContent = open ? '접기' : '펼치기'; }
+  // 접힌 상자를 열고 싶을 때 (바로가기 버튼 등)
+  window.cnOpenFold = (id) => { const box = $(id); if (!box) return; const b = box.querySelector('.cn-fold-b'); if (b && !box.classList.contains('is-open')) setFold(box, b, true); };
+  // [v14.0] 바로가기·검색으로 온 자리가 접혀 있으면 펼침 (휴대폰 접기 상자, 비교표 행, 진로 비교표, 접이식 글)
+  window.cnReveal = (el) => {
+    if (!el) return; buildFolds();
+    for (let p = el; p && p !== document.body; p = p.parentElement) {
+      if (p.tagName === 'DETAILS') p.open = true;
+      const b = (p.matches('[data-cn-fold], .cn-fold-row')) ? p.querySelector('.cn-fold-b') : null;
+      if (b && !p.classList.contains('is-open')) setFold(p, b, true);
+    }
+    const qa = el.closest('.qa-item'), qb = qa && qa.querySelector('button[aria-expanded="false"]');
+    if (qb && typeof window.toggleQA === 'function') window.toggleQA(qb);
+    const t = $('comparison-table-wrapper');
+    if (t && t.classList.contains('hidden') && (t.contains(el) || el.id === 'cn-life-table') && typeof window.toggleComparisonTable === 'function') window.toggleComparisonTable();
+  };
   function buildFolds() {
     document.querySelectorAll('[data-cn-fold]').forEach(box => {
       if (box.dataset.cnFoldOn) return; const head = box.querySelector('[data-cn-fh]'); if (!head) return;
@@ -251,7 +267,12 @@
   // ---------- 연결 ----------
   let raf = 0;
   function onScroll() { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; spy(); updateFab(); updateSpecBar(); }); }
-  function refresh() { buildFolds(); buildToc(); stackTables(); updateSpecBar(); }
+  // [v14.0] 휴대폰: 짧은 분류 표시(공기업, BIM/토공 …)가 좁은 칸에서 세로로 쪼개지지 않게
+  function keepBadges() {
+    if (window.innerWidth >= 640) return;
+    document.querySelectorAll('main span[class*="rounded"][class*="px-"]:not(.cn-nw)').forEach(s => { if (s.offsetParent && !s.firstElementChild && s.textContent.trim().length <= 12) s.classList.add('cn-nw'); });
+  }
+  function refresh() { buildFolds(); buildToc(); stackTables(); updateSpecBar(); keepBadges(); }
   function onRoute() { closeSheet(); activeId = ''; setTimeout(refresh, 450); recordRecent(); }
   let tgl = 0;
   document.addEventListener('toggle', (e) => { if (e.target.tagName === 'DETAILS') { clearTimeout(tgl); tgl = setTimeout(buildToc, 120); } }, true);

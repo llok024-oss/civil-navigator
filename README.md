@@ -1,6 +1,6 @@
 # Civil Navigator
 
-토목공학과 학생을 위한 진로 비교, 토목기사 실기(말따먹기 315제·계산문제 35유형) 연습, 채용요건 점검, 기술면접 준비를 한곳에 모은 무료 학습 가이드입니다.
+토목공학과 학생을 위한 진로 비교, 토목기사 실기(말따먹기 315제·계산문제 55유형) 연습, 채용요건 점검, 기술면접 준비를 한곳에 모은 무료 학습 가이드입니다.
 설치 없이 브라우저에서 열리고, 한 번 방문하면 인터넷이 없어도 쓸 수 있습니다(PWA).
 
 ---
@@ -20,7 +20,7 @@
 4. 1~2분 뒤 `https://<아이디>.github.io/civil-navigator/` 로 열립니다.
 
 > 주소가 바뀌면 브라우저는 기록을 따로 보관합니다. 예전 HTML 파일로 풀던 기록은
-> **그 파일에서 내 기록 → 기록 파일 저장 → 사이트에서 내 기록 → 기록 불러오기**로 옮기세요. (사이트 첫 방문 때 안내가 뜹니다.)
+> **그 파일에서 내 기록 → 기록 파일 저장 → 사이트에서 내 기록 → 기록 불러오기**로 옮기세요. (홈의 '자주 찾는 질문'에도 방법이 있습니다.)
 
 ## 2. 내 컴퓨터에서 미리 보기
 
@@ -53,11 +53,14 @@ python3 tools/release.py
 
 ### 다가오는 일정 (홈 화면)
 `data/schedule.js`에 한 줄씩 추가합니다. 날짜가 지나면 홈에서 자동으로 빠지고, 남은 일정이 없으면 개발자 도구 콘솔에 알림이 뜹니다.
+`checkedNote`에는 따로 확인한 항목과 날짜를 적습니다(없으면 빈 따옴표). 시험일까지 계획·검색 바로 답·홈 일정·달력 파일은 모두 이 목록을 읽습니다.
 본문 곳곳의 날짜는 따로 고쳐야 합니다:
 | 어디 | 파일 | 찾을 말 |
 |---|---|---|
 | 채용 기준 비교표·한능검 안내 | `index.html` | `제82회`, `2027.03.27` |
 | 채용요건 진단(기관별 공고 데이터) | `js/app.js` | `TARGET_COMPANY_DB`, `RECRUIT_RULES` |
+| 채용요건 진단(목표별 안내·다음 할 일) | `js/guide.js` | `GOALS`, `ROUND`, `nextStep` |
+| 검색 바로 답 | `js/guide.js` | `const QA` |
 | 자주 찾는 질문 | `index.html` | `cn-home-faq` |
 | 정보 확인일(화면 위 회색 줄) | `js/config.js` | `CN_CONTENT_CHECKED` |
 
@@ -67,7 +70,7 @@ python3 tools/release.py
 
 ### 화면 글·기능
 - 글과 화면 구성: `index.html`
-- 기능: `js/app.js`(기본 기능) · `js/maldda.js`(말따먹기 학습 도구) · `js/calc.js`(계산문제) · `js/nav.js`(검색·목차) · `js/pwa.js`(설치·백업 알림·일정)
+- 기능: `js/app.js`(기본 기능) · `js/maldda.js`(말따먹기 학습 도구) · `js/calc.js`(계산문제) · `js/guide.js`(목표별 안내·검색 바로 답·면접 말하기 연습·시험일까지 계획) · `js/nav.js`(목차·최근 본 화면) · `js/pwa.js`(설치·백업 알림·일정)
 - 디자인: `css/app.css` · `css/site.css`
 
 ## 4. 자동 점검
@@ -76,8 +79,9 @@ python3 tools/release.py
 - 문항 데이터 형식, 버전 찍기 여부
 - 23개 화면이 오류 없이 열리는지
 - 모든 문항의 모범답안이 정답으로 채점되고 엉뚱한 답은 걸러지는지 (회차별 문구 포함)
-- 계산문제 35개 유형이 정상 숫자를 만드는지
+- 계산문제 55개 유형이 정상 숫자를 만드는지
 - 실전모드 제출·채점·이력 저장, 서비스워커·manifest
+- 뜻이 같은 서술형 답을 맞게 채점하는지, 목표별 안내·토익 환산·시험 계획·말하기 연습·달력 파일이 동작하는지
 - 휴대폰 화면에서 가로로 넘치는 화면이 없는지
 
 실패하면 저장소 **Actions** 탭에 빨간 ✕와 이유가 표시되고 메일이 옵니다. 내 컴퓨터에서 돌리려면:
@@ -98,7 +102,7 @@ node tests/smoke.mjs
 index.html              화면 (글·구성)
 404.html                잘못된 주소로 들어오면 홈(또는 같은 화면)으로 보내 주는 페이지
 css/                    base.css · icons.css(아이콘) · app.css · site.css
-js/                     app.js · maldda.js · calc.js · nav.js · config.js · pwa.js
+js/                     app.js · guide.js · maldda.js · calc.js · nav.js · config.js · pwa.js
 data/questions.json     말따먹기 문항 원본 (여기를 고치거나 엑셀로)
 data/practical-db.js    ↑에서 자동 생성 (직접 고치지 않기)
 data/schedule.js        다가오는 일정
@@ -107,4 +111,5 @@ manifest.webmanifest    앱 설치 정보
 sw.js                   오프라인 캐시 (release.py가 자동 갱신)
 tools/                  build_data.py(문항 데이터) · release.py(버전 찍기)
 tests/smoke.mjs         자동 점검
+CHANGELOG.md            전체 변경 이력 (화면 아래에는 최근 것만)
 ```

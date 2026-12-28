@@ -581,5 +581,8 @@
   document.addEventListener('DOMContentLoaded', () => { installHook(); mount(); wrapModes(); });
   window.addEventListener('hashchange', () => { if (Card.st && (location.hash || '').indexOf('#/learn/practical') !== 0) { Card.st = null; stageOff(); } });
   window.cnMalddaGo = function (panel) { const go = () => { if (panel === 'exam' && Exam.resume()) return; showPanel(panel); }; if ((location.hash || '').indexOf('#/learn/practical') === 0) go(); else { location.hash = '#/learn/practical'; setTimeout(go, 500); } };
-  window.cnMaldda = { launch, showPanel, hidePanel, Exam, Card, setMem, stats: () => ({ attempts: allAttempts().length, sessions: load(K.ses, []).length, memorized: memSet().size }), _keys: K };
+  // [v14.0] 시험일까지 계획: 아직 안 푼 문항을 자주 나온 순서로 n개 뽑아 바로 시작
+  const nextIds = (n) => { const p = prog(); return DB().filter(q => !(p[q.id] && p[q.id].solved)).sort((a, b) => (b.frequency || 1) - (a.frequency || 1) || a.id.localeCompare(b.id)).slice(0, n).map(q => q.id); };
+  window.cnMalddaToday = function (n) { const go = () => { const ids = nextIds(n); if (ids.length) launch('cn', ids, `오늘 할 일 ${ids.length}문항`, { kind: 'custom' }); else showPanel('wrongs'); }; if ((location.hash || '').indexOf('#/learn/practical') === 0) go(); else { location.hash = '#/learn/practical'; setTimeout(go, 500); } };
+  window.cnMaldda = { launch, nextIds, showPanel, hidePanel, Exam, Card, setMem, fresh: () => { const a = attempts(), t = ymd(Date.now()); return Object.keys(a).filter(id => { const r = a[id].filter(x => !x.c); return r.length && r.every(x => ymd(x.t) === t); }).length; }, left: (n) => { const p = prog(); return DB().filter(q => (q.frequency || 1) >= (n || 1) && !(p[q.id] && p[q.id].solved)).length; }, stats: () => ({ attempts: allAttempts().length, sessions: load(K.ses, []).length, memorized: memSet().size }), _keys: K };
 })();

@@ -1,4 +1,4 @@
-// Civil Navigator 자동 점검 — 모든 화면을 열고, 채점기·계산문제·말따먹기 도구·모바일 레이아웃(글자 크기·스크롤 시 메뉴 숨김 포함)·화면 이동·예외 상황을 확인합니다.
+// Civil Navigator 자동 점검 — 모든 화면을 열고, 채점기·계산문제·말따먹기 도구·모바일/태블릿 레이아웃(글자 크기·스크롤 시 메뉴 숨김 포함)·화면 이동·v14 기능·예외 상황을 확인합니다.
 // 실행: (다른 창에서) python3 -m http.server 8080   →   node tests/smoke.mjs
 // 환경변수: BASE_URL(기본 http://localhost:8080/), CHROME_PATH(설치된 크롬을 쓸 때)
 import { chromium } from 'playwright';
@@ -246,6 +246,81 @@ console.log('[7-1] 채용 화면');
   if (!f.hid || !f.opened || !f.brief || f.bar) fail('접기 동작 이상: ' + JSON.stringify(f)); else ok('비교표·상자 접기/펼치기');
   if (errors.length) fail('채용 화면 스크립트 오류: ' + errors.join(' | '));
   await ctx.close();
+}
+
+// 7-2) [v14.0] 뜻이 같은 답 채점 · 목표별 안내 · 시험일까지 계획 · 말하기 연습 · 달력 · 검색 바로 답 · 계산문제 표
+//      날짜에 따라 결과가 달라지지 않게 시계를 2026-12-29로 고정
+console.log('[7-2] v14 기능');
+{
+  const NOW = new Date('2026-12-29T09:00:00+09:00');
+  const start = async (w, h, hash) => {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: w < 1000, hasTouch: w < 1000, timezoneId: 'Asia/Seoul' });
+    const page = await ctx.newPage(); const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e))); page.on('dialog', (d) => d.accept().catch(() => {}));
+    await page.clock.install({ time: NOW }); await page.goto(BASE + hash, { waitUntil: 'load' }); await page.waitForTimeout(1200);
+    return { ctx, page, errors };
+  };
+  const { ctx, page, errors } = await start(360, 780, '#/learn/practical');
+  // 학생이 쓸 법한 말로 적은 답은 정답, 뜻이 반대인 답은 오답
+  const gr = await page.evaluate(() => {
+    const good = { 36: '토량 배분|평균 운반거리 산정|토공기계 선정', 73: '압축성이 크다|함수비가 높다|2차 압밀침하가 크다', 105: '노화 방지|방수|미끄럼 방지', 116: '지지력 증가|투수성 감소|침하 방지', 146: '지하수위를 낮춘다|근입깊이를 깊게 한다|차수벽을 설치한다', 158: '공사비가 싸다|시공이 빠르다|배수효과가 좋다|단면이 일정하다|주변 지반 교란이 적다', 188: '제체가 활동하지 않을 것|비탈면이 안정할 것|월류하지 않을 것', 240: '물시멘트비를 작게 한다|피복두께를 크게|양생을 충분히 한다' };
+    const bad = { 73: '압축성이 작다|함수비가 낮다|2차 압밀침하가 작다', 116: '지지력 감소|투수계수 증가|침하 증가', 146: '지하수위를 높인다|근입깊이를 얕게 한다|차수벽 제거', 158: '공사비가 비싸다|시공속도가 느리다|배수효과가 나쁘다|단면이 일정하지 않다|지반을 교란한다', 188: '제체가 활동할 것|비탈면이 불안정할 것|월류할 것', 240: '물시멘트비를 크게|피복두께를 얇게|양생을 짧게' };
+    const Q = {}; window.PRACTICAL_EXAM_DB.forEach((q) => { Q[q.rawId] = q; });
+    const run = (o) => Object.entries(o).filter(([i]) => Q[i]).map(([i, a]) => [i, window.gradeDescAnswer(Q[i], a.split('|').join('\n')).isCorrect]);
+    return { g: run(good).filter((x) => !x[1]).map((x) => x[0]), b: run(bad).filter((x) => x[1]).map((x) => x[0]), n: run(good).length + run(bad).length };
+  });
+  if (gr.g.length || gr.b.length || gr.n < 10) fail(`뜻 기준 채점: 맞는 답이 오답 ${gr.g}, 반대 답이 정답 ${gr.b}, 확인 ${gr.n}개`); else ok(`뜻이 같은 답 정답 · 반대 답 오답 (${gr.n}개)`);
+  // 계산문제: 유형 수 = 화면에 적힌 수, 모든 유형이 360px 화면 안
+  await page.evaluate(() => { location.hash = '#/learn/calc'; }); await page.waitForTimeout(900);
+  const cw = await page.evaluate(async () => {
+    const wide = [];
+    for (const t of window.cnCalc.TYPES) { window.cnCalc.setMode('type', t.id); const b = document.querySelector('[data-cc-act="steps"]'); if (b && /보기/.test(b.textContent)) b.click(); await new Promise((r) => setTimeout(r, 15)); const w = document.documentElement.scrollWidth; if (w > 361) wide.push(`${t.name}(${w}px)`); }
+    const said = [...new Set((document.body.textContent.match(/(\d+)개 유형/g) || []).map((x) => parseInt(x, 10)))];
+    return { wide, said, n: window.cnCalc.TYPES.length };
+  });
+  if (cw.wide.length) fail('360px에서 넘치는 계산문제: ' + cw.wide.join(', ')); else ok(`계산문제 ${cw.n}개 유형 모두 360px 화면 안`);
+  if (cw.said.some((x) => x !== cw.n)) fail(`화면에 적힌 유형 수 ${cw.said} ≠ 실제 ${cw.n}`); else ok('화면에 적힌 유형 수 = 실제 유형 수');
+  // 채용요건 진단: 10개 목표마다 안내, 토익 환산, 기준일 확인이 새로고침해도 남는지
+  await page.evaluate(() => { location.hash = '#/prep/checklist'; }); await page.waitForTimeout(900);
+  const goals = await page.evaluate(() => { const s = document.getElementById('target_company_selector'), miss = []; for (const o of [...s.options]) { s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })); window.cnApplyGoal(); const g = window.CN_GOAL_GUIDE[o.value]; const vis = [...document.querySelectorAll('#cn-si-grid [data-cn-item]')].filter((e) => !e.hidden).length; if (!g || !document.getElementById('cn-goal').textContent.includes(g.name) || vis < 3) miss.push(o.value); } return { miss, n: s.options.length, k: window.cnToeicLine('korail', 780), l: window.cnToeicLine('lh_corp', 780) }; });
+  if (goals.miss.length) fail('목표별 안내 없음: ' + goals.miss.join(', ')); else ok(`목표별 안내 ${goals.n}개`);
+  if (!/36\.7점 \/ 40점/.test(goals.k) || !/55\.2점 \/ 70점/.test(goals.l)) fail(`토익 환산 이상: ${goals.k} / ${goals.l}`); else ok('토익 → 서류 점수 환산');
+  await page.selectOption('#target_company_selector', 'ex_corp'); await page.selectOption('#sel_civil_eng_state', 'certified'); await page.selectOption('#sel_cutoff_verify', 'verified'); await page.waitForTimeout(300);
+  await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(1200);
+  const cut = await page.evaluate(() => [document.getElementById('target_company_selector').value, document.getElementById('sel_cutoff_verify').value]);
+  if (cut[0] !== 'ex_corp' || cut[1] !== 'verified') fail('새로고침 뒤 기준일 확인이 풀림: ' + cut); else ok('기준일 확인이 새로고침해도 유지');
+  // 시험일까지 계획 → 홈 한 줄
+  await page.evaluate(() => { location.hash = '#/learn/exam'; }); await page.waitForTimeout(900);
+  const plan = await page.evaluate(async () => {
+    const s = document.getElementById('cn-pl-ex'); if (!s) return null; const o = [...s.options].find((x) => /제1회 실기/.test(x.textContent)); if (!o) return null;
+    s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })); document.querySelector('[data-pl="make"]').click(); await new Promise((r) => setTimeout(r, 300));
+    const t = document.getElementById('cn-pl-body').textContent; location.hash = '#/'; await new Promise((r) => setTimeout(r, 700)); const l = document.getElementById('cn-plan-line'); return { t, line: l.hidden ? '' : l.textContent };
+  });
+  if (!plan || !/D-110/.test(plan.t) || !/말따먹기 \d+문항/.test(plan.t) || !/D-110/.test(plan.line)) fail('시험일까지 계획 이상: ' + JSON.stringify(plan).slice(0, 200)); else ok('시험일까지 계획 · 홈 한 줄');
+  // 면접 말하기 연습
+  await page.evaluate(() => { location.hash = '#/prep/interview'; }); await page.waitForTimeout(900);
+  const talk = await page.evaluate(async () => { const n = window.cnTalk.bank().length; document.querySelector('[data-talk="start"]').click(); await new Promise((r) => setTimeout(r, 300)); document.querySelector('[data-talk="done"]').click(); await new Promise((r) => setTimeout(r, 200)); const k = document.querySelectorAll('.cn-talk-key li').length; document.querySelector('[data-talk="ok"]').click(); await new Promise((r) => setTimeout(r, 200)); const q = document.querySelector('[data-talk="quit"]'); if (q) q.click(); return { n, k, saved: Object.keys(JSON.parse(localStorage.getItem('civil_nav_talk') || '{}')).length }; });
+  if (talk.n < 50 || !talk.k || talk.saved !== 1) fail('면접 말하기 연습 이상: ' + JSON.stringify(talk)); else ok(`면접 말하기 연습 (${talk.n}문항)`);
+  // 달력 파일: 일정 수 = 행사 수, 한 줄 75바이트 이하
+  const ics = await page.evaluate(() => { const u = window.cnOps.upcoming(), t = window.cnOps.icsText(u), enc = new TextEncoder(); return { n: u.length, ev: (t.match(/BEGIN:VEVENT/g) || []).length, long: t.split('\r\n').filter((l) => enc.encode(l).length > 75).length, ok: t.startsWith('BEGIN:VCALENDAR') && t.trim().endsWith('END:VCALENDAR') }; });
+  if (!ics.ok || !ics.n || ics.n !== ics.ev || ics.long) fail('달력 파일 이상: ' + JSON.stringify(ics)); else ok(`달력 파일 (${ics.ev}개 일정)`);
+  // 검색 바로 답
+  const qs = await page.evaluate(() => ({ d: window.cnQuick('실기 접수')[0], g: window.cnQuick('코레일')[0], r: window.cnQuick('기록 옮기기')[0], none: window.cnQuick('압밀').length, kr: (window.cnQuick('철도공단')[0] || {}).title }));
+  if (!qs.d || !/실기 원서접수/.test(qs.d.title) || !qs.g || !/코레일/.test(qs.g.title) || !qs.r || qs.none || /도로공사/.test(qs.kr)) fail('검색 바로 답 이상: ' + JSON.stringify(qs).slice(0, 240)); else ok('검색 바로 답');
+  // 기록 불러오기 창에 풀이 수가 보이는지
+  const rs = await page.evaluate(() => { window.openRestoreConfirmModal({ exportedAt: '2026-12-29T00:00:00Z', data: { civil_nav_prac_progress: '{"a":{"solved":true},"b":{"solved":true}}', civil_nav_calc_stats: '{"fcr":{"n":3,"ok":2}}' } }, '{}'); const t = document.getElementById('restore-cpm-status').textContent; window.closeRestoreConfirmModal(); return t; });
+  if (!/말따먹기 2문항/.test(rs) || !/계산문제 3회/.test(rs)) fail('불러오기 창 풀이 기록: ' + rs); else ok('불러오기 창에 풀이 기록 표시');
+  if (errors.length) fail('v14 기능 스크립트 오류: ' + errors.slice(0, 3).join(' | '));
+  await ctx.close();
+  // 태블릿 820px: 가로 넘침, 화면 끝에 붙은 상자
+  const tb = await start(820, 1180, ''); const bad = [];
+  for (const r of ROUTES) {
+    await tb.page.evaluate((h) => { location.hash = h; }, r); await tb.page.waitForTimeout(350);
+    const w = await tb.page.evaluate(() => document.documentElement.scrollWidth); if (w > 821) bad.push(`${r} ${w}px`);
+    const e = await tb.page.evaluate(() => [...document.querySelectorAll('main section > [class*="rounded-"]')].filter((x) => { const b = x.getBoundingClientRect(); return b.width && getComputedStyle(x).position !== 'absolute' && (b.left < 8 || b.right > 812); }).map((x) => x.id || x.className.slice(0, 30))); if (e.length) bad.push(`${r} 끝에 붙음 ${e}`);
+  }
+  if (bad.length) fail('태블릿 화면: ' + bad.join(', ')); else ok('태블릿 820px 모든 화면 넘침 없음');
+  await tb.ctx.close();
 }
 
 // 8) 예외 상황: 손상된 저장 기록 · 문항 데이터 파일 실패 · 없는 주소

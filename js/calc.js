@@ -256,7 +256,8 @@
           steps: [`시험 ${n}회 보정계수 ${kf} → s = ${s0} × ${kf} = <b>${f(s, 3)} MPa</b>`,
             `f<sub>ck</sub> + 1.34s = ${fck} + 1.34 × ${f(s, 3)} = ${f(a, 2)} MPa`,
             `${fck <= 35 ? `(f<sub>ck</sub> − 3.5) + 2.33s = ${fck - 3.5}` : `0.9f<sub>ck</sub> + 2.33s = ${f(0.9 * fck, 1)}`} + 2.33 × ${f(s, 3)} = ${f(b, 2)} MPa`,
-            `큰 값 → f<sub>cr</sub> = <b>${f(fcr, 2)} MPa</b>`]
+            `큰 값 → f<sub>cr</sub> = <b>${f(fcr, 2)} MPa</b>`,
+            '참고: 현행 KCS 14 20 10은 f<sub>ck</sub> 자리에 호칭강도 f<sub>cn</sub>을 씁니다. 시험에서는 문제에 주어진 기호대로 넣으면 됩니다.']
         };
       }
     },
@@ -301,7 +302,7 @@
         ret.push(500 - ret.reduce((a, b) => a + b, 0));
         let cum = 0; const cumP = ret.slice(0, 7).map(x => { cum += x; return cum / 500 * 100; });
         const FM = cumP.reduce((a, b) => a + b, 0) / 100;
-        const tbl = '<table class="cn-calc-table"><tr><th>체 (mm)</th>' + sv.map(x => `<th>${x}</th>`).join('') + '</tr><tr><td>잔류량 (g)</td>' + ret.map(x => `<td>${x}</td>`).join('') + '</tr></table>';
+        const tbl = '<table class="cn-calc-table is-wide"><tr><th>체 (mm)</th>' + sv.map(x => `<th>${x}</th>`).join('') + '</tr><tr><td>잔류량 (g)</td>' + ret.map(x => `<td>${x}</td>`).join('') + '</tr></table>';
         return {
           q: `잔골재 500 g으로 체가름 시험을 한 결과가 아래와 같다. 조립률(FM)을 구하시오. (80·40·20 mm 체 잔류량은 0)${tbl}`,
           parts: [P('조립률 FM', FM, '')],
@@ -333,7 +334,7 @@
         const ft = Pn / A - Pn * e / Z + Mn / Z, fb = Pn / A + Pn * e / Z - Mn / Z;
         return {
           q: `폭 ${b} mm, 높이 ${h} mm인 직사각형 PSC 단순보에 긴장력 P = ${Pk} kN이 도심 아래 편심 e = ${e} mm 위치에 작용한다. 지간 중앙 단면의 휨모멘트가 M = ${M} kN·m일 때 상연과 하연 응력을 구하시오. (압축 +, 인장 −)`,
-          parts: [P('(1) 상연 응력 f<sub>top</sub>', ft, 'MPa', { tolAbs: 0.03 }), P('(2) 하연 응력 f<sub>bot</sub>', fb, 'MPa', { tolAbs: 0.03 })],
+          parts: [P('(1) 상연 응력 f<sub>top</sub>', ft, 'MPa', { tolAbs: 0.03, neg: true }), P('(2) 하연 응력 f<sub>bot</sub>', fb, 'MPa', { tolAbs: 0.03, neg: true })],
           steps: [`A = ${b}×${h} = ${f(A, 0)} mm², Z = bh²/6 = ${f(Z, 0)} mm³`,
             `P/A = ${f(Pn / A, 3)}, Pe/Z = ${f(Pn * e / Z, 3)}, M/Z = ${f(Mn / Z, 3)} (MPa)`,
             `f<sub>top</sub> = ${f(Pn / A, 3)} − ${f(Pn * e / Z, 3)} + ${f(Mn / Z, 3)} = <b>${f(ft, 2)} MPa</b>`,
@@ -418,10 +419,10 @@
     },
 
     // ===== 공정관리 =====
-    { id: 'cpm_total', group: '공정관리', name: 'CPM 총 공기 · 주공정선', formula: '전진계산 ES = max(선행 EF), EF = ES + D → 총 공기 = 마지막 EF', make(g) { return cpm(g, 'total'); } },
-    { id: 'cpm_float', group: '공정관리', name: 'CPM 여유시간 (TF · FF)', formula: 'TF = LS − ES = LF − EF, FF = (후속 작업 ES 중 최소) − EF', make(g) { return cpm(g, 'float'); } },
+    { id: 'cpm_total', group: '공정·품질관리', name: 'CPM 총 공기 · 주공정선', formula: '전진계산 ES = max(선행 EF), EF = ES + D → 총 공기 = 마지막 EF', make(g) { return cpm(g, 'total'); } },
+    { id: 'cpm_float', group: '공정·품질관리', name: 'CPM 여유시간 (TF · FF)', formula: 'TF = LS − ES = LF − EF, FF = (후속 작업 ES 중 최소) − EF', make(g) { return cpm(g, 'float'); } },
     {
-      id: 'costslope', group: '공정관리', name: '공기단축 비용경사',
+      id: 'costslope', group: '공정·품질관리', name: '공기단축 비용경사',
       formula: '비용경사 = (특급비용 − 표준비용)/(표준공기 − 특급공기)',
       make(g) {
         const Tn = g.R(8, 15, 1), Tc = Tn - g.R(2, 5, 1), Cn = g.R(300, 800, 50), Cc = Cn + g.R(100, 500, 50), cut = g.R(1, Tn - Tc, 1);
@@ -434,7 +435,7 @@
       }
     },
     {
-      id: 'pert', group: '공정관리', name: 'PERT 기대시간 · 분산',
+      id: 'pert', group: '공정·품질관리', name: 'PERT 기대시간 · 분산',
       formula: 't<sub>e</sub> = (a + 4m + b)/6, σ² = ((b − a)/6)²',
       make(g) {
         const a = g.R(3, 8, 1), m = a + g.R(1, 5, 1), b = m + g.R(2, 8, 1);
@@ -525,6 +526,279 @@
           q: `경간 ${Lb} m인 단순보에 등분포하중 w = ${w} kN/m가 작용한다. 단면은 ${b} mm × ${h} mm 직사각형이고 E = ${f(E, 0)} MPa이다. 균열을 무시한 탄성 최대처짐(mm)을 구하시오.`,
           parts: [P('최대처짐 δ', d, 'mm')],
           steps: [`I = ${b} × ${h}³/12 = ${sci(I, 4)} mm⁴`, `w = ${w} kN/m = ${w} N/mm, L = ${f(Lb * 1000, 0)} mm`, `δ = 5 × ${w} × ${f(Lb * 1000, 0)}⁴ / (384 × ${f(E, 0)} × ${sci(I, 4)}) = <b>${f(d, 2)} mm</b>`]
+        };
+      }
+    },
+    // ===== [v14.0] 추가 유형 20개 — 각 유형은 문제 글의 숫자만으로 다시 계산해 답이 맞는지 따로 검산함 =====
+    {
+      id: 'dist21', group: '토질·기초', name: '지중응력 증가량 (2:1 분포법)',
+      formula: 'Δσ<sub>z</sub> = q·B·L / {(B+z)(L+z)}',
+      make(g) {
+        const B = g.R(2, 5, 0.5), L = B + g.R(0, 3, 0.5), q = g.R(80, 250, 10), z = g.R(2, 8, 1), ds = q * B * L / ((B + z) * (L + z));
+        return {
+          q: `크기 ${B} m × ${L} m인 직사각형 기초에 등분포하중 q = ${q} kPa가 작용한다. 2:1 분포법으로 기초 바닥에서 깊이 ${z} m 되는 곳의 연직응력 증가량(kPa)을 구하시오.`,
+          parts: [P('응력 증가량 Δσ<sub>z</sub>', ds, 'kPa')],
+          steps: [`깊이 z에서 하중이 퍼진 면적 = (B+z)(L+z) = (${B}+${z})(${L}+${z}) = ${f((B + z) * (L + z), 2)} m²`,
+            `Δσ<sub>z</sub> = q·B·L/{(B+z)(L+z)} = ${q} × ${B} × ${L} / ${f((B + z) * (L + z), 2)} = <b>${f(ds, 2)} kPa</b>`]
+        };
+      }
+    },
+    {
+      id: 'consolU', group: '토질·기초', name: '시간계수 · 평균압밀도',
+      formula: 'T<sub>v</sub> = c<sub>v</sub>·t/H<sub>dr</sub>², U = √(4T<sub>v</sub>/π) (U ≤ 60%일 때)',
+      make(g) {
+        let H, cv, t, two, Hdr, Tv, U, k = 0;
+        do { H = g.R(4, 10, 1); cv = g.R(1.0, 6.0, 0.5); t = g.R(30, 300, 10); two = g.r() < 0.6; Hdr = (two ? H / 2 : H) * 100; Tv = cv * 1e-3 * t * 86400 / (Hdr * Hdr); U = Math.sqrt(4 * Tv / Math.PI) * 100; k++; } while ((U < 15 || U > 58) && k < 300);
+        return {
+          q: `두께 ${H} m인 점토층(${two ? '양면배수' : '일면배수'})의 압밀계수가 c<sub>v</sub> = ${cv} × 10<sup>-3</sup> cm²/s이다. 재하 후 ${t}일이 지났을 때 시간계수 T<sub>v</sub>와 평균압밀도 U(%)를 구하시오. (U ≤ 60%이면 T<sub>v</sub> = πU²/4)`,
+          parts: [P('(1) 시간계수 T<sub>v</sub>', Tv, ''), P('(2) 평균압밀도 U', U, '%')],
+          steps: [`배수거리 H<sub>dr</sub> = ${two ? `${H}/2 = ${H / 2}` : H} m = ${f(Hdr, 0)} cm, t = ${t} × 86,400 s`,
+            `T<sub>v</sub> = c<sub>v</sub>t/H<sub>dr</sub>² = ${cv} × 10<sup>-3</sup> × ${t} × 86,400 / ${f(Hdr, 0)}² = <b>${f(Tv, 4)}</b>`,
+            `U = √(4T<sub>v</sub>/π) = √(4 × ${f(Tv, 4)}/π) = <b>${f(U, 1)} %</b> (60% 이하이므로 식을 쓸 수 있음)`]
+        };
+      }
+    },
+    {
+      id: 'boiling', group: '토질·기초', name: '분사현상 (한계동수경사 · 안전율)',
+      formula: 'i<sub>c</sub> = (G<sub>s</sub>−1)/(1+e), F<sub>s</sub> = i<sub>c</sub>/i',
+      make(g) {
+        const Gs = g.R(2.60, 2.70, 0.01), e = g.R(0.6, 1.0, 0.05), L = g.R(30, 60, 5), h = g.R(8, 24, 1), ic = (Gs - 1) / (1 + e), i = h / L, Fs = ic / i;
+        return {
+          q: `비중 G<sub>s</sub> = ${Gs}, 간극비 e = ${e}인 모래 시료의 길이가 ${L} cm이다. 물이 아래에서 위로 흐르고 수두차가 ${h} cm일 때 한계동수경사와 분사현상에 대한 안전율을 구하시오.`,
+          parts: [P('(1) 한계동수경사 i<sub>c</sub>', ic, ''), P('(2) 안전율 F<sub>s</sub>', Fs, '')],
+          steps: [`i<sub>c</sub> = (G<sub>s</sub> − 1)/(1 + e) = (${Gs} − 1)/(1 + ${e}) = <b>${f(ic, 3)}</b>`, `동수경사 i = h/L = ${h}/${L} = ${f(i, 3)}`,
+            `F<sub>s</sub> = i<sub>c</sub>/i = ${f(ic, 3)}/${f(i, 3)} = <b>${f(Fs, 2)}</b>`]
+        };
+      }
+    },
+    {
+      id: 'critheight', group: '토질·기초', name: '인장균열 깊이 · 한계고',
+      formula: 'z<sub>c</sub> = (2c/γ<sub>t</sub>)·tan(45°+φ/2), H<sub>c</sub> = 2z<sub>c</sub>',
+      make(g) {
+        const c = g.R(10, 35, 1), phi = g.R(0, 25, 5), gt = g.R(16.5, 19.5, 0.5), t = Math.tan(rad(45 + phi / 2)), zc = 2 * c / gt * t, Hc = 2 * zc;
+        return {
+          q: `점착력 c = ${c} kPa, 내부마찰각 φ = ${phi}°, 단위중량 γ<sub>t</sub> = ${gt} kN/m³인 흙을 연직으로 절취한다. 인장균열 깊이와 한계고를 구하시오.`,
+          parts: [P('(1) 인장균열 깊이 z<sub>c</sub>', zc, 'm'), P('(2) 한계고 H<sub>c</sub>', Hc, 'm')],
+          steps: [`tan(45° + φ/2) = tan(${45 + phi / 2}°) = ${f(t, 3)}`, `z<sub>c</sub> = 2c/γ<sub>t</sub> × tan(45°+φ/2) = 2 × ${c}/${gt} × ${f(t, 3)} = <b>${f(zc, 2)} m</b>`,
+            `H<sub>c</sub> = 4c/γ<sub>t</sub> × tan(45°+φ/2) = 2z<sub>c</sub> = <b>${f(Hc, 2)} m</b>`]
+        };
+      }
+    },
+    {
+      id: 'wallstab', group: '토질·기초', name: '중력식 옹벽 안정 (전도 · 활동)',
+      formula: 'P<sub>A</sub> = ½K<sub>A</sub>γH², F<sub>전도</sub> = W·x/(P<sub>A</sub>·H/3), F<sub>활동</sub> = μW/P<sub>A</sub>',
+      make(g) {
+        const H = g.R(3, 5, 0.5), B = +(H * g.pick([0.4, 0.45, 0.5])).toFixed(2), phi = g.pick([30, 32, 34, 35]), gt = g.R(17, 19, 0.5), mu = g.pick([0.45, 0.5, 0.55]), gc = 24;
+        const Ka = Math.pow(Math.tan(rad(45 - phi / 2)), 2), Pa = 0.5 * Ka * gt * H * H, W = B * H * gc, Fo = W * B / 2 / (Pa * H / 3), Fsl = mu * W / Pa;
+        return {
+          q: `폭 ${B} m, 높이 ${H} m인 직사각형 단면의 콘크리트 중력식 옹벽이 있다. 뒤채움 흙은 φ = ${phi}°, c = 0, γ = ${gt} kN/m³이고 지표면은 수평이다. 콘크리트 단위중량은 ${gc} kN/m³, 바닥 마찰계수는 ${mu}이다. 랭킨 주동토압을 쓰고 수동토압은 무시하여 단위길이(1 m)당 다음을 구하시오.`,
+          parts: [P('(1) 주동토압 P<sub>A</sub>', Pa, 'kN/m'), P('(2) 전도에 대한 안전율', Fo, ''), P('(3) 활동에 대한 안전율', Fsl, '')],
+          steps: [`K<sub>A</sub> = tan²(45° − φ/2) = tan²(${45 - phi / 2}°) = ${f(Ka, 4)}`, `P<sub>A</sub> = ½K<sub>A</sub>γH² = ½ × ${f(Ka, 4)} × ${gt} × ${H}² = <b>${f(Pa, 2)} kN/m</b> (바닥에서 H/3 높이에 작용)`,
+            `W = ${B} × ${H} × ${gc} = ${f(W, 2)} kN/m`, `전도: M<sub>r</sub>/M<sub>o</sub> = ${f(W, 2)} × ${B}/2 ÷ (${f(Pa, 2)} × ${H}/3) = <b>${f(Fo, 2)}</b> (보통 2.0 이상 필요)`,
+            `활동: μW/P<sub>A</sub> = ${mu} × ${f(W, 2)}/${f(Pa, 2)} = <b>${f(Fsl, 2)}</b> (보통 1.5 이상 필요)`]
+        };
+      }
+    },
+    {
+      id: 'platescale', group: '토질·기초', name: '평판재하시험 크기 효과',
+      formula: '점토: q<sub>F</sub> = q<sub>P</sub>, S<sub>F</sub> = S<sub>P</sub>·B<sub>F</sub>/B<sub>P</sub> / 모래: q<sub>F</sub> = q<sub>P</sub>·B<sub>F</sub>/B<sub>P</sub>, S<sub>F</sub> = S<sub>P</sub>·{2B<sub>F</sub>/(B<sub>F</sub>+B<sub>P</sub>)}²',
+      make(g) {
+        const sand = g.r() < 0.5, Bp = 0.3, Bf = g.R(1.5, 4, 0.5), qp = g.R(150, 400, 10), Sp = g.R(4, 12, 1);
+        const qf = sand ? qp * Bf / Bp : qp, Sf = sand ? Sp * Math.pow(2 * Bf / (Bf + Bp), 2) : Sp * Bf / Bp;
+        return {
+          q: `${sand ? '모래' : '점토'} 지반에서 한 변 ${Bp} m인 정사각형 재하판으로 평판재하시험을 하여 극한지지력 ${qp} kPa, 침하량 ${Sp} mm를 얻었다. 같은 지반에 폭 ${Bf} m인 정사각형 기초를 놓을 때 기초의 극한지지력과, 재하시험과 같은 하중강도에서의 침하량을 구하시오.`,
+          parts: [P('(1) 기초의 극한지지력', qf, 'kPa'), P('(2) 기초의 침하량', Sf, 'mm')],
+          steps: sand ? [`모래: 극한지지력은 폭에 비례 → ${qp} × ${Bf}/${Bp} = <b>${f(qf, 1)} kPa</b>`, `침하량 = ${Sp} × {2 × ${Bf}/(${Bf} + ${Bp})}² = <b>${f(Sf, 2)} mm</b>`]
+            : [`점토: 극한지지력은 폭과 무관 → <b>${f(qf, 1)} kPa</b>`, `침하량은 폭에 비례 → ${Sp} × ${Bf}/${Bp} = <b>${f(Sf, 1)} mm</b>`]
+        };
+      }
+    },
+    {
+      id: 'pilegroup', group: '토질·기초', name: '군말뚝 효율 (컨버스–라바레 식)',
+      formula: 'E = 1 − (φ/90)·{(n−1)m + (m−1)n}/(m·n), φ = tan⁻¹(D/S), R<sub>ag</sub> = E·N·R<sub>a</sub>',
+      make(g) {
+        const m = g.pick([3, 4, 5]), n = g.pick([3, 4]), D = g.pick([0.3, 0.35, 0.4]), S = +(D * g.pick([2.5, 3, 3.5])).toFixed(3), Ra = g.R(200, 500, 10);
+        const ph = deg(Math.atan(D / S)), E = 1 - ph / 90 * (((n - 1) * m + (m - 1) * n) / (m * n)), R = E * m * n * Ra;
+        return {
+          q: `지름 ${D} m인 말뚝을 가로 ${m}개, 세로 ${n}개로 중심간격 ${S} m가 되게 배치했다. 말뚝 1개의 허용지지력이 ${Ra} kN일 때 컨버스–라바레(Converse–Labarre) 식으로 효율과 군말뚝의 허용지지력을 구하시오.`,
+          parts: [P('(1) 효율 E', E, ''), P('(2) 군말뚝 허용지지력', R, 'kN')],
+          steps: [`φ = tan⁻¹(D/S) = tan⁻¹(${D}/${S}) = ${f(ph, 2)}°`, `E = 1 − (${f(ph, 2)}/90) × {(${n}−1)×${m} + (${m}−1)×${n}}/(${m}×${n}) = <b>${f(E, 3)}</b>`,
+            `R<sub>ag</sub> = E·N·R<sub>a</sub> = ${f(E, 3)} × ${m * n} × ${Ra} = <b>${f(R, 0)} kN</b>`]
+        };
+      }
+    },
+    {
+      id: 'nsf', group: '토질·기초', name: '말뚝의 부마찰력',
+      formula: 'Q<sub>ns</sub> = π·D·l<sub>c</sub>·f<sub>s</sub>, f<sub>s</sub> = q<sub>u</sub>/2',
+      make(g) {
+        const D = g.pick([0.3, 0.35, 0.4, 0.45, 0.5]), lc = g.R(6, 16, 1), qu = g.R(20, 60, 2), Q = Math.PI * D * lc * qu / 2;
+        return {
+          q: `연약점토층을 관통하여 지지층까지 박은 지름 ${D} m, 연약층 안의 길이 ${lc} m인 말뚝이 있다. 연약점토의 일축압축강도가 ${qu} kPa일 때 말뚝에 작용하는 부마찰력(kN)을 구하시오.`,
+          parts: [P('부마찰력 Q<sub>ns</sub>', Q, 'kN')],
+          steps: [`f<sub>s</sub> = q<sub>u</sub>/2 = ${qu}/2 = ${qu / 2} kPa`, `Q<sub>ns</sub> = πD·l<sub>c</sub>·f<sub>s</sub> = π × ${D} × ${lc} × ${qu / 2} = <b>${f(Q, 1)} kN</b>`]
+        };
+      }
+    },
+    {
+      id: 'sanddrain', group: '토질·기초', name: '샌드드레인 영향원 · 평균압밀도',
+      formula: 'd<sub>e</sub> = 1.05S (정삼각형), 1.13S (정사각형), U = 1 − (1−U<sub>v</sub>)(1−U<sub>h</sub>)',
+      make(g) {
+        const tri = g.r() < 0.5, S = g.R(1.5, 3, 0.1), Uv = g.R(15, 40, 1), Uh = g.R(50, 85, 1), de = (tri ? 1.05 : 1.13) * S, U = (1 - (1 - Uv / 100) * (1 - Uh / 100)) * 100;
+        return {
+          q: `샌드드레인을 간격 ${S} m의 ${tri ? '정삼각형' : '정사각형'}으로 배치했다. 연직방향 압밀도 U<sub>v</sub> = ${Uv}%, 수평방향 압밀도 U<sub>h</sub> = ${Uh}%일 때 영향원의 지름과 전체 평균압밀도를 구하시오.`,
+          parts: [P('(1) 영향원 지름 d<sub>e</sub>', de, 'm'), P('(2) 평균압밀도 U', U, '%')],
+          steps: [`${tri ? '정삼각형' : '정사각형'} 배치: d<sub>e</sub> = ${tri ? '1.05' : '1.13'} × ${S} = <b>${f(de, 3)} m</b>`, `U = 1 − (1 − ${Uv / 100})(1 − ${Uh / 100}) = ${f(U / 100, 4)} → <b>${f(U, 1)} %</b>`]
+        };
+      }
+    },
+    {
+      id: 'well', group: '토질·기초', name: '우물의 양수량',
+      formula: '깊은 우물: Q = πk(H²−h<sub>0</sub>²)/ln(R/r<sub>0</sub>), 굴착정: Q = 2πkb(H−h<sub>0</sub>)/ln(R/r<sub>0</sub>)',
+      make(g) {
+        const deep = g.r() < 0.5, kc = g.R(1, 9, 1), H = g.R(10, 20, 1), h0 = H - g.R(2, 5, 0.5), R = g.R(150, 500, 50), r0 = g.pick([0.1, 0.15, 0.2, 0.25]), b = g.R(4, 9, 1), kh = kc * 1e-2 / 100 * 3600;
+        const ln = Math.log(R / r0), Q = deep ? Math.PI * kh * (H * H - h0 * h0) / ln : 2 * Math.PI * kh * b * (H - h0) / ln;
+        return {
+          q: deep ? `불투수층까지 판 깊은 우물(자유수면)에서 원지하수위 H = ${H} m, 우물 수위 h<sub>0</sub> = ${h0} m, 영향원 반지름 R = ${R} m, 우물 반지름 r<sub>0</sub> = ${r0} m, 투수계수 k = ${kc} × 10<sup>-2</sup> cm/s이다. 양수량(m³/h)을 구하시오.`
+            : `두께 b = ${b} m인 피압대수층을 관통한 굴착정에서 원수위 H = ${H} m, 우물 수위 h<sub>0</sub> = ${h0} m, 영향원 반지름 R = ${R} m, 우물 반지름 r<sub>0</sub> = ${r0} m, 투수계수 k = ${kc} × 10<sup>-2</sup> cm/s이다. 양수량(m³/h)을 구하시오.`,
+          parts: [P('양수량 Q', Q, 'm³/h')],
+          steps: [`k = ${kc} × 10<sup>-2</sup> cm/s = ${f(kh, 3)} m/h`, `ln(R/r<sub>0</sub>) = ln(${R}/${r0}) = ${f(ln, 3)}`,
+            deep ? `Q = πk(H² − h<sub>0</sub>²)/ln(R/r<sub>0</sub>) = π × ${f(kh, 3)} × (${H}² − ${h0}²)/${f(ln, 3)} = <b>${f(Q, 2)} m³/h</b>` : `Q = 2πkb(H − h<sub>0</sub>)/ln(R/r<sub>0</sub>) = 2π × ${f(kh, 3)} × ${b} × (${H} − ${h0})/${f(ln, 3)} = <b>${f(Q, 2)} m³/h</b>`]
+        };
+      }
+    },
+    // ----- 콘크리트 -----
+    {
+      id: 'strstat', group: '콘크리트', name: '압축강도 표준편차 · 변동계수',
+      formula: 's = √{Σ(x<sub>i</sub>−x̄)²/(n−1)}, V = s/x̄ × 100(%)',
+      make(g) {
+        const n = g.pick([5, 6]), base = g.R(24, 34, 1); let x, m, s;
+        do { x = Array.from({ length: n }, () => +(base + g.R(-3, 3, 0.1)).toFixed(1)); m = x.reduce((a, b) => a + b, 0) / n; s = Math.sqrt(x.reduce((a, b) => a + (b - m) * (b - m), 0) / (n - 1)); } while (s < 0.6);
+        const SS = s * s * (n - 1), V = s / m * 100;
+        return {
+          q: `콘크리트 압축강도 시험 결과가 ${x.join(', ')} MPa이다. 평균값, 표준편차(불편분산 이용), 변동계수를 구하시오.`,
+          parts: [P('(1) 평균값', m, 'MPa'), P('(2) 표준편차 s', s, 'MPa', { tolAbs: 0.01 }), P('(3) 변동계수 V', V, '%', { tolAbs: 0.05 })],
+          steps: [`x̄ = (${x.join(' + ')})/${n} = <b>${f(m, 2)} MPa</b>`, `편차제곱합 Σ(x<sub>i</sub> − x̄)² = ${f(SS, 3)}`,
+            `s = √{${f(SS, 3)}/(${n} − 1)} = <b>${f(s, 2)} MPa</b>`, `V = ${f(s, 2)}/${f(m, 2)} × 100 = <b>${f(V, 2)} %</b>`]
+        };
+      }
+    },
+    {
+      id: 'coldconc', group: '콘크리트', name: '한중콘크리트 타설 완료 온도',
+      formula: 'T<sub>2</sub> = T<sub>1</sub> − 0.15(T<sub>1</sub> − T<sub>0</sub>)·t',
+      make(g) {
+        const T0 = g.R(-10, 2, 1), T1 = g.R(14, 25, 1), t = g.R(1, 2.5, 0.5), T2 = T1 - 0.15 * (T1 - T0) * t;
+        return {
+          q: `한중콘크리트에서 주위 기온이 ${T0}℃, 비비기 직후의 콘크리트 온도가 ${T1}℃이고, 비빈 뒤부터 타설이 끝날 때까지 ${t}시간 걸렸다. 타설이 끝났을 때의 콘크리트 온도를 구하시오. (운반·타설 중 온도 저하율은 1시간에 온도차의 15%)`,
+          parts: [P('타설 완료 온도 T<sub>2</sub>', T2, '℃', { tolAbs: 0.05 })],
+          steps: [`T<sub>2</sub> = T<sub>1</sub> − 0.15(T<sub>1</sub> − T<sub>0</sub>)t = ${T1} − 0.15 × (${T1} − (${T0})) × ${t}`, `= ${T1} − ${f(0.15 * (T1 - T0) * t, 3)} = <b>${f(T2, 2)} ℃</b>`]
+        };
+      }
+    },
+    // ----- 토공·건설기계 -----
+    {
+      id: 'roller', group: '토공·건설기계', name: '롤러 시간당 다짐 작업량',
+      formula: 'Q = 1000·V·W·H·f·E/N (m³/h)',
+      make(g) {
+        const V = g.R(2, 5, 0.5), W = g.R(1.6, 2.4, 0.1), H = g.pick([0.2, 0.25, 0.3]), ff = g.pick([0.8, 0.85, 0.9, 1]), E = g.R(0.5, 0.8, 0.05), N = g.R(4, 10, 1), Q = 1000 * V * W * H * ff * E / N;
+        return {
+          q: `롤러의 다짐속도 ${V} km/h, 1회 유효다짐폭 ${W} m, 한 층의 다짐두께 ${H} m, 토량환산계수 f = ${ff}, 작업효율 E = ${E}, 다짐횟수 ${N}회이다. 시간당 작업량(m³/h)을 구하시오.`,
+          parts: [P('작업량 Q', Q, 'm³/h')],
+          steps: [`Q = 1000·V·W·H·f·E/N = 1000 × ${V} × ${W} × ${H} × ${ff} × ${E} / ${N}`, `= <b>${f(Q, 1)} m³/h</b>`]
+        };
+      }
+    },
+    {
+      id: 'fleet', group: '토공·건설기계', name: '백호–덤프트럭 조합 대수',
+      formula: 'Q<sub>t</sub> = 60·q<sub>t</sub>·f·E<sub>t</sub>/C<sub>mt</sub>, 필요 대수 = Q<sub>s</sub>/Q<sub>t</sub> (올림)',
+      make(g) {
+        let Qs, qt, L, E, Cm, Qt, n, k = 0;
+        do { Qs = g.R(60, 160, 5); qt = g.R(6, 11, 0.5); L = g.pick([1.2, 1.25, 1.3]); E = g.pick([0.85, 0.9]); Cm = g.R(20, 50, 5); Qt = 60 * qt * (1 / L) * E / Cm; n = Qs / Qt; k++; } while ((Math.abs(n - Math.round(n)) < 0.05 || n < 2 || n > 14) && k < 400);
+        return {
+          q: `백호의 시간당 작업량이 본바닥 토량으로 ${Qs} m³/h이다. 덤프트럭의 1회 적재량은 흐트러진 토량으로 ${qt} m³, 토량변화율 L = ${L}, 작업효율 ${E}, 1회 사이클타임 ${Cm}분이다. 덤프트럭 1대의 시간당 작업량(본바닥 토량)과 필요한 대수를 구하시오.`,
+          parts: [P('(1) 덤프트럭 1대의 작업량', Qt, 'm³/h'), P('(2) 필요 대수', Math.ceil(n), '대', { tol: 0 })],
+          steps: [`f = 1/L = 1/${L} = ${f(1 / L, 3)}`, `Q<sub>t</sub> = 60 × ${qt} × ${f(1 / L, 3)} × ${E}/${Cm} = <b>${f(Qt, 2)} m³/h</b>`, `${Qs}/${f(Qt, 2)} = ${f(n, 2)} → 올림하여 <b>${Math.ceil(n)}대</b>`]
+        };
+      }
+    },
+    // ----- 도로·수문·암반 -----
+    {
+      id: 'cbr', group: '도로·수문·암반', name: '설계CBR',
+      formula: '설계CBR = 평균CBR − (CBR<sub>max</sub> − CBR<sub>min</sub>)/d<sub>2</sub> (소수점 이하 버림)',
+      make(g) {
+        const D2 = { 5: 2.48, 6: 2.67, 7: 2.83 }, n = g.pick([5, 6, 7]); let x, m, d, k = 0;
+        do { x = Array.from({ length: n }, () => g.R(4, 9, 0.1)); m = x.reduce((a, b) => a + b, 0) / n; d = m - (Math.max(...x) - Math.min(...x)) / D2[n]; k++; } while ((d < 2.2 || Math.abs(d - Math.round(d)) < 0.05) && k < 300);
+        return {
+          q: `어느 구간의 CBR 시험값이 ${x.join(', ')}이다. 평균 CBR과 설계CBR을 구하시오. (n = ${n}일 때 d<sub>2</sub> = ${D2[n]}, 설계CBR은 소수점 이하를 버린다)`,
+          parts: [P('(1) 평균 CBR', m, ''), P('(2) 설계CBR', Math.floor(d), '', { tol: 0 })],
+          steps: [`평균 = (${x.join(' + ')})/${n} = <b>${f(m, 2)}</b>`, `설계CBR = ${f(m, 2)} − (${Math.max(...x)} − ${Math.min(...x)})/${D2[n]} = ${f(d, 2)} → 소수점 이하 버림 <b>${Math.floor(d)}</b>`]
+        };
+      }
+    },
+    {
+      id: 'frost', group: '도로·수문·암반', name: '동결지수 · 동결심도',
+      formula: 'F = Σ(영하 온도 × 지속일수), Z = C·√F (cm)',
+      make(g) {
+        const a = g.R(1, 5, 0.5), b = g.R(4, 9, 0.5), c = g.R(2, 6, 0.5), C = g.pick([3, 4, 5]), F = a * 31 + b * 31 + c * 28, Z = C * Math.sqrt(F);
+        return {
+          q: `어느 지역의 월평균 기온이 12월(31일) −${a}℃, 1월(31일) −${b}℃, 2월(28일) −${c}℃이고 나머지 달은 영상이다. 정수 C = ${C}일 때 동결지수와 동결심도(cm)를 구하시오.`,
+          parts: [P('(1) 동결지수 F', F, '℃·일'), P('(2) 동결심도 Z', Z, 'cm')],
+          steps: [`F = ${a}×31 + ${b}×31 + ${c}×28 = <b>${f(F, 1)} ℃·일</b>`, `Z = C√F = ${C} × √${f(F, 1)} = <b>${f(Z, 1)} cm</b>`]
+        };
+      }
+    },
+    {
+      id: 'rational', group: '도로·수문·암반', name: '합리식 (유달시간 · 첨두유량)',
+      formula: 't = 유입시간 + L/V, I = a/(t+b), Q = C·I·A/3.6 (A: km²)',
+      make(g) {
+        const C = g.R(0.5, 0.8, 0.05), A = g.R(0.2, 1.5, 0.1), t1 = g.pick([5, 7, 10]), V = g.pick([1, 1.2, 1.5, 2]), L = Math.round(V * 60 * g.R(5, 20, 1)), a = g.pick([4500, 5000, 5400, 6000]), b = g.pick([30, 35, 40, 45]);
+        const t = t1 + L / V / 60, I = a / (t + b), Q = C * I * A / 3.6;
+        return {
+          q: `유역면적 ${A} km², 유출계수 ${C}인 배수구역이 있다. 유입시간 ${t1}분, 하수관 길이 ${L} m, 관내 유속 ${V} m/s이고 강우강도식은 I = ${a}/(t + ${b}) (I: mm/h, t: 분)이다. 합리식으로 첨두유량을 구하시오.`,
+          parts: [P('(1) 유달시간 t', t, '분'), P('(2) 강우강도 I', I, 'mm/h'), P('(3) 첨두유량 Q', Q, 'm³/s')],
+          steps: [`유하시간 = L/V = ${L}/${V} = ${f(L / V, 0)} s = ${f(L / V / 60, 2)}분 → t = ${t1} + ${f(L / V / 60, 2)} = <b>${f(t, 2)}분</b>`, `I = ${a}/(${f(t, 2)} + ${b}) = <b>${f(I, 2)} mm/h</b>`,
+            `Q = CIA/3.6 = ${C} × ${f(I, 2)} × ${A}/3.6 = <b>${f(Q, 2)} m³/s</b>`]
+        };
+      }
+    },
+    {
+      id: 'rqd', group: '도로·수문·암반', name: '코어회수율 · RQD',
+      formula: '회수율 = 회수된 코어 길이의 합/굴진 길이, RQD = 10 cm 이상 코어 길이의 합/굴진 길이',
+      make(g) {
+        const run = g.pick([150, 200, 300]), long = [], short = [], nl = run === 300 ? 8 : run === 200 ? 6 : 5; let sum = 0;
+        for (let i = 0; i < nl; i++) long.push(g.R(11, 30, 1)); const ns = g.R(3, 5, 1); for (let i = 0; i < ns; i++) short.push(g.R(3, 9, 1));
+        while (long.reduce((a, b) => a + b, 0) + short.reduce((a, b) => a + b, 0) > run * 0.95) long.pop();
+        const all = long.concat(short); for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(g.r() * (i + 1)); const t = all[i]; all[i] = all[j]; all[j] = t; }
+        sum = all.reduce((a, b) => a + b, 0); const sl = long.reduce((a, b) => a + b, 0);
+        return {
+          q: `암반을 ${run} cm 굴진하여 회수한 코어의 길이가 ${all.join(', ')} cm이다. 코어회수율과 RQD를 구하시오.`,
+          parts: [P('(1) 코어회수율', sum / run * 100, '%'), P('(2) RQD', sl / run * 100, '%')],
+          steps: [`회수된 코어 길이의 합 = ${sum} cm → 회수율 = ${sum}/${run} × 100 = <b>${f(sum / run * 100, 1)} %</b>`, `10 cm 이상인 코어: ${all.filter((x) => x >= 10).join(' + ')} = ${sl} cm`, `RQD = ${sl}/${run} × 100 = <b>${f(sl / run * 100, 1)} %</b>`]
+        };
+      }
+    },
+    {
+      id: 'blast', group: '도로·수문·암반', name: '발파 장약량 (하우저 식)',
+      formula: 'L = C·W³ → C = L<sub>1</sub>/W<sub>1</sub>³, L<sub>2</sub> = C·W<sub>2</sub>³',
+      make(g) {
+        const W1 = g.R(1, 2, 0.1), C0 = g.R(0.2, 0.6, 0.02), L1 = +(C0 * W1 * W1 * W1).toFixed(2), W2 = +(W1 + g.R(0.3, 1.2, 0.1)).toFixed(1), C = L1 / (W1 * W1 * W1), L2 = C * W2 * W2 * W2;
+        return {
+          q: `최소저항선 ${W1} m로 표준발파를 했더니 장약량이 ${L1} kg이었다. 같은 암반에서 최소저항선을 ${W2} m로 할 때 발파계수 C와 필요한 장약량(kg)을 하우저(Hauser) 식으로 구하시오.`,
+          parts: [P('(1) 발파계수 C', C, ''), P('(2) 장약량 L', L2, 'kg')],
+          steps: [`C = L/W³ = ${L1}/${W1}³ = <b>${f(C, 3)}</b>`, `L = C·W³ = ${f(C, 3)} × ${W2}³ = <b>${f(L2, 2)} kg</b>`]
+        };
+      }
+    },
+    {
+      id: 'xr', group: '공정·품질관리', name: 'x̄–R 관리도 관리한계선',
+      formula: 'UCL, LCL = x̿ ± A<sub>2</sub>·R̄, R 관리도 UCL = D<sub>4</sub>·R̄',
+      make(g) {
+        const K = { 3: [1.023, 2.575], 4: [0.729, 2.282], 5: [0.577, 2.115] }, n = g.pick([3, 4, 5]), base = g.R(22, 32, 1), xs = [], rs = [];
+        for (let i = 0; i < 5; i++) { xs.push(+(base + g.R(-1.5, 1.5, 0.1)).toFixed(1)); rs.push(g.R(1, 4, 0.1)); }
+        const xx = xs.reduce((a, b) => a + b, 0) / 5, rr = rs.reduce((a, b) => a + b, 0) / 5, A2 = K[n][0], D4 = K[n][1];
+        return {
+          q: `콘크리트 압축강도(MPa)를 시료 크기 n = ${n}으로 5조 시험한 결과가 다음과 같다. 관리한계선을 구하시오. (A<sub>2</sub> = ${A2}, D<sub>4</sub> = ${D4})<table class="cn-calc-table"><thead><tr><th>조</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>평균 x̄</td>${xs.map((v) => `<td>${v}</td>`).join('')}</tr><tr><td>범위 R</td>${rs.map((v) => `<td>${v}</td>`).join('')}</tr></tbody></table>`,
+          parts: [P('(1) x̄ 관리도의 상한선 UCL', xx + A2 * rr, 'MPa'), P('(2) x̄ 관리도의 하한선 LCL', xx - A2 * rr, 'MPa'), P('(3) R 관리도의 상한선 UCL', D4 * rr, 'MPa')],
+          steps: [`x̿ = (${xs.join(' + ')})/5 = ${f(xx, 3)}, R̄ = (${rs.join(' + ')})/5 = ${f(rr, 3)}`, `UCL = ${f(xx, 3)} + ${A2} × ${f(rr, 3)} = <b>${f(xx + A2 * rr, 2)} MPa</b>`, `LCL = ${f(xx, 3)} − ${A2} × ${f(rr, 3)} = <b>${f(xx - A2 * rr, 2)} MPa</b>`, `R 관리도 UCL = D<sub>4</sub>·R̄ = ${D4} × ${f(rr, 3)} = <b>${f(D4 * rr, 2)} MPa</b>`]
         };
       }
     }
@@ -729,7 +1003,7 @@
       const r = gr && gr.results[i];
       const cls = r ? (r.st === 'ok' ? ' is-ok' : r.st === 'bad' ? ' is-bad' : ' is-warn') : '';
       const fb = r ? (r.st === 'ok' ? `<span class="cc-fb ok">✓ 정답 (${fa(p.ans)}${p.unit ? ' ' + p.unit : ''})</span>` : r.st === 'bad' ? `<span class="cc-fb bad">✕ 정답 ${fa(p.ans)}${p.unit ? ' ' + p.unit : ''}${r.hint ? ` · ${r.hint}` : ''}</span>` : `<span class="cc-fb warn">미입력 · 정답 ${fa(p.ans)}${p.unit ? ' ' + p.unit : ''}</span>`) : '';
-      return `<div class="cc-part${cls}"><label class="cc-plabel" for="cc-in-${i}">${p.label}</label><div class="cc-pin"><input id="cc-in-${i}" class="cn-input cc-input" inputmode="decimal" autocomplete="off" placeholder="숫자 입력" value="${esc(prevIn[i] || '')}" data-cc-idx="${i}"><span class="cc-unit">${p.unit || ''}</span></div>${fb}</div>`;
+      return `<div class="cc-part${cls}"><label class="cc-plabel" for="cc-in-${i}">${p.label}</label><div class="cc-pin"><input id="cc-in-${i}" class="cn-input cc-input" inputmode="decimal" autocomplete="off" placeholder="숫자 입력" value="${esc(prevIn[i] || '')}" data-cc-idx="${i}">${p.neg ? `<button type="button" class="cc-pm" data-cc-act="pm" data-i="${i}" aria-label="부호 바꾸기 (+/−)">±</button>` : ''}<span class="cc-unit">${p.unit || ''}</span></div>${fb}</div>`;
     }).join('');
     const okN = gr ? gr.results.filter(r => r.st === 'ok').length : 0;
     const verdict = gr ? `<div class="cc-verdict ${gr.allOk ? 'ok' : 'bad'}">${gr.allOk ? '✓ 모두 맞았습니다.' : `소문항 ${okN} / ${S.cur.parts.length} 정답 · 틀린 문제에 저장했어요. 같은 숫자로 다시 풀 수 있습니다.`}</div>` : '';
@@ -795,6 +1069,7 @@
     if (t.dataset.ccType) { setMode('type', t.dataset.ccType); const c = $('cc-qcard'); if (c && window.innerWidth < 1024) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
     const a = t.dataset.ccAct;
     if (a === 'check') check();
+    else if (a === 'pm') { const x = $('cc-in-' + t.dataset.i); if (x) { const v = x.value.trim().replace(/−/g, '-'); x.value = v.charAt(0) === '-' ? v.slice(1) : '-' + v; x.focus(); } }   // [v14.0] 휴대폰 숫자판에 − 가 없는 경우
     else if (a === 'steps') { S.showSteps = !S.showSteps; const st = $('cn-calc-steps'); if (st) st.hidden = !S.showSteps; t.textContent = S.showSteps ? '풀이 숨기기' : '풀이 보기'; }
     else if (a === 'hint') { S.showHint = !S.showHint; saveInputs(); render(); }
     else if (a === 'prev') { saveInputs(); go(-1); }

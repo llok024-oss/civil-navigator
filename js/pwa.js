@@ -117,17 +117,56 @@
   // ---------- 4) 예전 파일 기록 옮기기 안내: 모든 첫 방문자에게 막대를 띄우지 않고, 내 기록 창과 홈 '자주 찾는 질문'에서 안내 ----------
 
   // ---------- 5) 다가오는 일정 ----------
+  // [v14.0] 분야별 보기 · 전체 보기 · 내 달력에 넣기(.ics / 구글 달력)
+  const SCH_CAT = [['all', '전체'], ['gisa', '토목기사'], ['gov', '공무원'], ['hist', '한능검'], ['corp', '공기업']];
+  const catOf = (x) => (/토목기사/.test(x.title) ? 'gisa' : /한국사능력검정/.test(x.title) ? 'hist' : /공무원|국가직|지방직|PSAT/.test(x.title) ? 'gov' : 'corp');
+  let schAll = false;
+  const schCat = () => { const c = get('civil_nav_sched_cat') || 'all'; return SCH_CAT.some((x) => x[0] === c) ? c : 'all'; };
+  function upcoming() { const today = dkey(new Date()); return ((window.CN_SCHEDULE && window.CN_SCHEDULE.items) || []).filter((x) => (x.end || x.date) >= today).sort((a, b) => a.date.localeCompare(b.date)); }
+  const ymd = (s) => s.replace(/-/g, '');
+  const nextDay = (s) => { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + 1); return dkey(d); };
+  const gcal = (x) => 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(x.title) + '&dates=' + ymd(x.date) + '/' + ymd(nextDay(x.end || x.date)) + '&details=' + encodeURIComponent((x.who || '') + '\n공식 안내: ' + (x.link || '') + '\n(Civil Navigator · 지원 전 공식 공고를 다시 확인하세요)');
+  function icsText(list) {
+    const e = (t) => String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+    const enc = new TextEncoder();
+    // 달력 파일 규격: 한 줄은 75바이트까지, 넘으면 다음 줄을 빈칸으로 시작
+    const fold = (l) => { let out = '', cur = '', n = 0; for (const ch of l) { const k = enc.encode(ch).length; if (n + k > 73) { out += cur + '\r\n '; cur = ''; n = 1; } cur += ch; n += k; } return out + cur; };
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Civil Navigator//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+    list.forEach((x, i) => {
+      L.push('BEGIN:VEVENT', 'UID:' + ymd(x.date) + '-' + i + '-' + encodeURIComponent(x.title).replace(/[^A-Za-z0-9]/g, '').slice(0, 24) + '@civil-navigator', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + ymd(x.date), 'DTEND;VALUE=DATE:' + ymd(nextDay(x.end || x.date)),
+        'SUMMARY:' + e(x.title), 'DESCRIPTION:' + e((x.who || '') + '\n공식 안내: ' + (x.link || '') + '\n지원 전 공식 공고를 다시 확인하세요.'));
+      L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + e('내일: ' + x.title), 'TRIGGER:-PT15H', 'END:VALARM');   // 전날 오전 9시
+      if (x.end && x.end !== x.date) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + e('오늘 마감: ' + x.title), 'TRIGGER;RELATED=END:-PT15H', 'END:VALARM');   // 마지막 날 오전 9시
+      L.push('END:VEVENT');
+    });
+    L.push('END:VCALENDAR');
+    return L.map(fold).join('\r\n') + '\r\n';
+  }
+  function saveIcs() {
+    const c = schCat(), list = upcoming().filter((x) => c === 'all' || catOf(x) === c); if (!list.length) return;
+    const url = URL.createObjectURL(new Blob([icsText(list)], { type: 'text/calendar;charset=utf-8' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'civil-navigator-schedule.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    if (typeof window.showQuickToast === 'function') window.showQuickToast(`일정 ${list.length}개를 달력 파일로 저장했어요. 파일을 열어 달력 앱에 추가하세요.`);
+  }
   function renderSchedule() {
     const data = window.CN_SCHEDULE; if (!data || !Array.isArray(data.items)) return;
-    const today = dkey(new Date());
-    const up = data.items.filter(x => (x.end || x.date) >= today).sort((a, b) => a.date.localeCompare(b.date));
+    const today = dkey(new Date()), all = upcoming();
     let box = $('cn-upcoming');
-    if (!up.length) { if (box) box.hidden = true; if (window.console) console.warn('[Civil Navigator] data/schedule.js에 다가오는 일정이 없습니다. 새 공고 일정을 추가하세요.'); return; }
+    if (!all.length) { if (box) box.hidden = true; if (window.console) console.warn('[Civil Navigator] data/schedule.js에 다가오는 일정이 없습니다. 새 공고 일정을 추가하세요.'); return; }
     const faq = $('cn-home-faq'); if (!faq) return;
     if (!box) { box = document.createElement('section'); box.id = 'cn-upcoming'; box.className = 'cn-upc reveal is-in'; box.setAttribute('aria-labelledby', 'cn-upc-h'); faq.parentNode.insertBefore(box, faq); }
-    const dday = (x) => { if (x.date <= today && (x.end || x.date) >= today) return '진행 중'; const n = Math.round((new Date(x.date + 'T00:00:00') - new Date(today + 'T00:00:00')) / DAY); return n === 0 ? 'D-DAY' : 'D-' + n; };
-    box.innerHTML = `<div class="cn-upc-head"><h2 id="cn-upc-h" class="cn-faq-h">다가오는 일정</h2><span class="cn-upc-chk">확인일 ${esc(data.checked || '')} · 지원 전 공식 공고를 꼭 확인하세요</span></div>
-      <ol class="cn-upc-list">${up.slice(0, 5).map(x => `<li><span class="cn-upc-d${dday(x) === '진행 중' || /^D-(DAY|[0-7])$/.test(dday(x)) ? ' is-soon' : ''}">${dday(x)}</span><span class="cn-upc-b"><b>${esc(x.title)}</b><small>${fmt(x.date)}${x.end ? ' ~ ' + fmt(x.end) : ''} · ${esc(x.who || '')}</small></span>${x.link ? `<a class="cn-upc-a" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${esc(x.src || '공식 안내')} ↗</a>` : ''}</li>`).join('')}</ol>`;
+    let c = schCat(); const has = new Set(all.map(catOf)); if (c !== 'all' && !has.has(c)) c = 'all';
+    const up = all.filter((x) => c === 'all' || catOf(x) === c), show = schAll ? up : up.slice(0, 5);
+    const dday = (x) => { if (x.date <= today && (x.end || x.date) >= today) return x.end && x.end !== x.date ? '진행 중' : '오늘'; const n = Math.round((new Date(x.date + 'T00:00:00') - new Date(today + 'T00:00:00')) / DAY); return 'D-' + n; };
+    const soon = (d) => d === '진행 중' || d === '오늘' || /^D-[0-7]$/.test(d);
+    let month = '';
+    box.innerHTML = `<div class="cn-upc-head"><h2 id="cn-upc-h" class="cn-faq-h">다가오는 일정</h2><span class="cn-upc-chk">확인일 ${esc(data.checked || '')}${data.checkedNote ? ' (' + esc(data.checkedNote) + ')' : ''} · 지원 전 공식 공고를 꼭 확인하세요</span></div>
+      <div class="cn-upc-cats" role="group" aria-label="일정 분야">${SCH_CAT.filter((x) => x[0] === 'all' || has.has(x[0])).map((x) => `<button type="button" data-ops="schcat" data-c="${x[0]}" aria-pressed="${x[0] === c}">${x[1]}</button>`).join('')}</div>
+      <ol class="cn-upc-list">${show.map((x) => { const d = dday(x), m = x.date.slice(0, 7); let h = ''; if (schAll && m !== month) { month = m; h = `<li class="cn-upc-m">${+m.slice(0, 4)}년 ${+m.slice(5)}월</li>`; }
+        return h + `<li><span class="cn-upc-d${soon(d) ? ' is-soon' : ''}">${d}</span><span class="cn-upc-b"><b>${esc(x.title)}</b><small>${fmt(x.date)}${x.end ? ' ~ ' + fmt(x.end) : ''} · ${esc(x.who || '')}</small></span><span class="cn-upc-as">${x.link ? `<a class="cn-upc-a" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${esc(x.src || '공식 안내')} ↗</a>` : ''}<a class="cn-upc-a" href="${esc(gcal(x))}" target="_blank" rel="noopener noreferrer" aria-label="구글 달력에 추가: ${esc(x.title)}">＋ 구글 달력</a></span></li>`; }).join('')}</ol>
+      <div class="cn-upc-foot">${up.length > 5 ? `<button type="button" data-ops="schall" aria-expanded="${schAll}">${schAll ? '가까운 5개만 보기' : `전체 일정 보기 (${up.length}개)`}</button>` : ''}<button type="button" data-ops="schics">📅 ${c === 'all' ? '모든 일정' : SCH_CAT.find((x) => x[0] === c)[1] + ' 일정'} 달력에 넣기</button></div>
+      <p class="cn-upc-help">달력 파일(.ics)을 열면 휴대폰·컴퓨터 달력에 한꺼번에 들어갑니다. 전날 오전 9시와 접수 마지막 날 오전 9시에 알림이 울립니다.</p>`;
     box.hidden = false;
   }
 
@@ -141,6 +180,9 @@
     else if (a === 'later') { set('civil_nav_backup_nag_at', String(Date.now())); hideBar('cn-backup-bar'); }
     else if (a === 'install') { if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.finally(() => { deferredPrompt = null; hideBar('cn-install-bar'); renderRecordsInfo(); }); } }
     else if (a === 'nodl') { set('civil_nav_install_dismissed_at', String(Date.now())); hideBar('cn-install-bar'); }
+    else if (a === 'schcat') { set('civil_nav_sched_cat', t.dataset.c); schAll = false; renderSchedule(); }
+    else if (a === 'schall') { schAll = !schAll; renderSchedule(); }
+    else if (a === 'schics') saveIcs();
     else if (a === 'records') { if (typeof window.openMyRecordsModal === 'function') window.openMyRecordsModal(); }
   });
 
@@ -154,5 +196,5 @@
     setTimeout(() => { backupReminder(); iosHint(); }, 2500);
   });
   window.addEventListener('hashchange', () => { if ((location.hash || '#/') === '#/' || location.hash === '') setTimeout(renderSchedule, 100); });
-  window.cnOps = { renderSchedule, recordSize, backupReminder };
+  window.cnOps = { icsText, upcoming, renderSchedule, recordSize, backupReminder };
 })();

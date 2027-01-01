@@ -1,7 +1,8 @@
 /* ===== Civil Navigator 유지보수 설정: 정보 확인일 · 오프라인 수식 대체 ===== */
 document.documentElement.classList.add('cn-ready');   // 스크립트가 모두 실행됨 → '불러오는 중' 줄 끄기
 window.CN_FEEDBACK_URL = '';   // 의견 받을 주소 (구글 폼 · 네이버 폼 · 오픈채팅 링크). 비워 두면 의견 창에 '내용 복사하기'만 보임
-window.CN_CONTENT_CHECKED = '2026-12-16';   // 공고·일정·제도 정보를 마지막으로 확인한 날 (갱신 시 이 값만 바꾸기)
+window.CN_CONTENT_CHECKED = '2026-12-16';   // 공고·일정·제도 정보를 마지막으로 모두 확인한 날
+window.CN_CONTENT_PART = '2027-01-02';   // 그 뒤에 일부만 다시 확인한 날 (모두 확인했으면 위 날짜를 바꾸고 여기는 빈 따옴표)
 (function () {
   function daysSince(ymd) { const t = new Date(ymd + 'T00:00:00'); return Math.floor((Date.now() - t.getTime()) / 86400000); }
   function freshRoute() { const h = location.hash || '#/'; return /^#\/learn\/exam|^#\/prep/.test(h); }   // [v13.6] 홈은 '다가오는 일정' 카드에 확인일이 있어 제외
@@ -13,13 +14,13 @@ window.CN_CONTENT_CHECKED = '2026-12-16';   // 공고·일정·제도 정보를 
       const main = document.querySelector('main') || document.body;
       main.insertBefore(el, main.firstChild);
     }
-    const d = window.CN_CONTENT_CHECKED.replace(/-/g, '.');
+    const dot = (x) => String(x || '').replace(/-/g, '.'), d = dot(window.CN_CONTENT_CHECKED), part = dot(window.CN_CONTENT_PART);
     if (days > 180) {
       el.className = 'is-stale';
       el.textContent = '⚠ 공고·시험 일정 정보는 ' + d + ' 기준이며 6개월 이상 지났습니다. 지원 전 반드시 공식 공고를 확인하세요.';
     } else {
       el.className = '';
-      el.textContent = '공고·시험 일정 정보 확인일: ' + d + ' · 지원 전 공식 공고를 꼭 확인하세요.';
+      el.textContent = '공고·시험 일정 정보 확인일: ' + d + (part ? ' (일부 ' + part + ')' : '') + ' · 지원 전 공식 공고를 꼭 확인하세요.';
     }
     el.hidden = days <= 180 && !freshRoute();   // [v13.5] 일정·채용 화면(시험 안내·취업 준비)에만 표시
   }

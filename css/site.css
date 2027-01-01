@@ -389,3 +389,19 @@ details[open] > .cn-dsum { margin-bottom: 12px; }
 .cn-fb-btns button.is-main { border-color: #1b64da; background: #1b64da; color: #fff; }
 .cn-fb-btns > :first-child { margin-right: auto; }
 @media (max-width: 639px) { .cn-fb-btns { flex-direction: column-reverse; } .cn-fb-btns > :first-child { margin-right: 0; } }
+
+/* ===== [v14.3] 진로 탐색 창 · 일정 분야 단추 (휴대폰) ===== */
+#quiz-step-title:focus { outline: none; }
+#quiz-next-btn { scroll-margin-bottom: 20px; }
+.cn-q-auto { min-height: 40px; white-space: nowrap; flex-shrink: 0; }
+.cn-q-auto input { width: 18px; height: 18px; }
+@media (max-width: 639px) {
+  #quiz-intro.cn-q-hide { display: none; }
+}
+@media (max-width: 430px) {
+  .cn-upc-cats { gap: 5px; }
+  .cn-upc-cats button { padding: 0 10px; font-size: 13.5px; }
+}
+.cn-star { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-size: 14px; font-weight: 700; cursor: pointer; }
+.cn-star i { color: #d97706; }
+.cn-star[aria-pressed="true"] { background: #fffbeb; border-color: #fcd34d; color: #92400e; }

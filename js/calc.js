@@ -17,6 +17,8 @@
       pick(arr) { return arr[Math.floor(r() * arr.length)]; }
     };
   }
+  // 컴퓨터 소수 오차(1350이 1350.0000000000002로 나오는 것)를 없애고 올림·버림
+  const ceil = (x) => Math.ceil(x - 1e-9), floor = (x) => Math.floor(x + 1e-9), exact = (x) => Math.abs(x - Math.round(x)) < 1e-9;
   const newSeed = () => (Math.floor(Math.random() * 2147483647) ^ (Date.now() & 0xffff)) >>> 0;
 
   // ---------- 표시 ----------
@@ -357,11 +359,11 @@
             steps: [`본바닥 = ${f(Vc, 0)} ÷ ${C} = <b>${f(Vn, 1)} m³</b>`, `흐트러진 상태 = ${f(Vn, 1)} × ${L} = <b>${f(Vl, 1)} m³</b>`]
           };
         }
-        const V0 = g.R(3000, 12000, 500), Vt = g.R(3, 8, 0.5), Vl = V0 * L, n = Math.ceil(Vl / Vt);
+        const V0 = g.R(3000, 12000, 500), Vt = g.R(3, 8, 0.5), Vl = V0 * L, n = ceil(Vl / Vt);
         return {
           q: `본바닥 토량 ${f(V0, 0)} m³를 굴착하여 적재량 ${Vt} m³(흐트러진 상태)인 덤프트럭으로 운반한 뒤 다진다. 토량변화율 L = ${L}, C = ${C}일 때 다음을 구하시오.`,
           parts: [P('(1) 운반 토량 (흐트러진 상태)', Vl, 'm³'), P('(2) 덤프트럭 연 운반 대수', n, '대', { tol: 0 }), P('(3) 다진 후 토량', V0 * C, 'm³')],
-          steps: [`운반 토량 = ${f(V0, 0)} × ${L} = <b>${f(Vl, 1)} m³</b>`, `대수 = ${f(Vl, 1)} ÷ ${Vt} = ${f(Vl / Vt, 2)} → 올림 <b>${n} 대</b>`, `다진 후 = ${f(V0, 0)} × ${C} = <b>${f(V0 * C, 1)} m³</b>`]
+          steps: [`운반 토량 = ${f(V0, 0)} × ${L} = <b>${f(Vl, 1)} m³</b>`, `대수 = ${f(Vl, 1)} ÷ ${Vt} = ${exact(Vl / Vt) ? `<b>${f(n, 0)} 대</b> (딱 나누어떨어져 올림 없음)` : `${f(Vl / Vt, 2)} → 올림 <b>${f(n, 0)} 대</b>`}`, `다진 후 = ${f(V0, 0)} × ${C} = <b>${f(V0 * C, 1)} m³</b>`]
         };
       }
     },
@@ -396,11 +398,11 @@
       formula: 'q<sub>t</sub> = (T/γ<sub>t</sub>)·L, n = q<sub>t</sub>/(q·K) (올림)',
       make(g) {
         const T = g.pick([8, 10, 15]), gt = g.R(1.6, 1.9, 0.05), L = g.R(1.15, 1.30, 0.05), q = g.R(0.6, 1.2, 0.1), K = g.R(0.8, 1.1, 0.1);
-        const qt = T / gt * L, n = Math.ceil(qt / (q * K));
+        const qt = T / gt * L, n = ceil(qt / (q * K));
         return {
           q: `적재중량 ${T} t인 덤프트럭에 버킷 용량 ${q} m³(버킷계수 ${K})인 백호로 흙을 싣는다. 흙의 자연상태 단위중량은 ${gt} t/m³, 토량변화율 L = ${L}일 때 다음을 구하시오.`,
           parts: [P('(1) 덤프트럭 1회 적재량 (흐트러진 상태)', qt, 'm³'), P('(2) 백호 적재 횟수', n, '회', { tol: 0 })],
-          steps: [`q<sub>t</sub> = (${T}/${gt}) × ${L} = <b>${f(qt, 3)} m³</b>`, `n = ${f(qt, 3)}/(${q} × ${K}) = ${f(qt / (q * K), 2)} → 올림 <b>${n} 회</b>`]
+          steps: [`q<sub>t</sub> = (${T}/${gt}) × ${L} = <b>${f(qt, 3)} m³</b>`, `n = ${f(qt, 3)}/(${q} × ${K}) = ${exact(qt / (q * K)) ? `<b>${n} 회</b> (딱 나누어떨어져 올림 없음)` : `${f(qt / (q * K), 2)} → 올림 <b>${n} 회</b>`}`]
         };
       }
     },
@@ -715,8 +717,8 @@
         do { Qs = g.R(60, 160, 5); qt = g.R(6, 11, 0.5); L = g.pick([1.2, 1.25, 1.3]); E = g.pick([0.85, 0.9]); Cm = g.R(20, 50, 5); Qt = 60 * qt * (1 / L) * E / Cm; n = Qs / Qt; k++; } while ((Math.abs(n - Math.round(n)) < 0.05 || n < 2 || n > 14) && k < 400);
         return {
           q: `백호의 시간당 작업량이 본바닥 토량으로 ${Qs} m³/h이다. 덤프트럭의 1회 적재량은 흐트러진 토량으로 ${qt} m³, 토량변화율 L = ${L}, 작업효율 ${E}, 1회 사이클타임 ${Cm}분이다. 덤프트럭 1대의 시간당 작업량(본바닥 토량)과 필요한 대수를 구하시오.`,
-          parts: [P('(1) 덤프트럭 1대의 작업량', Qt, 'm³/h'), P('(2) 필요 대수', Math.ceil(n), '대', { tol: 0 })],
-          steps: [`f = 1/L = 1/${L} = ${f(1 / L, 3)}`, `Q<sub>t</sub> = 60 × ${qt} × ${f(1 / L, 3)} × ${E}/${Cm} = <b>${f(Qt, 2)} m³/h</b>`, `${Qs}/${f(Qt, 2)} = ${f(n, 2)} → 올림하여 <b>${Math.ceil(n)}대</b>`]
+          parts: [P('(1) 덤프트럭 1대의 작업량', Qt, 'm³/h'), P('(2) 필요 대수', ceil(n), '대', { tol: 0 })],
+          steps: [`f = 1/L = 1/${L} = ${f(1 / L, 3)}`, `Q<sub>t</sub> = 60 × ${qt} × ${f(1 / L, 3)} × ${E}/${Cm} = <b>${f(Qt, 2)} m³/h</b>`, `${Qs}/${f(Qt, 2)} = ${f(n, 2)} → 올림하여 <b>${ceil(n)}대</b>`]
         };
       }
     },
@@ -729,8 +731,8 @@
         do { x = Array.from({ length: n }, () => g.R(4, 9, 0.1)); m = x.reduce((a, b) => a + b, 0) / n; d = m - (Math.max(...x) - Math.min(...x)) / D2[n]; k++; } while ((d < 2.2 || Math.abs(d - Math.round(d)) < 0.05) && k < 300);
         return {
           q: `어느 구간의 CBR 시험값이 ${x.join(', ')}이다. 평균 CBR과 설계CBR을 구하시오. (n = ${n}일 때 d<sub>2</sub> = ${D2[n]}, 설계CBR은 소수점 이하를 버린다)`,
-          parts: [P('(1) 평균 CBR', m, ''), P('(2) 설계CBR', Math.floor(d), '', { tol: 0 })],
-          steps: [`평균 = (${x.join(' + ')})/${n} = <b>${f(m, 2)}</b>`, `설계CBR = ${f(m, 2)} − (${Math.max(...x)} − ${Math.min(...x)})/${D2[n]} = ${f(d, 2)} → 소수점 이하 버림 <b>${Math.floor(d)}</b>`]
+          parts: [P('(1) 평균 CBR', m, ''), P('(2) 설계CBR', floor(d), '', { tol: 0 })],
+          steps: [`평균 = (${x.join(' + ')})/${n} = <b>${f(m, 2)}</b>`, `설계CBR = ${f(m, 2)} − (${Math.max(...x)} − ${Math.min(...x)})/${D2[n]} = ${f(d, 2)} → 소수점 이하 버림 <b>${floor(d)}</b>`]
         };
       }
     },

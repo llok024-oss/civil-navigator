@@ -139,8 +139,8 @@
     if (!ids.length) { toast('풀 문제가 없습니다.'); return; }
     const pr = load(K.prefs, {}); pr.how = how; save(K.prefs, pr);
     hidePanel();
-    if (how === 'exam') return Exam.start(ids, label, extra);
-    if (how === 'card') return Card.start(ids, label, extra);
+    if (how === 'exam') { Exam.start(ids, label, extra); return stageTop(); }
+    if (how === 'card') { Card.start(ids, label, extra); return stageTop(); }
     startRun((extra && extra.kind) || 'custom', label, ids, extra);
     window.startPracticalMode('custom', { ids, label });
     const ws = $('prac-workspace-card'); if (ws) setTimeout(() => ws.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60);
@@ -237,8 +237,9 @@
   function pCard() {
     const sets = load(K.sets, []);
     const src = [['wrongs', `현재 오답 (${activeWrongs().length})`], ['tags', `헷갈림 ★ (${tagsArr().length})`], ['freq2', `2회 이상 기출 (${freqIds(2).length})`], ['freq3', `3회 이상 기출 (${freqIds(3).length})`], ['unsolved', `아직 안 푼 문제 (${scopeIds('unsolved').length})`], ['all', `전체 (${DB().length})`]].concat(sets.map(s => ['set:' + s.id, `🗂 ${s.name} (${s.ids.filter(id => Q(id)).length})`]));
+    const first = (src.find(([v]) => cardSource(v).length) || src[0])[0];   // 문제가 들어 있는 첫 묶음
     return head('암기 카드', '타이핑 없이 문제를 보고 떠올린 뒤 정답을 확인합니다. "몰랐어요"는 오답에 담깁니다. 이동 중 복습용입니다.') +
-      `<div class="mp-field"><label class="mp-lab" for="mp-c-src">카드 묶음</label><select id="mp-c-src" class="mp-sel">${src.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select></div>
+      `<div class="mp-field"><label class="mp-lab" for="mp-c-src">카드 묶음</label><select id="mp-c-src" class="mp-sel">${src.map(([v, l]) => `<option value="${esc(v)}"${v === first ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
       <div class="mp-field"><span class="mp-lab">순서</span><div class="mp-chips"><label class="mp-chip2"><input type="radio" name="mp-c-ord" value="rand" checked> 무작위</label><label class="mp-chip2"><input type="radio" name="mp-c-ord" value="freq"> 빈도 높은 순</label></div></div>
       <label class="mp-chk"><input id="mp-c-mem" type="checkbox" checked> 확실히 암기한 문제는 빼기</label>
       <button type="button" class="mp-go" data-mp="cardgo">카드 시작</button>
@@ -344,15 +345,15 @@
   }
   function pHistory() {
     const ses = load(K.ses, []);
-    return head('통계·이력', '') + tabs('history') + (ses.length ? `<div class="mp-hlist">${ses.slice(0, 120).map(s => `<button type="button" class="mp-hrow" data-mp-hd="${s.id}"><span><b>${esc(s.label)}</b><small>${hm(s.t)} · ${s.total}문제${s.secs ? ` · ${Math.max(1, Math.round(s.secs / 60))}분` : ''}${s.kind === 'card' ? ' · 카드' : s.kind === 'exam' ? ' · 실전' : ''}</small></span><strong>${s.correct}/${s.total} · ${s.rate}%</strong></button>`).join('')}</div>` : '<div class="mp-empty">아직 끝까지 푼 세트가 없습니다. 랜덤·회차·오답 세트를 끝까지 풀면 여기에 남습니다.</div>');
+    return head('통계·이력', '') + tabs('history') + (ses.length ? `<div class="mp-hlist">${ses.slice(0, 120).map(s => `<button type="button" class="mp-hrow" data-mp-hd="${s.id}"><span><b>${esc(s.label)}</b><small>${hm(s.t)} · ${s.total}문제${s.secs ? ` · ${Math.max(1, Math.round(s.secs / 60))}분` : ''}${s.kind === 'card' ? ' · 카드' : s.kind === 'exam' ? ' · 실전' : ''}</small></span><strong>${s.kind === 'explain' ? '해설 학습' : `${s.correct}/${s.total} · ${s.rate}%`}</strong></button>`).join('')}</div>` : '<div class="mp-empty">아직 끝까지 푼 세트가 없습니다. 랜덤·회차·오답 세트를 끝까지 풀면 여기에 남습니다.</div>');
   }
   function sessionDetailHtml(s, opts) {
-    const p = prog();
-    const rows = s.items.map((it, i) => { const q = qFor(it.id, s.round); if (!q) return ''; const st = it.ok === true ? ['ok', '정답'] : it.ok === false ? ['bad', s.kind === 'card' ? '몰랐어요' : '오답'] : ['pend', '판정 필요'];
-      return `<details class="mp-hq"${opts && opts.open && it.ok !== true ? ' open' : ''}><summary><span>${i + 1}. ${esc(q.question.replace(/\s+/g, ' ').slice(0, 90))}</span><em class="${st[0]}">${st[1]}</em></summary><div class="mp-hqb">${it.user ? `<p class="mp-lab2">내 답</p><pre class="mp-pre">${esc(it.user)}</pre>` : ''}<p class="mp-lab2">모범답안</p><pre class="mp-pre is-ans">${esc(q.modelAnswer)}</pre>${it.ok !== true && s.kind !== 'card' ? `<div class="mp-row"><button type="button" class="mp-sm" data-mp-hfix="${s.id}|${it.id}|1">정답으로 인정</button>${it.ok === null ? `<button type="button" class="mp-sm" data-mp-hfix="${s.id}|${it.id}|0">오답으로</button>` : ''}<button type="button" class="mp-sm" data-mp-mem="${it.id}">${memSet().has(it.id) ? '✓ 암기 해제' : '✓ 확실히 암기'}</button></div>` : ''}</div></details>`; }).join('');
+    const p = prog(), study = s.kind === 'explain';   // 해설모드는 점수가 없음
+    const rows = s.items.map((it, i) => { const q = qFor(it.id, s.round); if (!q) return ''; const st = study ? ['', '해설 봄'] : it.ok === true ? ['ok', '정답'] : it.ok === false ? ['bad', s.kind === 'card' ? '몰랐어요' : '오답'] : ['pend', '판정 필요'];
+      return `<details class="mp-hq"${opts && opts.open && it.ok !== true ? ' open' : ''}><summary><span>${i + 1}. ${esc(q.question.replace(/\s+/g, ' ').slice(0, 90))}</span><em class="${st[0]}">${st[1]}</em></summary><div class="mp-hqb">${it.user ? `<p class="mp-lab2">내 답</p><pre class="mp-pre">${esc(it.user)}</pre>` : ''}<p class="mp-lab2">모범답안</p><pre class="mp-pre is-ans">${esc(q.modelAnswer)}</pre>${it.ok !== true && s.kind !== 'card' && !study ? `<div class="mp-row"><button type="button" class="mp-sm" data-mp-hfix="${s.id}|${it.id}|1">정답으로 인정</button>${it.ok === null ? `<button type="button" class="mp-sm" data-mp-hfix="${s.id}|${it.id}|0">오답으로</button>` : ''}<button type="button" class="mp-sm" data-mp-mem="${it.id}">${memSet().has(it.id) ? '✓ 암기 해제' : '✓ 확실히 암기'}</button></div>` : ''}</div></details>`; }).join('');
     const wrongN = s.items.filter(x => x.ok !== true).length;
-    return `<div class="mp-hhead"><div><b>${esc(s.label)}</b><small>${hm(s.t)} · ${s.total}문제${s.secs ? ` · ${Math.max(1, Math.round(s.secs / 60))}분` : ''}</small></div><strong class="mp-score">${s.correct}/${s.total}<small>${s.rate}%</small></strong></div>
-      <div class="mp-row mp-acts"><button type="button" class="mp-go" data-mp-hre="${s.id}|all|exam">전체 다시 (실전)</button><button type="button" class="mp-go2" data-mp-hre="${s.id}|wrong|cn" ${wrongN ? '' : 'disabled'}>틀린 문제 한 문제씩 (${wrongN})</button><button type="button" class="mp-go2" data-mp-hre="${s.id}|wrong|card" ${wrongN ? '' : 'disabled'}>틀린 문제 카드로</button></div>
+    return `<div class="mp-hhead"><div><b>${esc(s.label)}</b><small>${hm(s.t)} · ${s.total}문제${s.secs ? ` · ${Math.max(1, Math.round(s.secs / 60))}분` : ''}</small></div><strong class="mp-score">${study ? '해설<small>점수 없음</small>' : `${s.correct}/${s.total}<small>${s.rate}%</small>`}</strong></div>
+      <div class="mp-row mp-acts">${study ? `<button type="button" class="mp-go" data-mp-hre="${s.id}|all|exam">이 문제들 실전으로 풀기</button><button type="button" class="mp-go2" data-mp-hre="${s.id}|all|card">암기 카드로 보기</button>` : `<button type="button" class="mp-go" data-mp-hre="${s.id}|all|exam">전체 다시 (실전)</button><button type="button" class="mp-go2" data-mp-hre="${s.id}|wrong|cn" ${wrongN ? '' : 'disabled'}>틀린 문제 한 문제씩 (${wrongN})</button><button type="button" class="mp-go2" data-mp-hre="${s.id}|wrong|card" ${wrongN ? '' : 'disabled'}>틀린 문제 카드로</button>`}</div>
       <div class="mp-hqs">${rows}</div>`;
   }
   function pHistDetail(o) { const s = load(K.ses, []).find(x => x.id === o.sid); if (!s) return pHistory(); return head('시험 이력', '') + `<button type="button" class="mp-back" data-mp-panel="history">‹ 시험 이력</button>` + sessionDetailHtml(s); }
@@ -458,8 +459,9 @@
       if (s.freqN) { const fd = load(K.fdone, {}); const k = String(s.freqN); fd[k] = Array.from(new Set((fd[k] || []).concat([id]))); save(K.fdone, fd); }
       this.next();
     },
-    next() { const s = this.st; if (s.idx < s.ids.length - 1) { s.idx++; s.reveal = s.explain; this.render(); } else this.finish(); },
-    prev() { const s = this.st; if (s.idx > 0) { s.idx--; s.reveal = s.explain || (s.ids[s.idx] in s.res); this.render(); } },
+    toTop() { const st = $('mp-stage'), q = st && st.querySelector('.mp-qtext'); if (q && q.getBoundingClientRect().top < 60) st.scrollIntoView({ block: 'start' }); },
+    next() { const s = this.st; if (s.idx < s.ids.length - 1) { s.idx++; s.reveal = s.explain; this.render(); this.toTop(); } else this.finish(); },
+    prev() { const s = this.st; if (s.idx > 0) { s.idx--; s.reveal = s.explain || (s.ids[s.idx] in s.res); this.render(); this.toTop(); } },
     finish() {
       const s = this.st; this.st = null;
       if (s.explain) { saveSession({ kind: 'explain', label: s.label, items: s.ids.map(id => ({ id, ok: null })), start: s.start, scored: false, round: s.round }); stageOff(); toast('해설 학습을 마쳤어요. 같은 회차를 실전모드로 풀어 보세요.'); refreshCN(); return; }
@@ -473,6 +475,7 @@
 
   // ---------- 무대 (실전·카드 화면) ----------
   function stageOn() { const sec = $('practical-exam-section'); if (sec) sec.classList.add('mp-stage-on'); const st = $('mp-stage'); if (st) st.hidden = false; hidePanel(); }
+  function stageTop() { const st = $('mp-stage'); if (st) setTimeout(() => st.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60); }   // 시작할 때 첫 문제가 바로 보이게
   function stageOff() { const sec = $('practical-exam-section'); if (sec) sec.classList.remove('mp-stage-on'); const st = $('mp-stage'); if (st) { st.hidden = true; st.innerHTML = ''; } }
 
   // ---------- 결과 화면(기존 한 문제씩 채점)에 붙는 확장 ----------
@@ -496,7 +499,7 @@
     if (d.mpSetedit) { showPanel('setedit', { id: d.mpSetedit }); renderSetList(); return; }
     if (d.mpSetdel) { if (window.confirm('이 학습세트를 삭제할까요?')) { save(K.sets, load(K.sets, []).filter(s => s.id !== d.mpSetdel)); showPanel('sets'); } return; }
     if (d.mpHd) { showPanel('hdetail', { sid: d.mpHd }); return; }
-    if (d.mpHre) { const [sid, which, how] = d.mpHre.split('|'); const s = load(K.ses, []).find(x => x.id === sid); if (!s) return; stageOff(); const ids = s.items.filter(x => which === 'all' || x.ok !== true).map(x => x.id); launch(how, ids, `${s.label} · ${which === 'all' ? '다시' : '틀린 문제'}`, { kind: 'retry', round: s.round, fromWrongs: which !== 'all' }); return; }
+    if (d.mpHre) { const [sid, which, how] = d.mpHre.split('|'); const s = load(K.ses, []).find(x => x.id === sid); if (!s) return; stageOff(); const ids = s.items.filter(x => which === 'all' || x.ok !== true).map(x => x.id); launch(how, ids, s.kind === 'explain' ? s.label.replace(/\s*해설$/, '') + (how === 'card' ? ' 카드' : ' 실전') : `${s.label} · ${which === 'all' ? '다시' : '틀린 문제'}`, { kind: 'retry', round: s.round, fromWrongs: which !== 'all' }); return; }
     if (d.mpHfix) { const [sid, id, v] = d.mpHfix.split('|'); fixVerdict(sid, id, v === '1'); return; }
     if (d.mpMem) { const on = !memSet().has(d.mpMem); setMem(d.mpMem, on); toast(on ? '확실히 암기 처리했어요. 오답·랜덤에서 빠집니다.' : '암기 표시를 해제했어요.'); rerender(); return; }
     if (d.mpTag) { if (typeof window.togglePracticalReviewTag === 'function') window.togglePracticalReviewTag(d.mpTag); rerender(); return; }
@@ -580,7 +583,7 @@
   installHook();
   document.addEventListener('DOMContentLoaded', () => { installHook(); mount(); wrapModes(); });
   window.addEventListener('hashchange', () => { if (Card.st && (location.hash || '').indexOf('#/learn/practical') !== 0) { Card.st = null; stageOff(); } });
-  window.cnMalddaGo = function (panel) { const go = () => { if (panel === 'exam' && Exam.resume()) return; showPanel(panel); }; if ((location.hash || '').indexOf('#/learn/practical') === 0) go(); else { location.hash = '#/learn/practical'; setTimeout(go, 500); } };
+  window.cnMalddaGo = function (panel) { const go = () => { if (panel === 'exam' && Exam.resume()) return stageTop(); showPanel(panel); }; if ((location.hash || '').indexOf('#/learn/practical') === 0) go(); else { location.hash = '#/learn/practical'; setTimeout(go, 500); } };
   // [v14.0] 시험일까지 계획: 아직 안 푼 문항을 자주 나온 순서로 n개 뽑아 바로 시작
   const nextIds = (n) => { const p = prog(); return DB().filter(q => !(p[q.id] && p[q.id].solved)).sort((a, b) => (b.frequency || 1) - (a.frequency || 1) || a.id.localeCompare(b.id)).slice(0, n).map(q => q.id); };
   window.cnMalddaToday = function (n) { const go = () => { const ids = nextIds(n); if (ids.length) launch('cn', ids, `오늘 할 일 ${ids.length}문항`, { kind: 'custom' }); else showPanel('wrongs'); }; if ((location.hash || '').indexOf('#/learn/practical') === 0) go(); else { location.hash = '#/learn/practical'; setTimeout(go, 500); } };

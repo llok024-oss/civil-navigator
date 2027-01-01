@@ -62,11 +62,11 @@ python3 tools/release.py
 | 채용요건 진단(목표별 안내·다음 할 일) | `js/guide.js` | `GOALS`, `ROUND`, `nextStep` |
 | 검색 바로 답 | `js/guide.js` | `const QA` |
 | 자주 찾는 질문 | `index.html` | `cn-home-faq` |
-| 정보 확인일(화면 위 회색 줄) | `js/config.js` | `CN_CONTENT_CHECKED` |
+| 정보 확인일(화면 위 회색 줄) | `js/config.js` | `CN_CONTENT_CHECKED`, 일부만 확인했으면 `CN_CONTENT_PART` |
 
 ### 의견 받을 주소
 `js/config.js`의 `CN_FEEDBACK_URL`에 구글 폼·네이버 폼·오픈채팅 링크를 넣으면 '오류 · 불편한 점 알리기' 창에서 그 주소가 열립니다. 비워 두면 '내용 복사하기'만 보입니다.
-구글 폼은 ⋮ → '미리 채워진 링크 가져오기'로 만든 링크(`entry.숫자=`가 들어 있는 주소)를 넣으면 적은 내용이 답 칸에 자동으로 들어갑니다.
+구글 폼은 답이 미리 채워진 링크(주소에 `entry.숫자=`가 들어 있음)를 넣으면 적은 내용이 답 칸에 자동으로 들어갑니다.
 
 ### 사이트 주소를 바꿨다면 (저장소 이름 변경 등)
 - `index.html`에서 `https://llok024-oss.github.io/civil-navigator/`를 새 주소로 모두 바꿉니다. (공유 미리보기·대표 주소)

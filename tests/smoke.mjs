@@ -352,6 +352,90 @@ console.log('[7-3] 의견 창');
   await ctx.close();
 }
 
+console.log('[7-4] 올림 계산 · 진로 탐색 · 일정 데이터');
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage(); const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto(BASE + '#/learn/calc', { waitUntil: 'load' }); await page.waitForTimeout(1200);
+  // 딱 나누어떨어지는 대수가 컴퓨터 소수 오차로 한 대 더 올라가지 않는지
+  const up = await page.evaluate(() => {
+    const num = (t) => parseFloat(t.replace(/,/g, '')); let n = 0, exact = 0; const bad = [];
+    for (let s = 1; s <= 3000; s++) {
+      const x = window.cnCalc.build({ t: 'earthwork', s }), m = x.q.match(/본바닥 토량 ([\d,]+) m³.*적재량 ([\d.]+) m³.*L = ([\d.]+)/); if (!m) continue;
+      const v = Math.round(num(m[1]) * num(m[3]) / num(m[2]) * 1e6) / 1e6; n++; if (Number.isInteger(v)) exact++;
+      if (x.parts[1].ans !== Math.ceil(v)) bad.push(m.slice(1).join('/') + ' → ' + x.parts[1].ans);
+    }
+    return { n, exact, bad: bad.slice(0, 3) };
+  });
+  if (up.bad.length || !up.exact) fail('토량환산 대수 올림 이상: ' + JSON.stringify(up)); else ok(`토량환산 대수 ${up.n}문제 (딱 나누어떨어지는 ${up.exact}문제 포함)`);
+  // 진로 탐색: 고르면 다음 질문으로 넘어가고, 질문이 늘 화면 안에 보여야 함
+  await page.evaluate(() => window.openQuizModal()); await page.waitForTimeout(500);
+  let hidden = '';
+  for (let i = 1; i <= 12; i++) {
+    const r = await page.evaluate(() => { const b = document.getElementById('quiz-step-title').getBoundingClientRect(); return { n: +document.getElementById('quiz-step-num').textContent, t: b.top, b: b.bottom, h: innerHeight }; });
+    if (r.n !== i || r.t < 0 || r.b > r.h) hidden = hidden || JSON.stringify(r);
+    await page.locator('#opt-card-3').tap(); await page.waitForTimeout(480);
+  }
+  await page.locator('#quiz-next-btn').tap(); await page.waitForTimeout(500);
+  const done = await page.evaluate(() => { const e = document.getElementById('quiz-result'); return !e.classList.contains('hidden') && /1순위/.test(e.innerText) && !/을\(를\)|undefined/.test(e.innerText); });
+  if (hidden || !done) fail('진로 탐색 이상: ' + (hidden || '결과가 안 나옴')); else ok('진로 탐색 12문항: 질문이 늘 보이고 결과까지 진행');
+  // 암기 카드: 처음 온 사람도 바로 시작되고, 카드를 넘겨도 물음이 화면 안에 있어야 함
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto(BASE + '#/learn/practical', { waitUntil: 'load' }); await page.waitForTimeout(1200);
+  await page.evaluate(() => { window.closeQuizModal && window.closeQuizModal(); window.cnMalddaGo('card'); }); await page.waitForTimeout(700);
+  await page.locator('[data-mp=cardgo]').tap(); await page.waitForTimeout(900);
+  let off = 0, shown = 0;
+  for (let i = 0; i < 8; i++) {
+    const t = await page.evaluate(() => { const e = document.querySelector('#mp-stage .mp-qtext'); return e ? e.getBoundingClientRect().top : null; });
+    if (t === null) break; shown++; if (t < 0 || t > 560) off++;
+    await page.locator('[data-cd=reveal]').tap(); await page.waitForTimeout(150); await page.locator('[data-cd=no]').tap(); await page.waitForTimeout(450);
+  }
+  if (shown < 8 || off) fail(`암기 카드 이상: 나온 카드 ${shown}장 · 화면 밖 ${off}장`); else ok('암기 카드: 바로 시작되고 물음이 늘 보임');
+  // 일정 데이터: 날짜 형식 · 주소 · 겹치는 제목
+  const sch = await page.evaluate(() => {
+    const d = /^20\d\d-\d\d-\d\d$/, seen = new Set(), bad = [], a = window.CN_SCHEDULE.items;
+    for (const x of a) { const k = x.title + x.date; if (!d.test(x.date) || isNaN(new Date(x.date)) || (x.end && (!d.test(x.end) || x.end < x.date)) || !/^https:\/\//.test(x.link) || !x.who || seen.has(k)) bad.push(x.title); seen.add(k); }
+    return { n: a.length, bad, kw: (window.cnQuick('수자원공사')[0] || {}).title };
+  });
+  if (sch.bad.length || !/K-water/.test(sch.kw || '')) fail('일정 데이터 이상: ' + JSON.stringify(sch)); else ok(`일정 데이터 ${sch.n}건 형식 정상`);
+  if (errors.length) fail('올림 계산 · 진로 탐색 스크립트 오류: ' + errors.join(' | '));
+  await ctx.close();
+}
+
+console.log('[7-5] 저장한 것이 제자리에 보이는지 · 목표별 과제');
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage(); const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
+  const rec = async () => { await page.evaluate(() => window.openMyRecordsModal()); await page.waitForTimeout(400); const t = await page.evaluate(() => document.getElementById('my-records-bookmarks-container').innerText.replace(/\s+/g, ' ')); await page.evaluate(() => window.closeMyRecordsModal()); return t; };
+  await page.goto(BASE + '#/careers/bridge_struct', { waitUntil: 'load' }); await page.waitForTimeout(1200);
+  await page.locator('#dept-view-star .cn-star').tap(); await page.evaluate(() => window.saveTargetCareer('eng')); await page.waitForTimeout(200);
+  const kept = await rec();
+  if (!/구조부/.test(kept) || !/설계사/.test(kept) || !/2개/.test(kept)) fail('저장한 관심 직무·진로가 내 기록에 안 보임: ' + kept.slice(0, 120)); else ok('관심 직무 · 진로 저장 → 내 기록에 표시');
+  // 목표를 바꿔 가며 '부족한 요건'의 필수 과제가 길잡이(GOALS)의 필수와 맞는지
+  await page.evaluate(() => { location.hash = '#/prep/checklist'; }); await page.waitForTimeout(900);
+  const wrong = await page.evaluate(() => {
+    const s = document.getElementById('target_company_selector'), out = [];
+    const want = { molit_7: ['토익', '한능검'], const_major: [], nat_9: ['한능검'], design_major: [], loc_7: ['토익', '한능검'], seoul_9: ['한능검'], lh_corp: ['토목기사'], ex_corp: ['토목기사', '어학'], korail: [] };
+    for (const k in want) {
+      s.value = k; s.dispatchEvent(new Event('change', { bubbles: true }));
+      const t = window.getMissingRequirementsData().categorizedTasks.filter((x) => x.cat === 'required').map((x) => x.text);
+      if (t.length !== want[k].length || !want[k].every((w, i) => t[i].includes(w))) out.push(k + ': ' + t.join(' / ').slice(0, 90));
+    }
+    return out;
+  });
+  if (wrong.length) fail('목표별 필수 과제 이상: ' + wrong.join(' | ')); else ok('목표를 바꿔도 필수 과제가 맞음 (9곳)');
+  // 내 계획: 별표를 눌러도 목록이 접히지 않아야 함
+  await page.evaluate(() => { localStorage.clear(); location.hash = '#/planner'; }); await page.reload(); await page.waitForTimeout(1300);
+  const open = await page.evaluate(() => { const b = [...document.querySelectorAll('#plannerChecklistContainer button')].filter((x) => x.querySelector('.fa-star')); b[0].click(); const b2 = [...document.querySelectorAll('#plannerChecklistContainer button')].filter((x) => x.querySelector('.fa-star')); b2[3].click(); return document.getElementById('plannerRoadmapDetails').open; });
+  if (!open) fail('별표를 누르면 과제 목록이 접힘'); else ok('별표를 눌러도 과제 목록이 그대로 펼쳐져 있음');
+  // 기출 모아보기 문항 수 = 예상문제를 뺀 수
+  await page.evaluate(() => { location.hash = '#/learn/practical'; }); await page.waitForTimeout(1000);
+  const core = await page.evaluate(() => { window.startPracticalMode('pdf_core'); const n = window.PRACTICAL_EXAM_DB.filter((q) => !q.isExpected).length; return { n, label: +document.getElementById('prac-count-pdf').textContent, card: +((document.getElementById('prac-workspace-card').innerText.match(/1 \/ (\d+)/) || [])[1] || 0) }; });
+  if (core.label !== core.n || core.card !== core.n) fail('기출 모아보기 문항 수 이상: ' + JSON.stringify(core)); else ok(`기출 모아보기 ${core.n}문항`);
+  if (errors.length) fail('저장 · 과제 스크립트 오류: ' + errors.join(' | '));
+  await ctx.close();
+}
+
 // 8) 예외 상황: 손상된 저장 기록 · 문항 데이터 파일 실패 · 없는 주소
 console.log('[8] 예외 상황');
 {

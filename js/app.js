@@ -971,14 +971,14 @@
   window.CAREER_PROFILES = CAREER_PROFILES;
   window.saveTargetCareer = function(trackKey) {
     if (!trackKey || !CAREER_PROFILES[trackKey]) return;
-    const profile = CAREER_PROFILES[trackKey];
-    safeStorage.setItem('civil_nav_target_career', trackKey);
-    if (typeof showToast === 'function') {
-      showToast('⭐ [' + profile.name + '] 진로가 관심 진로로 저장되었습니다!');
-    } else {
-      alert('⭐ [' + profile.name + '] 진로가 관심 진로로 저장되었습니다!');
-    }
+    const off = safeStorage.getItem('civil_nav_target_career') === trackKey;   // 저장된 진로를 다시 누르면 해제
+    safeStorage.setItem('civil_nav_target_career', off ? '' : trackKey);
+    const msg = '⭐ [' + CAREER_PROFILES[trackKey].name + '] ' + (off ? '관심 진로에서 뺐습니다.' : "관심 진로로 저장했습니다. '내 기록'에서 볼 수 있습니다.");
+    if (typeof window.showToast === 'function') window.showToast(msg); else alert(msg);
+    document.querySelectorAll('[data-vs-save]').forEach(b => { b.textContent = vsSaveLabel(b.dataset.vsSave); });
+    if (typeof window.updateMyRecordsModal === 'function') window.updateMyRecordsModal();
   };
+  function vsSaveLabel(key) { return safeStorage.getItem('civil_nav_target_career') === key ? '⭐ 저장됨' : '⭐ 저장'; }
 
   window.renderCustomVS = function(selectedA, selectedB) {
     ['con_vs_eng', 'pub_vs_con', 'str_vs_road', 'pf_vs_safe'].forEach(k => {
@@ -1029,20 +1029,16 @@
         <div class="p-3.5 rounded-2xl bg-ink-50/80 border border-ink-200/80 flex items-center justify-between gap-2 shadow-2xs">
           <div class="flex items-center gap-2 min-w-0">
             <span class="text-xs px-2 py-0.5 rounded-md bg-white text-brand-700 font-extrabold border border-ink-200 shrink-0">진로 A</span>
-            <h4 class="text-sm sm:text-base font-extrabold text-ink-900 truncate">${pA.name}</h4>
+            <h4 class="text-sm sm:text-base font-extrabold text-ink-900 break-keep">${pA.name}</h4>
           </div>
-          <button type="button" onclick="saveTargetCareer('${keyA}')" class="shrink-0 px-2.5 py-1 rounded-xl bg-white hover:bg-brand-50 text-brand-700 text-xs font-bold border border-brand-200 cursor-pointer shadow-2xs">
-            ⭐ 저장
-          </button>
+          <button type="button" data-vs-save="${keyA}" onclick="saveTargetCareer('${keyA}')" class="cn-nw shrink-0 px-2.5 py-1 rounded-xl bg-white hover:bg-brand-50 text-brand-700 text-xs font-bold border border-brand-200 cursor-pointer shadow-2xs">${vsSaveLabel(keyA)}</button>
         </div>
         <div class="p-3.5 rounded-2xl bg-brand-50/60 border border-brand-200 flex items-center justify-between gap-2 shadow-2xs">
           <div class="flex items-center gap-2 min-w-0">
             <span class="text-xs px-2 py-0.5 rounded-md bg-white text-indigo-700 font-extrabold border border-brand-200 shrink-0">진로 B</span>
-            <h4 class="text-sm sm:text-base font-extrabold text-brand-950 truncate">${pB.name}</h4>
+            <h4 class="text-sm sm:text-base font-extrabold text-brand-950 break-keep">${pB.name}</h4>
           </div>
-          <button type="button" onclick="saveTargetCareer('${keyB}')" class="shrink-0 px-2.5 py-1 rounded-xl bg-white hover:bg-brand-100 text-brand-700 text-xs font-bold border border-brand-200 cursor-pointer shadow-2xs">
-            ⭐ 저장
-          </button>
+          <button type="button" data-vs-save="${keyB}" onclick="saveTargetCareer('${keyB}')" class="cn-nw shrink-0 px-2.5 py-1 rounded-xl bg-white hover:bg-brand-100 text-brand-700 text-xs font-bold border border-brand-200 cursor-pointer shadow-2xs">${vsSaveLabel(keyB)}</button>
         </div>
       </div>
 
@@ -1429,6 +1425,8 @@
     if (catEl) catEl.innerText = catLabel;
     if (titleEl) titleEl.innerText = `${dept.name} 엔지니어링 직무 가이드`;
     if (taglineEl) taglineEl.innerText = `"${dept.tagline}"`;
+    const starEl = document.getElementById('dept-view-star');
+    if (starEl) starEl.innerHTML = deptStarBtn(dept);
 
     // Render Body Elements
     const bodyEl = document.getElementById('dept-view-body');
@@ -3417,7 +3415,7 @@
       civilSub: 'nat_7',
       applicationStatus: 'upcoming_2027',
       applicationStatusBadge: '🔵 2027 일정 공개 (PSAT 기본 7.10 · 공채접수 7.12~16 · 세부공고 1월 초)',
-      noticeStatusLabel: '2027년 국가직 7급 일정 공개 (PSAT 기본 원서접수 5월 17~21일·시험 7월 10일과 공채 원서접수 7월 12~16일 별개 운영 · 일반토목 선발인원 등 세부사항은 2027년 1월 초 공고 예정)',
+      noticeStatusLabel: '2027년 국가직 7급 일정 공개 (PSAT 기본 원서접수 5월 17~21일·시험 7월 10일과 공채 원서접수 7월 12~16일 별개 운영 · 2차 시험 10월 2일 · 최종 발표 12월 9일 · 일반토목 선발인원 등 세부사항은 2027년 1월 초 공고 예정)',
       cutoffDate: '2027.07.16',
       cutoffInfo: '2027년 국가직 7급 일반토목 기준: PSAT 기본(2027.07.10)과 공채 원서접수(2027.07.12~16)를 별개로 안내하며, 영어·한능검(2급+) 성적 인정 기준은 공채 접수 마감일인 2027년 7월 16일까지 발표된 성적으로 변경 / 필기(2차) 전날까지 취득한 기사 5%·산업기사 3% 가산점',
       prerequisites: {
@@ -5651,14 +5649,14 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       name: '국가공무원 9급 시설직렬(일반토목)',
       isOfficial: true,
       sourceType: '공식 공고 원문 및 2027년 일정 확정 발표',
-      sourceLabel: '[공식 발표] 2027년 국가직 시험일정 및 개편안 확정 (필기 2027.03.27 · 확인 2026.11.05)',
+      sourceLabel: '[공식 발표] 2027년 국가직 시험일정 및 개편안 확정 (필기 2027.03.27 · 확인 2027.01.02)',
       orgName: '인사혁신처 국가공무원 채용시스템',
       noticeName: '2027년도 국가공무원 9급 공개경쟁채용시험',
       yearRound: false,
       series: '시설직류(일반토목 9급)',
       officialNoticeUrl: 'https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&cntId=4360&mode=view',
-      docBasis: '2027년도 국가공무원 공채 시험일정 발표(인사혁신처 2026.11.05) 및 9급 공채 시험과목 개편안',
-      checkDate: '2026.11.05',
+      docBasis: '2027년도 국가공무원 공채 시험일정 발표(인사혁신처 2026.11.05 · 공고 제2026-595호) 및 9급 공채 시험과목 개편안',
+      checkDate: '2027.01.02',
       isPastReference: false,
       announcement: '2027년도 국가직 9급 공채 확정 (원서접수 2027.01.25~01.29 · 필기 2027.03.27) / 시설직류(일반토목)',
       essential: '[지원 필수조건] 18세 이상 (학력·경력·자격 무관, 전국 거주지 제한 없음)',
@@ -5672,7 +5670,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         baseSalary: '[2027년 9급 1호봉 신입] 봉급과 수당을 합쳐 연 3,601만 원 수준 (월평균 300만 원 · 인사혁신처 발표) / 1호봉 봉급은 2026년 월 2,133,000원에서 5.9% 인상',
         allowances: '정액급식비·직급보조비·명절휴가비·시간외근무수당 등이 더해집니다 (금액은 공무원수당 등에 관한 규정에서 확인)',
         dormSupport: '[지원혜택] 부처 배정 지역에 따라 공무원 임대주택 또는 독신자 숙소 신청 가능',
-        source: '[근거: 공식 법령 및 보도자료] 인사혁신처 2026년도 공무원보수규정 및 청년공무원 보수 보도자료',
+        source: '[근거] 인사혁신처 2027년 공무원 보수 발표(2026.12.29) · 2026년 금액은 2026년도 공무원보수규정',
         note: '봉급 외에 정근수당, 명절휴가비, 성과상여금(연 1회) 등이 지급됩니다. 호봉별 금액은 인사혁신처 누리집에 2027년 봉급표가 올라오면 확인하세요.'
       }
     },
@@ -5701,7 +5699,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         baseSalary: '[2027년 9급 1호봉 신입] 봉급과 수당을 합쳐 연 3,601만 원 수준 (월평균 300만 원 · 인사혁신처 발표) / 1호봉 봉급은 2026년 월 2,133,000원에서 5.9% 인상',
         allowances: '정액급식비·직급보조비·명절휴가비·시간외근무수당 등이 더해집니다 (금액은 지방공무원 수당 규정에서 확인)',
         dormSupport: '[지원혜택] 지자체 관사 지원은 원칙적으로 제한적 (연고지 지자체 정주 근무 기본)',
-        source: '[근거: 공식 법령 및 보도자료] 인사혁신처 2026년도 공무원보수규정 및 청년공무원 보수 보도자료',
+        source: '[근거] 인사혁신처 2027년 공무원 보수 발표(2026.12.29) · 2026년 금액은 2026년도 공무원보수규정',
         note: '기본급 외 직무수당, 정근수당가산금, 성과상여금(연 1회) 등이 지급됩니다.'
       }
     },
@@ -5709,21 +5707,21 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       name: '국가공무원 7급 시설직렬(일반토목)',
       isOfficial: true,
       sourceType: '공식 발표 일정 (인사혁신처 2026.11.05)',
-      sourceLabel: '[공식 발표] 2027년 국가직 7급 일정 확정 (PSAT 2027.07.10 / 원서접수 07.12~07.16 · 확인 2026.11.05)',
+      sourceLabel: '[공식 발표] 2027년 국가직 7급 일정 확정 (PSAT 2027.07.10 / 원서접수 07.12~07.16 / 2차 10.02 · 확인 2027.01.02)',
       orgName: '인사혁신처 국가공무원 채용시스템',
       noticeName: '2027년도 국가공무원 7급 공개경쟁채용시험',
       yearRound: false,
       series: '시설직류(일반토목 7급)',
       officialNoticeUrl: 'https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&cntId=4360&mode=view',
-      docBasis: '2027년도 국가공무원 공채 시험일정 발표(인사혁신처 2026.11.05) 및 7급 PSAT 시행계획',
-      checkDate: '2026.11.05',
+      docBasis: '2027년도 국가공무원 공채 시험일정 발표(인사혁신처 2026.11.05 · 공고 제2026-595호) 및 7급 PSAT 시행계획',
+      checkDate: '2027.01.02',
       isPastReference: false,
       announcement: '2027년도 국가직 7급 공채: PSAT 2027.07.10 시행, 원서접수 2027.07.12~07.16 / 시설직류(일반토목)',
       essential: '[지원 필수조건] 18세 이상 (학력·경력·거주지 제한 없음) / 영어(토익 700+) 및 한능검(심화 2급+) 인정 기준이 공채 원서접수 마감일인 2027.07.16까지 발표된 성적으로 변경',
       paper: '1차 PSAT(공직적격성평가: 언어논리, 상황판단, 자료해석) 선발 (2027.07.10 시행)',
       licenses: '지원 필수(검정대체): 토익 700점+, 한능검 심화 2급+ (2027.07.16까지 발표분) / [필기 가점] 2차 전문과목: 토목기사 등 5%, 산업기사 3% 법정 가산',
       exam: '1차 PSAT(2027.07.10) → 2차 전문 4과목 (물리학개론, 응용역학, 수리수문학, 토질역학 각 25문항, 100분) → 3차 면접시험',
-      unconfirmed: '[2027 국가직 7급 확정] PSAT 기본 원서접수 2027.05.17~05.21 · 시험 2027.07.10, 공채 원서접수 2027.07.12~07.16. 영어 및 한국사능력검정 인정 기준이 접수 마감일(2027.07.16)까지 발표된 성적으로 변경. 일반토목 선발인원 등 세부사항은 2027년 1월 초 공고 예정.',
+      unconfirmed: '[2027 국가직 7급 확정] PSAT 기본 원서접수 2027.05.17~05.21 · 시험 2027.07.10, 공채 원서접수 2027.07.12~07.16, 2차 시험 2027.10.02, 최종 발표 2027.12.09. 영어 및 한국사능력검정 인정 기준이 접수 마감일(2027.07.16)까지 발표된 성적으로 변경. 일반토목 선발인원 등 세부사항은 2027년 1월 초 공고 예정.',
       link: 'https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&cntId=4360&mode=view',
       date: '2027년 국가직 시험일정 발표 기준 (2026.11.05 발표 · 확인: mpm.go.kr)',
       salaryDetails: {
@@ -6600,10 +6598,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           </div>
         </div>
         <div class="flex items-center sm:self-center shrink-0">
-          <button type="button" id="btn-bookmark-dept" onclick="saveJobBookmark('${dept.id}', '${esc(dept.name)}')" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl border border-ink-200 bg-white hover:bg-ink-50 text-ink-700 text-xs font-bold transition shadow-2xs cursor-pointer">
-            <i class="fa-regular fa-star text-amber-500 shrink-0"></i>
-            <span>관심 직무로 저장</span>
-          </button>
+          ${deptStarBtn(dept)}
         </div>
       </div>
 
@@ -6682,8 +6677,24 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
   };
 
   
+  // 관심 직무 단추: 직무 가이드 화면과 상세 창에서 같이 씀
+  function paintDeptStar(b, on) {
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.innerHTML = on ? '<i class="fa-solid fa-star" aria-hidden="true"></i><span>관심 직무 저장됨</span>' : '<i class="fa-regular fa-star" aria-hidden="true"></i><span>관심 직무로 저장</span>';
+  }
+  function deptStarBtn(dept) {
+    let on = false;
+    try { on = window.cnArr(JSON.parse(safeStorage.getItem('civil_nav_bookmarked_depts') || '[]')).some(b => b && b.id === dept.id); } catch (e) {}
+    const t = document.createElement('button');
+    t.type = 'button'; t.className = 'cn-star'; t.dataset.deptStar = dept.id;
+    t.setAttribute('onclick', "saveJobBookmark('" + dept.id + "')");
+    paintDeptStar(t, on);
+    return t.outerHTML;
+  }
+
   // [v9.5 NEW] 관심 직무 북마크 관리 함수
   function saveJobBookmark(deptId, deptName) {
+    deptName = deptName || (DEPARTMENTS.find(d => d.id === deptId) || {}).name || '관심 직무';
     let savedBookmarks = [];
     try {
       savedBookmarks = JSON.parse(safeStorage.getItem('civil_nav_bookmarked_depts') || '[]');
@@ -6708,16 +6719,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       }
     }
     safeStorage.setItem('civil_nav_bookmarked_depts', JSON.stringify(savedBookmarks));
-
-    const btn = document.getElementById('btn-bookmark-dept');
-    if (btn) {
-      btn.innerHTML = isNowBookmarked 
-        ? '<i class="fa-solid fa-star text-amber-500"></i><span>관심 직무 저장됨</span>'
-        : '<i class="fa-regular fa-star text-amber-500"></i><span>관심 직무로 저장</span>';
-      btn.className = isNowBookmarked
-        ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold transition shadow-2xs cursor-pointer'
-        : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-ink-200 bg-white hover:bg-ink-50 text-ink-700 text-xs font-bold transition shadow-2xs cursor-pointer';
-    }
+    document.querySelectorAll('[data-dept-star]').forEach(b => { if (b.dataset.deptStar === deptId) paintDeptStar(b, isNowBookmarked); });
 
     if (typeof updateMyRecordsModal === 'function') {
       updateMyRecordsModal();
@@ -6734,7 +6736,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     const track = overrideTrack || window.currentSpecTrack || 'all';
     let compKey = overrideCompKey || (compSelector && compSelector.value) || 'ex_corp';
     const keyToSubMap = { nat_9: 'nat_9', seoul_9: 'loc_9', molit_7: 'nat_7', loc_7: 'loc_7', seoul_7: 'loc_7' };
-    const civilSub = overrideCivilSub || (overrideCompKey && keyToSubMap[overrideCompKey]) || window.currentCivilSubTrack || keyToSubMap[compKey] || 'nat_9';
+    const civilSub = overrideCivilSub || keyToSubMap[overrideCompKey || compKey] || window.currentCivilSubTrack || 'nat_9';   // 고른 기관이 먼저 (예전에는 앞서 본 7급이 남았음)
     if (!overrideCompKey && track === 'civil_service' && !['nat_9', 'seoul_9', 'molit_7', 'loc_7', 'seoul_7'].includes(compKey)) {
       const subMap = { nat_9: 'nat_9', loc_9: 'seoul_9', nat_7: 'molit_7', loc_7: 'loc_7' };
       if (subMap[civilSub]) compKey = subMap[civilSub];
@@ -6800,6 +6802,9 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     const isPrivateDes = (track === 'des' || compKey === 'top_design' || compKey === 'mid_design' || compKey === 'design_major');
 
     const categorizedTasks = [];
+    // 다음 한능검 회차 (일정 데이터에서)
+    const histNext = (typeof window.cnNextItem === 'function') ? window.cnNextItem(/한국사능력검정시험 제\d+회 정기 접수/) : null;
+    const histWhen = histNext ? (histNext.title.match(/제\d+회/) || [''])[0] + ' 접수 ' + (+histNext.date.slice(5, 7)) + '월 ' + (+histNext.date.slice(8)) + '일부터' : '다음 회차 일정 확인';
 
     // [Category 1: 필수 지원 자격 (Mandatory)]
     // Only populated when evaluateApplication says isEligible is FALSE!
@@ -6899,13 +6904,24 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
             });
           }
         }
-      } else if (compKey === 'molit_7' || compKey === 'loc_7' || compKey === 'seoul_7' || civilSub === 'molit_7' || civilSub === 'nat_7' || civilSub === 'loc_7') {
+      } else if (compKey === 'nat_9' || compKey === 'seoul_9') {
+        if (!['lv1', 'lv2', 'lv3'].includes(selHistVal)) {
+          categorizedTasks.push({
+            cat: 'required',
+            catLabel: '지원 필수',
+            catColor: 'rose',
+            text: '한능검 심화 3급 이상 준비: 기출 1회분 풀고 시험 접수하기 (' + histWhen + ')',
+            desc: compKey === 'nat_9' ? '2027년부터 9급은 한국사 과목 대신 한능검 심화 3급 이상이 필수입니다. 국가직은 3월 26일까지 발표된 성적만 인정합니다' : '2027년부터 9급은 한국사 과목 대신 한능검 심화 3급 이상이 필수입니다. 인정 기준일은 시·도 공고에서 확인하세요',
+            source: '채용요건 보완'
+          });
+        }
+      } else if (compKey === 'molit_7' || compKey === 'loc_7' || compKey === 'seoul_7') {
         if (!hasToeic) {
           categorizedTasks.push({
             cat: 'required',
             catLabel: '지원 필수',
             catColor: 'rose',
-            text: '공인어학(TOEIC 700점 이상 등 대체성적) 성적 사전등록 제출 완료',
+            text: '토익 모의고사 1회 풀고 시험 접수하기 (7급 영어 기준 TOEIC 700점)',
             desc: '7급 공채 필수 응시자격: 2027 국가직은 공채 접수 마감일(7.16)까지 발표된 성적 인정, 지방직은 시·도 공고 기준일 확인',
             source: '채용요건 보완'
           });
@@ -6916,7 +6932,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
               cat: 'required',
               catLabel: '지원 필수',
               catColor: 'rose',
-              text: '한국사능력검정시험 심화(3급 ➔ 2급 이상 승급) 성적 확보 및 사전등록',
+              text: '한능검 심화 2급 이상 다시 준비: 기출 1회분 풀고 시험 접수하기 (' + histWhen + ')',
               desc: '7급은 2급 이상이 필요합니다. 2027 국가직은 공채 접수 마감일(7.16)까지 발표된 성적까지 인정, 지방직은 시·도 공고 확인',
               source: '채용요건 보완'
             });
@@ -6925,7 +6941,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
               cat: 'required',
               catLabel: '지원 필수',
               catColor: 'rose',
-              text: '한국사능력검정시험 심화(2급 이상) 성적 사전등록 제출 완료',
+              text: '한능검 심화 2급 이상 준비: 기출 1회분 풀고 시험 접수하기 (' + histWhen + ')',
               desc: '7급 공채 필수 응시자격: 2027 국가직은 공채 접수 마감일(7.16)까지 발표된 성적 인정, 지방직은 시·도 공고 기준일 확인',
               source: '채용요건 보완'
             });
@@ -6957,20 +6973,20 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           const isPriv = (compKey === 'const_major' || compKey === 'design_major' || isPrivateCon || isPrivateDes);
           if (civilEngState === 'final') {
             categorizedTasks.push({
-              cat: isPriv ? 'recommend' : 'required',
-              catLabel: isPriv ? '일정 확인' : '일정 확인',
+              cat: 'recommend',
+              catLabel: '일정 확인',
               catColor: 'amber',
               text: '토목기사 실기 합격 발표일 및 ' + targetName + ' 지원 마감일정 사전 대조',
-              desc: isPriv ? (targetName + ' 준비 권장: 실기 결과 발표일과 전형 일정 대조') : (targetName + ' 지원 필수: 결과 발표일과 서류 마감 대조'),
+              desc: targetName + ' 준비 권장: 실기 결과 발표일과 전형 일정 대조',
               source: isPriv ? '업계 권장 요건' : '공고 일정 대조'
             });
           } else {
             categorizedTasks.push({
-              cat: isPriv ? 'recommend' : 'required',
-              catLabel: isPriv ? '준비 권장' : '지원 필수',
-              catColor: isPriv ? 'amber' : 'rose',
+              cat: 'recommend',
+              catLabel: '준비 권장',
+              catColor: 'amber',
               text: '토목기사 핵심 과목 기출 20제 풀이 및 오답 서브노트 작성',
-              desc: isPriv ? (targetName + ' 업계 대표 권장 요건(서류 경쟁력 강화)') : (targetName + ' 서류 전형 필수 지원 요건 충족'),
+              desc: targetName + ' 권장 준비 (서류 경쟁력 강화)',
               source: isPriv ? '업계 권장 요건' : '채용요건 보완'
             });
           }
@@ -7012,7 +7028,15 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           const is9thGrade = (compKey === 'seoul_9' || compKey === 'nat_9' || (!compKey.includes('7') && (civilSub === 'nat_9' || civilSub === 'loc_9')));
           const activeCivilRule = rule || (is9thGrade ? recruitRules.seoul_9 : recruitRules.molit_7) || {};
           const engRate = activeCivilRule.statutoryBonuses?.engineer?.rate ?? 5;
-          categorizedTasks.push({
+          if (compKey === 'nat_9' && getLocalDateYMD() < '2027-03-27') categorizedTasks.push({
+            cat: 'bonus',
+            catLabel: '가점은 다음 시험부터',
+            catColor: 'purple',
+            text: (typeof window.cnNextItem === 'function' && window.cnNextItem(/토목기사 제1회 필기 원서접수/)) ? '토목기사 필기 기출 1회분 풀고 제1회 시험 접수하기 (합격하면 6월 19일 지방직 9급부터 가산점)' : '토목기사 필기 기출 1회분 풀고 과목별 점수 적기 (가산점은 최종 합격 뒤에 보는 시험부터)',
+            desc: '이번 국가직 필기(3월 27일) 전에는 기사 최종 발표가 없어 가산점 5%를 새로 받을 수 없습니다. 제1회 최종 발표는 6월 4일 또는 11일입니다',
+            source: '가산점 확보'
+          });
+          else categorizedTasks.push({
             cat: 'bonus',
             catLabel: `가점 ${engRate}%`,
             catColor: 'purple',
@@ -7041,6 +7065,8 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         else if (profile.addLicVal !== 'eng_rail') categorizedTasks.push({ cat: 'bonus', catLabel: '철도 직무', catColor: 'purple', text: '철도토목기사 시험 과목과 2027년 시험일정 확인하기', desc: '철도 직무 자격증은 일반 자격증과 별도로 최대 2개(원점수 8점)까지 반영', source: '코레일 사전예고' });
         categorizedTasks.push({ cat: 'recommend', catLabel: '필기 10문항', catColor: 'blue', text: '철도산업발전기본법·한국철도공사법·철도사업법 목차 읽고 자주 나오는 조문 5개 정리', desc: '코레일 필기 70문항 중 철도법령 10문항 (2026 상반기 기준)', source: '실무역량 강화' });
       }
+      // LH는 서류 100점 중 어학이 70점이라 먼저 챙길 항목 (예전에는 빠져 있었음)
+      if (compKey === 'lh_corp' && !profile.hasToeic) categorizedTasks.push({ cat: 'bonus', catLabel: '서류 70점', catColor: 'purple', text: '토익 모의고사 1회 풀고 약한 파트 1개 정하기 (LH 서류 100점 중 어학 70점)', desc: '성적이 없거나 565점 미만이면 기본 28점만 받습니다 (2026 하반기 공고 기준)', source: 'LH 2026 하반기 공고문' });
       if (!hasSafety) {
         categorizedTasks.push({
           cat: 'bonus',
@@ -7079,14 +7105,15 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           cat: 'bonus',
           catLabel: isExCorp ? '필기 부가가점' : '가점·우대',
           catColor: 'purple',
-          text: '컴퓨터활용능력 1급 스프레드시트 계산작업 기출 10제 실습 및 함수 공식 정리',
+          text: compKey === 'lh_corp' ? '컴퓨터활용능력 2급 필기 기출 1회분 풀기 (LH는 1급과 2급 모두 배점)' : '컴퓨터활용능력 기출 1회분 풀고 함수 공식 정리하기',
           desc: isExCorp
             ? '한국도로공사 필기전형 부가가점(공고 별첨 기준표 확인) 및 주요 공기업 공통 가산점 확보'
-            : (targetName + ' 공통 서류 가산점(1~2점) 확보'),
+            : (targetName + ' 서류 자격증 점수 확보 (배점은 공고 확인)'),
           source: isExCorp ? '필기 부가가점 확인' : '가산점 확보'
         });
       }
     } else if (isPrivateCon) {
+      if (!hasToeic && !hasSpeaking) categorizedTasks.push({ cat: 'recommend', catLabel: '준비 권장', catColor: 'amber', text: '영어 시험 하나 정해 접수하기 (첫 목표: TOEIC 700 또는 OPIc IM2)', desc: '회사마다 기준이 다릅니다. 예: 현대건설 2026년 공고는 TOEIC 700 · TOEIC Speaking 120 · OPIc IM2 중 하나였습니다', source: '업계 권장 요건' });
       if (!hasSafety) {
         categorizedTasks.push({
           cat: 'bonus',
@@ -7124,6 +7151,15 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         catColor: 'blue',
         text: '교량 하부공 CPM 공정표 작성 가이드(주공정선 산출 및 지연 대책 수립) 확인',
         desc: '시공 면접 대비 실무 직무수행 역량 어필',
+        source: '실무역량 강화'
+      });
+    } else if (compKey === 'nat_9' || compKey === 'seoul_9') {
+      categorizedTasks.push({
+        cat: 'recommend',
+        catLabel: '필기 준비',
+        catColor: 'blue',
+        text: '응용역학개론 · 토목설계 기출을 25문항씩 시간 재고 풀기',
+        desc: '2027년부터 4과목 각 25문항, 모두 100문항을 110분에 풉니다',
         source: '실무역량 강화'
       });
     } else {
@@ -7778,7 +7814,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       id: 'eng_road',
       name: '엔지니어링 설계사 [도로부 · 수자원부 사업PM]',
       category: '설계사 (사업PM형)',
-      tagline: '설계사 내 수주 1등 핵심 라인! 전체 인프라를 지휘하는 총괄 PM',
+      tagline: '여러 부서의 설계를 모아 사업 전체를 이끄는 총괄 PM',
       target: { field: 40, tech: 75, stability: 65, comm: 80, reward: 65, mobility: 35 },
       companies: '도화 도로부/상하수도부, 유신 도로부, 한국종합기술, 동명기술공단',
       strength: '거시적 선형 조율력, 발주처 네트워크, 유관 부서 통합 PM 역량',
@@ -7813,16 +7849,16 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       subRole: '공사감독관, 국가 인프라 사업기획관, 인허가 행정관',
       avoidTrack: '실적 연동 성과급 중심의 고위험 민간 영업 및 PF 금융 (공공성 및 직무 안정성 선호 대비 부담)',
       matchReason: '정년 60세 고용 안정성과 공공 인프라 발주 사명감을 중시하며, 규정과 법령에 근거한 행정 집행에 최적화된 성향과 일치합니다.',
-      dealbreakerCheck: '한국도로공사, LH, K-water, 철도공단 등 메이저 SOC 공기업은 2~3년 주기 전국 지사 순환근무가 원칙입니다. (※ 전국 순환이 불가할 경우 지자체 관내에서 평생 정주하는 토목직 지방직 공무원이나 지역 공기업 우선 검토). 또한 비상근무(풍수해/제설) 및 감사 시즌 초과근무가 발생합니다.',
+      dealbreakerCheck: '한국도로공사, LH, 국가철도공단 등 큰 공기업은 전국 지사를 돌며 근무하는 일이 많습니다. K-water는 2027년 상반기 공고 기준 유역별로 뽑아 그 유역 안에서 근무합니다. (※ 전국 순환이 어렵다면 한 지역에서 계속 일하는 지방직 토목 공무원이나 지역 공기업을 먼저 보세요). 또한 비상근무(풍수해/제설) 및 감사 시즌 초과근무가 발생합니다.',
       preNextAction: '고교 수학(미적분·확률과 통계) 및 물리(역학·유체 기초) 복습 + 지원 대학 토목공학과 4대 역학 교육과정 및 공공 인프라 진로 비교',
       prePlan90: [
         '고교 수학(미적분·함수) 및 물리(힘과 운동·역학적 에너지) 기초 개념 탄탄히 복습',
         '지원 희망 대학 토목공학과 교육과정(응용역학·수리학·토질역학·측량학 등 핵심 전공) 확인 및 비교',
         '4대 진로 비교표에서 SOC 공기업(도공·LH·K-water)과 토목직 공무원의 역할 차이 탐색'
       ],
-      nextAction: '1~2학년: 한국사(1~2급) 및 토익 800+ 선행 완성 / 3~4학년: 토목 전공 6과목 기출 3회독 및 NCS 직업기초능력 모의고사 집중',
+      nextAction: '1~2학년: 한능검 2급 이상 먼저 따기 (토익은 성적이 2년만 유효하니 3학년 이후에) / 3~4학년: 토익, 토목기사, 전공 6과목 기출, NCS 모의고사',
       plan90: [
-        '토목기사 (주요 공기업 가점 3~5점, 기관별 상이) + 한국사 1급 + 컴활 1급 등 (기관별 가점 기준 상이, 주요 SOC 서류 만점 전략)',
+        '토목기사 (도로공사·LH는 지원 필수, 코레일·K-water는 서류 점수) + 한능검 2급 이상 + 어학 (배점은 기관별 공고 확인)',
         '응용역학·토질역학·수리수문학 전공 필기 기출문제집 3회독',
         'NCS 직업기초능력 모의고사 주 2회 풀이 및 오답노트 정리'
       ],
@@ -8018,9 +8054,12 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
   };
 
   function renderQuizStep(stepNum) {
+    const quizMoved = stepNum !== currentQuizStep;
     currentQuizStep = stepNum;
     const qData = QUIZ_QUESTIONS[stepNum - 1];
     if (!qData) return;
+    const quizIntro = document.getElementById('quiz-intro');
+    if (quizIntro) quizIntro.classList.toggle('cn-q-hide', stepNum > 1);   // 휴대폰에서는 첫 질문에만 안내 상자를 보여 줌
 
     // 프로그레스 바 & 헤더 갱신
     document.getElementById('quiz-step-tag').innerText = qData.tag;
@@ -8076,7 +8115,21 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         </div>
       `;
     }).join('');
+    if (quizMoved) quizToTop();
   }
+
+  // 질문이 바뀌면 창을 맨 위로 올려 질문부터 보이게 함 (예전에는 휴대폰에서 질문이 화면 위로 숨었음)
+  function quizToTop() {
+    const box = document.getElementById('quiz-modal'), t = document.getElementById('quiz-step-title');
+    if (box) box.scrollTop = 0;
+    if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
+  }
+  (function () {
+    const c = document.getElementById('quiz-auto-advance'); if (!c) return;
+    const s = safeStorage.getItem('civil_quiz_auto');
+    c.checked = s ? s === '1' : window.matchMedia('(max-width: 639px)').matches;
+    c.addEventListener('change', () => safeStorage.setItem('civil_quiz_auto', c.checked ? '1' : '0'));
+  })();
 
   window.selectQuizOption = function(stepNum, val) {
     userQuizAnswers['q' + stepNum] = val;
@@ -8093,7 +8146,10 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         if (currentQuizStep === stepNum) {
           renderQuizStep(stepNum + 1);
         }
-      }, 250);
+      }, 300);
+    } else if (stepNum === 12) {
+      const nb = document.getElementById('quiz-next-btn');
+      if (nb) nb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
   };
 
@@ -8344,13 +8400,13 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       }
 
       if (matchedReasons.length > 0) {
-        dynamicReason = matchedReasons.join(', ') + '을(를) 중요시하는 응답 성향이 반영되어 ' + c.name + '을(를) 탐색 후보로 제시했습니다. ';
+        dynamicReason = '이렇게 답하셔서 추천했습니다: ' + matchedReasons.join(' · ') + '. ';
       } else {
-        dynamicReason = '전반적인 6축 선호 성향 밸런스에 따라 ' + c.name + '을(를) 탐색 후보로 제시했습니다. ';
+        dynamicReason = '여섯 가지 선호 점수를 합쳤을 때 잘 맞는 편이라 추천했습니다. ';
       }
 
       if (checkConditions.length > 0) {
-        dynamicReason += '다만, [' + checkConditions.join(', ') + ']에 대한 사전 확인이 권장됩니다. ';
+        dynamicReason += '지원 전에 확인할 것: ' + checkConditions.join(' · ') + '. ';
       }
       dynamicReason += roleDesc;
 
@@ -9337,7 +9393,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
               // 의미가 변경된 구버전 태스크는 신규 과제에 손대지 않고 보관함에 원본 안전 보존
               const oldTitle = (typeof OLD_PLANNER_TITLES !== 'undefined' && OLD_PLANNER_TITLES[mapKey])
                 ? OLD_PLANNER_TITLES[mapKey]
-                : ('[이전 버전 계획 기록] ' + (trackNames[t] || t) + ' Phase ' + p + ' 과제 ' + (i + 1));
+                : ('[이전 버전 계획 기록] ' + (trackNames[t] || t) + ' ' + p + '단계 과제 ' + (i + 1));
               const exists = legacyArchives.some(a => a.track === t && a.phase === p && a.idx === i);
               if (!exists) {
                 legacyArchives.push({
@@ -9701,23 +9757,12 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     // [v11.0 NEW] 이전 버전 실행 계획 보관함 렌더링
     renderLegacyArchiveWidget();
 
-    // [v12.0 UI POLISH] 이번 주 집중 과제가 있으면 아코디언 기본 닫힘 (상단 이번 주 할 일 집중), 없으면 기본 열림
+    // 처음 열 때만: 이번 주 할 일이 있으면 아래 과제 목록을 접어 둠.
+    // (예전에는 별표를 하나 누르자마자 목록이 접혀서, 두 번째 과제를 고르려면 다시 펼쳐야 했음)
     const detailsEl = document.getElementById('plannerRoadmapDetails');
-    if (detailsEl) {
-      if (!detailsEl.dataset.hasToggleBound) {
-        detailsEl.dataset.hasToggleBound = 'true';
-        detailsEl.addEventListener('toggle', () => {
-          detailsEl.dataset.userInteracted = 'true';
-        });
-      }
-      if (!detailsEl.dataset.userInteracted) {
-        const focusCount = getTotalFocusCount();
-        if (focusCount > 0) {
-          detailsEl.removeAttribute('open');
-        } else {
-          detailsEl.setAttribute('open', '');
-        }
-      }
+    if (detailsEl && !detailsEl.dataset.firstSet) {
+      detailsEl.dataset.firstSet = '1';
+      detailsEl.open = getTotalFocusCount() === 0;
     }
 
     // 통계 업데이트
@@ -9975,7 +10020,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <div class="flex items-center gap-1 text-[10px] text-amber-700 font-bold uppercase">
-                <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">[${f.trackLabel || f.track}] Phase ${f.phaseNum}</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">[${f.trackLabel || f.track}] ${f.phaseNum}단계</span>
                 ${f.isChecked ? '<span class="text-emerald-600 font-black">● 완료됨</span>' : '<span class="text-amber-600 font-black">● 진행 중</span>'}
               </div>
               <button type="button" onclick="${unstarAction}" title="집중 과제 해제" class="text-amber-500 hover:text-ink-400 p-1 rounded transition cursor-pointer">
@@ -10030,7 +10075,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
             <div class="p-2.5 rounded-xl bg-white border border-ink-200/70 flex items-start justify-between gap-2.5">
               <div>
                 <div class="flex items-center gap-1.5 mb-1 text-[10.5px]">
-                  <span class="px-1.5 py-0.2 rounded bg-ink-100 text-ink-700 font-bold">[${escapeHtml(a.trackLabel || a.track)}] Phase ${a.phase}</span>
+                  <span class="px-1.5 py-0.2 rounded bg-ink-100 text-ink-700 font-bold">[${escapeHtml(a.trackLabel || a.track)}] ${a.phase}단계</span>
                   ${a.done ? '<span class="text-emerald-600 font-bold">● 완료 기록</span>' : '<span class="text-ink-400">● 미완료</span>'}
                 </div>
                 <p class="font-medium text-ink-800 text-xs ${a.done ? 'line-through text-ink-400' : ''}">${escapeHtml(a.oldTitle)}</p>
@@ -10437,7 +10482,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
                   ${item.memoVal ? '<p class="text-[11px] text-brand-600 font-mono mt-0.5">↳ ' + escapeHtml(item.memoVal) + '</p>' : ''}
                 </div>
               </div>
-              <span class="text-[10px] text-ink-400 font-mono">Phase ${item.phase}</span>
+              <span class="text-[10px] text-ink-400 font-bold">${item.phase}단계</span>
             </div>
           `).join('')}
         </div>
@@ -10942,7 +10987,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       if (!sec) return;
       const meta = window.CN_SECTION_ROUTES[secId];
       sec.querySelectorAll('h2, h3, h4, summary, [data-cn-index], .cn-glossary dt').forEach(h => {
-        let title = (h.textContent || '').replace(/\s+/g, ' ').trim();
+        let title = (h.textContent || '').replace(/\s+/g, ' ').replace(/\s*\(?(?:펼쳐보기|펼치기|접기)\)?\s*[▼▲▾▴]?/g, '').trim();
         if (title.length < (h.tagName === 'DT' ? 2 : 4) || title.length > 90 || /모범 답변 전문/.test(title)) return;
         const dt = h.tagName === 'DT' && !h.hasAttribute('data-cn-index');      // 용어집: 뜻이 검색 결과에 바로 보이게
         if (dt) title = '용어 · ' + title;
@@ -11759,24 +11804,37 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       calcSumEl.innerHTML = cs.solved ? ('계산문제 <span class="text-brand-700 font-bold">' + cs.solved + '문제</span> · 정답 ' + cs.correct + '개 · 다시 풀 문제 <span class="text-rose-600 font-bold">' + cs.wrongs + '개</span>') : '계산문제 ' + cs.types + '개 유형 · 아직 풀지 않았습니다.';
     }
 
+    // 2. 전공 실습 완주 기록
+    const pracSumEl = document.getElementById('my-records-practice-summary');
+    if (pracSumEl) {
+      let labs = [];
+      try { labs = window.cnArr(JSON.parse(safeStorage.getItem('civil_nav_lab_records') || '[]')).filter(r => r && r.type === 'beam'); } catch (e) {}
+      const labCount = Math.max(labs.length, parseInt(safeStorage.getItem('civil_nav_lab_total_count') || '0', 10) || 0);
+      pracSumEl.textContent = labs.length ? '단순보 계산 실습 ' + labCount + '번 완주 · 마지막 ' + (labs[0].date || '') : '단순보 계산 실습 · 아직 완주 기록이 없습니다.';
+    }
+
     // 3. 관심 직무 보관함
     const bmContainer = document.getElementById('my-records-bookmarks-container');
     let bookmarkedList = [];
     try {
-      bookmarkedList = JSON.parse(safeStorage.getItem('civil_nav_bookmarked_jobs') || '[]');
+      bookmarkedList = JSON.parse(safeStorage.getItem('civil_nav_bookmarked_depts') || '[]');   // saveJobBookmark와 같은 칸
       bookmarkedList = window.cnArr(bookmarkedList);
     } catch (e) {
       bookmarkedList = [];
     }
 
+    const savedCareer = safeStorage.getItem('civil_nav_target_career') || '';
+    const careerProfile = (window.CAREER_PROFILES || {})[savedCareer];
+    const savedCount = bookmarkedList.length + (careerProfile ? 1 : 0);
+
     if (bmContainer) {
-      if (bookmarkedList.length === 0) {
+      if (savedCount === 0) {
         bmContainer.innerHTML = '<div class="cn-bm-empty flex items-center justify-between gap-3 w-full">' +
           '<div class="flex items-center gap-3">' +
             '<span class="text-2xl">🔖</span>' +
             '<div>' +
-              '<div class="font-bold text-sm text-ink-900">관심 직무 보관함 (0개)</div>' +
-              '<div id="my-records-bookmarks-summary" class="text-xs text-ink-600 mt-0.5">저장된 관심 직무가 없습니다. 부서 상세 보기에서 별표(⭐)를 눌러 저장하세요.</div>' +
+              '<div class="font-bold text-sm text-ink-900">관심 진로 · 직무 보관함 (0개)</div>' +
+              '<div id="my-records-bookmarks-summary" class="text-xs text-ink-600 mt-0.5">아직 없습니다. 직무 가이드의 ‘관심 직무로 저장’이나 1:1 비교의 ‘저장’을 누르면 여기에 모입니다.</div>' +
             '</div>' +
           '</div>' +
           '<a href="#/careers" onclick="closeMyRecordsModal()" class="shrink-0 px-3 py-1.5 rounded-xl bg-white hover:bg-ink-50 border border-ink-200 text-ink-800 text-xs font-bold transition cursor-pointer">' +
@@ -11784,7 +11842,21 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           '</a>' +
         '</div>';
       } else {
-        let itemsHtml = '';
+        let itemsHtml = !careerProfile ? '' :
+          '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-ink-100 shadow-2xs">' +
+            '<div class="flex items-center gap-2">' +
+              '<span class="cn-nw px-2 py-0.5 rounded bg-brand-50 text-brand-700 font-extrabold text-2xs border border-brand-200">진로</span>' +
+              '<span class="font-extrabold text-xs sm:text-sm text-ink-900">' + escapeHtml(careerProfile.name) + '</span>' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5 self-end sm:self-auto">' +
+              '<button type="button" onclick="openSavedCareerVS();" class="px-2.5 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 text-2xs font-bold transition border border-brand-200 cursor-pointer">' +
+                '<i class="fa-solid fa-code-compare text-brand-500"></i> 다른 진로와 비교' +
+              '</button>' +
+              '<button type="button" onclick="saveTargetCareer(\'' + escapeHtml(savedCareer) + '\');" class="px-2 py-1 rounded-lg hover:bg-rose-50 text-ink-400 hover:text-rose-600 text-2xs font-medium transition cursor-pointer" title="보관함에서 삭제" aria-label="관심 진로 삭제">' +
+                '<i class="fa-solid fa-trash-can"></i>' +
+              '</button>' +
+            '</div>' +
+          '</div>';
         bookmarkedList.forEach(b => {
           itemsHtml += '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-ink-100 shadow-2xs">' +
             '<div class="flex items-center gap-2">' +
@@ -11810,13 +11882,13 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           '<div class="flex items-center justify-between gap-3 mb-2">' +
             '<div class="flex items-center gap-2">' +
               '<span class="text-xl">🔖</span>' +
-              '<span class="font-bold text-sm text-ink-900">관심 직무 보관함 (' + bookmarkedList.length + '개)</span>' +
+              '<span class="font-bold text-sm text-ink-900">관심 진로 · 직무 보관함 (' + savedCount + '개)</span>' +
             '</div>' +
             '<a href="#/careers" onclick="closeMyRecordsModal()" class="shrink-0 px-2.5 py-1 rounded-lg bg-white hover:bg-ink-50 border border-ink-200 text-ink-800 text-2xs font-bold transition cursor-pointer">' +
               '+ 더 둘러보기' +
             '</a>' +
           '</div>' +
-          '<div id="my-records-bookmarks-summary" class="text-2xs text-ink-500 mb-2 font-medium">저장한 관심 직무를 바로 확인하거나 대표 진로와 1:1로 비교해보세요.</div>' +
+          '<div id="my-records-bookmarks-summary" class="text-2xs text-ink-500 mb-2 font-medium">저장한 진로와 직무를 다시 열어 보거나 다른 진로와 나란히 비교할 수 있습니다.</div>' +
           '<div class="space-y-1.5 mt-2">' + itemsHtml + '</div>' +
         '</div>';
       }
@@ -11891,6 +11963,11 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     }
   }
   window.openCustomVSWithDept = openCustomVSWithDept;
+  window.openSavedCareerVS = function () {
+    const k = safeStorage.getItem('civil_nav_target_career') || 'eng';
+    if (typeof closeMyRecordsModal === 'function') closeMyRecordsModal();
+    if (typeof window.openVSModal === 'function') { window.openVSModal('custom'); window.renderCustomVS(k, k === 'con' ? 'eng' : 'con'); }
+  };
 
   // [v9.2 NEW] 시작 가이드 모달 제어
   function openUsageGuideModal() {
@@ -13663,7 +13740,7 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     }
 
     if (currentMode === 'pdf_core') {
-      list = list.filter(q => q.isPdfCore === true);
+      list = list.filter(q => !q.isExpected);   // 예상문제만 빼고 기출은 모두 (예전에는 회차가 있는 기출 4문항이 빠졌음)
     }
 
     if (currentFilterType !== 'all') {
@@ -14746,7 +14823,7 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
 
     const pdfCountEl = document.getElementById('prac-count-pdf');
     if (pdfCountEl) {
-      const n = window.PRACTICAL_EXAM_DB.filter(q => q.isPdfCore).length;
+      const n = window.PRACTICAL_EXAM_DB.filter(q => !q.isExpected).length;
       pdfCountEl.textContent = String(n);
     }
     const freq2CountEl = document.getElementById('prac-count-freq2');

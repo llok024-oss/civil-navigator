@@ -369,3 +369,23 @@ details[open] > .cn-dsum { margin-bottom: 12px; }
   #exam-2027 table.cn-stack td[data-label]::before { flex: 0 0 44px; margin: 0; font-size: 13px; }
 }
 @media (max-width: 639px) { .cn-table-wrap:has(table.cn-stack) { border: 0; background: none; border-radius: 0; } #exam-2027 { margin-top: 14px; } }
+
+/* 오류 · 불편한 점 알리기 창 */
+.cn-fb { display: grid; gap: 16px; padding-top: 18px; }
+.cn-fb label { display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 800; color: #334155; }
+.cn-fb label small { font-size: 13px; font-weight: 600; color: #64748b; }
+.cn-fb select, .cn-fb input, .cn-fb textarea { display: block; width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 12px; background-color: #fff; color: #0f172a; font-size: 16px; }
+.cn-fb textarea { min-height: 128px; line-height: 1.6; resize: vertical; }
+.cn-fb ::placeholder { color: #64748b; opacity: 1; }
+.cn-fb-meta { font-size: 13px; line-height: 1.55; color: #64748b; overflow-wrap: anywhere; }
+.cn-fb-how { padding: 12px 14px; border-radius: 12px; background: #f1f5f9; font-size: 14.5px; line-height: 1.6; color: #334155; }
+.cn-fb-st { padding: 12px 14px; border-radius: 12px; border: 1px solid; font-size: 14.5px; font-weight: 700; line-height: 1.6; }
+.cn-fb-st.is-ok { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.cn-fb-st.is-go { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+.cn-fb-st.is-warn { background: #fffbeb; border-color: #fcd34d; color: #78350f; }
+.cn-fb-st a { display: inline-block; padding: 8px 0; text-decoration: underline; }
+.cn-fb-btns { display: flex; gap: 8px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
+.cn-fb-btns button { min-height: 48px; padding: 0 18px; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; color: #334155; font-size: 15px; font-weight: 800; cursor: pointer; }
+.cn-fb-btns button.is-main { border-color: #1b64da; background: #1b64da; color: #fff; }
+.cn-fb-btns > :first-child { margin-right: auto; }
+@media (max-width: 639px) { .cn-fb-btns { flex-direction: column-reverse; } .cn-fb-btns > :first-child { margin-right: 0; } }

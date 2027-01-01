@@ -1,5 +1,6 @@
 /* ===== Civil Navigator 유지보수 설정: 정보 확인일 · 오프라인 수식 대체 ===== */
 document.documentElement.classList.add('cn-ready');   // 스크립트가 모두 실행됨 → '불러오는 중' 줄 끄기
+window.CN_FEEDBACK_URL = '';   // 의견 받을 주소 (구글 폼 · 네이버 폼 · 오픈채팅 링크). 비워 두면 의견 창에 '내용 복사하기'만 보임
 window.CN_CONTENT_CHECKED = '2026-12-16';   // 공고·일정·제도 정보를 마지막으로 확인한 날 (갱신 시 이 값만 바꾸기)
 (function () {
   function daysSince(ymd) { const t = new Date(ymd + 'T00:00:00'); return Math.floor((Date.now() - t.getTime()) / 86400000); }

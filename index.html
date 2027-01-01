@@ -1,6 +1,6 @@
 <!--
 =================================================================================
-  Civil Navigator · 토목공학과 학부생을 위한 진로 가이드맵 (v14.0 전수 점검판 | 프로그램 수정일: 2026.12.29 | 콘텐츠 확인일: 2026.12.16 (바뀐 항목은 화면에 따로 표시) | 백업 스키마 버전: 9.1 호환)
+  Civil Navigator · 토목공학과 학부생을 위한 진로 가이드맵 (v14.2 | 프로그램 수정일: 2027.01.01 | 콘텐츠 확인일: 2026.12.16 (바뀐 항목은 화면에 따로 표시) | 백업 스키마 버전: 9.1 호환)
   Engineering Career Navigator for Civil Engineering Undergraduates
   
   [프로젝트 소개 및 운영 기준]
@@ -16,7 +16,7 @@
 <meta charset="UTF-8" />
   <meta name="description" content="토목공학과 학생을 위한 진로 비교, 토목기사 실기 말따먹기·계산문제 연습, 채용요건 점검, 기술면접 준비를 한곳에 모은 무료 학습 가이드" />
   <meta name="theme-color" content="#3182f6" />
-  <link rel="manifest" href="manifest.webmanifest?v=3948bb0911" />
+  <link rel="manifest" href="manifest.webmanifest?v=aba503b5b4" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -25,8 +25,8 @@
   <meta name="apple-mobile-web-app-title" content="Civil Navigator" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Civil Navigator · 토목 진로·토목기사 실기 가이드" />
-  <meta property="og:description" content="진로 비교, 말따먹기 315제·계산문제 35유형, 채용요건 점검, 기술면접 36선" />
-  <meta property="og:image" content="https://llok024-oss.github.io/civil-navigator/icons/og-image.png" />
+  <meta property="og:description" content="진로 비교, 말따먹기 315제·계산문제 55유형, 채용요건 점검, 기술면접 36선" />
+  <meta property="og:image" content="https://llok024-oss.github.io/civil-navigator/icons/og-image.png?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://llok024-oss.github.io/civil-navigator/" />
@@ -35,12 +35,12 @@
   <link rel="canonical" href="https://llok024-oss.github.io/civil-navigator/" />
   <meta name="twitter:card" content="summary_large_image" />
   <!-- Critical Inline Fallback CSS (WCAG & CDN Resilience) -->
-  <link rel="stylesheet" href="css/base.css?v=3948bb0911" />
+  <link rel="stylesheet" href="css/base.css?v=aba503b5b4" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Civil Navigator | 토목공학 진로 & 기사 실기 내비게이터</title>
-  <!-- [Release Metadata: Civil Navigator v14.0] -->
-  <meta name="author" content="이석호 (Civil Navigator)" />
-  <meta name="copyright" content="Copyright (c) 2026 이석호 · Civil Navigator. All rights reserved." />
+  <!-- [Release Metadata: Civil Navigator v14.2] -->
+  <meta name="author" content="Civil Navigator" />
+  <meta name="copyright" content="Copyright (c) 2026 Civil Navigator. All rights reserved." />
   <meta name="robots" content="noarchive" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,14 +49,14 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <!-- Font Awesome 6.4.0 Free (CSS: MIT, 아이콘: CC BY 4.0, 폰트: SIL OFL 1.1) · 오프라인에서도 아이콘이 보이도록 내장 -->
-  <link rel="stylesheet" href="css/icons.css?v=3948bb0911" />
+  <link rel="stylesheet" href="css/icons.css?v=aba503b5b4" />
   <!-- KaTeX for accessible engineering math rendering -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <!-- [v10.9 Production CSS] Pre-built Tailwind v3 + @tailwindcss/forms static stylesheet (Tailwind Play CDN removed) -->
-  <link rel="stylesheet" href="css/app.css?v=3948bb0911" />
-  <link rel="stylesheet" href="css/site.css?v=3948bb0911" />
+  <link rel="stylesheet" href="css/app.css?v=aba503b5b4" />
+  <link rel="stylesheet" href="css/site.css?v=aba503b5b4" />
 </head>
 
 <body class="bg-white text-ink-900 font-sans antialiased selection:bg-brand-500 selection:text-white overflow-x-hidden">
@@ -75,7 +75,7 @@
       <span class="flex flex-col leading-tight">
         <span class="flex items-center gap-1.5">
           <span class="text-[16px] sm:text-[17px] font-extrabold tracking-tight text-ink-900 whitespace-nowrap">Civil Navigator</span>
-          <span class="rounded-full bg-brand-50 px-1.5 py-0.5 text-[10px] font-extrabold text-brand-600 border border-brand-100 shrink-0">v14.0</span>
+          <span class="rounded-full bg-brand-50 px-1.5 py-0.5 text-[10px] font-extrabold text-brand-600 border border-brand-100 shrink-0">v14.2</span>
         </span>
         <span class="mt-0.5 hidden text-xs font-medium text-ink-600 whitespace-nowrap sm:block">토목공학 올인원 커리어 내비게이터</span>
       </span>
@@ -1051,7 +1051,7 @@
                   </div>
                 </div>
                 <div class="pt-2 border-t border-amber-200/50 space-y-1">
-                  <p>• <strong>보수 기준 안내:</strong> 2026년 공무원 9급 1호봉 기본급 월 2,133,000원(연 2,559.6만 원, 수당 포함 9급 초임 연 3,428만 원 수준) / ALIO 공시 공기업 신입 예산 기준 한국도로공사 4,385만 원, LH 4,218.4만 원 선 (채용공고 처우 기준 대조 권장)</p>
+                  <p>• <strong>보수 기준 안내:</strong> 2027년 공무원 9급 초임 연 3,601만 원 수준(봉급과 수당을 합친 금액 · 월평균 300만 원, 인사혁신처 발표) / ALIO 공시 공기업 신입 예산 기준 한국도로공사 4,385만 원, LH 4,218.4만 원 선 (채용공고 처우 기준 대조 권장)</p>
                   <p>• <strong>공사감독관 역할:</strong> 시공사(공기)·감리단(품질) 사이에서 국가계약법과 시방서 기준을 수호하는 공공 조정자 역할을 수행합니다.</p>
                 </div>
               </div>
@@ -1407,9 +1407,9 @@
                 <th class="px-5 py-3.5 font-bold text-ink-900 align-top">신입 예상 보수</th>
                 <td class="px-5 py-3.5 align-top">
                   <div class="space-y-1.5 text-xs sm:text-[13px]">
-                    <div><span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800 mr-1">공무원 9급</span><strong>기본급 약 2,560만 원</strong> <span class="text-ink-500">(수당 포함 연 3,428만 원 선)</span></div>
+                    <div><span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800 mr-1">공무원 9급</span>2027년 초임 <strong>약 3,601만 원</strong> <span class="text-ink-500">(봉급과 수당을 합친 금액)</span></div>
                     <div><span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800 mr-1">공기업 5급</span>대졸 초임 <strong>4,200만~4,400만 원</strong> 선</div>
-                    <div class="text-[11px] text-ink-400">※ 2026 공식 공고 및 ALIO 공시 기준 (세부 수당 하단 참조)</div>
+                    <div class="text-[11px] text-ink-400">※ 공무원은 인사혁신처 2027년 발표, 공기업은 2026년 공고·ALIO 공시 기준 (세부 수당 하단 참조)</div>
                   </div>
                 </td>
                 <td class="px-5 py-3.5 bg-brand-50/20 font-medium text-ink-900 align-top">
@@ -1465,7 +1465,7 @@
               </summary>
               <div class="mt-3 pt-3 border-t border-ink-100 space-y-2 text-ink-600 leading-relaxed">
                 <div>• <strong>공기업 ALIO 공시:</strong> 한국도로공사 대졸 일반사무직 기준 4,236.9만 원(2025 결산) → 4,385만 원(2026 예산) (<a href="https://alio.go.kr/upload/disclosure/2026/04/13/2026041303149416/doc.html" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline font-semibold">도로공사 ALIO 공시 ↗</a>) / LH 한국토지주택공사 4,118.4만 원(2025 결산) → 4,218.4만 원(2026 예산) (<a href="https://alio.go.kr/upload/disclosure/2026/04/15/2026041503161594/doc.html" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline font-semibold">LH ALIO 공시 ↗</a>). 기술직은 현장·교대·직무 수당 및 경영평가 성과급(2년 차 이후)에 따라 차이가 발생할 수 있습니다.</div>
-                <div>• <strong>공무원 9급 보수:</strong> 2026년 9급 1호봉 기본급 월 2,133,000원 (12개월 기본급 2,559.6만 원)이며, 정액급식비·직급보조비·정근수당가산금·명절휴가비·시간외근무수당 등 합산 시 인사혁신처 발표 기준 신입 연 3,428만 원 수준입니다 (<a href="https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&cntId=4187&mode=view" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline font-semibold">인사혁신처 발표 ↗</a>).</div>
+                <div>• <strong>공무원 9급 보수:</strong> 2027년 9급 초임(1호봉)은 봉급과 수당을 합쳐 연 3,601만 원(월평균 300만 원) 수준입니다. 1호봉 봉급은 2026년 월 2,133,000원에서 5.9% 올랐고, 정액급식비·직급보조비·명절휴가비·시간외근무수당 같은 수당이 따로 더해집니다 (<a href="https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&amp;cntId=4396&amp;mode=view" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline font-semibold">인사혁신처 발표 ↗</a>).</div>
                 <div>• <strong>엔지니어링 설계사:</strong> 상위 종합설계사 대졸 공채 기준 세전 4,200만~4,700만 원 (기본급+자격수당 기준, 프로젝트 성과급 별도). 수도권 본사 근무 중심이며 일부 원거리 인원 대상 기숙사/주거보조가 제공됩니다.</div>
                 <div>• <strong>건설 시공사:</strong> 10대 종합건설사 대졸 신입 본사 기본급 4,800만~5,300만 원 선이며, 국내 현장 배치 시 현장수당(월 50만~100만 원, OT·휴일수당 포함) 합산 세전 총보상 5,600만~6,400만 원 내외입니다 (현장 숙소·삼식 무료 지원, 경영성과급 별도 지급).</div>
                 <div>• <strong>감리 · CM:</strong> 주요 대형 CM사 대졸 신입 세전 4,000만~4,500만 원 선 (현장 상주 수당 포함 기준, 숙소 및 검측 차량 지원).</div>
@@ -1864,7 +1864,7 @@
         </p>
         <div class="mt-4 pt-3 border-t border-ink-100 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs text-ink-500">
           <span>※ 국가직무능력표준(NCS) 및 대형 설계사 주요 수행 프로젝트 참고</span>
-          <span class="font-semibold text-ink-700">8대 설계 분야 직무 분석: Civil Navigator · 제작: 이석호</span>
+          <span class="font-semibold text-ink-700">8대 설계 분야 직무 분석: Civil Navigator</span>
         </div>
       </div>
   
@@ -1908,7 +1908,7 @@
         <p class="mt-3 text-[15px] sm:text-base text-ink-500">
           "초봉이 전부는 아닙니다." 5년 차, 10년 차, 그리고 은퇴 이후까지 토목 엔지니어의 수입과 역할이 어떻게 달라지는지 정리했습니다.
         </p>
-        <p class="mt-2 text-[11.5px] text-ink-400">※ 시공사·설계사는 2025~2026년 채용 안내와 사업보고서를 참고해 정리한 금액이고, 공기업·공무원은 공시 자료와 봉급표 기준입니다.</p>
+        <p class="mt-2 text-[11.5px] text-ink-400">※ 시공사·설계사는 2025~2026년 채용 안내와 사업보고서를 참고해 정리한 금액이고, 공기업은 공시 자료, 공무원은 인사혁신처 발표 기준입니다.</p>
       </div>
 
       <!-- [v14.0] 연차별 흐름: 신입(숫자) → 7~12년 차(흐름) → 은퇴 이후(접기) -->
@@ -1936,7 +1936,7 @@
               <b class="cn-pay-n">🏛️ 공기업 · 공무원</b>
               <p class="cn-pay-v">공기업 4,218만 ~ 4,385만 원</p>
               <p>LH ~ 도로공사 신입 초임, 경영평가 성과급 별도 <span class="src-badge src-badge-disclosure">ALIO 2026년 예산 공시</span></p>
-              <p><b>9급 1호봉 월 213만 3천 원</b>, 수당을 더하면 한 해 약 3,428만 원 <span class="src-badge src-badge-official">2026 봉급표 · 인사혁신처</span></p>
+              <p><b>9급 초임 한 해 약 3,601만 원</b>, 봉급과 수당을 합친 금액 <span class="src-badge src-badge-official">2027년 · 인사혁신처 발표</span></p>
               <p class="cn-pay-m">초봉은 낮은 편이지만 일과와 정년이 안정적입니다.</p>
             </div>
           </div>
@@ -2018,7 +2018,7 @@
         <div>
           <p class="font-bold text-ink-900 mb-0.5">※ 연봉 및 처우 데이터 산정 기준 안내</p>
           <p>
-            본 가이드에 수록된 연봉 정보는 공공기관 경영정보 공개시스템(ALIO 2025~2026년 공시), 인사혁신처 2026년 공무원보수규정 [별표 3](9급 1호봉 월 기본급 2,133,000원[12개월 기본급 합계 25,596,000원], 7급 1호봉 월 기본급 2,317,100원[12개월 기본급 합계 27,805,200원] · 수당 포함 총보수 추정은 별도 구분 표기), 주요 기업 채용 안내를 종합하여 정리한 <strong>세전 기준 일반화된 참고 지표(작성자 추정치 포함)</strong>입니다. 시공사 수치는 2025~2026년 10대 종합건설사 기준 계약 기본급(4,800만~5,300만 원)과 국내 현장수당 합산 세전 총보상(5,600만~6,400만 원 선, 경영성과급 별도)으로 통일하여 안내하며, 개별 기업·현장별 최신 공고를 반드시 확인하시기 바랍니다.
+            본 가이드에 수록된 연봉 정보는 공공기관 경영정보 공개시스템(ALIO 2025~2026년 공시), 인사혁신처 2026.12.29 발표(2027년 9급 초임 연 3,601만 원 · 7~9급 1호봉 봉급 5.9% 인상)와 2026년 공무원보수규정 [별표 3](9급 1호봉 월 2,133,000원, 7급 1호봉 월 2,317,100원), 주요 기업 채용 안내를 종합하여 정리한 <strong>세전 기준 일반화된 참고 지표(작성자 추정치 포함)</strong>입니다. 시공사 수치는 2025~2026년 10대 종합건설사 기준 계약 기본급(4,800만~5,300만 원)과 국내 현장수당 합산 세전 총보상(5,600만~6,400만 원 선, 경영성과급 별도)으로 통일하여 안내하며, 개별 기업·현장별 최신 공고를 반드시 확인하시기 바랍니다.
           </p>
         </div>
       </div>
@@ -3892,13 +3892,13 @@
           <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-50 text-brand-700 text-sm font-black shadow-xs">📰</span>
           <div>
             <h4 class="text-sm sm:text-base font-extrabold text-ink-900">2027 토목 업계 동향 브리핑</h4>
-            <p class="text-xs sm:text-sm text-ink-600">면접 시사 질문과 지원 기업 조사에 쓸 수 있는 최근 발표만 모았습니다. (2026.12.16 확인 · 코레일·공무원 보수 12.27, 기술사·박람회 12.29 확인)</p>
+            <p class="text-xs sm:text-sm text-ink-600">면접 시사 질문과 지원 기업 조사에 쓸 수 있는 최근 발표만 모았습니다. (2026.12.16 확인 · 코레일 12.27, 기술사·박람회 12.29, 공무원 보수 2027.1.1 확인)</p>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100 space-y-1">
             <span class="font-extrabold text-blue-800 block text-[13px]">💰 2027 국토교통부 예산</span>
-            <p class="text-ink-700 text-[11.5px] leading-relaxed">2026.12.2 국회 의결로 총 69조 4천억원이 확정됐습니다(올해보다 10.6% 증가). SOC는 21조 4천억원으로 3천억원 늘었고, 늘어난 금액 대부분은 사회복지 분야(41조 7천억원 → 48조원)입니다.</p>
+            <p class="text-ink-700 text-[11.5px] leading-relaxed">2026.12.2 국회 의결로 총 69조 4천억원이 확정됐습니다(2026년보다 10.6% 증가). SOC는 21조 4천억원으로 3천억원 늘었고, 늘어난 금액 대부분은 사회복지 분야(41조 7천억원 → 48조원)입니다.</p>
             <p class="text-[11px] text-ink-500">출처: <a href="https://news.mtn.co.kr/article/2026120309291667870" target="_blank" rel="noopener noreferrer" class="underline">국토교통부 발표 보도(머니투데이방송)</a></p>
           </div>
           <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100 space-y-1">
@@ -3933,8 +3933,8 @@
           </div>
           <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-100 space-y-1 sm:col-span-2">
             <span class="font-extrabold text-rose-800 block text-[13px]">🧾 2027 공무원 보수</span>
-            <p class="text-ink-700 text-[11.5px] leading-relaxed">인사혁신처와 행정안전부가 12월 22일 총보수 3.9% 인상안을 입법예고했습니다. 9급 1호봉을 포함한 호봉별 봉급표는 12월 29일로 예정된 국무회의 의결 뒤 확정됩니다. 그 전까지 이 사이트의 보수 금액은 모두 2026년 기준입니다.</p>
-            <p class="text-[11px] text-ink-500">출처: <a href="https://www.creditnews.kr/news/articleView.html?idxno=34083" target="_blank" rel="noopener noreferrer" class="underline">입법예고 보도(한국신용신문)</a> · <a href="https://biz.sbs.co.kr/amp/article/20000332007" target="_blank" rel="noopener noreferrer" class="underline">2027 예산안 보도(SBS Biz)</a></p>
+            <p class="text-ink-700 text-[11.5px] leading-relaxed">2026년 12월 29일 국무회의에서 확정되어 1월 1일부터 적용됩니다. 전체 보수는 3.9%, 7~9급 1호봉 봉급은 5.9% 올랐습니다. 9급 초임은 봉급과 수당을 합쳐 연 3,601만 원(월평균 300만 원) 수준으로, 2026년보다 한 해 173만 원 많습니다. 호봉별 금액은 인사혁신처 누리집에 2027년 봉급표가 올라오면 확인하세요.</p>
+            <p class="text-[11px] text-ink-500">출처: <a href="https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&amp;cntId=4396&amp;mode=view" target="_blank" rel="noopener noreferrer" class="underline">인사혁신처 보도자료(2026.12.29)</a></p>
           </div>
         </div>
       </div>
@@ -8259,118 +8259,52 @@
   </div>
 </div>
 
-<!-- ============================ [v9.6 NEW] 불편한 점 및 오류 제보 모달 ============================ -->
+<!-- ============================ 오류 · 불편한 점 알리기 창 (의견 받을 주소는 js/config.js의 CN_FEEDBACK_URL) ============================ -->
 <div id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title" onclick="if(event.target===this)closeFeedbackModal()" class="fixed inset-0 z-50 hidden bg-ink-900/60 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto">
   <div class="mx-auto max-w-lg rounded-3xl bg-white p-5 sm:p-7 shadow-lift border border-ink-100 my-6 animate-in fade-in zoom-in-95 duration-150 text-left">
     <div class="flex items-start justify-between pb-4 border-b border-ink-100">
       <div>
         <div class="flex items-center gap-2">
-          <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 text-amber-600 font-black text-sm">💬</span>
-          <h2 id="feedback-modal-title" class="text-lg sm:text-xl font-extrabold text-ink-900">불편한 점 / 정보 오류 제보</h2>
+          <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 text-amber-600 font-black text-sm" aria-hidden="true">💬</span>
+          <h2 id="feedback-modal-title" class="text-lg sm:text-xl font-extrabold text-ink-900">오류 · 불편한 점 알리기</h2>
         </div>
-        <p class="text-xs text-ink-500 mt-1">틀린 정보나 불편한 점을 알려 주세요. 확인한 뒤 고치겠습니다.</p>
+        <p class="text-[13px] text-ink-600 mt-1">틀린 정보나 불편한 점을 알려 주세요. 확인한 뒤 고치겠습니다.</p>
       </div>
-      <button type="button" onclick="closeFeedbackModal()" class="text-ink-400 hover:text-ink-700 p-1.5 rounded-xl hover:bg-ink-100 transition cursor-pointer" aria-label="모달 닫기">
-        <i class="fa-solid fa-xmark text-lg"></i>
+      <button type="button" onclick="closeFeedbackModal()" class="text-ink-500 hover:text-ink-700 p-1.5 rounded-xl hover:bg-ink-100 transition cursor-pointer" aria-label="창 닫기">
+        <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
       </button>
     </div>
 
-    <form id="feedback-form" onsubmit="event.preventDefault(); sendFeedbackViaMailApp();" class="py-4 space-y-3.5">
-      <!-- 환경 메타데이터 접이식 안내 (Feedback 50) -->
-      <details class="group rounded-xl bg-ink-50/80 p-2.5 border border-ink-100 text-2xs sm:text-xs text-ink-600">
-        <summary class="font-bold text-ink-700 cursor-pointer flex items-center justify-between select-none">
-          <span class="flex items-center gap-1.5">
-            <i class="fa-solid fa-circle-info text-brand-600"></i>
-            <span>현재 점검 환경 정보 (자동 캡처)</span>
-          </span>
-          <i class="fa-solid fa-chevron-down text-3xs text-ink-400 group-open:rotate-180 transition"></i>
-        </summary>
-        <div class="mt-2 pt-2 border-t border-ink-200/60 space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-ink-700">현재 화면: <span id="feedback-meta-url" class="font-mono text-brand-600 break-all">#/</span></span>
-            <span class="px-1.5 py-0.5 rounded bg-brand-100 text-brand-700 font-extrabold text-3xs">v14.0</span>
-          </div>
-          <div class="text-ink-400 text-3xs break-all" id="feedback-meta-ua">기기 정보 감지 중...</div>
-        </div>
-      </details>
-
-      <!-- 운영자 수신 이메일 표시 및 복사 카드 (요구사항 2 반영) -->
-      <div class="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-2xs">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-500 text-white text-xs font-black shrink-0 shadow-2xs">✉️</span>
-          <div class="min-w-0">
-            <div class="text-[11px] font-bold text-amber-900">운영자 피드백 수신 이메일</div>
-            <div id="feedback-operator-email-text" class="text-xs sm:text-[13px] font-mono font-extrabold text-ink-900 truncate select-all">llok024@naver.com</div>
-          </div>
-        </div>
-        <button type="button" onclick="copyOperatorEmail()" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-amber-950 font-bold text-xs transition cursor-pointer shadow-2xs">
-          <i class="fa-regular fa-clone text-xs text-amber-700"></i>
-          <span id="btn-copy-email-label">이메일 주소 복사</span>
-        </button>
-      </div>
-
-      <!-- 상황 / 작업 선택 (요구사항 1 반영) -->
+    <form id="feedback-form" class="cn-fb" onsubmit="event.preventDefault(); sendFeedback();">
       <div>
-        <label for="feedback-context" class="block text-xs font-bold text-ink-700 mb-1">1. 어떤 작업을 하던 중이셨나요?</label>
-        <select id="feedback-context" class="w-full rounded-xl border border-ink-200 bg-white px-3 py-2 text-xs text-ink-800 focus:border-brand-500 focus:outline-none">
-          <option value="진로 탐색 / 8대 부서 비교">진로 탐색 / 8대 부서 비교</option>
-          <option value="12문항 진로 선호 탐색">12문항 진로 선호 탐색</option>
-          <option value="채용요건 점검 / 합격 판정">채용요건 점검 / 합격 판정</option>
-          <option value="단순보 / 공정표 실습">단순보 / 공정표 실습</option>
-          <option value="90일 준비 계획표 작성">90일 준비 계획표 작성</option>
-          <option value="내 기록 / 백업·복원">내 기록 / 백업·복원</option>
+        <label for="feedback-context">1. 무엇을 하던 중이었나요?</label>
+        <select id="feedback-context">
           <option value="토목기사 실기 문항 오류">토목기사 실기 문항 오류</option>
+          <option value="계산문제 풀기">계산문제 풀기</option>
+          <option value="진로 비교 · 직무 보기">진로 비교 · 직무 보기</option>
+          <option value="채용요건 점검">채용요건 점검</option>
+          <option value="시험 일정 · 채용 정보">시험 일정 · 채용 정보</option>
+          <option value="면접 · 자기소개서 준비">면접 · 자기소개서 준비</option>
+          <option value="내 계획 · 내 기록">내 계획 · 내 기록</option>
           <option value="선배 취업 후기 보내기">선배 취업 후기 보내기</option>
-          <option value="기타 제안 및 검토 의견">기타 제안 및 검토 의견</option>
+          <option value="기타 의견" selected>기타 의견</option>
         </select>
       </div>
-
-      <!-- 구체적 내용 (요구사항 1 반영) -->
       <div>
-        <label for="feedback-content" class="block text-xs font-bold text-ink-700 mb-1">2. 불편했던 점이나 수정해야 할 내용을 적어주세요. <span class="text-rose-500">*</span></label>
-        <textarea id="feedback-content" rows="4" required placeholder="예: '한국도로공사 공고에서 한국사 가점 기준이 다른 것 같습니다', '모바일에서 버튼이 잘려 보여요' 등" class="w-full rounded-xl border border-ink-200 p-3 text-xs text-ink-800 placeholder:text-ink-400 focus:border-brand-500 focus:outline-none"></textarea>
+        <label for="feedback-content">2. 어떤 점이 이상하거나 불편했나요?</label>
+        <textarea id="feedback-content" rows="5" placeholder="예: 도로공사 공고의 한국사 기준이 달라요 / 휴대폰에서 버튼이 잘려 보여요"></textarea>
       </div>
-
-      <!-- 제보자 정보 (선택, 요구사항 1 반영) -->
       <div>
-        <label for="feedback-sender" class="block text-xs font-bold text-ink-700 mb-1">3. 제보자 성함/소속 (선택)</label>
-        <input type="text" id="feedback-sender" placeholder="예: 토목과 3학년 / 취업지원센터 / 익명" class="w-full rounded-xl border border-ink-200 px-3 py-2 text-xs text-ink-800 placeholder:text-ink-400 focus:border-brand-500 focus:outline-none" />
+        <label for="feedback-sender">3. 누구신가요? <small>(안 적어도 돼요)</small></label>
+        <input type="text" id="feedback-sender" placeholder="예: 토목과 3학년" autocomplete="off" />
       </div>
-
-      <!-- 메일 전송 및 복사 사용 안내문 (요구사항 5, 6 반영) -->
-      <div class="p-3 rounded-xl bg-ink-50/80 border border-ink-200/60 text-2xs sm:text-xs text-ink-600 space-y-1.5 leading-relaxed">
-        <div class="flex items-center gap-1.5 font-bold text-ink-800">
-          <i class="fa-solid fa-circle-info text-brand-600"></i>
-          <span>전송 안내:</span>
-        </div>
-        <p class="pl-3.5">
-          • <strong>[메일 앱으로 보내기]</strong>를 누르면 메일 작성창 열기를 요청합니다. <strong>창이 열리면 [보내기]를 눌러주세요.</strong>
-        </p>
-        <p class="pl-3.5">
-          • 메일 앱이 열리지 않거나 설정되지 않은 경우, <strong>[제보 내용 복사]</strong> 후 사용 중인 이메일(네이버, Gmail 등)에서 위 주소로 보내주세요.
-        </p>
-      </div>
-
-      <!-- 상태 안내 알림 (요구사항 8: 전송 완료 거짓 표기 방지) -->
-      <div id="feedback-status-msg" class="hidden p-3 rounded-xl text-xs font-medium"></div>
-
-      <!-- 하단 액션 버튼 (요구사항 3: 주요-메일 앱 보내기, 보조-제보 내용 복사) -->
-      <div class="pt-3 border-t border-ink-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-        <button type="button" onclick="closeFeedbackModal()" class="order-3 sm:order-1 px-4 py-2.5 rounded-xl bg-ink-100 hover:bg-ink-200 text-ink-700 font-bold text-xs transition cursor-pointer text-center">
-          닫기
-        </button>
-        <div class="order-1 sm:order-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
-          <!-- 보조 버튼: 제보 내용 복사 -->
-          <button type="button" onclick="copyFeedbackContent()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-ink-50 text-ink-800 border border-ink-200 font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5 shadow-2xs">
-            <i class="fa-solid fa-copy text-xs text-ink-500"></i>
-            <span>제보 내용 복사</span>
-          </button>
-          <!-- 주요 버튼: 메일 앱으로 보내기 -->
-          <button type="submit" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs transition shadow-soft cursor-pointer flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-paper-plane text-xs"></i>
-            <span>메일 앱으로 보내기</span>
-          </button>
-        </div>
+      <p class="cn-fb-meta">함께 들어가는 정보: <span id="feedback-meta"></span></p>
+      <p id="feedback-how" class="cn-fb-how"></p>
+      <div id="feedback-status-msg" role="status" aria-live="polite" hidden></div>
+      <div class="cn-fb-btns">
+        <button type="button" onclick="closeFeedbackModal()">닫기</button>
+        <button type="button" id="feedback-copy" onclick="copyFeedbackContent()">내용만 복사</button>
+        <button type="submit" id="feedback-submit" class="is-main">내용 복사하기</button>
       </div>
     </form>
   </div>
@@ -8381,7 +8315,7 @@
   <div class="cn-ft-in">
     <div class="cn-ft-top">
       <div class="cn-ft-brand">
-        <p><span class="cn-ft-logo" aria-hidden="true">CN</span><b>Civil Navigator</b><span class="cn-ft-ver">v14.0</span></p>
+        <p><span class="cn-ft-logo" aria-hidden="true">CN</span><b>Civil Navigator</b><span class="cn-ft-ver">v14.2</span></p>
         <p>토목공학과 학부생을 위한 진로 가이드맵</p>
       </div>
       <p class="cn-ft-note">학부생이 만든 비영리 정보 정리 자료입니다. 지원하기 전에는 기관·회사의 공식 채용 공고를 꼭 확인하세요.</p>
@@ -8390,34 +8324,34 @@
         <button type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})">맨 위로 ↑</button>
       </div>
     </div>
-    <p class="cn-ft-c">© 2026 <strong id="copyright-owner">이석호</strong> · Civil Navigator · 화면 구성과 자체 작성 글 기준</p>
+    <p class="cn-ft-c">© 2026 <strong>Civil Navigator</strong> · 화면 구성과 자체 작성 글 기준</p>
 
     <details class="cn-ft-d">
       <summary>이용 조건 · 출처 · 변경 이력</summary>
       <div class="cn-ft-grid">
         <div><h4>자유롭게 쓰세요</h4><p>개인 학습, 전공 스터디, 링크 공유, 출처를 적은 요약은 언제나 환영합니다.</p></div>
-        <div><h4>먼저 물어봐 주세요</h4><p>전체 파일을 다시 올리거나, 고쳐서 배포하거나, 돈을 받는 일에 쓰려면 제작자에게 문의해 주세요.</p></div>
+        <div><h4>먼저 물어봐 주세요</h4><p>전체 파일을 다시 올리거나, 고쳐서 배포하거나, 돈을 받는 일에 쓰려면 위의 '오류 · 불편한 점 알리기'로 먼저 물어봐 주세요.</p></div>
         <div><h4>다른 사람의 자료</h4><p>KDS·KCS, ALIO, 인사혁신처 등에서 인용한 자료와 오픈소스의 권리는 각 원출처에 있습니다.</p></div>
       </div>
       <h4>정보 출처와 확인한 날</h4>
       <ul>
         <li>시험 일정: 한국산업인력공단 2027년 시행계획, 인사혁신처·지방자치단체 원서접수센터·국사편찬위원회 발표 (2026.12.16 확인)</li>
         <li>채용: 코레일 사전예고(2026.12.27 확인), 한국도로공사·LH 2026 하반기 공고, ALIO 공시 (2026.11.05 확인), 2027 공공기관 채용정보박람회·LH 체험형 청년인턴 접수 (2026.12.29 확인)</li>
-        <li>제도: 기술사 응시자격 완화(2026.12.15 국무회의 의결), 공무원 보수 입법예고 (2026.12.29 확인)</li>
+        <li>제도: 기술사 응시자격 완화(2026.12.15 국무회의 의결, 2026.12.29 확인), 2027년 공무원 보수 확정(2026.12.29 국무회의 의결, 2027.1.1 확인)</li>
         <li>설계기준: 국가건설기준센터 KDS·KCS, 「도로의 구조·시설 기준에 관한 규칙」, 「산업안전보건기준에 관한 규칙」. 실제 설계·시공에는 최신 고시 원문을 쓰세요.</li>
       </ul>
       <h4>만든 방법</h4>
-      <p>기획과 진로 비교 틀, 설문·점검표 구성, 화면 설계는 제작자(이석호)가 했고, 코드 정리·오탈자 검수·계산 검산·글 다듬기에 생성형 AI를 썼습니다. 화면·계산·채점은 자동 점검으로 확인하지만 틀린 곳이 남아 있을 수 있으니, 발견하면 '오류 알리기'로 알려 주세요.</p>
+      <p>기획과 진로 비교 틀, 설문·점검표 구성, 화면 설계는 제작자가 했고, 코드 정리·오탈자 검수·계산 검산·글 다듬기에 생성형 AI를 썼습니다. 화면·계산·채점은 자동 점검으로 확인하지만 틀린 곳이 남아 있을 수 있으니, 발견하면 '오류 알리기'로 알려 주세요.</p>
       <h4>기록 보관과 오프라인</h4>
       <p>입력한 내용과 풀이 기록은 지금 쓰는 브라우저에만 저장됩니다. 기기를 바꾸거나 주소가 달라지면 '내 기록 → 기록 파일 저장'으로 옮기세요. 한 번 연 뒤에는 인터넷 없이도 본문·문제 풀이·채점이 됩니다(수식은 글자로 표시).</p>
       <h4>오픈소스</h4>
       <p>Tailwind CSS(MIT), Font Awesome Free(CC BY 4.0 · SIL OFL 1.1 · MIT), Pretendard(SIL OFL 1.1), KaTeX(MIT)</p>
       <h4>최근 변경</h4>
       <ul class="cn-ft-log">
+        <li><strong>v14.2 (2027.01.01 · 미리보기·보수·의견 창):</strong> 링크를 보냈을 때 뜨는 미리보기의 그림·설명을 지금 숫자(계산문제 55유형)로 고침, 2027년 공무원 보수 확정 내용 반영(9급 초임 연 3,601만 원 수준, 7~9급 1호봉 봉급 5.9% 인상), '오류 · 불편한 점 알리기' 창을 메일 앱 없이도 쓸 수 있게 바꾸고 칸을 크게 함, 의견에 옛 버전 번호(v10.0)가 적히던 문제 고침</li>
         <li><strong>v14.0 (2026.12.29 · 전수 점검):</strong> 모든 글·문항·계산·화면을 다시 확인 — <strong>정보:</strong> 기관별 지원 요건(코레일·K-water는 필수 자격 없음 등), 어학 기준, 법 조항, 설계기준 숫자를 바로잡고 기술사 응시자격 완화·채용박람회·LH 인턴 접수 추가. <strong>문제:</strong> 말따먹기 32문항 수정, 뜻이 같은 서술형 답을 맞게 채점, 계산문제 35 → 55유형. <strong>새 기능:</strong> 시험일까지 공부 계획, 면접 말하기 연습(시간 재기·녹음), 목표별 준비 항목과 토익 환산, 일정 달력에 넣기, 검색하면 바로 답. <strong>고친 불편:</strong> 휴대폰에서 일부 계산문제 표가 화면 밖으로 넘치던 문제, '기준일 확인했어요'가 새로고침하면 풀리던 문제, 기록 불러오기 창에 풀이 기록이 늘 '없음'으로 나오던 문제, 자판이 채점 버튼을 가리던 문제</li>
         <li><strong>v13.7 (2026.12.27 · 채용 정보 갱신):</strong> 코레일 토목 일반 추가(채용요건 진단·비교표·업계 동향·자주 찾는 질문) — 2027 상반기 서류전형 변경 사전예고 반영, 지난 일정 문구 정리(LH 하반기 전형, 기사 3회 발표), 2027 공무원 보수 입법예고 반영, 휴대폰에서 채용 기준 비교표를 맨 위로 올리고 나머지는 접기, 채용요건 진단 입력 중 결과 요약 막대, 쓰지 않는 파일 정리</li>
         <li><strong>v13.6 (2026.12.17 · 전수 점검):</strong> 모든 화면·창·버튼을 실제 배포 주소 구조(/civil-navigator/)로 점검 — 채용요건 진단 '보수 및 처우 요약' 글자가 어두운 상자에 묻혀 안 보이던 문제, 내 준비 계획 1단계 번호가 안 보이던 문제, 없는 하위 주소의 이동 경로가 비던 문제 수정 · 직무 상세 이동 경로를 상단 탭 이름과 맞춤 · 흐린 글자 대비 보강, 휴대폰의 작은 링크·버튼 누르는 영역 확대, 문단 줄 간격 1.6, 상자 속 상자 여백 축소</li>
-        <li><strong>v13.5 (2026.12.16 · 모바일 개선):</strong> 휴대폰으로 직접 써 보며 측정한 불편 수정 — 검색창 내용이 잘리고 닫기 버튼이 화면 밖으로 나가던 문제, 휴대폰 본문 글자를 12px 위주에서 14~15.5px로 키우고 메뉴(☰)에 글자 크기(작게·보통·크게) 추가, 아래로 읽을 때 상단 메뉴·떠 있는 버튼 자동 숨김(위로 올리면 다시 표시, 입력 중에도 숨김), 확인일 줄은 일정·채용 화면에만, 휴대폰에서 하위 탭과 겹치는 이동 경로·목차 줄과 제목 위 중복 꼬리표 숨김, 섹션 위 여백 축소, 떠 있는 버튼은 2.5초 멈추면 다시 숨고 '목차'는 아이콘만, 실기 연습 화면 버튼·안내 글자도 키움</li>
       </ul>
       <p><a href="https://github.com/llok024-oss/civil-navigator/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">전체 변경 이력 보기 ↗</a></p>
     </details>
@@ -8651,15 +8585,15 @@
 </div>
 
 <!-- ============================ JAVASCRIPT ============================ -->
-<script src="data/practical-db.js?v=3948bb0911"></script>
-<script src="data/schedule.js?v=3948bb0911"></script>
-<script src="js/app.js?v=3948bb0911"></script>
+<script src="data/practical-db.js?v=aba503b5b4"></script>
+<script src="data/schedule.js?v=aba503b5b4"></script>
+<script src="js/app.js?v=aba503b5b4"></script>
 
-<script src="js/calc.js?v=3948bb0911"></script>
-<script src="js/guide.js?v=3948bb0911"></script>
-<script src="js/nav.js?v=3948bb0911"></script>
-<script src="js/maldda.js?v=3948bb0911"></script>
-<script src="js/config.js?v=3948bb0911"></script>
-<script src="js/pwa.js?v=3948bb0911"></script>
+<script src="js/calc.js?v=aba503b5b4"></script>
+<script src="js/guide.js?v=aba503b5b4"></script>
+<script src="js/nav.js?v=aba503b5b4"></script>
+<script src="js/maldda.js?v=aba503b5b4"></script>
+<script src="js/config.js?v=aba503b5b4"></script>
+<script src="js/pwa.js?v=aba503b5b4"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// Civil Navigator 자동 점검 — 모든 화면을 열고, 채점기·계산문제·말따먹기 도구·모바일/태블릿 레이아웃(글자 크기·스크롤 시 메뉴 숨김 포함)·화면 이동·v14 기능·예외 상황을 확인합니다.
+// Civil Navigator 자동 점검 — 모든 화면을 열고, 채점기·계산문제·말따먹기 도구·모바일/태블릿 레이아웃(글자 크기·스크롤 시 메뉴 숨김 포함)·화면 이동·v14 기능·의견 창·예외 상황을 확인합니다.
 // 실행: (다른 창에서) python3 -m http.server 8080   →   node tests/smoke.mjs
 // 환경변수: BASE_URL(기본 http://localhost:8080/), CHROME_PATH(설치된 크롬을 쓸 때)
 import { chromium } from 'playwright';
@@ -321,6 +321,35 @@ console.log('[7-2] v14 기능');
   }
   if (bad.length) fail('태블릿 화면: ' + bad.join(', ')); else ok('태블릿 820px 모든 화면 넘침 없음');
   await tb.ctx.close();
+}
+
+// 7-3) 의견 창: 메일 주소가 화면·파일에 없는지, 받을 주소가 있을 때와 없을 때 모두 동작하는지
+console.log('[7-3] 의견 창');
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, permissions: ['clipboard-read', 'clipboard-write'] });
+  await ctx.route(/forms\.example\//, (r) => r.fulfill({ status: 200, contentType: 'text/html', body: 'ok' }));
+  const page = await ctx.newPage(); const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto(BASE + '#/learn/calc', { waitUntil: 'load' }); await page.waitForTimeout(1200);
+  const mails = await page.evaluate(async () => {
+    const urls = [location.href.split('#')[0], ...[...document.scripts].map((s) => s.src).filter((s) => s.startsWith(location.origin))], found = [];
+    for (const u of urls) { const t = await fetch(u).then((r) => r.text()); for (const m of t.match(/[\w.+-]+@[\w-]+\.(?:com|net|kr|org|io)\b/g) || []) found.push(m.slice(0, 3) + '…'); }
+    return found;
+  });
+  if (mails.length) fail('화면·파일에 메일 주소가 있음: ' + mails.join(', ')); else ok('화면·파일에 메일 주소 없음');
+  const fb = async (url) => {
+    await page.evaluate((u) => { window.CN_FEEDBACK_URL = u; document.getElementById('feedback-content').value = ''; window.openFeedbackModal(); }, url); await page.waitForTimeout(300);
+    await page.click('#feedback-submit'); const empty = await page.textContent('#feedback-status-msg');
+    await page.fill('#feedback-content', '버튼이 잘려요 & 100%');
+    const pop = url ? ctx.waitForEvent('page', { timeout: 5000 }).catch(() => null) : null;
+    await page.click('#feedback-submit'); const w = pop ? await pop : null; await page.waitForTimeout(400); await page.bringToFront();
+    const r = { empty, st: await page.textContent('#feedback-status-msg'), clip: await page.evaluate(() => navigator.clipboard.readText()), open: w ? new URL(w.url()).searchParams.get('entry.11') : null, ver: await page.evaluate(() => document.querySelector('.cn-ft-ver').textContent.trim()) };
+    await page.evaluate(() => window.closeFeedbackModal()); await page.waitForTimeout(200); return r;
+  };
+  const a = await fb(''), b = await fb('https://forms.example/f?usp=pp_url&entry.11=x');
+  if (!/적어 주세요/.test(a.empty) || !/복사했습니다/.test(a.st) || !/버튼이 잘려요 & 100%/.test(a.clip) || !a.clip.includes(a.ver)) fail('의견 창(복사) 이상: ' + JSON.stringify(a).slice(0, 240)); else ok('의견 창: 내용 복사');
+  if (!/제출/.test(b.st) || !/버튼이 잘려요 & 100%/.test(b.open || '')) fail('의견 창(링크) 이상: ' + JSON.stringify(b).slice(0, 240)); else ok('의견 창: 링크가 있으면 적은 내용을 담아 새 창');
+  if (errors.length) fail('의견 창 스크립트 오류: ' + errors.join(' | '));
+  await ctx.close();
 }
 
 // 8) 예외 상황: 손상된 저장 기록 · 문항 데이터 파일 실패 · 없는 주소

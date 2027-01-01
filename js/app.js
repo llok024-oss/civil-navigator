@@ -3702,7 +3702,7 @@
     return '\n\n' +
       '--------------------------------------------------\n' +
       '📌 ' + (docTitle || 'Civil Navigator') + '\n' +
-      '출처: Civil Navigator | 제작: 이석호\n' +
+      '출처: Civil Navigator\n' +
       '원문 주소: ' + urlStr + '\n' +
       '※ 개인 학습을 위한 활용과 원문 링크 공유를 환영합니다.\n' +
       '--------------------------------------------------';
@@ -5669,11 +5669,11 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       link: 'https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&cntId=4360&mode=view',
       date: '2027년 국가직 시험일정 발표 기준 (2026.11.05 발표 · 확인: mpm.go.kr)',
       salaryDetails: {
-        baseSalary: '[대상: 9급 1호봉 신입 / 현금보수] 기본급 월 2,133,000원 (12개월 25,596,000원) / [수당 포함 총보수] 인사혁신처 발표 9급 신입 표준 연 3,428만 원 수준',
+        baseSalary: '[2027년 9급 1호봉 신입] 봉급과 수당을 합쳐 연 3,601만 원 수준 (월평균 300만 원 · 인사혁신처 발표) / 1호봉 봉급은 2026년 월 2,133,000원에서 5.9% 인상',
         allowances: '정액급식비·직급보조비·명절휴가비·시간외근무수당 등이 더해집니다 (금액은 공무원수당 등에 관한 규정에서 확인)',
         dormSupport: '[지원혜택] 부처 배정 지역에 따라 공무원 임대주택 또는 독신자 숙소 신청 가능',
         source: '[근거: 공식 법령 및 보도자료] 인사혁신처 2026년도 공무원보수규정 및 청년공무원 보수 보도자료',
-        note: '2026년 금액입니다. 2027년 봉급표는 12월 29일 국무회의 의결 뒤 확정될 예정입니다(총보수 3.9% 인상안). 기본급 외 정근수당, 명절휴가비, 성과상여금(연 1회) 등이 지급되며 2026년 기준 연 보수 3,428만 원 수준입니다.'
+        note: '봉급 외에 정근수당, 명절휴가비, 성과상여금(연 1회) 등이 지급됩니다. 호봉별 금액은 인사혁신처 누리집에 2027년 봉급표가 올라오면 확인하세요.'
       }
     },
     seoul_9: {
@@ -5698,7 +5698,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       link: 'https://gosi.seoul.go.kr',
       date: '2027년 개편 확정안 기준 (확인 2026.11.05)',
       salaryDetails: {
-        baseSalary: '[대상: 9급 1호봉 신입 / 현금보수] 기본급 월 2,133,000원 (12개월 25,596,000원) / [수당 포함 총보수] 인사혁신처 발표 9급 신입 표준 연 3,428만 원 수준',
+        baseSalary: '[2027년 9급 1호봉 신입] 봉급과 수당을 합쳐 연 3,601만 원 수준 (월평균 300만 원 · 인사혁신처 발표) / 1호봉 봉급은 2026년 월 2,133,000원에서 5.9% 인상',
         allowances: '정액급식비·직급보조비·명절휴가비·시간외근무수당 등이 더해집니다 (금액은 지방공무원 수당 규정에서 확인)',
         dormSupport: '[지원혜택] 지자체 관사 지원은 원칙적으로 제한적 (연고지 지자체 정주 근무 기본)',
         source: '[근거: 공식 법령 및 보도자료] 인사혁신처 2026년도 공무원보수규정 및 청년공무원 보수 보도자료',
@@ -5727,7 +5727,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       link: 'https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&cntId=4360&mode=view',
       date: '2027년 국가직 시험일정 발표 기준 (2026.11.05 발표 · 확인: mpm.go.kr)',
       salaryDetails: {
-        baseSalary: '[대상: 7급 1호봉 신입 / 현금보수] 기본급 월 2,317,100원 (12개월 기본급 합계 27,805,200원 · 인사혁신처 2026 공무원보수규정 [별표 3]) / 수당 포함 연 3,500만~3,900만 원 안팎(작성자 추정)',
+        baseSalary: '[7급 1호봉 신입] 2026년 봉급 월 2,317,100원 (공무원보수규정 [별표 3]), 2027년 1호봉 봉급은 5.9% 인상 / 수당 포함 연 3,500만~3,900만 원 안팎(2026년 기준 작성자 추정)',
         allowances: '정액급식비·직급보조비·명절휴가비 등이 더해집니다 (금액은 공무원수당 등에 관한 규정에서 확인)',
         dormSupport: '[지원혜택] 세종 정부청사 및 중앙부처 배정 시 공무원 임대주택 또는 세종시 이전기관 전세자금 연계',
         source: '[근거: 공식 법령 기반] 인사혁신처 2026년도 공무원보수규정 및 공무원수당 등에 관한 규정',
@@ -5756,7 +5756,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       link: 'https://local.gosi.go.kr',
       date: '2027년 지방직 개편 확정 기준 (확인 2026.11.05)',
       salaryDetails: {
-        baseSalary: '[대상: 7급 1호봉 신입 / 현금보수] 기본급 월 2,317,100원 (12개월 기본급 합계 27,805,200원 · 인사혁신처 2026 공무원보수규정 [별표 3]) / 수당 포함 연 3,500만~3,900만 원 안팎(작성자 추정)',
+        baseSalary: '[7급 1호봉 신입] 2026년 봉급 월 2,317,100원 (공무원보수규정 [별표 3]), 2027년 1호봉 봉급은 5.9% 인상 / 수당 포함 연 3,500만~3,900만 원 안팎(2026년 기준 작성자 추정)',
         allowances: '정액급식비·직급보조비·명절휴가비 등이 더해집니다 (금액은 지방공무원 수당 규정에서 확인)',
         dormSupport: '[지원혜택] 해당 시·도 관내 순환근무 기본 (도청 및 시·군·구청 배정)',
         source: '[근거: 공식 법령 기반] 지방공무원 보수규정 및 지방공무원 수당 등에 관한 규정',
@@ -11929,51 +11929,49 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
   window.closeUsageGuideModal = closeUsageGuideModal;
 
 // =============================================================================
-// [v9.8 Institutional Review Ready] 외부 평가 및 오류 제보 모달 제어
+// 오류 · 불편한 점 알리기 창
+// 의견을 받을 주소는 js/config.js의 CN_FEEDBACK_URL 한 곳에서 정합니다 (구글 폼 · 네이버 폼 · 오픈채팅 링크).
+// 비어 있으면 '내용 복사하기'만 보이고, 사이트 링크를 보내 준 사람에게 전해 달라고 안내합니다.
 // =============================================================================
-
-// [운영자 연락처 단일 관리 상수] 이메일 주소 변경 시 아래 상수의 값만 수정하면 모든 화면 및 메일 기능에 반영됩니다.
-const OPERATOR_FEEDBACK_EMAIL = 'llok024@naver.com';
-window.OPERATOR_FEEDBACK_EMAIL = OPERATOR_FEEDBACK_EMAIL;
+function feedbackUrl() {
+  const u = String(window.CN_FEEDBACK_URL || '').trim();
+  return /^https:\/\/\S+$/.test(u) ? u : '';
+}
+function feedbackDevice() {
+  const ua = navigator.userAgent || '';
+  const os = /iPhone|iPod/.test(ua) ? '아이폰' : (/iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) ? '아이패드'
+    : /Android/.test(ua) ? (/Mobile/.test(ua) ? '안드로이드 폰' : '안드로이드 태블릿') : /Windows/.test(ua) ? '윈도우 PC' : /Macintosh/.test(ua) ? '맥' : '그 밖의 기기';
+  const br = /KAKAOTALK/i.test(ua) ? '카카오톡 안' : /NAVER\(inapp/i.test(ua) ? '네이버 앱 안' : /SamsungBrowser/.test(ua) ? '삼성 인터넷' : /Whale/.test(ua) ? '웨일' : /Edg/.test(ua) ? '엣지'
+    : /CriOS|Chrome\//.test(ua) ? '크롬' : /Safari/.test(ua) ? '사파리' : '그 밖의 브라우저';
+  return os + ' · ' + br + ' · ' + window.innerWidth + '×' + window.innerHeight;
+}
+function feedbackVersion() {
+  const el = document.querySelector('.cn-ft-ver');   // 화면 맨 아래에 적힌 버전을 그대로 씀
+  return el ? el.textContent.trim() : '';
+}
 
 function openFeedbackModal() {
   const modal = document.getElementById('feedback-modal');
   if (!modal) return;
-
-  const emailEl = document.getElementById('feedback-operator-email-text');
-  if (emailEl) {
-    emailEl.textContent = OPERATOR_FEEDBACK_EMAIL;
-  }
-
-  const urlEl = document.getElementById('feedback-meta-url');
-  if (urlEl) {
-    // 로컬 파일 경로(file:///...)는 절대 포함하지 않고, 현재 라우트 해시만 안전하게 표시
-    urlEl.textContent = window.location.hash || '#/';
-  }
-
-  const uaEl = document.getElementById('feedback-meta-ua');
-  if (uaEl && typeof navigator !== 'undefined') {
-    uaEl.textContent = (navigator.platform || '기기') + ' | ' + (navigator.userAgent ? navigator.userAgent.substring(0, 60) : '') + '...';
-  }
-
-  const statusMsg = document.getElementById('feedback-status-msg');
-  if (statusMsg) {
-    statusMsg.className = 'hidden';
-    statusMsg.textContent = '';
-  }
-
+  const $id = (id) => document.getElementById(id);
+  const url = feedbackUrl();
+  if ($id('feedback-meta')) $id('feedback-meta').textContent = '보던 화면(' + (window.location.hash || '#/') + '), 버전 ' + feedbackVersion() + ', 기기(' + feedbackDevice() + ')';
+  if ($id('feedback-how')) $id('feedback-how').textContent = url
+    ? "'의견 보내기'를 누르면 새 창이 열립니다. 새 창에서 제출(보내기)까지 눌러야 전달됩니다."
+    : "'내용 복사하기'를 누른 뒤, 이 사이트 링크를 보내 준 사람에게 붙여넣어 보내 주세요.";
+  if ($id('feedback-submit')) $id('feedback-submit').textContent = url ? '의견 보내기' : '내용 복사하기';
+  if ($id('feedback-copy')) $id('feedback-copy').hidden = !url;
+  setFeedbackStatus('', '');
   if (typeof openModal === 'function') {
     openModal('feedback-modal', closeFeedbackModal);
   } else {
     modal.classList.remove('hidden');
-    if (typeof window.pushActiveModal === 'function') {
-      window.pushActiveModal('feedback-modal', closeFeedbackModal);
-    }
+    if (typeof window.pushActiveModal === 'function') window.pushActiveModal('feedback-modal', closeFeedbackModal);
   }
 }
 window.openFeedbackModal = openFeedbackModal;
 
-// 실기 문항별 '답이 이상해요' 제보: 제보 창을 열고 문항 정보를 미리 채움
+// 실기 문항별 '답이 이상해요': 창을 열고 문항 정보를 미리 채움
 window.reportPracticalQuestion = function(qId) {
   const q = (window.QUESTION_MAP || {})[qId];
   openFeedbackModal();
@@ -11981,12 +11979,12 @@ window.reportPracticalQuestion = function(qId) {
   if (ctx) ctx.value = '토목기사 실기 문항 오류';
   const ta = document.getElementById('feedback-content');
   if (ta && q) {
-    ta.value = '[실기 ' + q.rawId + '번] ' + (q.title || '') + '\n문제점: ';
+    ta.value = '[실기 ' + q.rawId + '번] ' + (q.title || '') + '\n이상한 점: ';
     setTimeout(() => { try { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} }, 80);
   }
 };
 
-// [v13.4] 선배 취업 후기 보내기: 제보 창을 열고 후기 항목을 미리 채움
+// [v13.4] 선배 취업 후기 보내기: 창을 열고 후기 항목을 미리 채움
 window.sendSeniorStory = function() {
   openFeedbackModal();
   const ctx = document.getElementById('feedback-context');
@@ -12004,275 +12002,107 @@ function closeFeedbackModal() {
   } else {
     const modal = document.getElementById('feedback-modal');
     if (modal) modal.classList.add('hidden');
-    if (typeof window.removeActiveModal === 'function') {
-      window.removeActiveModal('feedback-modal');
-    }
+    if (typeof window.removeActiveModal === 'function') window.removeActiveModal('feedback-modal');
   }
 }
 window.closeFeedbackModal = closeFeedbackModal;
 
+// 버튼을 누른 그 자리에서 바로 복사 (새 창을 열기 전에 끝나야 해서 이 방법을 먼저 씀)
 function copyTextFallback(text) {
+  const before = document.activeElement;
+  const ta = document.createElement('textarea');
+  let done = false;
   try {
-    const ta = document.createElement('textarea');
     ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.left = '-9999px';
+    ta.setAttribute('readonly', '');   // 휴대폰에서 자판이 올라오지 않게
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;font-size:16px';
     document.body.appendChild(ta);
-    ta.focus();
+    ta.focus({ preventScroll: true });
     ta.select();
-    const successful = document.execCommand('copy');
-    document.body.removeChild(ta);
-    return successful;
-  } catch (err) {
-    return false;
+    ta.setSelectionRange(0, text.length);
+    done = document.execCommand('copy');
+  } catch (err) { done = false; }
+  if (ta.parentNode) ta.parentNode.removeChild(ta);
+  try { if (before && before.focus) before.focus({ preventScroll: true }); } catch (e) {}
+  return done;
+}
+function copyFeedbackText(text) {
+  if (copyTextFallback(text)) return Promise.resolve(true);
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(() => true, () => false);
+  return Promise.resolve(false);
+}
+
+function setFeedbackStatus(kind, msg, link) {
+  const el = document.getElementById('feedback-status-msg'); if (!el) return;
+  el.hidden = !msg;
+  el.className = msg ? 'cn-fb-st is-' + (kind || 'warn') : '';
+  el.textContent = msg || '';
+  if (msg && link) {
+    const a = document.createElement('a');
+    a.href = link; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = '창이 안 열렸다면 여기를 누르세요';
+    el.append(' ', a);
   }
 }
 
-// 운영자 이메일 주소 클립보드 복사
-window.copyOperatorEmail = function() {
-  const email = OPERATOR_FEEDBACK_EMAIL;
-  function onSuccess() {
-    const btnLabel = document.getElementById('btn-copy-email-label');
-    if (btnLabel) {
-      const orig = btnLabel.textContent;
-      btnLabel.textContent = '✓ 복사 완료!';
-      setTimeout(() => { btnLabel.textContent = orig; }, 2000);
-    }
-    if (typeof showToast === 'function') {
-      showToast('📋 운영자 이메일 주소가 복사되었습니다: ' + email, 'success');
-    }
+// 적은 내용 읽기 (비어 있으면 알려 주고 null)
+function readFeedback() {
+  const val = (id) => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+  const p = { content: val('feedback-content'), context: val('feedback-context') || '기타 의견', sender: val('feedback-sender'), route: window.location.hash || '#/', version: feedbackVersion(), device: feedbackDevice(), time: new Date().toLocaleString('ko-KR') };
+  if (!p.content) {
+    setFeedbackStatus('warn', '어떤 점이 이상하거나 불편했는지 한 줄이라도 적어 주세요.');
+    const ta = document.getElementById('feedback-content'); if (ta) ta.focus();
+    return null;
   }
-  function onFailure() {
-    if (typeof showToast === 'function') {
-      showToast('⚠️ 이메일 주소 복사 실패: ' + email, 'warn');
-    }
-  }
-
-  if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(email).then(onSuccess).catch(() => {
-      if (copyTextFallback(email)) onSuccess(); else onFailure();
-    });
-  } else if (copyTextFallback(email)) {
-    onSuccess();
-  } else {
-    onFailure();
-  }
-};
-
-// 제보 데이터 추출 헬퍼 (로컬 파일 전체 경로는 절대 포함하지 않음)
-function getFeedbackPayload() {
-  const ctxEl = document.getElementById('feedback-context');
-  const contentEl = document.getElementById('feedback-content');
-  const senderEl = document.getElementById('feedback-sender');
-
-  const content = contentEl ? contentEl.value.trim() : '';
-  const context = ctxEl ? ctxEl.value : '기타 제안 및 검토 의견';
-  const sender = (senderEl && senderEl.value.trim()) ? senderEl.value.trim() : '익명(미입력)';
-  // 로컬 파일 경로(file:///...)를 제외한 라우트 해시만 안전하게 기록
-  const route = window.location.hash || '#/';
-  const version = 'v10.0';
-  const time = new Date().toLocaleString('ko-KR');
-
-  return { content, context, sender, route, url: route, version, time };
-}
-
-// 브라우저 로컬 백업 보관 헬퍼
-function saveFeedbackBackup(payload) {
-  try {
-    const safeStorage = (typeof window !== 'undefined' && window.safeStorage) ? window.safeStorage : null;
-    if (safeStorage) {
-      let list = JSON.parse(safeStorage.getItem('civil_nav_feedbacks') || '[]');
-      list = window.cnArr(list);
-      list.unshift(payload);
-      safeStorage.setItem('civil_nav_feedbacks', JSON.stringify(list.slice(0, 20)));
+  try {   // 이 브라우저에도 최근 20개까지 남겨 둠
+    if (window.safeStorage) {
+      const list = window.cnArr(JSON.parse(window.safeStorage.getItem('civil_nav_feedbacks') || '[]'));
+      list.unshift(p);
+      window.safeStorage.setItem('civil_nav_feedbacks', JSON.stringify(list.slice(0, 20)));
     }
   } catch (e) {}
+  return p;
+}
+function feedbackText(p) {
+  return ['[Civil Navigator ' + p.version + ' 의견]', '- 하던 일: ' + p.context, '- 화면: ' + p.route, '- 기기: ' + p.device]
+    .concat(p.sender ? ['- 보낸 사람: ' + p.sender] : [], ['- 시각: ' + p.time, '', p.content]).join('\n');
+}
+// 구글 폼의 '미리 채워진 링크'(entry.숫자=…)를 넣어 두면 적은 내용을 답 칸에 채워서 엶
+function feedbackLink(text) {
+  const base = feedbackUrl(); if (!base) return { href: '', filled: false };
+  try {
+    const u = new URL(base), key = [...u.searchParams.keys()].find((k) => /^entry\.\d+$/.test(k));
+    if (key) {
+      u.searchParams.set(key, text);
+      if (u.href.length <= 7000) return { href: u.href, filled: true };
+      u.searchParams.delete(key);
+      return { href: u.href, filled: false };
+    }
+  } catch (e) {}
+  return { href: base, filled: false };
 }
 
-// 1. 주요 액션: 메일 앱으로 보내기 (mailto 링크 기반)
-window.sendFeedbackViaMailApp = function() {
-  const payload = getFeedbackPayload();
-  const statusMsg = document.getElementById('feedback-status-msg');
-  const contentEl = document.getElementById('feedback-content');
-
-  // 빈 내용 유효성 검사
-  if (!payload.content) {
-    if (statusMsg) {
-      statusMsg.className = 'p-3 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 text-xs font-bold block';
-      statusMsg.innerHTML = '⚠️ 불편했던 점이나 수정해야 할 내용을 입력해 주세요.';
-    }
-    if (contentEl) contentEl.focus();
-    if (typeof showToast === 'function') showToast('⚠️ 제보 내용을 입력해 주세요.', 'warn');
-    return;
-  }
-
-  saveFeedbackBackup(payload);
-
-  const subject = `[Civil Navigator 제보] ${payload.context}`;
-  const body = [
-    `[Civil Navigator ${payload.version} 불편한 점 / 정보 오류 제보]`,
-    ``,
-    `1. 작업 상황: ${payload.context}`,
-    `2. 제보자: ${payload.sender}`,
-    `3. 현재 화면: ${payload.route}`,
-    `4. 자료 버전: ${payload.version}`,
-    `5. 제보 일시: ${payload.time}`,
-    ``,
-    `--------------------------------------------------`,
-    `[제보 내용]`,
-    payload.content,
-    `--------------------------------------------------`,
-    ``,
-    `※ 본 메일은 Civil Navigator 가이드맵 제보 창구에서 작성창을 호출하여 전송됩니다.`
-  ].join('\r\n');
-
-  const mailtoUrl = `mailto:${OPERATOR_FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-  // 메일 작성창 호출 (mailto 링크 트리거)
-  try {
-    const link = document.createElement('a');
-    link.href = mailtoUrl;
-    link.style.display = 'none';
-    document.body.appendChild(link);
-    link.click();
-    setTimeout(() => {
-      if (link.parentNode) link.parentNode.removeChild(link);
-    }, 300);
-  } catch (err) {
-    window.location.href = mailtoUrl;
-  }
-
-  // 안내 메시지 렌더링 헬퍼
-  function renderSendStatus(copyState) {
-    if (!statusMsg) return;
-    statusMsg.className = 'p-3.5 rounded-xl bg-brand-50 text-brand-900 border border-brand-200 text-xs font-medium space-y-1.5 block';
-
-    let extraTip = '';
-    if (copyState === 'success') {
-      extraTip = '<div class="pt-1 text-[11.5px] text-amber-800 font-bold">⚠️ 제보 내용이 길어 일부 메일 앱에서 내용이 잘릴 수 있어 전체 내용이 클립보드에 복사되었습니다. 메일 작성창 본문에서 붙여넣기(Ctrl+V)로 확인해 주세요.</div>';
-    } else if (copyState === 'failure') {
-      extraTip = '<div class="pt-1 text-[11.5px] text-amber-800 font-bold">⚠️ 제보 내용이 길어 일부 메일 앱에서 내용이 잘릴 수 있습니다. 클립보드 자동 복사에 실패했으니 아래 [제보 내용 복사] 버튼을 눌러 본문에 붙여넣어 주세요.</div>';
-    }
-
-    statusMsg.innerHTML = '<div class="font-bold flex items-center gap-1.5 text-brand-700"><i class="fa-solid fa-paper-plane text-sm"></i><span>📬 메일 작성창 열기를 요청했습니다.</span></div>' +
-      '<div>창이 열리면 <strong>[보내기]를 눌러주세요.</strong> 열리지 않으면 아래 <strong>[제보 내용 복사]</strong>를 눌러 이메일로 보내주세요.</div>' +
-      extraTip;
-  }
-
-  // URL 길이 초과(일부 메일 앱의 2000자 제한) 대비 클립보드 보존 처리
-  const isLongContent = mailtoUrl.length > 1800;
-  if (isLongContent) {
-    const copyText = [
-      `[Civil Navigator ${payload.version} 제보]`,
-      `- 수신: ${OPERATOR_FEEDBACK_EMAIL}`,
-      `- 작업 상황: ${payload.context}`,
-      `- 제보자: ${payload.sender}`,
-      `- 현재 화면: ${payload.route}`,
-      `- 자료 버전: ${payload.version}`,
-      `- 작성 일시: ${payload.time}`,
-      ``,
-      `[제보 내용]`,
-      payload.content
-    ].join('\n');
-
-    // 비동기 복사 수행 및 성공/실패 여부를 정확히 판별하여 상태 메시지 반영
-    if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(copyText)
-        .then(() => { renderSendStatus('success'); })
-        .catch(() => {
-          if (copyTextFallback(copyText)) {
-            renderSendStatus('success');
-          } else {
-            renderSendStatus('failure');
-          }
-        });
-    } else if (copyTextFallback(copyText)) {
-      renderSendStatus('success');
-    } else {
-      renderSendStatus('failure');
-    }
-  } else {
-    renderSendStatus('none');
-  }
-
-  if (typeof showToast === 'function') {
-    showToast('📬 메일 작성창 열기를 요청했습니다. 창이 열리면 [보내기]를 눌러주세요.', 'info');
-  }
-
-  // 요구사항 7: 작성창을 열거나 복사한 뒤에도 제보창을 자동으로 닫거나 입력 내용을 지우지 않음!
+// 주요 버튼: 받을 주소가 있으면 새 창으로 열고, 없으면 내용 복사
+window.sendFeedback = function() {
+  if (!feedbackUrl()) return window.copyFeedbackContent();
+  const p = readFeedback(); if (!p) return;
+  const text = feedbackText(p), link = feedbackLink(text), copied = copyTextFallback(text);
+  const a = document.createElement('a');
+  a.href = link.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.style.display = 'none';
+  document.body.appendChild(a); a.click(); a.remove();
+  setFeedbackStatus('go', link.filled ? '새 창에 적은 내용이 들어가 있습니다. 확인하고 제출을 눌러야 전달됩니다.'
+    : copied ? '적은 내용을 복사했습니다. 새 창에 붙여넣고 제출(보내기)을 눌러야 전달됩니다.'
+    : '새 창을 열었습니다. 자동 복사가 되지 않아, 위에 적은 내용을 직접 복사해 붙여넣어 주세요.', link.href);
 };
 
-// 2. 보조 액션: 제보 내용 복사 (클립보드)
+// 내용 복사
 window.copyFeedbackContent = function() {
-  const payload = getFeedbackPayload();
-  const statusMsg = document.getElementById('feedback-status-msg');
-  const contentEl = document.getElementById('feedback-content');
-
-  // 빈 내용 유효성 검사
-  if (!payload.content) {
-    if (statusMsg) {
-      statusMsg.className = 'p-3 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 text-xs font-bold block';
-      statusMsg.innerHTML = '⚠️ 복사할 제보 내용을 먼저 입력해 주세요.';
-    }
-    if (contentEl) contentEl.focus();
-    if (typeof showToast === 'function') showToast('⚠️ 제보 내용을 입력해 주세요.', 'warn');
-    return;
-  }
-
-  saveFeedbackBackup(payload);
-
-  const copyText = [
-    `[Civil Navigator ${payload.version} 제보]`,
-    `- 수신: ${OPERATOR_FEEDBACK_EMAIL}`,
-    `- 작업 상황: ${payload.context}`,
-    `- 제보자: ${payload.sender}`,
-    `- 현재 화면: ${payload.route}`,
-    `- 자료 버전: ${payload.version}`,
-    `- 작성 일시: ${payload.time}`,
-    ``,
-    `[제보 내용]`,
-    payload.content
-  ].join('\n');
-
-  function handleCopySuccess() {
-    if (statusMsg) {
-      const escapeHtml = (typeof window.escapeHtml === 'function') ? window.escapeHtml : (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      statusMsg.className = 'p-3.5 rounded-xl bg-emerald-50 text-emerald-950 border border-emerald-300 text-xs font-medium space-y-1 block';
-      statusMsg.innerHTML = '<div class="font-bold flex items-center gap-1.5 text-emerald-800"><i class="fa-solid fa-clipboard-check text-sm"></i><span>📋 제보 내용이 클립보드에 복사되었습니다!</span></div>' +
-        '<div>사용하시는 이메일 서비스(네이버, Gmail 등)에서 수신자(<strong>' + escapeHtml(OPERATOR_FEEDBACK_EMAIL) + '</strong>)로 붙여넣어 전송해 주세요.</div>';
-    }
-    if (typeof showToast === 'function') {
-      showToast('📋 제보 내용이 클립보드에 복사되었습니다.', 'success');
-    }
-    // 요구사항 7: 모달을 자동으로 닫거나 입력창을 지우지 않음!
-  }
-
-  function handleCopyFailure() {
-    if (statusMsg) {
-      const escapeHtml = (typeof window.escapeHtml === 'function') ? window.escapeHtml : (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      statusMsg.className = 'p-3.5 rounded-xl bg-amber-50 text-amber-950 border border-amber-300 text-xs font-medium space-y-1 block';
-      statusMsg.innerHTML = '<div class="font-bold text-amber-900">⚠️ 클립보드 자동 복사에 실패했습니다.</div>' +
-        '<div>입력창의 제보 내용을 직접 드래그하여 복사한 후, 운영자 이메일(<strong>' + escapeHtml(OPERATOR_FEEDBACK_EMAIL) + '</strong>)로 보내주세요.</div>';
-    }
-    if (typeof showToast === 'function') {
-      showToast('⚠️ 클립보드 복사 실패: 내용을 직접 복사해 주세요.', 'warn');
-    }
-  }
-
-  if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(copyText)
-      .then(handleCopySuccess)
-      .catch(function() {
-        if (copyTextFallback(copyText)) handleCopySuccess(); else handleCopyFailure();
-      });
-  } else if (copyTextFallback(copyText)) {
-    handleCopySuccess();
-  } else {
-    handleCopyFailure();
-  }
+  const p = readFeedback(); if (!p) return;
+  const to = feedbackUrl() ? '원하는 곳에 붙여넣으세요.' : '이 사이트 링크를 보내 준 사람에게 붙여넣어 보내 주세요.';
+  copyFeedbackText(feedbackText(p)).then((okay) => {
+    if (okay) setFeedbackStatus('ok', '복사했습니다. ' + to);
+    else setFeedbackStatus('warn', '자동 복사가 되지 않았습니다. 위에 적은 내용을 길게 눌러 직접 복사해 주세요.');
+  });
 };
-
-// 기존 함수명 호환성 유지
 
 
 

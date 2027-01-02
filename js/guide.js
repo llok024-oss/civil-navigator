@@ -521,8 +521,8 @@
     const q = String(raw || '').trim().toLowerCase(); if (q.length < 2) return [];
     const money = /연봉|초봉|월급|급여/.test(q);
     const qa = QA.filter((x) => x[0].test(q)).map((x) => ({ title: x[1], desc: x[2], pillar: '바로 답', hash: x[3], action: x[4] ? 'quick:' + x[4] : '', quick: true }));
-    const goal = goalAnswers(q), day = dayAnswers(q), jb = /공고|접수\s*중|채용\s*중|모집|잡알리오/.test(q) && window.cnJobs ? window.cnJobs.live().filter((x) => x.c).length : 0;
-    if (jb) return [{ title: `접수 중인 공공기관 토목 공고 ${jb}건`, desc: '마감이 가까운 순서로 보고, 신입·정규직·지역으로 고를 수 있습니다', pillar: '바로 답', hash: '#/prep/intel#cn-jobs', action: '', quick: true }].concat(qa, goal).slice(0, 3);
+    const goal = goalAnswers(q), day = dayAnswers(q), jb = /공고|접수\s*중|채용\s*중|모집|잡알리오/.test(q) && window.cnJobs ? window.cnJobs.count() : 0;
+    if (jb) return [{ title: `접수 중인 공공기관 건설·토목 공고 ${jb}건`, desc: '정규직과 인턴을 마감이 가까운 순서로 봅니다. 계약직과 지역도 고를 수 있어요', pillar: '바로 답', hash: '#/prep/intel#cn-jobs', action: '', quick: true }].concat(qa, goal).slice(0, 3);
     return (day.length ? day.concat(qa, goal) : money ? qa.concat(goal) : goal.concat(qa)).slice(0, 3);
   };
   // 주소로 목표 고르기: #/prep/checklist?goal=kwater (글 모음에서 씀)

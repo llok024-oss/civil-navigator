@@ -133,7 +133,7 @@ def collect(key, get=web, today=None, wait=3, known=()):
                 miss += 1
         n = re.sub(r'\D', '', str(r.get('recrutNope') or ''))
         out.append({'id': sn, 'o': org, 't': title, 'f': day(r.get('pbancBgngYmd')), 'e': end, 'r': s(r.get('workRgnNmLst'), 80), 'h': s(r.get('hireTypeNmLst'), 60),
-                    'k': s(r.get('recrutSeNm'), 20), 'n': int(n) if n and int(n) < 100000 else 0, 'u': link(r.get('srcUrl')), 'c': 1 if civil else 0})
+                    'k': s(r.get('recrutSeNm'), 20), 'g': s(r.get('acbgCondNmLst'), 60), 'n': int(n) if n and int(n) < 100000 else 0, 'u': link(r.get('srcUrl')), 'c': 1 if civil else 0})
     out.sort(key=lambda x: (x['e'], x['o'], x['t']))
     return {'v': 1, 'at': dt.datetime.now(KST).isoformat(timespec='seconds'), 'total': total or len(rows), 'items': out}
 

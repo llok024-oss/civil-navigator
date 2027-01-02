@@ -153,10 +153,12 @@
     const bar = $('mp-bar'); if (!bar) return;
     const run = load(K.run, null);
     let chip = '';
-    if (run) { const st = runStatus(run); if (st.done) chip = `<span class="mp-run"><b>진행 중</b> ${esc(run.label)} · ${st.done}/${st.total}<button type="button" data-mp="runview">결과 보기</button><button type="button" data-mp="runstop" title="진행 기록 그만두기">✕</button></span>`; }
+    if (run) { const st = runStatus(run); if (st.done) chip = `<span class="mp-run"><b>진행 중</b> ${esc(run.label)} · ${st.done}/${st.total}<button type="button" data-mp="runview">결과 보기</button><button type="button" data-mp="runstop" title="진행 기록 그만두기" aria-label="진행 기록 그만두기">✕</button></span>`; }
     const ex = load(K.exam, null);
     if (ex && ex.ids && ex.ids.length && !Exam.st) chip += `<span class="mp-run is-exam"><b>실전 답안 저장됨</b> ${esc(ex.label)}<button type="button" data-mp="examresume">이어 풀기</button></span>`;
-    bar.innerHTML = TOOLS.map(([k, l]) => `<button type="button" class="mp-tool${openPanel === k ? ' is-on' : ''}" data-mp-panel="${k}" aria-expanded="${openPanel === k}">${l}</button>`).join('') + chip;
+    bar.innerHTML = TOOLS.map(([k, l]) => `<button type="button" class="mp-tool${openPanel === k ? ' is-on' : ''}" data-mp-panel="${k}" aria-expanded="${openPanel === k}">${l}</button>`).join('');
+    const runs = $('mp-runs'); if (runs) { runs.innerHTML = chip; runs.hidden = !chip; }
+    if (window.cnMarkRows) window.cnMarkRows();
   }
   function hidePanel() { openPanel = ''; const p = $('mp-panel'); if (p) { p.hidden = true; p.innerHTML = ''; } renderBar(); }
   function showPanel(k, opt) {
@@ -562,7 +564,7 @@
     if ($('mp-root')) return;
     const layout = document.querySelector('#practical-exam-section .prac-content-layout'); if (!layout) return;
     const root = document.createElement('div'); root.id = 'mp-root';
-    root.innerHTML = '<div class="mp-bar-wrap"><span class="mp-bar-k">말따먹기 학습 도구</span><div id="mp-bar" class="mp-bar" role="toolbar" aria-label="말따먹기 학습 도구"></div></div><div id="mp-panel" class="mp-panel" hidden></div><div id="mp-stage" class="mp-stage" hidden></div>';
+    root.innerHTML = '<div class="mp-bar-wrap"><span class="mp-bar-k">말따먹기 학습 도구</span><div id="mp-bar" class="mp-bar" role="toolbar" aria-label="말따먹기 학습 도구"></div><div id="mp-runs" class="mp-runs" hidden></div></div><div id="mp-panel" class="mp-panel" hidden></div><div id="mp-stage" class="mp-stage" hidden></div>';
     layout.parentNode.insertBefore(root, layout);
     renderBar();
   }

@@ -283,6 +283,16 @@
     if (e.target.closest('[data-cn-copylink]')) { copyLink(); return; }
     if (e.target.id === 'cn-toc-sheet' || e.target.closest('[data-sheet-close]')) closeSheet();
   });
+  // ---------- [v14.4] 옆으로 넘기는 단추 줄: 오른쪽에 단추가 더 있으면 끝을 흐리게 해서 넘길 수 있음을 알림 ----------
+  const ROWS = '.prac-toolbar-main, #mp-bar';
+  const markRow = (el) => el.classList.toggle('cn-more-r', el.scrollWidth - el.clientWidth - el.scrollLeft > 8);
+  const markRows = () => document.querySelectorAll(ROWS).forEach(markRow);
+  window.cnMarkRows = markRows;
+  document.addEventListener('scroll', (e) => { if (e.target && e.target.matches && e.target.matches(ROWS)) markRow(e.target); }, { capture: true, passive: true });
+  window.addEventListener('resize', markRows, { passive: true });
+  window.addEventListener('hashchange', () => setTimeout(markRows, 250));
+  window.addEventListener('load', () => setTimeout(markRows, 400));
+
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', () => { const bar = $('cn-toc'); if (bar && !bar.hidden) bar.style.top = stickyTop() + 'px'; updateFab(); });

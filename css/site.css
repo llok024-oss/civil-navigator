@@ -405,3 +405,24 @@ details[open] > .cn-dsum { margin-bottom: 12px; }
 .cn-star { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-size: 14px; font-weight: 700; cursor: pointer; }
 .cn-star i { color: #d97706; }
 .cn-star[aria-pressed="true"] { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+
+/* ===== [v14.4] 지적받은 화면 정리 ===== */
+/* 태블릿·PC에서 화면 첫머리의 빈칸이 90~130px이던 화면 11곳을 40px로 통일 */
+@media (min-width: 640px) { section.scroll-mt-20[class*="py-"] { padding-top: 40px; } }
+/* 새 크롬이 선택 상자에 기본 화살표를 따로 그리는 경우 두 개로 보이지 않게 */
+select::picker-icon { display: none; }
+/* 진행 중인 세트 표시: 도구 줄 아래 한 줄 */
+.mp-bar-wrap { flex-wrap: wrap; }
+.mp-runs { flex: 1 0 100%; min-width: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.mp-runs[hidden] { display: none; }
+.mp-runs .mp-run { flex: 0 1 auto; max-width: 100%; white-space: normal; }
+.mp-runs .mp-run button { flex: 0 0 auto; white-space: nowrap; }
+@media (max-width: 1023.98px) { .mp-runs .mp-run button { min-height: 40px; min-width: 40px; } }
+/* 기술사 응시자격 한 줄 */
+.cn-pe-elig { margin: -8px 0 18px; padding: 12px 14px; border-radius: 14px; background: #fffbeb; border: 1px solid #fde68a; color: #334155; font-size: 14px; line-height: 1.65; word-break: keep-all; }
+.cn-pe-elig { margin-bottom: 0; padding-bottom: 2px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: 0; }
+.cn-pe-more { margin: 0 0 18px; padding: 0 14px 10px; border: 1px solid #fde68a; border-top: 0; border-radius: 0 0 14px 14px; background: #fffbeb; color: #334155; font-size: 14px; line-height: 1.65; word-break: keep-all; }
+.cn-pe-more summary { display: inline-flex; align-items: center; min-height: 36px; cursor: pointer; color: #1d4ed8; font-weight: 700; text-decoration: underline; }
+.cn-pe-more a { color: #1d4ed8; font-weight: 700; text-decoration: underline; }
+/* 옆으로 넘기는 단추 줄의 끝 */
+.cn-more-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), rgba(0,0,0,.25) calc(100% - 14px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), rgba(0,0,0,.25) calc(100% - 14px), transparent); }

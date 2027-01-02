@@ -119,7 +119,7 @@
   // ---------- 5) 다가오는 일정 ----------
   // [v14.0] 분야별 보기 · 전체 보기 · 내 달력에 넣기(.ics / 구글 달력)
   const SCH_CAT = [['all', '전체'], ['gisa', '토목기사'], ['gov', '공무원'], ['hist', '한능검'], ['corp', '공기업']];
-  const catOf = (x) => (/토목기사/.test(x.title) ? 'gisa' : /한국사능력검정/.test(x.title) ? 'hist' : /공무원|국가직|지방직|PSAT/.test(x.title) ? 'gov' : 'corp');
+  const catOf = (x) => (/토목기사|큐넷/.test(x.title) ? 'gisa' : /한국사능력검정/.test(x.title) ? 'hist' : /공무원|국가직|지방직|PSAT/.test(x.title) ? 'gov' : 'corp');
   let schAll = false;
   const schCat = () => { const c = get('civil_nav_sched_cat') || 'all'; return SCH_CAT.some((x) => x[0] === c) ? c : 'all'; };
   function upcoming() { const today = dkey(new Date()); return ((window.CN_SCHEDULE && window.CN_SCHEDULE.items) || []).filter((x) => (x.end || x.date) >= today).sort((a, b) => a.date.localeCompare(b.date)); }

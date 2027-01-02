@@ -436,6 +436,59 @@ console.log('[7-5] 저장한 것이 제자리에 보이는지 · 목표별 과�
   await ctx.close();
 }
 
+// [v14.4] 받은 의견으로 고친 것이 되돌아가지 않는지
+console.log('[7-6] 힌트 · 안내문 · 잘림');
+{
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage(); const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto(BASE + '#/learn/calc', { waitUntil: 'load' }); await page.waitForTimeout(1100);
+  const hint = await page.evaluate(() => {
+    const C = window.cnCalc, bad = [];
+    for (const T of C.TYPES) for (let s = 1; s <= 8; s++) C.build({ t: T.id, s }).parts.forEach((p, i) => {
+      if (typeof p.ans !== 'number') return;
+      for (const m of [2, 0.5, 3, 1 / 3, 6, -1]) {
+        const h = C.gradePart(p, String(p.ans * m), T.id, i).hint || '';
+        if (/^cpm|^pert|^costslope/.test(T.id) && /H\/|안전율|배수거리|압축/.test(h)) bad.push(T.id + ': ' + h);
+        if (/안전율 3/.test(h) && T.id !== 'bearing') bad.push(T.id + ': ' + h);
+        if (/배수거리/.test(h) && !/^consol/.test(T.id)) bad.push(T.id + ': ' + h);
+      }
+    });
+    const q = C.build({ t: 'bearing', s: 3 });
+    return { bad: bad.slice(0, 3), own: C.gradePart(q.parts[1], String(q.parts[1].ans * 3), 'bearing', 1).hint };
+  });
+  if (hint.bad.length || !/안전율 3/.test(hint.own)) fail('오답 힌트가 분야와 안 맞음: ' + JSON.stringify(hint)); else ok('오답 힌트가 문제 분야에 맞음 (55유형)');
+  const old = await page.evaluate(() => [...document.querySelectorAll('a[href*="paths#action-planner"]')].length);
+  await page.goto('about:blank'); await page.goto(BASE + '#/careers/paths#action-planner'); await page.waitForTimeout(900);
+  const moved = await page.evaluate(() => [location.hash, !!document.getElementById('action-planner').offsetParent]);
+  if (old || moved[0] !== '#/planner' || !moved[1]) fail('계획표 주소 이상: ' + old + ' ' + moved); else ok('계획표 주소 통일 · 예전 주소도 열림');
+  await page.evaluate(() => { location.hash = '#/prep/checklist'; }); await page.waitForTimeout(800);
+  const legacy = await page.evaluate(() => [...document.querySelectorAll('#spec-checklist select option')].filter((o) => /^⚠️/.test(o.text) && !o.hidden).map((o) => o.text));
+  if (legacy.length) fail('옛 기록용 항목이 모두에게 보임: ' + legacy.join(' / ')); else ok('옛 기록용 항목 숨김');
+  await page.evaluate(() => window.openQuizModal()); await page.waitForTimeout(300);
+  const note = await page.evaluate(() => { const m = (document.getElementById('quiz-intro').innerText.match(/(\d+)~(\d+)번/) || []).slice(1).map(Number); return m; });
+  const has = [];
+  for (let n = 1; n <= 12; n++) { if (await page.evaluate(() => !!document.getElementById('opt-card-0'))) has.push(n); await page.locator('#opt-card-3').click(); await page.waitForTimeout(120); if (n < 12) { await page.locator('#quiz-next-btn').click(); await page.waitForTimeout(160); } }
+  if (has[0] !== note[0] || has[has.length - 1] !== note[1] || has.length !== note[1] - note[0] + 1) fail(`'잘 모르겠어요' 안내가 실제와 다름: 안내 ${note} / 실제 ${has}`); else ok(`'잘 모르겠어요' 안내와 실제 선택지가 같음 (${note[0]}~${note[1]}번)`);
+  await ctx.close();
+  for (const [w, h] of [[1280, 800], [820, 1180], [375, 812]]) {
+    const c2 = await browser.newContext({ viewport: { width: w, height: h }, isMobile: w < 1000, hasTouch: w < 1000 });
+    const p2 = await c2.newPage(); p2.on('pageerror', (e) => errors.push(String(e)));
+    await p2.goto(BASE + '#/learn/practical', { waitUntil: 'load' }); await p2.waitForTimeout(1200);
+    await p2.evaluate(() => window.startPracticalMode('today10')); await p2.waitForTimeout(600);
+    await p2.locator('#practical-exam-section textarea').first().fill('모르겠다'); await p2.locator('#practical-exam-section button:visible', { hasText: '채점' }).first().click(); await p2.waitForTimeout(600);
+    const cut = await p2.evaluate(() => { const b = document.querySelector('.mp-run [data-mp="runstop"]'); if (!b) return '표시 없음'; const r = b.getBoundingClientRect(), z = b.closest('.mp-bar-wrap').getBoundingClientRect(); return r.right > z.right + 0.5 || r.right > innerWidth ? Math.round(r.right - z.right) + 'px' : ''; });
+    if (cut) fail(`${w}px: '진행 중' 표시 잘림 ${cut}`); else ok(`${w}px: '진행 중' 표시가 다 보임`);
+    if (w < 1000) {
+      await p2.evaluate(() => { scrollTo(0, 0); document.getElementById('navToggle').click(); }); await p2.waitForTimeout(300);
+      const o1 = await p2.evaluate(() => !document.getElementById('mobileNav').classList.contains('hidden')); await p2.keyboard.press('Escape'); await p2.waitForTimeout(200);
+      const o2 = await p2.evaluate(() => !document.getElementById('mobileNav').classList.contains('hidden'));
+      if (!o1 || o2) fail(`${w}px: 메뉴가 ESC로 안 닫힘`); else ok(`${w}px: 메뉴 ESC로 닫힘`);
+    }
+    await c2.close();
+  }
+  if (errors.length) fail('v14.4 스크립트 오류: ' + errors.join(' | '));
+}
+
 // 8) 예외 상황: 손상된 저장 기록 · 문항 데이터 파일 실패 · 없는 주소
 console.log('[8] 예외 상황');
 {

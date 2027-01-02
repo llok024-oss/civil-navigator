@@ -880,7 +880,37 @@
     return m ? parseFloat(m[0]) : NaN;
   }
   function decimalsTyped(raw) { const m = String(raw).replace(/,/g, '').match(/\.(\d+)/); return m && !/[eE×xX^]/.test(raw) ? m[1].length : 0; }
-  function gradePart(p, raw) {
+  // [v14.4] 오답 힌트. 예전에는 모든 유형에 같은 말(안전율 3, H/3 …)이 나와 공정표 문제에도 토질 힌트가 떴음.
+  // [소문항 번호(없으면 -1 = 모두), [내 답 ÷ 정답이 이 값일 때], 힌트] — 공식에 실제로 있는 수만 적는다.
+  const HINT_LOG = '2.3 × 상용로그(log) = 자연로그(ln)입니다. 2.3을 빠뜨렸거나 2.3과 ln을 함께 쓰지 않았는지 확인하세요.';
+  const HINT_DRAIN = '배수거리를 확인하세요. 양면배수는 H/2, 일면배수는 H입니다.';
+  const TYPE_HINT = {
+    consol: [[1, [2.3026], '압밀침하량 공식의 log는 상용로그입니다. 자연로그(ln)를 쓰지 않았는지 확인하세요.']],
+    consoltime: [[0, [4, 0.25], HINT_DRAIN]],
+    consolU: [[0, [4, 0.25], HINT_DRAIN], [1, [2, 0.5], HINT_DRAIN]],
+    perm_fall: [[0, [2.3, 1 / 2.3], HINT_LOG]],
+    well: [[0, [2.3026], '우물 공식의 분모는 자연로그 ln(R/r<sub>0</sub>)입니다. 상용로그(log)를 쓰지 않았는지 확인하세요.']],
+    unconf: [[0, [2], 'φ = 0이면 점착력 c = q<sub>u</sub>/2입니다. 2로 나누었는지 확인하세요.']],
+    nsf: [[0, [2], '단위면적당 마찰력 f<sub>s</sub> = q<sub>u</sub>/2입니다. 2로 나누었는지 확인하세요.']],
+    bearing: [[1, [3], '허용지지력은 극한지지력을 안전율 3으로 나눈 값입니다.']],
+    pile_enr: [[1, [6], '엔지니어링 뉴스 공식의 안전율은 6입니다. 허용지지력 = 극한지지력 ÷ 6 입니다.']],
+    critheight: [[0, [0.5], '인장균열 깊이는 (2c/γ<sub>t</sub>)·tan(45° + φ/2)입니다. 2를 빠뜨리지 않았는지 확인하세요.'], [0, [2], '한계고와 바꿔 쓰지 않았는지 확인하세요. 한계고가 인장균열 깊이의 2배입니다.'], [1, [0.5], '한계고는 인장균열 깊이의 2배입니다.']],
+    wallstab: [[0, [2], '주동토압은 ½·K<sub>A</sub>·γ·H²입니다. ½을 빠뜨리지 않았는지 확인하세요.'], [1, [1 / 3, 2 / 3], '주동토압은 바닥에서 H/3 높이에 작용합니다. 팔 길이를 확인하세요.'], [1, [0.5], '주동토압의 ½을 빠뜨리지 않았는지 확인하세요.'], [2, [0.5], '주동토압의 ½을 빠뜨리지 않았는지 확인하세요.']],
+    fm: [[0, [100], '체별 가적잔류율의 합을 100으로 나누어야 합니다.']],
+    psc: [[-1, [-1], '부호가 반대입니다. 이 문제는 압축을 (+)로 적습니다.']],
+    prismoid: [[0, [2], '양단면평균법은 두 단면적의 합을 2로 나눈 뒤 길이를 곱합니다.'], [1, [6], '각주공식은 L/6 × (A<sub>1</sub> + 4A<sub>m</sub> + A<sub>2</sub>)입니다. 6으로 나누었는지 확인하세요.']],
+    pert: [[0, [6], '세 값의 합(a + 4m + b)을 6으로 나누어야 합니다.'], [1, [6, 36], '분산은 (b − a)/6 을 제곱한 값입니다.']],
+    footing: [[1, [0.25, 0.5], '거푸집은 기초 옆면 네 개를 모두 더합니다.']],
+    bendstress: [[1, [1 / 6, 6], '단면계수 Z = bh²/6입니다. 6을 알맞게 썼는지 확인하세요.']],
+    beam: [[0, [1 / 12, 12], '단면2차모멘트 I = bh³/12입니다. 12를 알맞게 썼는지 확인하세요.']],
+    rational: [[2, [3.6], '면적이 km², 강우강도가 mm/h이면 3.6으로 나눕니다.']],
+  };
+  // 배수와 상관없이, 틀리면 언제나 도움이 되는 한 줄 (공정표는 배수 오차에 뜻이 없음)
+  const ALWAYS_HINT = {
+    cpm_total: ['선행 작업이 여러 개면 그중 가장 늦은 EF에서 시작합니다.', '총 공기와 길이가 같은 경로에 있는 작업만 셉니다.'],
+    cpm_float: ['전체여유 TF = LS − ES입니다. 뒤에서부터 LF·LS를 먼저 구해 보세요.', '자유여유 FF = (후속 작업 ES 중 가장 이른 값) − EF입니다.'],
+  };
+  function gradePart(p, raw, typeId, idx) {
     const v = parseNum(raw);
     if (!String(raw || '').trim() || isNaN(v)) return { st: 'empty' };
     const a = p.ans;
@@ -890,13 +920,15 @@
     else ok = Math.abs(v - a) <= Math.abs(a) * p.tol + 1e-12;
     if (!ok && p.tol !== 0) { const k = decimalsTyped(raw); if (k >= 1 && Math.abs(v - +a.toFixed(k)) < 1e-9 && Math.abs(a) >= Math.pow(10, -k) * 5) ok = true; } // 반올림 인정
     let hint = '';
-    if (!ok && a !== 0) {
-      const r = v / a, near = (x) => Math.abs(r - x) / Math.abs(x) < 0.02;
-      if ([10, 100, 1000, 0.1, 0.01, 0.001, 1e6, 1e-6].some(near)) hint = '자릿수가 10의 거듭제곱만큼 다릅니다. 단위 환산(m·cm·mm, kN·N, %)을 확인하세요.';
-      else if (near(2) || near(0.5)) hint = '정답의 2배 또는 절반입니다. ½ 계수, 배수거리(H 또는 H/2)를 확인하세요.';
-      else if (near(-1)) hint = '부호가 반대입니다. 압축(+)·인장(−) 약속을 확인하세요.';
-      else if (near(3) || near(1 / 3)) hint = '3배 차이입니다. 안전율(3)이나 H/3 적용 여부를 확인하세요.';
-      else if (near(6) || near(1 / 6)) hint = '6배 차이입니다. 안전율 6 적용 여부를 확인하세요.';
+    if (!ok) {
+      const r = a !== 0 ? v / a : NaN, near = (x) => Math.abs(r - x) / Math.abs(x) < 0.02;
+      const own = (TYPE_HINT[typeId] || []).find(([i, rs]) => (i === -1 || i === idx) && rs.some(near));
+      const always = (ALWAYS_HINT[typeId] || [])[idx];
+      if (own) hint = own[2];
+      else if (always) hint = always;
+      else if ([10, 100, 1000, 1e4, 0.1, 0.01, 0.001, 1e-4, 1e6, 1e-6].some(near)) hint = '정답과 자릿수만 다릅니다. 단위 환산이나 소수점 위치를 확인하세요.';
+      else if (near(2) || near(0.5)) hint = '정답의 2배 또는 절반입니다. 2를 곱하거나 나누는 곳을 빠뜨리지 않았는지 확인하세요.';
+      else if (near(-1)) hint = '크기는 맞고 부호가 반대입니다. 빼는 순서를 확인하세요.';
     }
     return { st: ok ? 'ok' : 'bad', v, hint };
   }
@@ -945,7 +977,7 @@
   function check() {
     if (!S.cur) return;
     const it = S.list[S.idx], k = keyOf(it);
-    const results = S.cur.parts.map((p, i) => gradePart(p, ($('cc-in-' + i) || {}).value));
+    const results = S.cur.parts.map((p, i) => gradePart(p, ($('cc-in-' + i) || {}).value, it.t, i));
     S.inputs[k] = S.cur.parts.map((p, i) => ($('cc-in-' + i) || {}).value || '');
     if (results.some(r => r.st === 'empty') && results.every(r => r.st === 'empty')) { flash('답을 숫자로 입력하세요. 단위는 적지 않아도 됩니다.'); return; }
     const okN = results.filter(r => r.st === 'ok').length, allOk = okN === results.length;

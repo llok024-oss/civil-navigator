@@ -1995,7 +1995,7 @@ select {
   flex-direction: column;
   gap: 10px;
 }
-@media (min-width: 960px) {
+@media (min-width: 1160px) {
   .prac-toolbar {
     flex-direction: row;
     align-items: center;
@@ -3023,8 +3023,7 @@ html.cn-ready .cn-boot { display: none; }
 /* 3) 휴대폰·태블릿: 아래로 읽을 땐 상단 메뉴·떠 있는 버튼 숨김 (html.cn-bars-off) */
 @media (max-width: 1023.98px) {
   header.sticky, #main-tab-nav, #global-breadcrumb-nav, #cn-fab { transition: transform .22s ease, opacity .22s ease; }
-  html.cn-bars-off header.sticky { transform: translateY(-100%); }
-  html.cn-bars-off #main-tab-nav, html.cn-bars-off #global-breadcrumb-nav.sticky { transform: translateY(calc(-100% - 64px)); }
+  html.cn-bars-off header.sticky, html.cn-bars-off #main-tab-nav, html.cn-bars-off #global-breadcrumb-nav.sticky { transform: translateY(-180px); }   /* [v14.4] 같은 거리로 움직여 숨는 동안 겹치지 않음 */
   html.cn-bars-off #cn-fab { opacity: 0; pointer-events: none; transform: translateY(12px); }
   /* 위로 올려서 나타난 떠 있는 버튼도 2.5초 동안 스크롤이 없으면 다시 숨김 (읽는 중 가림 방지) */
   html.cn-fab-idle #cn-fab { opacity: 0; pointer-events: none; transform: translateY(12px); }

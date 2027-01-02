@@ -1166,7 +1166,7 @@
           <strong class="text-brand-400 block font-bold mb-0.5">준비 방향을 정하셨나요?</strong>
           <span>선택한 진로에 맞춰 이번 주 할 일 체크리스트를 바로 생성하고 실천하세요.</span>
         </div>
-        <a href="#/careers/paths#action-planner" onclick="closeVSModal()" class="shrink-0 px-3.5 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-extrabold text-xs transition text-center shadow-2xs">
+        <a href="#/planner" onclick="closeVSModal()" class="shrink-0 px-3.5 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-extrabold text-xs transition text-center shadow-2xs">
           📝 내 준비 계획 만들기 &rarr;
         </a>
       </div>
@@ -2001,7 +2001,11 @@
       else if (targetSubId === 'grad-school-guide') { pillar = 'careers'; subRoute = 'grad'; }
       else if (targetSubId === 'grade-guide-section' || targetSubId === 'military-bridge-guide') { pillar = 'planner'; subRoute = 'guide'; }
       else if (targetSubId === 'senior-roadmap') { pillar = 'planner'; subRoute = 'senior'; }
-      else if (targetSubId === 'action-planner') { pillar = 'planner'; subRoute = 'planner'; }
+      else if (targetSubId === 'action-planner') {
+        pillar = 'planner'; subRoute = 'planner';
+        // [v14.4] 예전 주소(#/careers/paths#action-planner)로 들어와도 주소창과 이동 경로를 지금 주소로
+        if (window.history && typeof window.history.replaceState === 'function') window.history.replaceState(window.history.state, '', '#/planner');
+      }
     }
 
     if (pillar !== 'all' && !subRoute) {
@@ -3179,6 +3183,16 @@
       navToggle.setAttribute('aria-expanded', 'false');
     }
   });
+  // [v14.4] ESC를 누르거나 메뉴 바깥을 누르면 닫힘
+  const closeMobileNav = (backToButton) => {
+    if (mobileNav.classList.contains('hidden')) return false;
+    mobileNav.classList.add('hidden');
+    navToggle.setAttribute('aria-expanded', 'false');
+    if (backToButton) navToggle.focus();
+    return true;
+  };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobileNav(true); });
+  document.addEventListener('click', (e) => { if (!mobileNav.contains(e.target) && !navToggle.contains(e.target)) closeMobileNav(false); });
 
   /* ------------------------------------------------------------------
    * 6. 전역 모달 및 기능 함수 등록
@@ -6419,6 +6433,8 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       if (savedCom !== null) {
         const selCom = document.getElementById('sel_com');
         if (selCom) selCom.value = savedCom;
+        const optComLegacy = document.getElementById('opt_com_legacy_reselect');
+        if (optComLegacy) optComLegacy.hidden = savedCom !== 'need_reselect';
       }
 
       const savedHist = safeStorage.getItem('civil_nav_history');
@@ -7348,13 +7364,8 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
   window.confirmAddMissingRequirements = confirmAddMissingRequirements;
 
   function navigateToPlannerSection() {
-    const targetHash = '#/careers/paths#action-planner';
-    window.location.hash = targetHash;
-    try {
-      if (typeof window.switchView === 'function') {
-        window.switchView('careers');
-      }
-    } catch(e) {}
+    const targetHash = '#/planner';
+    if (window.location.hash !== targetHash) window.location.hash = targetHash;
     setTimeout(function() {
       try {
         if (typeof scrollToSubSection === 'function') {
@@ -8105,7 +8116,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           <div class="min-w-0 flex-1">
             <div class="flex items-center justify-between gap-2">
               <p class="text-[15px] sm:text-base font-bold text-ink-900 ${isSelected ? 'text-brand-700' : ''}">${opt.title}</p>
-              <span class="text-xs font-bold px-2 py-0.5 rounded ${isSelected ? 'bg-brand-500 text-white' : (opt.val === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-ink-100 text-ink-700')}">${opt.val === 0 ? '점수 제외·보류' : (stepNum === 10 ? '선택 ' + opt.val : opt.val + '점')}</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded ${isSelected ? 'bg-brand-500 text-white' : (opt.val === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-ink-100 text-ink-700')}">${opt.val === 0 ? '점수 제외·보류' : opt.val}</span>
             </div>
             <p class="mt-1.5 text-sm sm:text-[14px] leading-relaxed text-ink-700">${opt.desc}</p>
           </div>
@@ -9506,7 +9517,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
 
 
   window.resetPlannerChecks = function() {
-    if (confirm('현재 진로의 12주 실행 계획 체크 및 메모를 모두 초기화하시겠습니까?')) {
+    if (confirm('지금 고른 진로의 준비 계획 체크와 메모를 모두 지울까요?')) {
       const data = PLANNER_DATA[currentPlannerTrack];
       if (data) {
         for (let p = 1; p <= 3; p++) {
@@ -10070,7 +10081,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           <span class="text-[11px] text-ink-500 font-normal">펼치기/접기</span>
         </summary>
         <div class="mt-3.5 space-y-2 pt-2.5 border-t border-ink-200/60">
-          <p class="text-[11.5px] text-ink-500 mb-2">과거 90일 계획에서 완료하셨거나 메모를 남겨두셨던 기록입니다. 새로운 12주 실행 계획으로 바뀌면서도 학생분의 이전 학습 성취가 누락되지 않도록 안전하게 보관 중입니다.</p>
+          <p class="text-[11.5px] text-ink-500 mb-2">과거 90일 계획에서 완료하셨거나 메모를 남겨두셨던 기록입니다. 새 준비 계획으로 바뀌면서도 학생분의 이전 학습 성취가 누락되지 않도록 안전하게 보관 중입니다.</p>
           ${archives.map((a, aIdx) => `
             <div class="p-2.5 rounded-xl bg-white border border-ink-200/70 flex items-start justify-between gap-2.5">
               <div>
@@ -10093,7 +10104,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
   window.renderLegacyArchiveWidget = renderLegacyArchiveWidget;
 
   window.clearLegacyPlannerArchive = function() {
-    if (confirm('이전 버전 계획 보관함을 비우시겠습니까? (현재 12주 실행 계획에는 영향을 주지 않습니다)')) {
+    if (confirm('이전 버전 계획 보관함을 비우시겠습니까? (지금 쓰는 준비 계획에는 영향을 주지 않습니다)')) {
       safeStorage.removeItem('civil_nav_legacy_planner_archive');
       renderLegacyArchiveWidget();
     }
@@ -10268,7 +10279,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       } else if (activeFocusTaskText) {
         statusHtml = '<span class="font-bold text-amber-700">[' + escapeHtml(activeFocusTrackName) + ']</span> 이번 주 집중 과제: <span class="font-semibold text-ink-900">' + escapeHtml(activeFocusTaskText) + '</span>';
       } else {
-        statusHtml = '<span class="font-bold text-brand-700">[' + escapeHtml(checkedTrackName) + ']</span> 작성 중인 12주 준비 계획이 있습니다.';
+        statusHtml = '<span class="font-bold text-brand-700">[' + escapeHtml(checkedTrackName) + ']</span> 작성 중인 준비 계획이 있습니다.';
       }
       return {
         type: 'planner',
@@ -10336,7 +10347,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     if (typeof switchPlannerTrack === 'function') {
       switchPlannerTrack(targetTrack);
     }
-    const targetHash = '#/careers/paths#action-planner';
+    const targetHash = '#/planner';
     if (window.location.hash === targetHash) {
       if (typeof scrollToSubSection === 'function') {
         scrollToSubSection('action-planner', 'auto');
@@ -10467,9 +10478,9 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         </ul>
       </div>
 
-      <!-- 전체 12주 실행 계획 단계별 진행 현황 -->
+      <!-- 준비 계획 단계별 진행 현황 -->
       <div class="space-y-2">
-        <h4 class="font-extrabold text-xs text-ink-700">전체 12주 실행 계획 단계별 진행 현황</h4>
+        <h4 class="font-extrabold text-xs text-ink-700">준비 계획 단계별 진행 현황</h4>
         <div class="space-y-1.5">
           ${allTaskDetails.map(item => `
             <div class="p-2 rounded-xl border border-ink-100 bg-white flex items-start justify-between gap-2 text-xs">
@@ -10858,7 +10869,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     { title: '대학원 진학 판단 7단계 체크리스트 & 연구실(석사·박사) 선택 가이드', pillar: '진로 비교 → 대학원', hash: '#/careers/grad', desc: '학부 취업 vs 대학원(석사·박사) 진학 의사결정 7단계 기준, 구조·지반·수자원 연구실 확인사항 및 실무 툴 도달 기준', tags: ['대학원', '대학원 가이드', '대학원 진학', '석사', '박사', '학석사', '학석사연계', '연구실', '랩실', '구조 석사', '지반 석사', '수자원 석사', '진학', '학부 연구생'] },
 
     // [4대 실무 도구]
-    { title: '내 준비 계획 (이번 주 할 일 & 12주 준비 예시)', pillar: '내 계획', hash: '#/planner', desc: '시공·설계·주요 SOC 공기업·감리·피보팅 5대 트랙 12주 준비 예시 및 이번 주 할 일 체크리스트', tags: ['이번 주', '이번주', '할 일', '할일', '준비 계획', '준비계획', '체크리스트', '내 계획', '내계획', '액션플래너', '플래너', '로드맵', '진행률'] },
+    { title: '내 준비 계획 (이번 주 할 일 · 3단계 준비 예시)', pillar: '내 계획', hash: '#/planner', desc: '시공·설계·주요 SOC 공기업·감리·피보팅 5대 트랙 3단계 준비 예시 및 이번 주 할 일 체크리스트', tags: ['이번 주', '이번주', '할 일', '할일', '준비 계획', '준비계획', '체크리스트', '내 계획', '내계획', '액션플래너', '플래너', '로드맵', '진행률'] },
     { title: '단순보 손계산·단위 점검 (기초 역학 복습 & MIDAS 연계)', pillar: '구조 직무(설계) · 기초 복습', hash: '#/learn/beam', desc: '단면2차모멘트, 전단력, 휨모멘트, 처짐 손계산 단위 점검 및 MIDAS 전산해석 상호 검산', tags: ['단순보', '처짐', '모멘트', '전단력', '검산', '단위', 'MIDAS', '보', '구조설계'] },
     { title: '토목기사 6과목 점수 진단 및 맞춤 학습계획', pillar: '취업 준비', hash: '#/prep/checklist#civil-pe-planner', desc: '응용역학·측량·수리·철콘·토질·상하수도 0~100점 과락 진단 및 맞춤 처방전', tags: ['기사', '토목기사', '점수', '과락', '학습계획', '필기', '처방전', '기사진단', '기사 진단', '토목 기사'] },
     { title: '진로별 초봉과 연봉 흐름 (시공사·설계사·공기업·공무원)', pillar: '진로 비교', hash: '#/careers/lifecycle', desc: '초임 공시값과 봉급표, 7~12년 차에 달라지는 점, 정년 이후 흐름과 기술사 이야기', tags: ['연봉', '초봉', '월급', '급여', '봉급', '실수령액', '시공사연봉', '설계사연봉', '공기업연봉', '생애주기', '커리어수명', '기술사'] },
@@ -11372,6 +11383,21 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'input'],
     ignoredClasses: ['katex']
   };
+  // [v14.4] 화면을 읽어 주는 프로그램이 수식을 빈칸으로 넘기지 않도록 우리말 읽기를 붙임
+  const CN_TEX_WORDS = [
+    [/\\text\{([^}]*)\}/g, '$1'], [/\\d?frac\{((?:[^{}]|\{[^{}]*\})*)\}\{((?:[^{}]|\{[^{}]*\})*)\}/g, '$2분의 $1'], [/\\sqrt\{([^{}]*)\}/g, '루트 $1'], [/\\bar\{([^{}]*)\}/g, '$1 바'],
+    [/\\(?:Sigma|sum)/g, ' 시그마 '], [/\\sigma/g, ' 시그마 '], [/\\tau/g, ' 타우 '], [/\\phi/g, ' 파이 '], [/\\gamma/g, ' 감마 '], [/\\delta/gi, ' 델타 '], [/\\pi/g, ' 원주율 '],
+    [/\\(?:times|cdot)/g, ' 곱하기 '], [/\\ge(?:q)?/g, ' 크거나 같다 '], [/\\le(?:q)?/g, ' 작거나 같다 '], [/\\sim/g, '에서 '], [/\\(?:implies|Rightarrow)/g, ', 그러므로 '], [/\\to/g, ' 다음 '], [/\\max/g, ' 최대 '], [/\\%/g, '퍼센트'],
+    [/\^\{?2\}?/g, ' 제곱'], [/\^\{?3\}?/g, ' 세제곱'], [/\^\{?4\}?/g, ' 네제곱'], [/''/g, ' 두 번 미분'], [/_\{([^}]*)\}/g, ' $1'], [/_/g, ' '], [/=/g, ' 는 '], [/\+/g, ' 더하기 '], [/(^|[\s(,는])-/g, '$1 마이너스 '], [/-/g, ' 빼기 '], [/\//g, ' 나누기 '], [/\\[a-zA-Z]+/g, ' '], [/[{}\\$]/g, ''], [/\s+/g, ' ']
+  ];
+  function cnReadTex(tex) { return CN_TEX_WORDS.reduce((s, [re, to]) => s.replace(re, to), String(tex || '')).trim(); }
+  function cnLabelMath(root) {
+    root.querySelectorAll('.katex:not([aria-label])').forEach(k => {
+      const src = k.querySelector('annotation[encoding="application/x-tex"]'), say = src ? cnReadTex(src.textContent) : '';
+      if (say) { k.setAttribute('role', 'img'); k.setAttribute('aria-label', say); }
+    });
+  }
+  window.cnReadTex = cnReadTex;
   const CN_VIEW_IDS = ['home-hero-container', 'dept-detail-view', 'beam-detail-view'];
   function cnIsOffView(el) {
     // 숨긴 화면·닫힌 창은 건너뜀 (열리거나 누르는 순간 다시 변환)
@@ -11393,6 +11419,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     const roots = (root && root.nodeType === 1) ? [root] : cnMathRoots();
     roots.forEach(function (el) {
       try { renderMathInElement(el, CN_MATH_OPTS); } catch (e) { console.warn('KaTeX notice:', e); }
+      cnLabelMath(el);
     });
   }
   // 펼치기·창 열기·새 문제처럼 화면 이동 없이 새로 보이게 된 수식도 바꿈 (변화가 멈춘 뒤 한 번, 보이는 부분만)

@@ -217,8 +217,6 @@ body {
     .mp-pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: inherit; font-size: 14.5px; line-height: 1.65; color: #0f172a; background: #f8fafc; border-radius: 8px; padding: 8px 10px; }
     .mp-pre.is-ans { background: #f0fdf4; border: 1px solid #bbf7d0; }
     .mp-key { margin: 8px 0 0; font-size: 13.5px; font-weight: 700; color: #713f12; background: #fefce8; border: 1px solid #fef08a; border-radius: 8px; padding: 6px 10px; }
-    .mp-chips2 { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-    .mp-c { font-size: 12.5px; font-weight: 700; padding: 3px 8px; border-radius: 99px; } .mp-c.hit { background: #dcfce7; color: #166534; } .mp-c.miss { background: #fee2e2; color: #991b1b; }
     .mp-chart { display: flex; align-items: flex-end; gap: 4px; height: 150px; padding: 4px 0; border-bottom: 1px solid #e2e8f0; overflow-x: auto; }
     .mp-col { flex: 1 0 22px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; min-width: 22px; }
     .mp-cb { width: 70%; max-width: 26px; background: #1e3a8a; border-radius: 4px 4px 0 0; } .mp-cb.is-zero { background: #e2e8f0; }
@@ -244,7 +242,7 @@ body {
     .mp-ans { margin-top: 4px; }
     .mp-judge { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
     .mp-yes, .mp-no { min-height: 54px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; }
-    .mp-yes { border: 0; background: #16a34a; color: #fff; } .mp-no { border: 1px solid #fca5a5; background: #fff1f2; color: #b91c1c; }
+    .mp-yes { border: 0; background: #15803d; color: #fff; } .mp-no { border: 1px solid #fca5a5; background: #fff1f2; color: #b91c1c; }
     .mp-small { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e2e8f0; }
     .mp-rx { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #cbd5e1; }
     .mp-rx .mp-row { margin-top: 0; }

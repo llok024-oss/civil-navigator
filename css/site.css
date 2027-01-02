@@ -662,8 +662,8 @@ body[style*="overflow: hidden"] .cn-ops-stack { visibility: hidden; }   /* 창�
 .td-top { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; } .td-top .td-bar { flex: 1 1 auto; margin: 0; } .td-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; } .td-n { color: #0f172a; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; } .td-rv { padding: 2px 9px; border-radius: 999px; background: #fef3c7; color: #92400e; font-size: 12.5px; font-weight: 800; white-space: nowrap; } .td-x { flex: none; min-height: 40px; padding: 0 2px; border: 0; background: none; color: #475569; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .td-bar { height: 6px; margin: 8px 0 16px; border-radius: 9px; background: #e2e8f0; overflow: hidden; } .td-bar i { display: block; height: 100%; border-radius: 9px; background: #2563eb; transition: width .25s; } .ht-c .td-bar { margin: -2px 0 10px; }
 .td-t { margin: 0; color: #475569; font-size: 14px; font-weight: 700; } .td-t + .wf-q { margin-top: 6px; } .td-mq { margin-bottom: 6px; white-space: pre-line; } .td-freq { margin: 0 0 14px; color: #64748b; font-size: 13.5px; } .td-say { margin: 0 0 8px; color: #334155; font-size: 15px; } .td-txt { display: block; width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; color: #0f172a; font-size: 16px; line-height: 1.6; resize: vertical; }
-.td-ans, .td-my { padding: 14px 16px; border: 1px solid #a7f3d0; border-radius: 12px; background: #f0fdf4; } .td-my { margin-bottom: 10px; border-color: #dbe4f0; background: #f8fafc; } .td-ans pre, .td-my pre { margin: 0; color: #0f172a; font-family: inherit; font-size: 16px; line-height: 1.8; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; } .td-ex { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid #bbf7d0; color: #334155; font-size: 14.5px; line-height: 1.75; word-break: keep-all; }
-.td-hit { margin: 10px 0 6px; color: #334155; font-size: 14.5px; } .td-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; } .td-chips span { padding: 3px 10px; border-radius: 999px; background: #ffe4e6; color: #9f1239; font-size: 13px; font-weight: 700; } .td-chips .is-ok { background: #d1fae5; color: #065f46; }
+.td-ans, .td-my { padding: 14px 16px; border: 1px solid #a7f3d0; border-radius: 12px; background: #f0fdf4; } .td-my { margin-bottom: 10px; border-color: #dbe4f0; background: #f8fafc; } .td-ans pre, .td-my pre { margin: 0; color: #0f172a; font-family: inherit; font-size: 16px; line-height: 1.8; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
+
 .td-box .cc-q { margin-top: 6px; } .td-box .cc-help { margin: 10px 0 0; }
 .td-h { margin: 0; color: #0f172a; font-size: 24px; font-weight: 800; letter-spacing: -.02em; } .td-sum { margin: 6px 0 16px; color: #334155; font-size: 15.5px; } .td-list { margin: 16px 0 0; padding: 0; list-style: none; } .td-list li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #e2e8f0; } .td-list b { flex: 1 1 auto; min-width: 0; color: #0f172a; font-size: 15px; font-weight: 600; line-height: 1.5; } .td-list small { flex: none; color: #64748b; font-size: 13.5px; } .td-list .wf-tag { flex: none; }
 @media (max-width: 767.98px) { .td-box { padding: 16px 15px 18px; } .td-in { grid-template-columns: minmax(0, 1fr); gap: 20px; } .td-big { font-size: 26px; } .td-foot .cn-btn { flex: 1 1 40%; } }
@@ -697,3 +697,15 @@ body[style*="overflow: hidden"] .cn-ops-stack { visibility: hidden; }   /* 창�
 .jb-home:hover { border-color: #2563eb; } .jb-home b { color: #1d4ed8; font-weight: 800; } .jb-home small { margin-left: 8px; color: #b91c1c; font-size: 13.5px; font-weight: 700; white-space: nowrap; } .jb-home i { color: #2563eb; font-size: 22px; font-style: normal; line-height: 1; }
 @media (max-width: 639px) { .jb { margin-bottom: 24px; padding: 18px 14px 16px; border-radius: 18px; } .jb-h { font-size: 19px; } .jb .cn-upc-as { gap: 2px 18px; } }
 @media print { .jb, .jb-home { display: none !important; } }
+
+/* [v15.4] 정답 아래 한 줄 설명 */
+.cn-why { margin: 10px 0 0; padding: 11px 13px; border-radius: 10px; background: #eff6ff; color: #1e293b; font-size: 15px; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; }
+.cn-why b { display: block; margin-bottom: 2px; color: #1d4ed8; font-size: 13px; font-weight: 700; }
+.cn-why.is-key { background: #fefce8; } .cn-why.is-key b { color: #854d0e; }
+.td-ans .cn-why { background: #fff; }
+/* 맞힌 답 ✓, 빠진 답 ✕, 더 쓸 수 있는 답 ○ */
+.cn-marks { display: grid; gap: 1px; margin: 0; padding: 6px 12px; list-style: none; border-radius: 10px; background: #f8fafc; color: #0f172a; font-size: 15.5px; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
+.cn-marks li { display: grid; grid-template-columns: 22px minmax(0, 1fr); padding: 5px 0; } .cn-marks i { font-style: normal; font-weight: 800; }
+.cn-marks .is-hit i { color: #047857; } .cn-marks .is-miss i { color: #be123c; } .cn-marks .is-extra { color: #475569; } .cn-marks .is-head { display: block; padding-top: 8px; color: #475569; font-size: 13.5px; font-weight: 700; }
+.cn-marks-n { margin: 8px 0 0; color: #475569; font-size: 14px; line-height: 1.6; }
+.td-ans .cn-marks { padding: 0; background: none; font-size: 16px; }

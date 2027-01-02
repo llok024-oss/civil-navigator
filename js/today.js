@@ -134,13 +134,13 @@
       <div class="wf-nav">${on ? nextBtn(D) : `<button type="button" class="cn-btn" data-td="hint" aria-expanded="${S.hint}">${S.hint ? '공식 숨기기' : '공식 보고 풀기'}</button>`}</div>`;
   }
   function wrote(q) {   // 써 본 답을 핵심 낱말과 맞춰 보기
-    if (!S.txt.trim()) return ''; let g = null; try { g = window.gradeDescAnswer(q, S.txt.trim()); } catch (e) {} const hit = g && !g.selfPending && g.target > 0;
-    return `<div class="td-my"><p class="td-k">내가 쓴 답</p><pre>${esc(S.txt.trim())}</pre>${hit ? `<p class="td-hit">필요한 ${g.target}개 가운데 <b>${Math.min(g.count, g.target)}개</b>가 정답과 맞습니다.</p><p class="td-chips">${arr(g.matched).map((x) => `<span class="is-ok">${esc(x)}</span>`).join('')}${g.count < g.target ? arr(g.missed).map((x) => `<span>${esc(x)}</span>`).join('') : ''}</p>` : ''}</div>`;
+    S.marks = ''; if (!S.txt.trim()) return ''; let g = null; try { g = window.gradeDescAnswer(q, S.txt.trim()); } catch (e) {} S.marks = (g && window.cnMarkedAnswer && window.cnMarkedAnswer(q, g)) || '';
+    return `<div class="td-my"><p class="td-k">내가 쓴 답</p><pre>${esc(S.txt.trim())}</pre></div>`;
   }
   function drawM(D, el) {
     const q = S.cur, n = q.frequency || 1, r = arr(q.rounds).slice(0, 3).join(', ');
     el.innerHTML = head(D, '서술형 · ' + esc(q.subject || '')) + `<p class="wf-q td-mq">${esc(q.question)}</p><p class="td-freq">${q.isExpected ? '예상문제' : `기출 ${n}번${r ? ` (${esc(r)}${arr(q.rounds).length > 3 ? ' …' : ''})` : ''}`}</p>
-      <div id="td-fb" aria-live="polite">${S.show ? wrote(q) + `<div class="td-ans"><p class="td-k">정답</p><pre>${esc(q.modelAnswer)}</pre>${q.explanation ? `<p class="td-ex">${esc(q.explanation)}</p>` : ''}</div>` : `<p class="td-say">답을 떠올리거나 써 본 뒤에 정답을 보세요.</p><label class="cn-sr" for="td-txt">내 답</label><textarea id="td-txt" class="td-txt" rows="3" placeholder="써 보고 싶으면 여기에 (쓰지 않아도 됩니다)">${esc(S.txt)}</textarea>`}</div>
+      <div id="td-fb" aria-live="polite">${S.show ? wrote(q) + `<div class="td-ans"><p class="td-k">정답</p>${S.marks || `<pre>${esc(q.modelAnswer)}</pre>`}${q.explanation ? `<p class="cn-why"><b>한 줄 설명</b>${esc(q.explanation)}</p>` : ''}</div>` : `<p class="td-say">답을 떠올리거나 써 본 뒤에 정답을 보세요.</p><label class="cn-sr" for="td-txt">내 답</label><textarea id="td-txt" class="td-txt" rows="3" placeholder="써 보고 싶으면 여기에 (쓰지 않아도 됩니다)">${esc(S.txt)}</textarea>`}</div>
       <div class="wf-nav">${S.show ? '<button type="button" class="cn-btn" data-td="no">몰랐어요</button><button type="button" class="cn-btn cn-btn-primary" data-td="yes">알았어요</button>' : '<button type="button" class="cn-btn cn-btn-primary" data-td="show">정답 보기</button>'}</div>`;
   }
   function drawC(D, el) {
@@ -156,7 +156,7 @@
     if (!skip && S.inp.every((x) => !x.trim())) { if (typeof window.showQuickToast === 'function') window.showQuickToast('답을 숫자로 입력하세요. 모르면 ‘모르겠어요’를 누르면 풀이가 나옵니다.'); return; }
     S.res = c.parts.map((p, i) => C().gradePart(p, S.inp[i], c.type.id, i)); answered(S.res.every((x) => x.st === 'ok')); draw(); seeFb();
   }
-  const when = (n) => (n <= 0 ? '오늘' : n === 1 ? '내일' : `${n}일 뒤`), nameOf = (x) => (x.k === 'w' ? W().LIST.find((y) => y.id === x.i).name : x.k === 'c' ? C().TYPES.find((y) => y.id === x.i).name : ((s) => esc(s.length > 50 ? s.slice(0, 50).trim() + '…' : s))(String(Q(x.i).question).replace(/\s+/g, ' ')));
+  const when = (n) => (n <= 0 ? '오늘' : n === 1 ? '내일' : `${n}일 뒤`), nameOf = (x) => (x.k === 'w' ? W().LIST.find((y) => y.id === x.i).name : x.k === 'c' ? C().TYPES.find((y) => y.id === x.i).name : ((s) => esc(s.length > 50 ? s.slice(0, 50).trim() + '…' : s))(Q(x.i).topic || String(Q(x.i).question).replace(/\s+/g, ' ')));
   function drawEnd(D, el) {
     const I = info(), d = I.d, t = today(), bad = D.L.filter((x, i) => D.r[i] === 0);
     el.innerHTML = `<h3 class="td-h">오늘 ${D.L.length}문제를 마쳤어요</h3><p class="td-sum">${I.ok}문제를 맞혔습니다.${bad.length ? ` 틀린 ${bad.length}문제는 내일 다시 나옵니다.` : ''}</p>${weekHtml()}

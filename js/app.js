@@ -10899,7 +10899,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       }
       // 토목기사 실기 문항도 함께 검색
       if (Array.isArray(window.PRACTICAL_EXAM_DB) && query.length >= 2) {
-        const hits = window.PRACTICAL_EXAM_DB.filter(q => ((q.question || '') + ' ' + (q.modelAnswer || '')).toLowerCase().includes(query));
+        const hits = window.PRACTICAL_EXAM_DB.filter(q => ((q.question || '') + ' ' + (q.topic || '') + ' ' + (q.modelAnswer || '')).toLowerCase().includes(query));
         if (hits.length) {
           matches.unshift({ title: '토목기사 실기 문항 ' + hits.length + '개에서 \'' + query + '\' 찾음', pillar: '기사 공부', hash: '#/learn/practical', action: 'prac:' + encodeURIComponent(query), desc: hits.slice(0, 2).map(q => q.title).join(' · ') });
         }
@@ -11908,7 +11908,7 @@ window.reportPracticalQuestion = function(qId) {
   if (ctx) ctx.value = '토목기사 실기 문항 오류';
   const ta = document.getElementById('feedback-content');
   if (ta && q) {
-    ta.value = '[실기 ' + q.rawId + '번] ' + (q.title || '') + '\n이상한 점: ';
+    ta.value = '[실기 ' + q.rawId + '번] ' + (q.topic || q.title || '') + '\n이상한 점: ';
     setTimeout(() => { try { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} }, 80);
   }
 };
@@ -12995,6 +12995,7 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
   function normalizeText(s) {
     return String(s || '')
       .toLowerCase()
+      .replace(/℃/g, '°c')
       .replace(/^\d+\.\s*/, '')
       .replace(/\([^)]*\)|\[[^\]]*\]/g, ' ')
       .replace(/\b(및|와|과|또는|혹은)\b/g, ' ')
@@ -13113,10 +13114,10 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     const lines = raw.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
     if (lines.length > 1) {
       // [v14.0] [목적]처럼 묶음 이름만 적은 줄은 답 항목이 아님
-      const stripped = lines.filter(x => !/^\[[^\]]+\]$/.test(x)).map(x => x.replace(/^\s*(?:\d+[\.\)]|\([0-9a-zA-Z가-힣]+\)|[①-⑳•\-])\s*/, '').trim()).filter(Boolean);
+      const stripped = lines.filter(x => !/^\[[^\]]+\]$/.test(x)).map(x => x.replace(/^\s*(?:\d+[.)](?!\d)|\([0-9a-zA-Z가-힣]+\)|[①-⑳•\-])\s*/, '').trim()).filter(Boolean);
       if (stripped.length) return [...new Set(stripped)];
     }
-    return splitOutsideParens(raw, [',', '/']).map(x => x.replace(/^\s*(?:\d+[\.\)]|\([0-9a-zA-Z가-힣]+\)|[①-⑳•\-])\s*/, '').trim()).filter(Boolean);
+    return splitOutsideParens(raw, [',', '/']).map(x => x.replace(/^\s*(?:\d+[.)](?!\d)|\([0-9a-zA-Z가-힣]+\)|[①-⑳•\-])\s*/, '').trim()).filter(Boolean);
   }
 
   function parseUserItems(text) {
@@ -13124,9 +13125,9 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     if (!raw) return [];
     const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
     if (lines.length > 1) {
-      return lines.map(l => l.replace(/^\s*(?:\d+[\.\)]|\([0-9a-zA-Z가-힣]+\)|[①-⑳•\-])\s*/, '').trim()).filter(Boolean);
+      return lines.map(l => l.replace(/^\s*(?:\d+[.)](?!\d)|\([0-9a-zA-Z가-힣]+\)|[①-⑳•\-])\s*/, '').trim()).filter(Boolean);
     }
-    return raw.split(/[,/]+/).map(x => x.replace(/^\s*(?:\d+[\.\)]|\([0-9a-zA-Z가-힣]+\)|[①-⑳•\-])\s*/, '').trim()).filter(Boolean);
+    return raw.split(/[,/]+/).map(x => x.replace(/^\s*(?:\d+[.)](?!\d)|\([0-9a-zA-Z가-힣]+\)|[①-⑳•\-])\s*/, '').trim()).filter(Boolean);
   }
 
   function extractRequiredCount(question) {
@@ -13187,6 +13188,9 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     return tu !== iu;
   }
 
+  const numsOf = (t) => (String(t).match(/\d+(?:\.\d+)?/g) || []).map(Number).join(',');   // 2.0시간 = 2시간
+  // 답이 숫자와 단위뿐인 칸: 숫자가 모두 같으면 앞뒤에 말을 덧붙여도 맞음 ('설계기준강도의 2/3 이상, 최소 14MPa 이상')
+  function sameFigures(target, input) { return /^[\d\s.,~±\/%°a-z분초시간일배이상내하]+$/i.test(target) && !!numsOf(target) && numsOf(target) === numsOf(input) && !hasConflictingUnit(target, input); }
   function matchValue(target, input) {
     if (hasNegationConflict(target, input)) return false;
     if (hasAntonymConflict(target, input)) return false;
@@ -13198,8 +13202,7 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     if (an === un) return true;
 
     // Numbers check: if both contain digits, digits must match exactly
-    const numTarget = (target.match(/\d+(?:\.\d+)?/g) || []).join(',');
-    const numInput = (input.match(/\d+(?:\.\d+)?/g) || []).join(',');
+    const numTarget = numsOf(target), numInput = numsOf(input);
     if (numTarget && numInput && numTarget !== numInput) {
       return false;
     }
@@ -13218,18 +13221,18 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
   //      "침하 방지" ↔ "침하 증가"처럼 뜻이 반대면 인정하지 않음
   // ---------------------------------------------------------------------
   const SENT_MARKS = [
-    ['BADQ', /비경제/], ['GOODQ', /[^비]경제적|저렴|(?:^|\s)싸(?:다|서|고|지)|(?:^|\s)싼/],
-    ['NEG', /않|없|못(?:하|한|해)|(?:^|\s)안\s|안 ?된|안 ?되|아니|방지|억제|막(?:는|아|기|을|음|고)|예방|금지|이내|이하|넘지|금물|피(?:할|한다|하고)/],
-    ['HARD', /어렵|어려|곤란|힘들|불가|까다|복잡/], ['EASY', /쉽|쉬|편리|편하|간단|간편|단순|원활|가능/],
-    ['FAST', /빠르|빠른|빠를|빨라|빨리|신속|단축/], ['SLOW', /느리|느린|느려|지연|늦(?:어|다|게|은)/],
-    ['UP', /큼|증가|증대|증진|향상|상승|높|크(?:게|다|고|며|기|면)|클\s|커(?:서|야|지|진)|(?:^|\s)큰|늘(?:리|린|려|어|인)|키(?:운|워|우)|깊(?:게|은|다|고|어)|길(?:게|다|고|어)|넓|두껍|두꺼|많|무겁|무거|올(?:린|려|리|라)|오르|촉진|강화|충분|과대|과다|너무|강(?:하|한|해)\s?/],
-    ['DOWN', /감소|하강|저감|저하|경감|완화|최소|축소|낮|작(?:게|은|다|고|아|을|으|음)|적(?:게|은|다|고|어|을|으|음)|줄(?:이|인|여|어|임)|짧|얇|얕|좁|가볍|가벼|내린|내려|떨어(?:진|져)|약(?:하|한|해)|(?:^|\s)덜\s/],
+    ['BADQ', /비경제/], ['GOODQ', /[^비]경제적|저렴|(?:^|\s)싸(?:다|서|고|지)|(?:^|\s)싼|(?:^|\s)쌀\s/],
+    ['NEG', /않|없|못(?:하|한|해)|(?:^|\s)안\s|안 ?된|안 ?되|아니|방지|억제|막(?:는|아|기|을|음|고)|예방|금지|이내|이하|넘지|금물|피(?:할|한다|하고)|차단|그대로 (?:두|둔)|(?:^|\s)덜\s/],
+    ['HARD', /어렵|어려|곤란|힘들|불가|까다|복잡/], ['EASY', /쉽|쉬|편리|편하|간단|간편|단순|원활|[^불]가능|(?:시공|사용|이용|적용|설치|조절)할 수 있|(?:쓸|다닐) 수 있/],
+    ['FAST', /빠르|빠른|빠를|빨라|빨리|신속|단축|촉진|앞당/], ['SLOW', /느리|느린|느려|지연|늦(?:어|다|게|은|추|춘)/],
+    ['UP', /큼|증가|증대|증진|향상|상승|높|크(?:게|다|고|며|기|면)|클\s|커(?:서|야|지|진)|(?:^|\s)큰|늘(?:리|린|려|어|인)|키(?:운|워|우)|깊(?:게|은|다|고|어)|길(?:게|다|고|어)|넓|두껍|두꺼|많|무겁|무거|올(?:린|려|리|라)|오르|촉진|강화|[^불]충분|확보|과대|과다|너무|강(?:하|한|해)\s?/],
+    ['DOWN', /감소|하강|저감|저하|경감|완화|최소|축소|낮|작(?:게|은|다|고|아|을|으|음)|적(?:게|은|다|고|어|을|으|음)|줄(?:이|인|여|어|임)|짧|얇|얕|좁|가볍|가벼|내린|내려|떨어(?:진|져|뜨)|(?:^|[^연])약(?:하|한|할|해)|부족|모자라|불충분|(?:^|\s)덜\s/],
     ['GOOD', /좋|양호|우수|뛰어|유리/], ['BAD', /나쁘|나쁜|나쁠|나빠|불량|불리/],
-    ['SAME', /같(?:다|은|고|게)|동일|일정|균일|균질|균등/], ['DIFF', /다르|다른|달라/],
-    ['RISK', /우려|염려|위험/], ['SAFE', /안전/], ['PERP', /직교/], ['PARA', /평행|나란/], ['HINDER', /방해|저해|악화|해친/], ['EXP', /비싸|비싼|고가의/], ['REMOVE', /제거|없앤|없애|걷어/], ['END', /끝난|끝나|완료된|종료/], ['ONGO', /진행/], ['FLAT', /수평/], ['SLOPE', /경사/], ['STEEP', /급(?:하|한|할|경사)/], ['GENTLE', /완만/]
+    ['SAME', /같(?:다|은|고|게)|동일|일정|균일|균질|균등/], ['DIFF', /다르|다른|달라|치우(?:친|쳐|치)/],
+    ['RISK', /우려|염려|위험/], ['SAFE', /안전/], ['PERP', /직교/], ['PARA', /평행|나란/], ['HINDER', /방해|저해|악화|해친/], ['EXP', /(?:^|\s)비(?:싸|싼|쌀)|고가의/], ['REMOVE', /제거|없앤|없애|걷어/], ['ADD', /쌓(?:는|아|을)/], ['END', /끝난|끝나|완료된|종료/], ['ONGO', /진행|되고 있/], ['FLAT', /수평/], ['SLOPE', /경사/], ['STEEP', /급(?:하|한|할|경사)/], ['GENTLE', /완만/]
   ];
   const MARK_NOUN = new Set(['PERP', 'PARA', 'FLAT', 'SLOPE', 'SAFE', 'ONGO', 'END', 'REMOVE']);   // 낱말 자체가 뜻을 가지는 표시: 낱말 비교에도 씀
-  const MARK_CONFLICT = [['UP', 'DOWN'], ['HARD', 'EASY'], ['FAST', 'SLOW'], ['GOOD', 'BAD'], ['GOODQ', 'BADQ'], ['SAME', 'DIFF'], ['GOODQ', 'UP'], ['BADQ', 'DOWN'], ['EASY', 'SLOW'], ['GOOD', 'HARD'], ['BAD', 'EASY'], ['PERP', 'PARA'], ['SAFE', 'RISK'], ['EXP', 'GOODQ'], ['EXP', 'GOOD'], ['EXP', 'DOWN'], ['END', 'ONGO'], ['FLAT', 'SLOPE'], ['STEEP', 'GENTLE']];
+  const MARK_CONFLICT = [['UP', 'DOWN'], ['HARD', 'EASY'], ['FAST', 'SLOW'], ['GOOD', 'BAD'], ['GOODQ', 'BADQ'], ['SAME', 'DIFF'], ['GOODQ', 'UP'], ['BADQ', 'DOWN'], ['EASY', 'SLOW'], ['GOOD', 'HARD'], ['BAD', 'EASY'], ['PERP', 'PARA'], ['SAFE', 'RISK'], ['EXP', 'GOODQ'], ['EXP', 'GOOD'], ['EXP', 'DOWN'], ['END', 'ONGO'], ['FLAT', 'SLOPE'], ['STEEP', 'GENTLE'], ['GOOD', 'DOWN'], ['ADD', 'REMOVE']];
   const NEG_NEAR = /않|없|못|방지|억제|막|예방|금지|이내|이하|넘지|안 /;
   const DIR_UP = /증가|증대|증진|향상|상승|높|크(?:게|다|고|며|기|면)|클\s|커(?:서|야|지|진)|(?:^|\s)큰|늘|깊(?:게|은|다|고|어)|길(?:게|다|고|어)|넓|두껍|많/, DIR_DOWN = /감소|저감|저하|경감|완화|최소|축소|낮|작(?:게|은|다|고|아|을|으)|적(?:게|은|다|고|어|을|으)|줄|짧|얇|얕|좁/;
   // 뜻이 같은 낱말을 한 낱말로 (방향 낱말을 찾기 전에 적용)
@@ -13291,28 +13294,42 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     full.forEach((t) => { best = Math.max(best, clauseScore(t, input, common)); });
     if (parts.length >= 2) {
       // 이어 적은 말의 앞쪽 서술어를 잃지 않게 앞 조각에는 연결어까지 붙여 비교
-      let rest = plain; parts.forEach((p) => { const i = rest.indexOf(p); const seg = i >= 0 ? rest.slice(i, i + p.length + 5) : p; best = Math.max(best, 0.92 * clauseScore(seg, input, common)); if (i >= 0) rest = rest.slice(i + p.length); });
+      let rest = plain; parts.forEach((p) => { const i = rest.indexOf(p); const seg = i >= 0 ? rest.slice(i, i + p.length + 5) : p; if (sameWay(seg, plain, input)) best = Math.max(best, 0.92 * clauseScore(seg, input, common)); if (i >= 0) rest = rest.slice(i + p.length); });
     }
     return best;
   }
+  // 뜻이 반대인지: '늘린다'와 '줄인다', '~한다'와 '~하지 않는다'처럼 방향이 다른 답 (ma: 모범답안, mb: 내 답)
+  function oppositeMarks(ma, mb) {
+    for (const [x, y] of MARK_CONFLICT) { if ((ma.has(x) && !ma.has(y) && mb.has(y) && !mb.has(x)) || (ma.has(y) && !ma.has(x) && mb.has(x) && !mb.has(y))) return true; }
+    if (ma.has('NEG') && !mb.has('NEG') && !mb.has('DOWN') && !mb.has('HARD') && !ma.has('HARD')) return true;   // '~않는다'를 '~한다'로 쓴 답
+    if (mb.has('NEG') && !ma.has('NEG') && !ma.has('DOWN') && !ma.has('HARD') && !ma.has('BADQ')) return true;
+    if (ma.has('RISK') && mb.has('NEG') && !ma.has('NEG')) return true;
+    if (mb.has('HINDER') && !ma.has('HINDER')) return true;
+    if (mb.has('BAD') && !['BAD', 'DOWN', 'NEG', 'HARD', 'BADQ', 'SLOW'].some((m) => ma.has(m))) return true;
+    return mb.has('REMOVE') && !ma.has('REMOVE') && !ma.has('NEG');
+  }
+  const DIR_MARKS = ['UP', 'DOWN', 'SAME', 'DIFF', 'FAST', 'SLOW', 'EXP', 'GOODQ', 'BADQ'];
+  // 같은 낱말 바로 뒤의 방향(늘림·줄임)이 서로 반대인지: '투수계수를 낮춘다' ↔ '투수계수를 높인다'
+  const localDir = (txt, tok) => { const i = txt.indexOf(tok); if (i < 0) return ''; const seg = txt.slice(i + tok.length, i + tok.length + 15), u = seg.search(DIR_UP), d = seg.search(DIR_DOWN); return u < 0 && d < 0 ? '' : (d < 0 || (u >= 0 && u < d) ? 'u' : 'd'); };
+  const dirClash = (a, b, toks) => toks.some((t) => { if (t.length < 2) return false; const x = localDir(a, t), y = localDir(b, t); return !!x && !!y && x !== y; });
+  const _marks = new Map();   // 같은 문장을 되풀이해 살피지 않게 기억
+  function marksOf(t) { let m = _marks.get(t); if (!m) { m = sentMarks(sentNorm(t)); if (_marks.size > 4000) _marks.clear(); _marks.set(t, m); } return m; }
+  // 모범답안 전체(whole)와 방향이 달라 보여도, 그 일부나 함께 인정하는 답(part)과 방향이 같으면 인정
+  //  예: '소음과 진동이 커서 도심지에는 맞지 않는다' ↔ '소음 진동이 크다'
+  function sameWay(part, whole, input) {
+    const p = marksOf(part), u = marksOf(input); if (oppositeMarks(p, u)) return false;
+    return !oppositeMarks(marksOf(whole), u) || [...u].some((m) => p.has(m)) || (!p.size && !u.size);
+  }
   function clauseScore(target, input, common) {
     const a = sentNorm(target), b = sentNorm(input), ma = sentMarks(a), mb = sentMarks(b);
-    for (const [x, y] of MARK_CONFLICT) { if ((ma.has(x) && !ma.has(y) && mb.has(y) && !mb.has(x)) || (ma.has(y) && !ma.has(x) && mb.has(x) && !mb.has(y))) return 0; }
-    if (ma.has('NEG') && !mb.has('NEG') && !mb.has('DOWN') && !mb.has('HARD') && !ma.has('HARD')) return 0;   // '~않는다'를 '~한다'로 쓴 답
-    if (mb.has('NEG') && !ma.has('NEG') && !ma.has('DOWN') && !ma.has('HARD') && !ma.has('BADQ')) return 0;
-    if (ma.has('RISK') && mb.has('NEG') && !ma.has('NEG')) return 0;
-    if (mb.has('HINDER') && !ma.has('HINDER')) return 0;
-    if (mb.has('BAD') && !['BAD', 'DOWN', 'NEG', 'HARD', 'BADQ', 'SLOW'].some((m) => ma.has(m))) return 0;
-    if (mb.has('REMOVE') && !ma.has('REMOVE') && !ma.has('NEG')) return 0;
+    if (oppositeMarks(ma, mb)) return 0;
     const raw = (t) => t.split(/\s+/).map((x) => x.replace(/[^가-힣a-z0-9]/g, '').replace(/(?:일|할|이다|하다)$/, '')).filter((x) => x.length >= 2 && !SENT_STOP.has(x));
     let ta = sentTokens(a), tb = sentTokens(b); if (!ta.length) ta = raw(a); if (!tb.length) tb = raw(b); if (!ta.length || !tb.length) return 0;
     const na = a.replace(/\s/g, ''), nb = b.replace(/\s/g, '');
-    const numA = a.match(/\d+(?:\.\d+)?/g) || [], numB = b.match(/\d+(?:\.\d+)?/g) || [];
+    const numA = (a.match(/\d+(?:\.\d+)?/g) || []).map(Number), numB = (b.match(/\d+(?:\.\d+)?/g) || []).map(Number);
     if (numB.length && numA.length && !numB.every((n) => numA.includes(n))) return 0;
     const own = ta.filter((t) => !common.has(t)), key = own.length ? own : ta;
-    // 같은 낱말 바로 뒤의 방향(늘림·줄임)이 서로 반대면 다른 답
-    const localDir = (txt, tok) => { const i = txt.indexOf(tok); if (i < 0) return ''; const seg = txt.slice(i + tok.length, i + tok.length + 15), u = seg.search(DIR_UP), d = seg.search(DIR_DOWN); return u < 0 && d < 0 ? '' : (d < 0 || (u >= 0 && u < d) ? 'u' : 'd'); };
-    for (const t of tb) { if (t.length < 2) continue; const x = localDir(a, t), y = localDir(b, t); if (x && y && x !== y) return 0; }
+    if (dirClash(a, b, tb)) return 0;
     if (mb.has('NEG') && tb.length === 1 && tb[0].length >= 2 && a.includes(tb[0])) {
       const tail = (txt) => { const i = txt.indexOf(tb[0]); return i < 0 ? '' : txt.slice(i + tb[0].length, i + tb[0].length + 10); };
       if (NEG_NEAR.test(tail(b)) && !NEG_NEAR.test(tail(a)) && !DIR_DOWN.test(tail(a))) return 0;
@@ -13323,6 +13340,8 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     const ct = key.reduce((x, t) => x + tokHit(t, tb, nb), 0) / key.length;
     if (cu < (shared || ct >= 0.5 ? 0.5 : 0.55) || ct <= 0) return 0;
     const marked = mb.size > 0 || ACTION.test(b) || /(?:다|것|기|함|됨)$/.test(String(input).trim());
+    // 낱말 하나에 방향만 붙인 답('하중을 늘린다')인데 모범답안에는 그런 방향이 없으면 다른 답
+    if (tb.length === 1 && DIR_MARKS.some((m) => mb.has(m)) && !DIR_MARKS.some((m) => ma.has(m)) && !ma.has('NEG') && !ma.has('GOOD')) return 0;
     if (tb.length === 1 && !(shared ? ct >= 0.15 : (marked ? (tb[0].length >= 3 || ct >= 0.3) : ct >= 0.5))) return 0;
     if (tb.length >= 2 && ct < 0.15) return 0;
     return Math.min(1, cu * 0.55 + ct * 0.3 + (shared ? 0.15 : 0));
@@ -13348,10 +13367,11 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     let matchedSubjectSlotIdx = -1;
 
     slots.forEach((slot, sIdx) => {
-      const hasPrefix = slot.prefixes && slot.prefixes.some(p => new RegExp(`(?:^|\\s)${p}(?:\\.|\\)|\\s|:)`, 'i').test(item));
+      // 맨 앞의 번호만 번호로 본다. '2.5시간', '2 시간'의 2는 번호가 아님
+      const hasPrefix = slot.prefixes && slot.prefixes.some(p => new RegExp(`^\\s*\\(?${p}(?:[.)](?!\\d)|:|\\s+(?!시간|분|초|일|배|도|°|~|±|MPa|mm))`, 'i').test(item) || (/[①-⑳]/.test(p) && item.trim().startsWith(p)));
       if (hasPrefix) matchedPrefixSlotIdx = sIdx;
 
-      const hasSubject = slot.subjects && slot.subjects.some(sub => item.includes(sub));
+      const hasSubject = slot.subjects && slot.subjects.some(sub => item.replace(/℃/g, '°C').includes(sub));
       if (hasSubject) matchedSubjectSlotIdx = sIdx;
     });
 
@@ -13368,7 +13388,8 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     // 1. SEQUENCE GRADING
     if (q.gradingType === 'sequence') {
       const targetSeq = q.targetSequence || (q.modelAnswer.match(/\b\d+\b/g) || []);
-      const userDigits = (String(userText || '').match(/\b\d+\b/g) || []);
+      let userDigits = (String(userText || '').match(/\d+/g) || []);
+      if (userDigits.length === 1 && userDigits[0].length === targetSeq.length && targetSeq.length > 1) userDigits = userDigits[0].split('');   // '35142'처럼 붙여 쓴 답
       const isExactMatch = (targetSeq.length > 0 && targetSeq.length === userDigits.length && targetSeq.every((d, i) => d === userDigits[i]));
       return {
         isCorrect: isExactMatch,
@@ -13381,13 +13402,31 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
 
     // 2. PAIRED / SLOTTED GRADING (Explicit Binding First, Strict No Leaks)
     if (q.gradingType === 'paired' && q.slots && q.slots.length > 0) {
-      const slots = q.slots;
-      const rawItems = parseRawUserItems(userText);
+      // 한 줄에 이어 쓴 답('1. 5일 2. 7일 3. 3일', '5일 7일 3일')은 나누는 방법을 달리해 보고 가장 많이 맞는 것으로 채점
+      return slotItemSets(userText, q.slots.length).map((items) => gradeSlots(q.slots, items)).sort((x, y) => y.count - x.count)[0];
+    }
+    return gradeList(q, userText);
+  }
+
+  function slotItemSets(text, n) {
+    const base = parseRawUserItems(text), sets = [base], add = (a) => { const x = a.map((y) => y.trim()).filter(Boolean); if (x.length === n) sets.push(x); };
+    if (n > 1 && base.length === 1) { add(base[0].split(/\s+(?=\(?\d+[.)]\s)|\s*(?=[①-⑳])/)); add(base[0].split(/\s+\/\s+|\s*;\s*/)); add(base[0].split(/\s+/)); }
+    if (n > 1 && base.length > n && !/\n/.test(String(text).trim())) add(base.slice(0, n - 1).concat(base.slice(n - 1).join(', ')));   // '5MPa, 2/3, 14MPa'
+    return sets;
+  }
+
+  function slotNames(slots) { return slots.map((sl, i) => `${sl.label || i + 1}: ${sl.target}`); }
+
+  function gradeSlots(slots, rawItems) {
       const slotMatches = new Array(slots.length).fill(false);
-      const matched = [];
-      const missed = [];
       const usedUserIndices = new Set();
       const inputConflictWarnings = [];
+      const sets = slots.map((sl) => new Set([sl.target].concat(sl.variants || []).map(normalizeText)));
+      // 다른 칸의 답과 똑같으면 이 칸의 답이 아님 (지하배수 칸의 '배수관'은 횡단배수의 답)
+      const fitsSlot = (i, x) => {
+        const sl = slots[i], n = normalizeText(x); if (!n || (!sets[i].has(n) && sets.some((z) => z.has(n)))) return false;
+        return matchValue(sl.target, x) || sameFigures(sl.target, x) || (sl.variants || []).some(v => matchValue(v, x));
+      };
 
       // Pass 1: Explicitly bound items (has prefix or subject)
       rawItems.forEach((item, itemIdx) => {
@@ -13404,25 +13443,20 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
           usedUserIndices.add(itemIdx);
           const slot = slots[boundSlotIdx];
 
-          let val = item;
+          let val = item.replace(/시간\s*반/g, '시간 30분');
           if (slot.prefixes) {
             slot.prefixes.forEach(p => {
-              val = val.replace(new RegExp(`^\\s*${p}[\\.\\)\\:\\s]+`, 'i'), '').trim();
+              val = val.replace(new RegExp(`^\\s*\\(?${p}(?:[.)](?!\\d)|:|\\s)\\s*`, 'i'), '').trim();
+              if (/[①-⑳]/.test(p) && val.startsWith(p)) val = val.slice(1).trim();
             });
           }
-          if (slot.subjects) {
-            slot.subjects.forEach(sub => {
-              val = val.replace(new RegExp(`^\\s*${sub}[\\s\\:\\-]+`, 'i'), '').trim();
-            });
-          }
+          // '외기온도 25°C 초과: 2시간'처럼 대상을 함께 적었으면 그 뒤의 값만 본다
+          val = val.replace(/℃/g, '°C');
+          const subj = (slot.subjects || []).filter(sub => val.includes(sub)).sort((x, y) => y.length - x.length)[0];
+          const rest = subj ? val.slice(val.indexOf(subj) + subj.length).replace(/^[\s:\-=]+/, '').trim() : '';
 
-          if (hasConflictingUnit(slot.target, val)) {
-            return;
-          }
-
-          if (matchValue(slot.target, val) || (slot.variants && slot.variants.some(v => matchValue(v, val)))) {
+          if (fitsSlot(boundSlotIdx, val) || fitsSlot(boundSlotIdx, rest)) {
             slotMatches[boundSlotIdx] = true;
-            matched.push(`${slot.label || boundSlotIdx + 1}: ${slot.target}`);
           }
         }
       });
@@ -13447,42 +13481,30 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
           usedUserIndices.add(unboundItemIdx);
           unboundItemIdx++;
 
-          const cleaned = item.replace(/^\s*(?:\d+[\.\)]|\([0-9a-zA-Z가-힣]+\)|[①-⑳•\-])\s*/, '').trim();
+          const cleaned = item.replace(/시간\s*반/g, '시간 30분').replace(/^\s*(?:\d+[.)](?!\d)|\([0-9a-zA-Z가-힣]+\)|[①-⑳•\-])\s*/, '').trim();
 
-          if (hasConflictingUnit(slot.target, cleaned)) {
-            missed.push(`${slot.label || sIdx + 1}: ${slot.target}`);
-            return;
-          }
-
-          if (matchValue(slot.target, cleaned) || (slot.variants && slot.variants.some(v => matchValue(v, cleaned)))) {
+          if (fitsSlot(sIdx, cleaned)) {
             slotMatches[sIdx] = true;
-            matched.push(`${slot.label || sIdx + 1}: ${slot.target}`);
-          } else {
-            missed.push(`${slot.label || sIdx + 1}: ${slot.target}`);
           }
-        } else {
-          missed.push(`${slot.label || sIdx + 1}: ${slot.target}`);
         }
       });
 
-      const matchedCount = slotMatches.filter(Boolean).length;
-      const isCorrect = (matchedCount === slots.length);
-      return {
-        isCorrect,
-        count: matchedCount,
-        target: slots.length,
-        matched,
-        missed,
-        warnings: inputConflictWarnings
+      const names = slotNames(slots), matchedCount = slotMatches.filter(Boolean).length;
+      return {   // 맞힌 칸과 못 맞힌 칸을 문제에 나온 순서대로
+        isCorrect: matchedCount === slots.length, count: matchedCount, target: slots.length,
+        matched: names.filter((x, i) => slotMatches[i]), missed: names.filter((x, i) => !slotMatches[i]), warnings: inputConflictWarnings
       };
-    }
+  }
 
+  function gradeList(q, userText) {
     // 3. UNORDERED LIST / EXPLANATION GRADING
     const answers = (q.gradingType === 'desc') ? [String(q.modelAnswer || q.answer || '').trim()] : parseAnswerItems(q.modelAnswer || q.answer);
     let rawUserItems = parseUserItems(userText);
-    // 한 줄에 띄어쓰기로만 나열한 답(예: "직립제 경사제 혼성제")도 항목으로 나누어 대조
+    // 한 줄에 이어 쓴 답도 항목으로 나누어 대조: 낱말을 늘어놓은 답("직립제 경사제 혼성제")은 띄어쓰기에서,
+    // 문장을 이어 쓴 답("지하수위를 낮춘다 근입깊이를 깊게 한다")은 문장 끝에서 나눈다
     if (!q._noSpaceSplit && answers.length >= 2 && rawUserItems.length === 1 && /\s/.test(rawUserItems[0])) {
-      const spaced = rawUserItems[0].split(/\s+/).filter(Boolean);
+      const line = rawUserItems[0], isPhrase = /[을를]\s|(?:다|것|때|함|됨|음)(?:\s|\.|$)/.test(line);
+      const spaced = (isPhrase ? line.replace(/((?:[^보마]다|것|때|함|됨|음)\.?)\s+/g, '$1\n').split('\n') : line.split(/\s+/)).filter(Boolean);
       if (spaced.length >= 2) {
         const qq = Object.assign({}, q, { _noSpaceSplit: true });
         const whole = gradeDescAnswer(qq, rawUserItems[0]);
@@ -13508,14 +13530,24 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     const missed = [];
     const usedUserIndices = new Set();
 
+    const extraOf = (i) => (q.acceptAlso && q.acceptAlso[String(i)]) || [];
+    const varsOf = answers.map((ans, i) => getVariants(ans).concat(expandSynonyms(extraOf(i))));
+    // [v15.4] 똑같이 쓴 답부터 짝을 짓는다 ('철근콘크리트 포장'이 '무근콘크리트 포장'과 먼저 짝지어지지 않게)
+    const exact = {};
+    answers.forEach((ans, ai) => {
+      const names = new Set(varsOf[ai].map(normalizeText));
+      const ui = uniqueUserItems.findIndex((u, i) => !usedUserIndices.has(i) && !hasConflictingUnit(ans, u) && names.has(normalizeText(u)));
+      if (ui >= 0) { exact[ai] = true; usedUserIndices.add(ui); }
+    });
+
     answers.forEach((ans, ansIdx) => {
-      const extra = (q.acceptAlso && q.acceptAlso[String(ansIdx)]) ? q.acceptAlso[String(ansIdx)] : [];
-      const vars = getVariants(ans).concat(expandSynonyms(extra));
+      if (exact[ansIdx]) { matchedIndices.add(ansIdx); matched.push(ans); return; }
+      const vars = varsOf[ansIdx], isSent = isSentenceAnswer(ans);
       let found = false;
       for (let i = 0; i < uniqueUserItems.length; i++) {
         if (usedUserIndices.has(i)) continue;
         const u = uniqueUserItems[i];
-        if (vars.some(v => matchValue(v, u))) {
+        if (vars.some(v => matchValue(v, u) && (!isSent || (sameWay(v, ans, u) && !dirClash(sentNorm(v), sentNorm(u), sentTokens(sentNorm(u))))))) {
           usedUserIndices.add(i);
           matchedIndices.add(ansIdx);
           matched.push(ans);
@@ -13533,7 +13565,8 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
       const common = commonTokens(answers), pairs = [];
       uniqueUserItems.forEach((u, ui) => {
         if (usedUserIndices.has(ui)) return;
-        const sc = answers.map((ans, ai) => [isSentenceAnswer(ans) ? sentenceScore(ans, u, common) : 0, ai]).filter((x) => x[0] > 0).sort((x, y) => y[0] - x[0]);
+        // 함께 인정하는 답(acceptAlso)도 같은 방법으로 비교
+        const sc = answers.map((ans, ai) => [Math.max(0, ...[ans].concat(extraOf(ai).filter((t) => sameWay(t, ans, u))).filter(isSentenceAnswer).map((t) => sentenceScore(t, u, common))), ai]).filter((x) => x[0] > 0).sort((x, y) => y[0] - x[0]);
         if (!sc.length) return;
         const top = sc[0][0];
         // 이미 맞힌 답을 다른 말로 한 번 더 쓴 경우는 새 답으로 세지 않음
@@ -13546,6 +13579,7 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
         const k = missed.indexOf(answers[ai]); if (k >= 0) missed.splice(k, 1);
       });
     }
+    matched.sort((x, y) => answers.indexOf(x) - answers.indexOf(y));   // 맞힌 답을 모범답안 순서로 보여 준다
     // [v14.0] 물음이 여러 개인 문제(목적 2가지 + 종류 4가지 등)는 묶음마다 필요한 수를 따로 확인
     if (Array.isArray(q.groups) && q.groups.length) {
       const st = q.groups.map(g => ({ label: g.label, need: g.need, got: g.items.filter(i => matchedIndices.has(i)).length }));
@@ -13611,7 +13645,7 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     if (currentSearchQuery && currentSearchQuery.trim()) {
       const qLower = currentSearchQuery.trim().toLowerCase();
       list = list.filter(q => {
-        return (q.title && q.title.toLowerCase().includes(qLower)) ||
+        return ((q.topic || '').toLowerCase().includes(qLower)) || (q.title && q.title.toLowerCase().includes(qLower)) ||
                (q.question && q.question.toLowerCase().includes(qLower)) ||
                (q.subject && q.subject.toLowerCase().includes(qLower)) ||
                (q.id && q.id.toLowerCase().includes(qLower)) ||
@@ -13863,7 +13897,7 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
       activeQuestionList = scopeList.filter(id => {
         const q = QUESTION_MAP[id];
         if (!q) return false;
-        return (q.title && q.title.toLowerCase().includes(qLower)) ||
+        return ((q.topic || '').toLowerCase().includes(qLower)) || (q.title && q.title.toLowerCase().includes(qLower)) ||
                (q.question && q.question.toLowerCase().includes(qLower)) ||
                (q.subject && q.subject.toLowerCase().includes(qLower)) ||
                (q.id && q.id.toLowerCase().includes(qLower)) ||
@@ -14030,7 +14064,7 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
 
     const ariaLabel = '문제 ' + num + ', ' + statusLabel + (isCurrent ? ', 현재 문제' : '') + (isConfused ? ', 헷갈림 표시됨' : '');
     const roundLabel = (q.rounds && q.rounds.length > 0) ? q.rounds.join(',') : (q.isPdfCore ? '핵심족보' : '자체제작');
-    const tooltip = num + '번: ' + escapeHtml(q.title || q.subject) + ' (' + q.typeLabel + ' · ' + roundLabel + ' · ' + statusLabel + (isConfused ? ' · 헷갈림' : '') + ')';
+    const tooltip = num + '번: ' + escapeHtml(q.topic || q.title || q.subject) + ' (' + q.typeLabel + ' · ' + roundLabel + ' · ' + statusLabel + (isConfused ? ' · 헷갈림' : '') + ')';
 
     matrixHtml += '<button type="button" onclick="window.jumpToPracticalQuestion(\'' + qId + '\')" class="prac-matrix-btn ' + stateClass + ' ' + currentClass + ' ' + confusedClass + '" aria-label="' + ariaLabel + '" title="' + tooltip + '">' +
              confusedDot +
@@ -14221,17 +14255,17 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
   let typeBannerHtml = '';
   
   if (q.gradingType === 'sequence') {
-    inputHint = '숫자를 화살표(->) 또는 쉼표(,)로 순서대로 입력하세요.';
-    inputPlaceholder = '순서대로 번호를 입력하세요 (예: 1 -> 2 -> 3 또는 1, 2, 3)';
-    typeBannerHtml = '<div style="margin-bottom:8px; padding:6px 12px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:6px; font-size:12.5px; color:#166534;"><i class="fa-solid fa-arrow-down-1-9"></i> <strong>순서 나열 문항:</strong> 요구된 시공 또는 시험 순서대로 번호를 나열하세요.</div>';
+    inputHint = '번호만 순서대로 쓰세요.';
+    inputPlaceholder = '예: 2-1-3 또는 2, 1, 3';
+    typeBannerHtml = '<div style="margin-bottom:8px; padding:6px 12px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:6px; font-size:12.5px; color:#166534;"><i class="fa-solid fa-arrow-down-1-9"></i> <strong>순서를 쓰는 문제</strong> 문제에 붙은 번호를 순서대로 쓰면 됩니다.</div>';
   } else if (q.gradingType === 'self') {
     inputHint = '내 말로 써 본 뒤 모범답안과 비교해 스스로 판정합니다.';
     inputPlaceholder = '핵심 용어가 들어가도록 한두 문장으로 써 보세요.';
     typeBannerHtml = '<div style="margin-bottom:8px; padding:6px 12px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:6px; font-size:12.5px; color:#334155;"><i class="fa-solid fa-scale-balanced"></i> <strong>정의·설명 문항:</strong> 표현이 달라도 핵심이 맞으면 정답입니다. 채점하기를 누르면 모범답안과 비교해 직접 판정합니다.</div>';
   } else if (q.gradingType === 'paired') {
-    inputHint = '각 항목별 번호나 명칭을 붙여 줄바꿈(또는 쉼표)으로 입력하세요.';
-    inputPlaceholder = '각 항목 번호나 명칭에 맞추어 입력하세요.\n예:\n1. 항목 내용\n2. 항목 내용';
-    typeBannerHtml = '<div style="margin-bottom:8px; padding:6px 12px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:6px; font-size:12.5px; color:#1e40af;"><i class="fa-solid fa-table-list"></i> <strong>대응·빈칸 문항:</strong> 문제에서 요구한 위치나 기호에 맞추어 항목별로 입력하세요.</div>';
+    inputHint = '문제에 나온 순서대로 한 줄에 하나씩 쓰세요.';
+    inputPlaceholder = '1. 첫 번째 답\n2. 두 번째 답';
+    typeBannerHtml = '<div style="margin-bottom:8px; padding:6px 12px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:6px; font-size:12.5px; color:#1e40af;"><i class="fa-solid fa-table-list"></i> <strong>자리가 정해진 문제</strong> 순서를 바꿔 쓰면 틀린 답이 됩니다.</div>';
   }
 
   html += '  <div class="prac-answer-header">';
@@ -14278,6 +14312,36 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
 }
 
   // Result & Explanation Panel Generator
+// 저장된 채점 결과에 지금 모범답안에 없는 문장이 있으면(답을 고치기 전에 푼 기록) 내가 쓴 답을 다시 대조한다
+function freshGrade(q, rec) {
+  const gr = rec && rec.gradeResult; if (!gr || gr.selfPending) return null;
+  const cur = new Set(q.gradingType === 'paired' && q.slots ? slotNames(q.slots) : parseAnswerItems(q.modelAnswer));
+  if ((gr.matched || []).concat(gr.missed || []).every((x) => cur.has(x))) return gr;
+  try { return rec.userAnswer ? gradeDescAnswer(q, rec.userAnswer) : null; } catch (e) { return null; }
+}
+// 모범답안을 한 목록으로: 맞힌 답 ✓, 빠진 답 ✕, 필요한 수를 채운 뒤 더 쓸 수 있는 답 ○
+function markedAnswer(q, gr) {
+  if (!gr || gr.selfPending || !['list', 'paired'].includes(q.gradingType)) return '';
+  const lines = String(q.modelAnswer || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean), hit = new Set(gr.matched || []), bare = (x) => parseAnswerItems('.\n' + x)[1] || x;
+  const names = q.gradingType === 'paired' && q.slots && q.slots.length === lines.length ? slotNames(q.slots) : null; if (q.gradingType === 'paired' && !names) return '';
+  let gi = -1, done = gr.count >= gr.target, n = -1, open = 0, h = '<ul class="cn-marks">';
+  lines.forEach((ln) => {
+    if (/^\[[^\]]+\]$/.test(ln)) { gi++; if (gr.groups && gr.groups[gi]) done = gr.groups[gi].got >= gr.groups[gi].need; h += '<li class="is-head">' + escapeHtml(ln.slice(1, -1)) + '</li>'; return; }
+    n++; const t = bare(ln), ok = hit.has(names ? names[n] : t), k = ok ? 'hit' : done ? 'extra' : 'miss'; if (k !== 'hit') open++;
+    h += '<li class="is-' + k + '"><i aria-hidden="true">' + { hit: '✓', miss: '✕', extra: '○' }[k] + '</i><span><span class="cn-sr">' + { hit: '맞힘: ', miss: names ? '틀림: ' : '빠짐: ', extra: '더 쓸 수 있는 답: ' }[k] + '</span>' + escapeHtml(t) + '</span></li>';
+  });
+  const all = gr.count >= gr.target, left = gr.target - gr.count;
+  if (names) return h + '</ul><p class="cn-marks-n">' + (all ? `${gr.target}칸을 모두 맞혔습니다.` : `${gr.target}칸 가운데 ${gr.count}칸이 맞습니다.${gr.count ? '' : ' 자리를 바꿔 쓰지 않았는지도 보세요.'}`) + '</p>';
+  return h + '</ul><p class="cn-marks-n">' + (all ? `필요한 ${gr.target}개를 모두 썼습니다.${open ? ' ○는 이 밖에 쓸 수 있는 답입니다.' : ''}` : gr.count ? `필요한 ${gr.target}개 가운데 ${gr.count}개가 맞습니다. ${left}개만 더 쓰면 됩니다.` : `필요한 ${gr.target}개 가운데 맞은 것이 없습니다.`) + '</p>';
+}
+window.cnMarkedAnswer = markedAnswer;
+// 핵심 키워드가 모범답안과 같은 말이면 두 번 보여 주지 않는다 (용어만 적는 답)
+function sameAsAnswer(q) {
+  if (q.gradingType === 'paired' || q.gradingType === 'sequence') return true;   // 답이 이미 짧음
+  const t = (x) => String(x || '').replace(/^\[[^\]]+\]\s*$/gm, '').replace(/^\s*\d+\.\s*/gm, '').replace(/\([^)]*\)/g, '').replace(/[\s/,·→>.\-]/g, '');
+  return t(q.cheatSheetSummary) === t(q.modelAnswer);
+}
+
   function renderResultExplanationPanel(q, userRec, isOnlyRevealed) {
   // isOnlyRevealed가 true이면 단순 모범답안 사전 열람 상태
   const isSolved = !isOnlyRevealed && !!(userRec && userRec.solved);
@@ -14297,7 +14361,7 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
   // 판정 헤더
   out += '<div class="prac-verdict">';
   if (isSelfPending) {
-    out += '  <div class="prac-verdict-tag" style="color:var(--prac-color-navy);"><i class="fa-solid fa-scale-balanced"></i> <span>스스로 판정: 아래 모범답안과 내 답을 비교해 보세요</span></div>';
+    out += '  <div class="prac-verdict-tag" style="color:var(--prac-color-navy);"><i class="fa-solid fa-scale-balanced"></i> <span>아래 모범답안과 내 답을 비교해 보세요</span></div>';
     out += '  <div class="prac-result-actions">';
     out += '    <button type="button" onclick="window.setPracticalSelfVerdict(\'' + q.id + '\', true)" class="prac-btn-primary prac-btn-sm"><i class="fa-solid fa-check"></i> 핵심을 맞게 썼어요</button>';
     out += '    <button type="button" onclick="window.setPracticalSelfVerdict(\'' + q.id + '\', false)" class="prac-btn-secondary prac-btn-sm"><i class="fa-solid fa-rotate-left"></i> 다시 볼게요 (오답노트)</button>';
@@ -14306,9 +14370,9 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     out += '  <div class="prac-verdict-tag ' + (isCorrect ? 'is-correct' : 'is-wrong') + '">';
     out += '    <i class="fa-solid ' + (isCorrect ? 'fa-circle-check' : 'fa-circle-xmark') + '"></i> ';
     if (isCorrect) {
-      out += '    <span>' + (userRec.userOverride ? '사용자 직접 판정: 정답으로 인정됨' : '자동 채점: 요구 항목 충족 (정답)') + '</span>';
+      out += '    <span>' + (userRec.userOverride ? '정답으로 바꿨어요' : '정답이에요') + '</span>';
     } else {
-      out += '    <span>' + (userRec.userOverride ? '사용자 직접 판정: 오답으로 재분류됨' : '자동 채점: 보완 필요 (오답)') + '</span>';
+      out += '    <span>' + (userRec.userOverride ? '오답으로 바꿨어요' : '아쉬워요') + '</span>';
     }
     out += '  </div>';
 
@@ -14316,7 +14380,7 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     out += '  <div class="prac-result-actions">';
     if (q.type === 'desc') {
       out += '    <button type="button" onclick="window.toggleUserPracticalOverride(\'' + q.id + '\')" class="prac-btn-secondary prac-btn-sm">';
-      out += '      <i class="fa-solid ' + (isCorrect ? 'fa-xmark' : 'fa-check') + '"></i> ' + (isCorrect ? '오답으로 직접 변경' : '모범답안과 대조 후 정답 인정');
+      out += '      <i class="fa-solid ' + (isCorrect ? 'fa-xmark' : 'fa-check') + '"></i> ' + (isCorrect ? '오답으로 바꾸기' : '정답으로 인정하기');
       out += '    </button>';
     }
     out += '    <button type="button" onclick="window.resetCurrentPracticalQuestion(\'' + q.id + '\')" class="prac-btn-secondary prac-btn-sm">';
@@ -14327,39 +14391,11 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     // 단순 모범답안 사전 열람 상태: 판정 배너나 수동 변경 버튼 미제공
     out += '  <div class="prac-verdict-tag" style="color:var(--prac-color-navy);">';
     out += '    <i class="fa-solid fa-eye"></i> ';
-    out += '    <span>모범답안 사전 열람 (미채점 상태)</span>';
+    out += '    <span>모범답안을 먼저 보는 중</span>';
     out += '  </div>';
-    out += '  <span style="font-size:12px; color:var(--prac-text-muted);">답안을 입력창에 작성한 뒤 [채점하기]를 누르면 채점 결과가 기록됩니다.</span>';
+    out += '  <span style="font-size:12px; color:var(--prac-text-muted);">답을 쓰고 채점하기를 누르면 기록이 남습니다.</span>';
   }
   out += '</div>';
-
-  // Criteria Analysis for Desc (실제 채점 기록이 있고 gradeResult가 있을 때만 출력)
-  if (isSolved && q.type === 'desc' && q.gradingType !== 'self' && userRec && userRec.gradeResult) {
-    const gr = userRec.gradeResult;
-    const isMet = gr.count >= gr.target;
-    out += '<div style="margin-top:14px;">';
-    out += '  <p style="font-size:13px; font-weight:700; color:var(--prac-text-head); margin:0 0 6px 0;">핵심 항목 대조 (요구 ' + gr.target + '개 중 ' + gr.count + '개 충족):</p>';
-    out += '  <div class="prac-chip-list">';
-
-    (gr.matched || []).forEach(m => {
-      out += '    <span class="prac-chip is-hit"><i class="fa-solid fa-check"></i> ' + escapeHtml(m) + '</span>';
-    });
-
-    if (isMet) {
-      (gr.missed || []).forEach(m => {
-        out += '    <span class="prac-chip is-extra" title="추가로 인정 가능한 답안"><i class="fa-regular fa-circle"></i> ' + escapeHtml(m) + '</span>';
-      });
-    } else {
-      (gr.missed || []).forEach(m => {
-        out += '    <span class="prac-chip is-miss"><i class="fa-solid fa-xmark"></i> ' + escapeHtml(m) + '</span>';
-      });
-    }
-    out += '  </div>';
-    if (isMet && gr.missed && gr.missed.length > 0) {
-      out += '  <p style="margin-top:6px; font-size:12px; color:var(--prac-text-muted);">※ 요구 개수를 충족하였으므로 회색 항목은 추가로 인정 가능한 다른 정답 후보입니다.</p>';
-    }
-    out += '</div>';
-  }
 
   // 내 답안 (서술·정의형 비교용)
   if (isSolved && userRec && userRec.userAnswer && (q.gradingType === 'self' || userRec.selfPending)) {
@@ -14369,23 +14405,19 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
     out += '</div>';
   }
 
-  // Flashcard cheat sheet note (if present)
-  if (q.cheatSheetSummary) {
-    out += '<div style="margin-top:12px; padding:10px 14px; background:#FEFCE8; border:1px solid #FEF08A; border-radius:6px;">';
-    out += '  <p style="font-size:12px; font-weight:700; color:#854D0E; margin:0 0 4px 0;"><i class="fa-solid fa-key"></i> 핵심 암기 키워드</p>';
-    out += '  <p style="font-size:var(--prac-fs-expl); font-weight:700; color:#713F12; margin:0; line-height:1.5;">' + escapeHtml(q.cheatSheetSummary) + '</p>';
-    out += '</div>';
-  }
-
-  // Model Answer & Explanation
+  // 모범답안: 맞힌 것(✓), 빠진 것(✕), 더 쓸 수 있는 것(○)을 한 목록에 표시. 채점 기록이 없으면 답만 보여 준다
+  const marked = isSolved ? markedAnswer(q, freshGrade(q, userRec)) : '';
   out += '<div class="prac-expl-block">';
-  out += '  <h4 class="prac-expl-title"><i class="fa-solid fa-book-open"></i> 공식 모범답안 및 해설</h4>';
-  out += '  <div class="prac-model-answer-box">' + escapeHtml(q.modelAnswer || q.answer) + '</div>';
+  out += '  <h4 class="prac-expl-title"><i class="fa-solid fa-book-open"></i> 모범답안</h4>';
+  out += marked || '  <div class="prac-model-answer-box">' + escapeHtml(q.modelAnswer || q.answer) + '</div>';
   if (q.explanation) {
-    out += '  <p class="prac-expl-text">' + escapeHtml(q.explanation) + '</p>';
+    out += '  <p class="cn-why"><b>한 줄 설명</b>' + escapeHtml(q.explanation) + '</p>';
+  }
+  if (q.cheatSheetSummary && !sameAsAnswer(q)) {
+    out += '  <p class="cn-why is-key"><b>외울 낱말</b>' + escapeHtml(q.cheatSheetSummary) + '</p>';
   }
   if (isSolved && q.gradingType !== 'self') {
-    out += '  <p class="prac-disclaimer-text">※ 본 자동 채점은 핵심 키워드 일치 여부 자가진단 참고용입니다. 표현 방식이 다르더라도 핵심 내용이 맞다면 상단의 [모범답안과 대조 후 정답 인정] 버튼을 눌러 상태를 직접 변경할 수 있습니다.</p>';
+    out += '  <p class="prac-disclaimer-text">자동 채점은 참고용입니다. 결과가 이상하면 위에서 정답과 오답을 바꿀 수 있습니다.</p>';
   }
   out += '</div>';
   if (typeof window.cnMalddaResultExtra === 'function') { try { out += window.cnMalddaResultExtra(q, userRec, isSolved); } catch (e) {} }
@@ -14899,15 +14931,16 @@ if (window.ALL_MODAL_HANDLERS && Array.isArray(window.ALL_MODAL_HANDLERS)) {
 
     if (showAnswers) {
       // [복원] 핵심 암기 키워드(cheatSheetSummary)가 있는 경우 출력
-      if (q.cheatSheetSummary) {
+      if (q.cheatSheetSummary && !sameAsAnswer(q)) {
         out += '  <div style="font-size:11px; background:#FEFCE8; border:1px solid #FEF08A; padding:5px 8px; border-radius:4px; color:#854D0E; margin-bottom:6px; line-height:1.4;">';
-        out += '    <i class="fa-solid fa-key" style="margin-right:3px;"></i><span style="text-decoration:underline; text-decoration-color:#EAB308;">핵심 암기 키워드</span>: <strong>' + escapeHtml(q.cheatSheetSummary) + '</strong>';
+        out += '    <i class="fa-solid fa-key" style="margin-right:3px;"></i><span style="text-decoration:underline; text-decoration-color:#EAB308;">외울 낱말</span>: <strong>' + escapeHtml(q.cheatSheetSummary) + '</strong>';
         out += '  </div>';
       }
       out += '  <div style="background:#F8FAFC; border-left:3px solid #203B5B; padding:6px 10px; margin-top:6px; font-size:12px;">';
       out += '    <strong style="color:#203B5B; font-size:11px; display:block; margin-bottom:2px;">[모범답안]</strong>';
       out += '    <div style="color:#1E293B; white-space:pre-line; line-height:1.5;">' + escapeHtml(q.modelAnswer || q.answer) + '</div>';
       out += '  </div>';
+      if (q.explanation) out += '  <p style="margin:6px 0 0; font-size:11.5px; color:#475569; line-height:1.5;">' + escapeHtml(q.explanation) + '</p>';
     } else {
       out += '  <div style="margin-top:8px; border-top:1px dashed #CBD5E1; padding-top:6px;">';
       out += '    <div style="font-size:10px; color:#94A3B8; margin-bottom:4px;">[자가 테스트 손글씨 작성란]</div>';

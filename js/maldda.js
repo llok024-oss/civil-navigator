@@ -269,9 +269,11 @@
 
   // 5) 오답 골라 풀기
   function wrongCount(id) { return (attempts()[id] || []).filter(x => x.ok === false).length; }
+  const nameOf = (q) => q.topic || String(q.question || '').replace(/\s+/g, ' ').slice(0, 90);   // 목록에 쓰는 짧은 제목
+  const why = (q) => q.explanation ? `<p class="cn-why"><b>한 줄 설명</b>${esc(q.explanation)}</p>` : '';
   function qRow(id, checked, extra) {
     const q = Q(id); if (!q) return '';
-    return `<label class="mp-qrow"><input type="checkbox" value="${id}"${checked ? ' checked' : ''}><span class="mp-qt">${esc(q.question.replace(/\s+/g, ' ').slice(0, 120))}</span><span class="mp-qm">${q.frequency || 1}회 · ${esc(q.subject || '')}${extra ? ' · ' + extra : ''}${tagsArr().includes(id) ? ' · ★' : ''}</span></label>`;
+    return `<label class="mp-qrow"><input type="checkbox" value="${id}"${checked ? ' checked' : ''}><span class="mp-qt">${esc(nameOf(q))}</span><span class="mp-qm">${q.frequency || 1}회 · ${esc(q.subject || '')}${extra ? ' · ' + extra : ''}${tagsArr().includes(id) ? ' · ★' : ''}</span></label>`;
   }
   function pWrongs(o) {
     let ids = activeWrongs(); const ord = o.ord || 'recent';
@@ -332,7 +334,7 @@
       if (y === 'exp' && !q.isExpected) return false; if (y && y !== 'exp' && !(q.rounds || []).some(r => fullYear(r) === y)) return false;
       if (st === 'wrong' && !w.has(q.id)) return false; if (st === 'tag' && !t.has(q.id)) return false; if (st === 'mem' && !m.has(q.id)) return false;
       if (st === 'unsolved' && p[q.id] && p[q.id].solved) return false; if (st === 'normal' && (w.has(q.id) || t.has(q.id) || m.has(q.id))) return false;
-      if (qv && !((q.question + ' ' + (q.modelAnswer || '')).toLowerCase().includes(qv))) return false;
+      if (qv && !((q.question + ' ' + (q.topic || '') + ' ' + (q.modelAnswer || '')).toLowerCase().includes(qv))) return false;
       return true;
     }).map(q => q.id);
   }
@@ -362,7 +364,7 @@
   function sessionDetailHtml(s, opts) {
     const p = prog(), study = s.kind === 'explain';   // 해설모드는 점수가 없음
     const rows = s.items.map((it, i) => { const q = qFor(it.id, s.round); if (!q) return ''; const st = study ? ['', '해설 봄'] : it.ok === true ? ['ok', '정답'] : it.ok === false ? ['bad', s.kind === 'card' ? '몰랐어요' : '오답'] : ['pend', '판정 필요'];
-      return `<details class="mp-hq"${opts && opts.open && it.ok !== true ? ' open' : ''}><summary><span>${i + 1}. ${esc(q.question.replace(/\s+/g, ' ').slice(0, 90))}</span><em class="${st[0]}">${st[1]}</em></summary><div class="mp-hqb">${it.user ? `<p class="mp-lab2">내 답</p><pre class="mp-pre">${esc(it.user)}</pre>` : ''}<p class="mp-lab2">모범답안</p><pre class="mp-pre is-ans">${esc(q.modelAnswer)}</pre>${it.ok !== true && s.kind !== 'card' && !study ? `<div class="mp-row"><button type="button" class="mp-sm" data-mp-hfix="${s.id}|${it.id}|1">정답으로 인정</button>${it.ok === null ? `<button type="button" class="mp-sm" data-mp-hfix="${s.id}|${it.id}|0">오답으로</button>` : ''}<button type="button" class="mp-sm" data-mp-mem="${it.id}">${memSet().has(it.id) ? '✓ 암기 해제' : '✓ 확실히 암기'}</button></div>` : ''}</div></details>`; }).join('');
+      return `<details class="mp-hq"${opts && opts.open && it.ok !== true ? ' open' : ''}><summary><span>${i + 1}. ${esc(nameOf(q))}</span><em class="${st[0]}">${st[1]}</em></summary><div class="mp-hqb"><p class="mp-qtext sm">${esc(q.question)}</p>${it.user ? `<p class="mp-lab2">내 답</p><pre class="mp-pre">${esc(it.user)}</pre>` : ''}<p class="mp-lab2">모범답안</p><pre class="mp-pre is-ans">${esc(q.modelAnswer)}</pre>${why(q)}${it.ok !== true && s.kind !== 'card' && !study ? `<div class="mp-row"><button type="button" class="mp-sm" data-mp-hfix="${s.id}|${it.id}|1">정답으로 인정</button>${it.ok === null ? `<button type="button" class="mp-sm" data-mp-hfix="${s.id}|${it.id}|0">오답으로</button>` : ''}<button type="button" class="mp-sm" data-mp-mem="${it.id}">${memSet().has(it.id) ? '✓ 암기 해제' : '✓ 확실히 암기'}</button></div>` : ''}</div></details>`; }).join('');
     const wrongN = s.items.filter(x => x.ok !== true).length;
     return `<div class="mp-hhead"><div><b>${esc(s.label)}</b><small>${hm(s.t)} · ${s.total}문제${s.secs ? ` · ${Math.max(1, Math.round(s.secs / 60))}분` : ''}</small></div><strong class="mp-score">${study ? '해설<small>점수 없음</small>' : `${s.correct}/${s.total}<small>${s.rate}%</small>`}</strong></div>
       <div class="mp-row mp-acts">${study ? `<button type="button" class="mp-go" data-mp-hre="${s.id}|all|exam">이 문제들 실전으로 풀기</button><button type="button" class="mp-go2" data-mp-hre="${s.id}|all|card">암기 카드로 보기</button>` : `<button type="button" class="mp-go" data-mp-hre="${s.id}|all|exam">전체 다시 (실전)</button><button type="button" class="mp-go2" data-mp-hre="${s.id}|wrong|cn" ${wrongN ? '' : 'disabled'}>틀린 문제 한 문제씩 (${wrongN})</button><button type="button" class="mp-go2" data-mp-hre="${s.id}|wrong|card" ${wrongN ? '' : 'disabled'}>틀린 문제 카드로</button>`}</div>
@@ -374,7 +376,7 @@
     const run = load(K.run, null); if (!run) return head('진행 중인 세트 없음', '');
     const st = runStatus(run), a = attempts(), p = prog();
     return head(esc(run.label), `${hm(run.start)} 시작 · ${st.done}/${st.total} 채점 · 정답 ${st.ok}${st.pend ? ` · 판정 필요 ${st.pend}` : ''}`) +
-      `<div class="mp-list">${run.ids.map((id, i) => { const arr = (a[id] || []).filter(x => x.t >= run.start && !x.c && !x.d); const l = arr[arr.length - 1]; const mark = !l ? '·' : l.ok === true ? '✓' : l.ok === false ? '✕' : '?'; return `<button type="button" class="mp-qrow mp-jump" data-mp-jump="${i}"><span class="mp-mk ${!l ? '' : l.ok === true ? 'ok' : l.ok === false ? 'bad' : 'pend'}">${mark}</span><span class="mp-qt">${i + 1}. ${esc(Q(id).question.replace(/\s+/g, ' ').slice(0, 90))}</span></button>`; }).join('')}</div>
+      `<div class="mp-list">${run.ids.map((id, i) => { const arr = (a[id] || []).filter(x => x.t >= run.start && !x.c && !x.d); const l = arr[arr.length - 1]; const mark = !l ? '·' : l.ok === true ? '✓' : l.ok === false ? '✕' : '?'; return `<button type="button" class="mp-qrow mp-jump" data-mp-jump="${i}"><span class="mp-mk ${!l ? '' : l.ok === true ? 'ok' : l.ok === false ? 'bad' : 'pend'}">${mark}</span><span class="mp-qt">${i + 1}. ${esc(nameOf(Q(id)))}</span></button>`; }).join('')}</div>
       <div class="mp-row"><button type="button" class="mp-go2" data-mp="runfinish">지금까지로 마치고 기록</button></div>`;
   }
   function pDaily() {
@@ -439,7 +441,7 @@
         <div class="mp-scorebig"><b>${s.correct}</b> / ${s.total}<small>${s.rate}%</small></div>
         <div class="mp-row mp-acts"><button type="button" class="mp-go" data-mp-hre="${s.id}|wrong|exam">틀린 문제만 실전으로</button><button type="button" class="mp-go2" data-mp-hre="${s.id}|wrong|cn">틀린 문제 한 문제씩</button><button type="button" class="mp-go2" data-mp-hre="${s.id}|wrong|card">틀린 문제 카드로</button></div>
         <div class="mp-hqs">${s.items.map((it, i) => { const q = qFor(it.id, s.round), g = (items || []).find(x => x.id === it.id), gr = g && g.gr; const st = it.ok === true ? ['ok', '정답'] : it.ok === false ? ['bad', '오답'] : ['pend', '판정 필요'];
-          return `<details class="mp-hq"${it.ok !== true ? ' open' : ''}><summary><span>${i + 1}. ${esc(q.question.replace(/\s+/g, ' ').slice(0, 90))}</span><em class="${st[0]}">${st[1]}${gr && !gr.selfPending ? ` ${gr.count}/${gr.target}` : ''}</em></summary><div class="mp-hqb"><p class="mp-qtext sm">${esc(q.question)}</p><p class="mp-lab2">내 답</p><pre class="mp-pre">${esc(it.user || '(미작성)')}</pre>${gr && !gr.selfPending ? `<div class="mp-chips2">${(gr.matched || []).map(x => `<span class="mp-c hit">✓ ${esc(x)}</span>`).join('')}${(gr.missed || []).map(x => `<span class="mp-c miss">✕ ${esc(x)}</span>`).join('')}</div>` : ''}<p class="mp-lab2">모범답안</p><pre class="mp-pre is-ans">${esc(q.modelAnswer)}</pre>${q.explanation ? `<p class="mp-note">${esc(q.explanation)}</p>` : ''}
+          return `<details class="mp-hq"${it.ok !== true ? ' open' : ''}><summary><span>${i + 1}. ${esc(nameOf(q))}</span><em class="${st[0]}">${st[1]}${gr && !gr.selfPending ? ` ${gr.count}/${gr.target}` : ''}</em></summary><div class="mp-hqb"><p class="mp-qtext sm">${esc(q.question)}</p><p class="mp-lab2">내 답</p><pre class="mp-pre">${esc(it.user || '(미작성)')}</pre><p class="mp-lab2">모범답안</p>${(gr && window.cnMarkedAnswer && window.cnMarkedAnswer(q, gr)) || `<pre class="mp-pre is-ans">${esc(q.modelAnswer)}</pre>`}${why(q)}
             <div class="mp-row">${it.ok !== true ? `<button type="button" class="mp-sm" data-mp-hfix="${s.id}|${it.id}|1">정답으로 인정</button>` : ''}${it.ok === null ? `<button type="button" class="mp-sm" data-mp-hfix="${s.id}|${it.id}|0">오답으로</button>` : ''}<button type="button" class="mp-sm" data-mp-tag="${it.id}">${tagsArr().includes(it.id) ? '★ 헷갈림 해제' : '☆ 헷갈림'}</button><button type="button" class="mp-sm" data-mp-mem="${it.id}">${memSet().has(it.id) ? '✓ 암기 해제' : '✓ 확실히 암기'}</button></div></div></details>`; }).join('')}</div>`;
       stageOn(); const st = $('mp-stage'); if (st) st.scrollIntoView({ block: 'start', behavior: 'smooth' });
     },
@@ -458,7 +460,7 @@
         <div class="mp-prog"><div class="mp-bar2"><i style="width:${Math.round((s.idx + 1) / s.ids.length * 100)}%"></i></div><div class="mp-prog-t">${s.idx + 1} / ${s.ids.length}</div></div>
         <div class="mp-card mp-flash"><div class="mp-qmeta">${esc(q.subject || '')} · 빈도 ${q.frequency || 1}회${q.isExpected ? ' · 예상문제' : ` · ${rr(q.rounds, 5)}`}${tagsArr().includes(id) ? ' · ★' : ''}${memSet().has(id) ? ' · ✓암기' : ''}</div>
           <p class="mp-qtext">${esc(q.question)}</p>
-          ${s.reveal ? `<div class="mp-ans"><p class="mp-lab2">정답</p><pre class="mp-pre is-ans">${esc(q.modelAnswer)}</pre>${q.explanation ? `<p class="mp-note">${esc(q.explanation)}</p>` : ''}</div>` : `<button type="button" class="mp-go mp-reveal" data-cd="reveal">정답 보기 <small>Space</small></button>`}
+          ${s.reveal ? `<div class="mp-ans"><p class="mp-lab2">정답</p><pre class="mp-pre is-ans">${esc(q.modelAnswer)}</pre>${why(q)}</div>` : `<button type="button" class="mp-go mp-reveal" data-cd="reveal">정답 보기 <small>Space</small></button>`}
           ${s.reveal && !s.explain ? `<div class="mp-judge"><button type="button" class="mp-no" data-cd="no">✕ 몰랐어요 <small>←</small></button><button type="button" class="mp-yes" data-cd="yes">✓ 알았어요${s.fromWrongs ? ' (오답에서 빼기)' : ''} <small>→</small></button></div>` : ''}
           ${s.explain ? `<div class="mp-row mp-nav"><button type="button" class="mp-go2" data-cd="prev" ${s.idx ? '' : 'disabled'}>← 이전</button><button type="button" class="mp-go" data-cd="next">${s.idx < s.ids.length - 1 ? '다음 →' : '학습 완료'}</button></div>` : ''}
           <div class="mp-row mp-small"><button type="button" class="mp-sm" data-mp-tag="${id}">${tagsArr().includes(id) ? '★ 헷갈림 해제' : '☆ 헷갈림'}</button><button type="button" class="mp-sm" data-mp-mem="${id}">${memSet().has(id) ? '✓ 암기 해제' : '✓ 확실히 암기'}</button>${!s.explain && s.idx ? '<button type="button" class="mp-sm" data-cd="prev">← 이전 카드</button>' : ''}</div></div>`;

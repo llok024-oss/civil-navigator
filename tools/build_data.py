@@ -10,6 +10,8 @@
 엑셀 편집 규칙
   · '문항' 시트 한 줄 = 문제 1개. id는 바꾸지 마세요(풀이 기록이 id로 저장됩니다).
   · 새 문제는 맨 아래에 id를 비워 두고 추가하면 다음 번호(prac_maldda_NNN)가 자동으로 붙습니다.
+  · '짧은 제목'과 '한 줄 설명'은 내 말로 짧게 적습니다. 제목은 목록과 검색용 글에, 설명은 정답 아래에 나옵니다.
+    '짧은 물음'은 제목만으로 답을 알아볼 수 없는 문제(설명에 맞는 이름 쓰기, 빈칸)에만 적습니다. 검색용 글에 나옵니다.
   · 출제회차는 공백으로 구분: 예) 26-2 24-1 21-3   ('20-4, 5'처럼 쉼표가 들어간 회차는 그대로 둡니다)
   · 출제회차를 비우면 예상문제로 처리됩니다.
   · '회차별문구' 시트는 회차마다 문구가 다른 경우에만 적습니다.
@@ -24,9 +26,9 @@ JS_PATH = os.path.join(ROOT, 'data', 'practical-db.js')
 
 GRADING = {'list', 'desc', 'paired', 'sequence', 'self'}
 COLS = [  # (엑셀 머리글, 필드, 종류)
-    ('id', 'id', 'str'), ('과목', 'subject', 'str'), ('문제', 'question', 'str'), ('모범답안', 'modelAnswer', 'str'),
+    ('id', 'id', 'str'), ('과목', 'subject', 'str'), ('짧은 제목', 'topic', 'str'), ('짧은 물음', 'brief', 'str'), ('문제', 'question', 'str'), ('모범답안', 'modelAnswer', 'str'),
     ('출제회차', 'rounds', 'rounds'), ('채점방식', 'gradingType', 'str'), ('최소항목수', 'minCriteriaRequired', 'int'),
-    ('핵심키워드', 'cheatSheetSummary', 'str'), ('해설', 'explanation', 'str'), ('예상문제', 'isExpected', 'bool'),
+    ('핵심키워드', 'cheatSheetSummary', 'str'), ('한 줄 설명', 'explanation', 'str'), ('예상문제', 'isExpected', 'bool'),
     ('대체정답(JSON)', 'acceptAlso', 'json'), ('빈칸(JSON)', 'slots', 'json'), ('순서정답(JSON)', 'targetSequence', 'json'),
 ]
 
@@ -73,7 +75,7 @@ def normalize(d):
         if not q.get('cheatSheetSummary'):
             items = [re.sub(r'^\d+\.\s*', '', x).strip() for x in q['modelAnswer'].split('\n') if x.strip()]
             q['cheatSheetSummary'] = ' / '.join(items)[:160]
-        for k in ['acceptAlso', 'slots', 'targetSequence', 'explanation']:
+        for k in ['topic', 'brief', 'acceptAlso', 'slots', 'targetSequence', 'explanation']:
             if q.get(k) in (None, '', [], {}):
                 q.pop(k, None)
     d['rounds'] = sorted({r for q in qs for r in q['rounds']}, key=round_key, reverse=True)
@@ -105,6 +107,9 @@ def validate(d):
                 errs.append(f'{tag}: 회차 형식 오류 "{r}" (예: 26-2)')
         if re.search(r'\(\s*p\.\s*\d', q.get('question', '') + q.get('modelAnswer', '')):
             warns.append(f'{tag}: 교재 쪽수 표기(p. 0-000)가 남아 있음')
+        for f, name in [('topic', '짧은 제목'), ('explanation', '한 줄 설명')]:
+            if not str(q.get(f) or '').strip():
+                warns.append(f'{tag}: {name}이 비어 있음 (검색용 글과 정답 화면에 나옵니다)')
         if re.search(r'그림|아래\s*표', q.get('question', '')):
             warns.append(f'{tag}: 그림·표를 봐야 하는 문제일 수 있음 (화면에는 그림이 없습니다)')
     for k, v in (d.get('variants') or {}).items():
@@ -151,7 +156,7 @@ def export_xlsx(d):
                 v = 'O' if v else ''
             row.append('' if v is None else v)
         ws.append(row)
-    widths = [16, 16, 60, 60, 26, 10, 10, 40, 30, 8, 30, 30, 20]
+    widths = [16, 16, 30, 40, 60, 60, 26, 10, 10, 40, 50, 8, 30, 30, 20]
     for i, wdt in enumerate(widths, 1):
         ws.column_dimensions[get_column_letter(i)].width = wdt
     for c in ws[1]:
@@ -191,6 +196,10 @@ def import_xlsx():
         rid = str(r[idx['id']] or '').strip() if 'id' in idx else ''
         q = dict(old_by_id.get(rid, {}))  # 엑셀에 없는 내부 필드(isPdfCore 등)는 기존 값 유지
         for h, f, kind in COLS:
+            if h not in idx and h == '한 줄 설명' and '해설' in idx:
+                h = '해설'      # 예전에 내보낸 엑셀
+            if h not in idx and f in q and kind == 'str':
+                continue        # 엑셀에 없는 칸은 지금 값을 그대로 둔다
             v = r[idx[h]] if h in idx else None
             if kind == 'rounds':
                 v = re.findall(r'\d{2}-\d(?:,\s*\d)?', str(v or ''))

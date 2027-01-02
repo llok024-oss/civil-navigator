@@ -67,6 +67,36 @@ console.log('[1] 모든 화면 열기 (데스크톱)');
   if (g.garbage.length) fail(`엉뚱한 답이 정답 처리됨: ${g.garbage.join(', ')}`); else ok('엉뚱한 답 걸러냄');
   if (g.vb.length) fail(`회차별 문구 채점 실패: ${g.vb.join(', ')}`); else ok('회차별 문구 채점 통과');
 
+  // 2-1) [v15.4] 모든 문항에 짧은 제목과 한 줄 설명이 있는지, 자리가 정해진 답은 순서를 바꾸거나 같은 값을 되풀이하면 오답인지
+  const g2 = await page.evaluate(() => {
+    const db = window.PRACTICAL_EXAM_DB, grade = window.gradeDescAnswer, perm = (a) => (a.length < 2 ? [a] : a.flatMap((x, i) => perm(a.filter((_, j) => j !== i)).map((y) => [x, ...y])));
+    const bare = db.filter((q) => !(q.topic || '').trim() || !(q.explanation || '').trim()).map((q) => q.id), order = [], alt = []; let n = 0;
+    for (const q of db.filter((x) => x.gradingType === 'paired')) {
+      const t = q.slots.map((x) => x.target), id = t.map((_, i) => i);
+      for (const p of perm(id)) { const same = p.every((i, j) => t[i] === t[j]); n++; if (grade(q, p.map((i) => t[i]).join('\n')).isCorrect !== same) order.push(q.rawId + ':' + p.join('')); }
+      id.forEach((i) => { n++; if (id.length > 1 && grade(q, id.map(() => t[i]).join('\n')).isCorrect) order.push(q.rawId + ':되풀이' + i); });
+      q.slots.forEach((x, i) => (x.variants || []).forEach((v) => { if (!grade(q, t.map((y, j) => (j === i ? v : y)).join('\n')).isCorrect) alt.push(q.rawId + ':' + v); }));
+    }
+    // 시험 용어로 짧게 쓴 답(acceptAlso)도 그 항목을 맞힌 것으로 세는지
+    for (const q of db.filter((x) => x.gradingType === 'list' && x.acceptAlso)) for (const k in q.acceptAlso) for (const v of q.acceptAlso[k]) if (grade(q, v + '\n-').count < 1) alt.push(q.rawId + ':' + v);
+    // 한 줄에 이어 쓴 답, 숫자 표기, 방향을 뒤집은 답
+    const Q = (i) => db.find((q) => q.rawId === i), R = [[3, '5일 7일 3일', 1], [3, '1. 5일 2. 7일 3. 3일', 1], [118, '2시간, 2.5시간', 1], [118, '2.5시간, 2시간', 0], [347, '25℃ 초과 2시간\n25℃ 이하 2시간 30분', 1], [307, '3배\n90초\n60초', 1], [251, '35142', 1], [146, '지하수위를 낮춘다 근입깊이를 깊게 한다 차수벽을 설치한다', 1], [333, '휨모멘트를 줄인다\n전단력을 줄인다', 1], [333, '휨모멘트를 늘린다\n전단력을 키운다', 0], [75, '주행성이 나쁘다\n평탄성이 나쁘다\n양생기간이 길다', 0], [298, '시공성\n경제성\n안전성', 1]];
+    return { bare, order, alt, n, say: R.filter(([i, x, w]) => grade(Q(i), x).isCorrect !== !!w).map(([i, x]) => i + ' ' + JSON.stringify(x)) };
+  });
+  if (g2.bare.length) fail('짧은 제목이나 한 줄 설명이 없는 문항: ' + g2.bare.join(', ')); else ok('모든 문항에 짧은 제목과 한 줄 설명');
+  if (g2.order.length) fail('자리가 정해진 답 채점 이상: ' + g2.order.join(', ')); else ok(`자리를 바꾼 답은 오답 (${g2.n}번 확인)`);
+  if (g2.alt.length || g2.say.length) fail('다르게 쓴 답 채점 이상: ' + g2.alt.concat(g2.say).join(', ')); else ok('시험 용어로 짧게 쓴 답, 한 줄에 이어 쓴 답 채점');
+
+  // 채점한 뒤: 모범답안 목록에 맞힌 것·빠진 것 표시 + 한 줄 설명. 답을 고치기 전에 푼 기록은 지금 답으로 다시 대조
+  await page.evaluate(() => { location.hash = '#/learn/practical'; }); await page.waitForTimeout(700);
+  const g3 = await page.evaluate(async () => {
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms)), id = 'prac_maldda_002', K = window.cnMaldda._keys.prog, read = () => { const b = document.getElementById('prac-result-panel'); return { li: [...b.querySelectorAll('.cn-marks li')].map((x) => x.className.slice(3)).join(), why: b.querySelectorAll('.cn-why').length, old: /예전에 쓰던 문장/.test(b.textContent) }; };
+    window.jumpToPracticalQuestion(id); await wait(200); const t = document.getElementById('prac-input-desc'); t.value = '상부배수층 형성\n지하수위 저하'; window.handleDescInput(t.value); window.submitPracticalAnswer(); await wait(200); const a = read();
+    const p = JSON.parse(localStorage.getItem(K)), keep = JSON.stringify(p); p[id].gradeResult = { isCorrect: false, count: 1, target: 3, matched: ['예전에 쓰던 문장'], missed: ['예전에 쓰던 문장 둘'] }; localStorage.setItem(K, JSON.stringify(p)); window.refreshPracticalUI(); await wait(200); const b = read();
+    localStorage.setItem(K, keep); window.resetCurrentPracticalQuestion(id); return { a, b };
+  });
+  if (g3.a.li !== 'hit,miss,hit,miss' || g3.a.why !== 2 || g3.b.old || g3.b.li !== g3.a.li) fail('채점 결과 화면 이상: ' + JSON.stringify(g3)); else ok('채점 결과: 맞힌 답 · 빠진 답 표시와 한 줄 설명, 예전 기록도 지금 답으로');
+
   // 3) 계산문제: 모든 유형이 정상 숫자를 만든다
   console.log('[3] 계산문제');
   const c = await page.evaluate(() => {
@@ -646,6 +676,14 @@ console.log('[7-10] 글 모음 · 채용공고');
     if (r.status() !== 200 || x.w > 0 || x.h !== 1 || x.c !== u || x.d < 30 || x.bad || x.n < 400) bad.push(u.slice(site.length) + JSON.stringify(x));
   }
   if (urls.length < 25 || bad.length) fail('글 모음 이상: ' + urls.length + ' ' + bad.slice(0, 3).join(' | ')); else ok(`글 모음 ${urls.length - 1}쪽과 사이트맵`);
+  // 서술형 글 8쪽: 모든 문항의 제목·답·한 줄 설명이 지금 자료와 같고, 시험 문제 문장은 그대로 싣지 않음
+  await page.goto(BASE, { waitUntil: 'load' }); await page.waitForTimeout(600);
+  const w8 = await page.evaluate(async () => {
+    const sq = (t) => String(t).replace(/\s+/g, ' ').trim(), db = window.PRACTICAL_EXAM_DB; let n = 0, all = '';
+    for (const k of ['earthwork', 'tunnel', 'pavement', 'harbor', 'concrete', 'general', 'bridge', 'management']) { const d = new DOMParser().parseFromString(await (await fetch('guide/practical-' + k + '.html')).text(), 'text/html'); n += d.querySelectorAll('.it').length; all += ' ' + sq(d.body.textContent); }
+    return { n, db: db.length, miss: db.filter((q) => [q.topic, q.modelAnswer, q.explanation].concat(q.brief ? q.brief.split(/ (?=[②-⑳])/) : []).some((x) => !all.includes(sq(x)))).map((q) => q.rawId), copy: db.filter((q) => sq(q.question).length > 40 && all.includes(sq(q.question))).map((q) => q.rawId) };
+  });
+  if (w8.n !== w8.db || w8.miss.length || w8.copy.length) fail('서술형 글 이상: ' + JSON.stringify(w8)); else ok(`서술형 글 8쪽 = 지금 자료 (${w8.n}문항)`);
   // 글에서 사이트로: 고른 공식·유형·의견 창이 바로 열림
   const jump = async (h, f) => { await page.goto('about:blank'); await page.goto(BASE + h, { waitUntil: 'load' }); await page.waitForTimeout(900); return page.evaluate(f); };
   const a1 = await jump('#/learn/written?f=ssP', () => window.cnWritten._state.cur && window.cnWritten._state.cur.id), a2 = await jump('#/learn/written?s=4', () => window.cnWritten._state.subj), a3 = await jump('#/learn/calc?t=consol', () => window.cnCalc._state.cur.type.id + ' ' + location.hash), a4 = await jump('#/learn/calc?t=zzz', () => !!window.cnCalc._state.cur), a5 = await jump('#/feedback', () => !document.getElementById('feedback-modal').classList.contains('hidden')), a6 = await jump('#/prep/checklist?goal=kwater', () => new Promise((r) => setTimeout(() => r(document.getElementById('target_company_selector').value + ' ' + location.hash), 600)));

@@ -1,0 +1,40 @@
+name: 채용공고 모으기
+on:
+  schedule:
+    - cron: '23 21 * * *'
+    - cron: '41 3 * * *'
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: jobs-data
+env:
+  DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+  GITHUB_TOKEN: ${{ github.token }}
+  FRESH_HOURS: ${{ github.event_name == 'schedule' && '14' || '' }}
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      done: ${{ steps.get.outputs.done }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: get
+        run: bash tools/jobs.sh
+  again:
+    needs: first
+    if: needs.first.outputs.done != 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        turn: [2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tools/jobs.sh
+        env:
+          FRESH_HOURS: '1'
+          LAST: ${{ matrix.turn == 5 && '1' || '' }}

@@ -38,6 +38,25 @@
         cutoff_verify: ['none', '']
       }
     },
+    // 한국수자원공사: 2027년 상반기 일반직 신입 공고문(잡알리오 308558) 본문과 붙임 7 기준 (2027.1.2 확인)
+    kwater: {
+      name: '한국수자원공사 토목',
+      one: '필수 자격은 없습니다. 서류 점수(어학 80점 + 자격증 20점)가 높은 순서로 30배수를 뽑고, 합계가 40점이 안 되면 떨어집니다.',
+      get when() { return kwOpen() ? '어학은 2025년 3월 24일 이후에 본 시험만, 자격증은 이미 딴 것만 인정합니다. 둘 다 원서 마감(2027년 1월 14일 14시) 전에 나와 있어야 합니다.' : '2027년 상반기 원서접수는 1월 14일에 끝났습니다. 그때는 2025년 3월 24일 이후에 본 어학 시험과 마감 전에 딴 자격증만 인정했습니다. 다음 공고의 기준일을 확인하세요.'; },
+      items: {
+        civil_eng: ['score', '인정 자격증은 1개에 10점, 2개까지 20점입니다. 토목기사가 들어갑니다.'],
+        safety: ['score', '건설안전 · 산업안전 · 콘크리트 · 건설재료시험 · 측량및지형공간정보기사도 1개에 10점입니다. 산업기사와 철도토목 · 지적 · 해양공학 · 응용지질기사는 토목 인정 목록에 없습니다.'],
+        toeic: ['score', '서류 100점 중 80점입니다. 토익은 점수 ÷ 990 × 80으로 계산합니다.'],
+        speaking: ['score', '토익 점수로 바꿔 계산합니다. 등급을 고르면 서류 점수를 보여 드려요.'],
+        history: ['none', '기술 직렬에서는 점수에 넣지 않습니다.'],
+        com: ['none', '기술 직렬에서는 점수에 넣지 않습니다.'],
+        gpa: BLIND,
+        major_theory: ['prep', '필기 직무 40문항 중 30문항이 전공(수리수문학 · 토목시공학 · 상하수도공학)입니다. 나머지 10문항은 공사가 하는 사업에서 나옵니다.'],
+        tool: ['none', '서류 점수에 없습니다.'],
+        intern: ['prep', '필기 합격자가 쓰는 자기기술서와 면접에 필요합니다. 수자원공사 체험형 인턴을 마쳤다면 서류 가점이나 면제가 있으니 공고를 보세요.'],
+        cutoff_verify: ['none', '']
+      }
+    },
     ex_corp: {
       name: '한국도로공사 5급 토목',
       one: '토목기사와 어학 기준만 갖추면 모두 필기시험을 봅니다. 서류 점수로 떨어뜨리지 않습니다.',
@@ -212,8 +231,31 @@
   // ---------------------------------------------------------------------
   const TK = 'civil_nav_toeic_score';
   const f1 = (x) => (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, '');
+  // [v15.1] 한국수자원공사 서류 점수. 공고 붙임 7: 어학을 1,000점 기준으로 바꾼 뒤 80점으로 환산, 소수 셋째 자리부터 버림
+  const SK = 'civil_nav_speaking_grade';
+  const SPEAK = { op_al: ['OPIc AL', 942.5], op_ih: ['OPIc IH', 870], op_im3: ['OPIc IM3', 820], op_im2: ['OPIc IM2', 740], op_im1: ['OPIc IM1', 700], op_il: ['OPIc IL', 620], op_nh: ['OPIc NH', 500],
+    ts_ah: ['TOEIC Speaking AH', 975], ts_am: ['TOEIC Speaking AM', 945], ts_al: ['TOEIC Speaking AL', 895], ts_ih: ['TOEIC Speaking IH', 815], ts_im3: ['TOEIC Speaking IM3', 750], ts_im2: ['TOEIC Speaking IM2', 700], ts_im1: ['TOEIC Speaking IM1', 660], ts_il: ['TOEIC Speaking IL', 600], ts_nh: ['TOEIC Speaking NH', 480] };
+  const speakOf = () => SPEAK[get(SK, '')] || null;
+  window.cnSpeakName = () => (speakOf() || [''])[0];
+  const cut2 = (x) => Math.floor(x * 100 + 1e-6) / 100;
+  const f2 = (x) => x.toFixed(2).replace(/\.?0+$/, '');
+  const kwLang = (eq) => cut2(cut2(eq / 990 * 1000) * 80 / 1000);   // 예: 850 → 858.58 → 68.68
+  const KW_ADD = ['eng_con', 'eng_mat', 'eng_sur', 'pe_civil'];      // 추가 자격 칸에서 토목 직렬이 인정하는 것 (기술사는 종목 확인 필요)
+  const kwCert = (civil, safety, add) => (civil ? 1 : 0) + (safety === 'both' ? 2 : (safety === 'const_safety' || safety === 'ind_safety') ? 1 : 0) + (KW_ADD.includes(add) ? 1 : 0);
+  // eq: 토익 기준 점수. 점수 없이 '기준 점수 이상'만 고른 사람은 700점으로 낮춰 잡고 '이상'이라고 적음
+  function kwScore(ts, sp, atLeast700, certs) {
+    const exact = Math.max(ts || 0, sp || 0), eq = exact || (atLeast700 ? 700 : 0), lang = eq ? kwLang(eq) : 0, lic = Math.min(2, certs) * 10;
+    return { eq, more: !exact && eq > 0, lang, lic, sum: cut2(lang + lic) };
+  }
+  const kwNeed = (lic) => { for (let s = 10; s <= 990; s += 5) if (kwLang(s) + lic >= 40) return s; return 990; };   // 40점을 넘기는 토익 점수
+  function kwNow() {   // 지금 화면에 고른 값으로
+    const v = (i) => { const e = $(i); return e ? e.value : 'none'; }, c = (i) => { const e = $(i); return !!(e && e.checked); };
+    return kwScore(toeicVal(), (speakOf() || [0, 0])[1], c('chk_toeic') || c('chk_speaking'), kwCert(v('sel_civil_eng_state') === 'certified', v('sel_safety_type'), v('sel_add_license')));
+  }
+  window.cnKwater = { score: kwScore, lang: kwLang, need: kwNeed, cert: kwCert, speak: SPEAK };
   function toeicLine(k, s) {
     if (k === 'korail') { const v = Math.min(s, 850) / 850 * 40; return `코레일 서류 어학 점수: ${f1(v)}점 / 40점` + (s >= 850 ? ' (만점)' : ` · 만점까지 ${850 - s}점`); }
+    if (k === 'kwater') { const w = kwNow(); return `수자원공사 서류 어학 점수: ${f2(kwLang(s))}점 / 80점 · 자격증 ${w.lic}점을 더하면 ${f2(cut2(kwLang(s) + w.lic))}점` + (kwLang(s) + w.lic < 40 ? ' (40점 미만은 탈락)' : ''); }
     if (k === 'lh_corp') return s >= 565 ? `LH 서류 어학 점수: ${f1(s / 990 * 70)}점 / 70점` : 'LH 서류 어학 점수: 기본 28점 / 70점 (565점부터 점수에 따라 올라갑니다)';
     if (k === 'ex_corp') return s >= 700 ? '도로공사 어학 기준(700점)을 넘었습니다.' : `도로공사 어학 기준(700점)까지 ${700 - s}점 남았습니다.`;
     if (k === 'molit_7' || k === 'loc_7') return s >= 700 ? '7급 영어 기준(700점)을 넘었습니다.' : `7급 영어 기준(700점)까지 ${700 - s}점 남았습니다.`;
@@ -223,17 +265,27 @@
   window.cnToeicLine = toeicLine;
   function toeicVal() { const s = parseInt(get(TK, ''), 10); return s > 0 && s <= 990 ? s : 0; }
   window.cnToeicScore = toeicVal;
-  function toeicOut() { const o = $('cn-toeic-out'); if (!o) return; const s = toeicVal(); o.hidden = !s; o.textContent = s ? toeicLine(goalKey(), s) : ''; }
+  function toeicOut() {
+    const o = $('cn-toeic-out'), i = $('cn-toeic-score'); if (!o) return; const s = toeicVal(), bad = !s && i && i.value.trim() !== '';
+    o.hidden = !s && !bad; o.textContent = bad ? '토익 점수는 10~990 사이로 넣어 주세요.' : s ? toeicLine(goalKey(), s) : '';
+    // 말하기 등급 → 서류 점수 (지금은 수자원공사만 환산표를 공개)
+    const b = $('cn-sp-box'), p = $('cn-sp-out'), g = speakOf(), on = goalKey() === 'kwater'; if (!b) return;
+    b.hidden = !on; if (p) { p.hidden = !on || !g; p.textContent = g ? `${g[0]} → 토익 ${g[1]}점으로 계산 → 어학 ${f2(kwLang(g[1]))}점 / 80점` + (s ? (s >= g[1] ? ' · 토익 점수가 더 높아 토익으로 계산합니다' : ' · 토익보다 높아 이 점수로 계산합니다') : '') : ''; }
+  }
   document.addEventListener('input', (e) => {
     if (e.target.id !== 'cn-toeic-score') return;
-    const raw = e.target.value.trim(), s = parseInt(raw, 10);
-    if (raw && (!(s > 0) || s > 990)) { put(TK, ''); const o = $('cn-toeic-out'); o.hidden = false; o.textContent = '토익 점수는 10~990 사이로 넣어 주세요.'; return; }
-    put(TK, raw ? String(s) : ''); toeicOut();
-    const c = $('chk_toeic'); if (c && raw) c.checked = s >= 700;
+    const s = parseInt(e.target.value.trim(), 10), ok = s > 0 && s <= 990;
+    put(TK, ok ? String(s) : ''); toeicOut();
+    const c = $('chk_toeic'); if (c) c.checked = ok && s >= 700;   // 점수를 지우거나 잘못 넣으면 표시도 끔
     if (typeof window.calculateScore === 'function') window.calculateScore();
   });
-  function restoreToeic() { const i = $('cn-toeic-score'); if (i && document.activeElement !== i) i.value = toeicVal() || ''; }
-  window.cnResetToeic = () => { put(TK, ''); restoreToeic(); toeicOut(); };
+  document.addEventListener('change', (e) => {
+    if (e.target.id !== 'cn-sp-grade') return;
+    put(SK, e.target.value); const g = speakOf(), c = $('chk_speaking'); if (c) c.checked = !!g && g[1] >= 700;   // 칸의 기준: TOEIC Speaking IM2 · OPIc IM1 이상
+    toeicOut(); if (typeof window.calculateScore === 'function') window.calculateScore();
+  });
+  function restoreToeic() { const i = $('cn-toeic-score'); if (i && document.activeElement !== i) i.value = toeicVal() || ''; const g = $('cn-sp-grade'); if (g) g.value = speakOf() ? get(SK, '') : ''; }
+  window.cnResetToeic = () => { put(TK, ''); put(SK, ''); restoreToeic(); toeicOut(); };
 
   // ---------------------------------------------------------------------
   // 3) 점검 결과를 쉬운 말로: 갖춘 것 · 남은 것 · 지금 할 일 하나
@@ -252,18 +304,23 @@
     const h = p.selHistVal, cs = p.safetyType === 'const_safety' || p.safetyType === 'both';
     const pick = (n) => { const e = $(n); return !!(e && e.checked); };
     return {
-      ts, civil, state: p.civilEngState || 'none', safety: !!p.hasSafety, add: p.addLicVal || 'none', grade: p.addLicGrade || 'none',
+      ts, sp: (speakOf() || [0, 0])[1], kwCert: kwCert(civil, p.safetyType, p.addLicVal), pe: p.addLicVal === 'pe_civil', civil, state: p.civilEngState || 'none', safety: !!p.hasSafety, add: p.addLicVal || 'none', grade: p.addLicGrade || 'none',
       anyEng: civil || !!p.hasSafety || p.addLicGrade === 'engineer', rail: p.addLicVal === 'eng_rail',
       lhEng: civil || cs || lhList.includes(p.addLicVal) || String(p.addLicVal || '').indexOf('pe_') === 0,
       lang: !!p.hasToeic || ts >= 700, speak: !!p.hasSpeaking, h3: ['lv1', 'lv2', 'lv3'].includes(h), h2: ['lv1', 'lv2'].includes(h), h, com: !!p.hasCom,
       eng: civil || !!p.isRecognizedEng, ind: !!p.isRecognizedInd, gpa: !!p.hasGpa, tool: !!p.hasTool, intern: !!p.hasIntern, theory: pick('chk_major_theory')
     };
   }
+  const kwOf = (f) => kwScore(f.ts, f.sp, f.lang || f.speak, f.kwCert);
+  const kwOpen = () => Date.now() < Date.parse('2027-01-14T14:00:00+09:00'), KW_EXAM = '2027-01-30';   // 원서 마감 · 필기 (지나면 안내가 다음 공고 기준으로 바뀜)
+  window.cnKwater.open = kwOpen;
+  window.cnKwaterScore = (p) => kwOf(facts(p || {}));
   // [이름, 갖췄는지]
   function haveList(k, f) {
     const lic = f.civil ? '토목기사' : (f.safety ? '안전기사' : '기사 자격증');
     switch (k) {
       case 'korail': return { must: [], pts: [[f.ts ? `토익 ${f.ts}점 → ${f1(Math.min(f.ts, 850) / 850 * 40)}점` : '어학 성적 (40점)', f.ts > 0 || f.lang || f.speak], [f.anyEng ? lic : '기사 자격증', f.anyEng], ['한국사 또는 컴활', f.h3 || f.com], ['철도토목기사', f.rail]] };
+      case 'kwater': { const w = kwOf(f); return { must: [], pts: [[w.eq ? `어학 ${f2(w.lang)}점${w.more ? ' 이상' : ''} / 80점` : '어학 성적 (80점)', w.eq > 0], ['인정 자격증 1개째 (10점)', w.lic >= 10], ['인정 자격증 2개째 (10점)', w.lic >= 20], [`서류 합계 40점 채우기 (지금 ${f2(w.sum)}점${w.more ? ' 이상' : ''})`, w.sum >= 40]] }; }
       case 'ex_corp': return { must: [['토목기사', f.civil], ['인정 어학 1개', f.lang || f.speak]], pts: [] };
       case 'lh_corp': return { must: [['인정 기사 9종 중 1개', f.lhEng]], pts: [[f.ts ? `토익 ${f.ts}점 → ${f.ts >= 565 ? f1(f.ts / 990 * 70) : 28}점` : '어학 성적 (70점)', f.ts >= 565 || f.lang], ['한능검 2급 이상', f.h2], ['컴활 1·2급', f.com]] };
       case 'nat_9': case 'seoul_9': return { must: [['한능검 심화 3급 이상', f.h3]], pts: [['기사·산업기사 가산점 5%', f.eng || f.ind]] };
@@ -291,6 +348,16 @@
       if (f.ts && f.ts < 850) return [`토익 ${f.ts}점을 850점까지 올리기`, `지금 어학 점수는 ${f1(f.ts / 850 * 40)}점입니다. 850점이면 40점 만점입니다.`, w];
       if (!f.rail) return ['철도토목기사 준비하기', '철도 직무 자격증은 일반 자격증과 따로 점수를 줍니다. 원점수 최대 8점(환산 24점)입니다.', w];
       return ['필기 70문항 준비하기', 'NCS 30 · 토목일반 30 · 철도법령 10문항을 70분에 풉니다. 실기(레일 절손 시 응급조치)도 미리 읽어 두세요.', w];
+    }
+    if (k === 'kwater') {
+      const t = today(), s = kwOf(f), open = kwOpen(), w = open ? '2027년 1월 14일 14시 원서 마감 전까지 나온 성적과 자격증만 인정' : '다음 공고의 접수 마감일 전까지 (지난 공고 마감 2027년 1월 14일)';
+      if (!open && t <= KW_EXAM && s.sum >= 40) return ['필기(1월 30일) 준비하기', '서류 발표는 1월 21일입니다. 합격하면 NCS 40문항과 직무 40문항을 각각 40분에 풉니다. 전공 30문항은 수리수문학 · 토목시공학 · 상하수도공학에서 나옵니다.', '필기 2027년 1월 30일'];
+      if (!s.eq) return [open ? '갖고 있는 어학 성적 찾기' : '어학 성적 만들기', '서류 100점 중 80점이 어학입니다. 어학이 없으면 자격증을 2개 채워도 20점이라 떨어집니다.' + (open ? ' 2025년 3월 24일 이후에 본 토익 · TOEIC Speaking · OPIc · TEPS 성적이 있는지 확인하세요.' : ' 토익 · TOEIC Speaking · OPIc · TEPS 중에서 자신 있는 시험을 고르세요.'), w];
+      if (s.sum < 40) return ['서류 40점 채우기', `지금 ${f2(s.sum)}점입니다. 토익 ${kwNeed(s.lic)}점부터 40점을 채웁니다.` + (s.lic < 20 ? ' 인정 자격증은 1개에 10점입니다.' : ''), w];
+      if (open) return [t < '2027-01-07' ? '지원할 유역 한 곳 정하기' : '원서 쓰기 (유역 한 곳만 선택)', '한강 29 · 금강 14 · 영산강·섬진강 30 · 낙동강 28명 중 한 곳만 지원할 수 있습니다. 뽑힌 유역에서 10년 이상 근무하는 것이 원칙이니 살 곳부터 생각하세요.', '원서접수 2027년 1월 7일 ~ 14일 14시'];
+      if (!f.civil) return civilStep(f, '인정 자격증은 1개에 10점입니다.').concat(w);
+      if (s.lic < 20) return ['인정 자격증 하나 더 따기', '건설안전 · 산업안전 · 콘크리트 · 건설재료시험 · 측량및지형공간정보기사 중 하나면 10점이 더 붙습니다.', w];
+      return ['어학 점수 더 올리기', '어학은 만점까지 점수에 비례해 올라갑니다. 토익 100점을 올리면 서류가 약 8점 늘어납니다.', w];
     }
     if (k === 'ex_corp') {
       const w = LAST + ' (지난 공고 마감 2026년 9월 22일)';
@@ -344,8 +411,8 @@
     }
     return null;
   }
-  const EXAM = { korail: 'NCS 30 + 토목 30 + 철도법령 10', ex_corp: 'NCS + 토목 전공', lh_corp: 'NCS + 전공 6과목', nat_9: '4과목 100문항 · 110분', seoul_9: '4과목 100문항 · 110분', molit_7: 'PSAT + 전공 4과목', loc_7: 'PSAT(국어 대체) + 전공 4과목', const_major: '직무면접 · PT면접', design_major: '역학 구술 · 포트폴리오', safety_major: '안전 법령 · 위험성평가' };
-  const ROUND = { korail: '2027 상반기 공고 예정 (2월 계획)', ex_corp: '지난 공고 마감 (2026.9.22) · 다음 공고 대기', lh_corp: '지난 공고 마감 (2026.9.29) · 다음 공고 대기', nat_9: '접수 2027.1.25~1.29 · 필기 3.27', seoul_9: '접수 2027.3.22~3.26 · 필기 6.19', molit_7: 'PSAT 접수 5.17~5.21 · 공채 접수 7.12~7.16', loc_7: '접수 2027.7.12~7.16 · 필기 10.16', const_major: '회사별 공고 확인', design_major: '회사별 공고 확인', safety_major: '회사별 공고 확인' };
+  const EXAM = { korail: 'NCS 30 + 토목 30 + 철도법령 10', kwater: 'NCS 40 + 전공 30 + 수행사업 10 · 80분', ex_corp: 'NCS + 토목 전공', lh_corp: 'NCS + 전공 6과목', nat_9: '4과목 100문항 · 110분', seoul_9: '4과목 100문항 · 110분', molit_7: 'PSAT + 전공 4과목', loc_7: 'PSAT(국어 대체) + 전공 4과목', const_major: '직무면접 · PT면접', design_major: '역학 구술 · 포트폴리오', safety_major: '안전 법령 · 위험성평가' };
+  const ROUND = { korail: '2027 상반기 공고 예정 (2월 계획)', get kwater() { const t = today(); return kwOpen() ? '접수 2027.1.7~1.14 14시 · 필기 1.30' : t <= KW_EXAM ? '접수 마감 (1.14) · 필기 2027.1.30' : '지난 공고 마감 (2027.1.14) · 다음 공고 대기'; }, ex_corp: '지난 공고 마감 (2026.9.22) · 다음 공고 대기', lh_corp: '지난 공고 마감 (2026.9.29) · 다음 공고 대기', nat_9: '접수 2027.1.25~1.29 · 필기 3.27', seoul_9: '접수 2027.3.22~3.26 · 필기 6.19', molit_7: 'PSAT 접수 5.17~5.21 · 공채 접수 7.12~7.16', loc_7: '접수 2027.7.12~7.16 · 필기 10.16', const_major: '회사별 공고 확인', design_major: '회사별 공고 확인', safety_major: '회사별 공고 확인' };
   // 기존 판정(v)에 쉬운 말을 덮어씀. isEligible 같은 판정값은 그대로 둠
   window.cnPlainVerdict = function (v, k, p) {
     const g = GOALS[k]; if (!g || !v) return v;
@@ -355,10 +422,16 @@
     if (miss.length) { o.tierBadgeText = `🟡 필수 요건 ${miss.length}개 남음`; o.statusSummaryText = `아직 없는 필수 요건: ${miss.join(', ')}`; }
     else if (L.must.length) { o.tierBadgeText = '🟢 필수 요건 충족'; o.statusSummaryText = '필수 요건을 모두 갖췄습니다.' + (left.length ? ` 더 올릴 수 있는 점수: ${left.join(', ')}` : ' 이제 필기와 면접에 집중하세요.'); }
     else if (k === 'korail') { o.tierBadgeText = `${left.length ? '🟡' : '🟢'} 지원 가능 · 점수 항목 ${got}/${n}`; o.statusSummaryText = '코레일은 필수 자격 없이 지원할 수 있습니다. ' + (left.length ? `서류 점수에서 비어 있는 항목: ${left.join(', ')}` : '서류 점수 항목도 모두 갖췄습니다.'); }
+    else if (k === 'kwater') {
+      const s = kwOf(f), more = s.more ? ' 이상' : '';
+      o.tierBadgeText = s.sum >= 40 ? `🟢 필수 자격 없음 · 서류 ${f2(s.sum)}점${more}` : `🔴 서류 ${f2(s.sum)}점 · 40점 미만은 탈락`;
+      o.statusSummaryText = s.sum >= 40 ? `수자원공사는 필수 자격 없이 지원할 수 있습니다. 어학 ${f2(s.lang)}점${more} + 자격증 ${s.lic}점으로 계산했습니다. 서류는 점수가 높은 순서로 30배수를 뽑습니다.` + (s.more ? ' 점수를 몰라 토익 700점으로 계산한 값입니다. 토익 점수나 말하기 등급을 넣으면 정확해집니다.' : '') : `수자원공사는 필수 자격이 없지만 서류 합계가 40점이 안 되면 떨어집니다. 어학 ${f2(s.lang)}점 + 자격증 ${s.lic}점이라 지금은 모자랍니다. 토익 ${kwNeed(s.lic)}점부터 40점을 채웁니다.`;
+      if (f.pe) o.statusSummaryText += ' 기술사는 종목에 따라 인정 여부가 다르니 공고 붙임 7에서 확인하세요.';
+    }
     else { o.tierBadgeText = `⚪ 준비 항목 ${got}/${n}`; o.statusSummaryText = left.length ? `더 준비하면 좋은 것: ${left.join(', ')}` : '기본 준비 항목을 모두 갖췄습니다. 지원할 회사의 공고를 찾아보세요.'; }
     const needCheck = (k === 'ex_corp' || k === 'lh_corp') && !miss.length && !p.cutoffVerified;
     if (needCheck) o.statusSummaryText += ' 단, 취득일이 공고의 인정 기준일 안인지 원문에서 확인하세요.';
-    o.isEligible = !miss.length && !isPrep;
+    o.isEligible = !miss.length && !isPrep && !(k === 'kwater' && kwOf(f).sum < 40);   // 40점 미만이면 초록 표시를 하지 않음
     o.needsVerify = false;
     o.roundAvailabilityText = ROUND[k]; o.examBadgeText = EXAM[k];
     o.bonusBadgeText = isPrep ? '우대 사항은 회사 공고 확인' : !n ? (f.h3 || f.com || f.safety ? '부가가점 자격 있음 (공고 확인)' : '부가가점은 공고 붙임 확인') : (n === 1 ? (got ? L.pts[0][0] + ' 있음' : L.pts[0][0] + ' 없음') : `${got}/${n}개 갖춤`);
@@ -367,6 +440,7 @@
     return o;
   };
   window.cnRenderHave = function (v) {
+    toeicOut();   // 자격증을 바꾸면 합계도 다시
     const el = $('cn-have'); if (!el) return;
     const L = v && v.cnHave; if (!L) { el.innerHTML = ''; return; }
     const row = (t, a) => (a.length ? `<div class="cn-have-g"><span class="cn-have-h">${t}</span><ul>${a.map((x) => `<li class="${x[1] ? 'is-on' : ''}"><i aria-hidden="true">${x[1] ? '✓' : '·'}</i><span>${esc(x[0])}</span><em class="sr-only">${x[1] ? ' 갖춤' : ' 아직 없음'}</em></li>`).join('')}</ul></div>` : '');
@@ -381,6 +455,8 @@
   const QA = [
     [/말따먹기|서술형|필답형|실기\s*(공부|문제|기출)|기출\s*문제/, '말따먹기(실기 서술형) 315제 풀기', '검색 · 과목별 · 오늘의 10문제 · 회차별 실전모드 · 암기 카드', '#/learn/practical'],
     [/계산\s*(문제|형|연습)/, '실기 계산문제 55개 유형 연습', '풀 때마다 숫자가 바뀌고 풀이를 단계별로 보여 줍니다', '#/learn/calc'],
+    [/필기(?!구)|CBT/i, '필기 공식·계산 연습 (6과목 106개)', '네 개의 보기에서 고르고, 틀리면 어떤 실수를 했는지 알려 줍니다. 외우기 카드와 공식 모음도 있어요', '#/learn/written', 'wf:mix'],
+    [/응용\s*역학|측량학|수리\s*수문|수리학|상하수도|철근\s*콘크리트\s*(공식|계산|필기)|토질\s*(공식|필기)|공식(?!\s*(사이트|홈|누리집|공고|채용|발표|일정|자료|문서|계정|페이지))/, '필기 과목별 공식 외우기와 계산 연습', '응용역학 · 측량학 · 수리수문학 · 철근콘크리트 · 토질 · 상하수도를 과목별로 고를 수 있습니다', '#/learn/written', 'wf:card'],
     [/오답|틀린/, '틀린 문제만 골라 다시 풀기', '말따먹기에서 틀린 문제를 모아 다시 풉니다', '#/learn/practical', 'mp:wrongs'],
     [/암기|플래시\s*카드/, '암기 카드로 넘겨 보기', '글자를 치지 않고 문제와 정답만 넘겨 봅니다', '#/learn/practical', 'mp:card'],
     [/실전\s*모드|모의|회차/, '회차별 실전모드', '한 회차를 끝까지 풀고 한 번에 채점합니다', '#/learn/practical', 'mp:round'],
@@ -392,9 +468,14 @@
     [/합격\s*률/, '토목기사 합격률: 필기 33.4% · 실기 45.1%', '2025년 시행분 · 한국산업인력공단 2026 국가기술자격 통계연보', '#/learn/exam'],
     [/합격\s*(기준|점수|선)|과락|커트라인/, '토목기사 합격 기준', '필기: 과목마다 40점 이상, 평균 60점 이상 / 실기: 60점 이상', '#/learn/exam'],
     [/^(?!.*기술사).*(응시\s*자격|졸업\s*예정|재학생)/, '토목기사 응시자격 확인하는 순서', '4학년 재학생은 대부분 졸업예정자로 봅니다. 큐넷 응시자격 자가진단에서 먼저 확인하세요', '#/learn/exam'],
-    [/기술사/, '기술사 응시자격 (2027년 시험부터 완화)', '4년제 관련학과 졸업 뒤 실무 6년 → 5년. 기사 취득 뒤 실무 4년은 그대로입니다', '#/prep/intel#pe-rule-2027'],
+    [/기술사/, '기술사 시험: 응시자격과 시험 방식', '기사 취득 뒤 실무 4년, 4년제 졸업 뒤 5년(2027년 시험부터). 필기는 모두 400분, 면접은 30분 정도입니다', '#/careers/lifelong#cn-pe'],
+    [/역량\s*지수|(기술인|기술자)\s*등급|등급\s*계산|초급|중급\s*기술|고급\s*기술|특급/, '건설기술인 등급 계산', '자격 · 학력 · 경력을 넣으면 지금 등급과 다음 등급까지 필요한 경력이 나옵니다', '#/careers/lifelong#cn-grade-box'],
+    [/전단력|휨\s*모멘트|sfd|bmd|단순보|캔틸레버|보\s*(그림|해석)/i, '하중을 움직여 보는 전단력도 · 휨모멘트도', '단순보 · 캔틸레버 · 양단 고정 · 고정–이동을 고르고 하중을 끌어 옮겨 보세요', '#/learn/beam#beam-viz'],
+    [/횡단면도|배근도|표제란|축척|도면/, '그림으로 보는 도면 (도로 · 옹벽 · 교량 · 표제란)', '번호를 누르면 이름과 읽는 법이 나옵니다. 이름 맞히기와 축척 계산도 할 수 있어요', '#/learn/basics#cn-draw-h'],
+    [/새내기|신입생|1학년|입학|노트북/, '입학 전에 챙길 것', '복습할 수학 · 물리, 시험에 쓸 수 있는 계산기, 노트북 고르는 기준', '#/learn/basics#cn-fresh'],
+    [/대학원|연구실|컨택|석사/, '연구실에 처음 보내는 메일 글', '빈칸만 바꿔 쓰는 메일과 면담에서 물어볼 것', '#/careers/grad#cn-labmail'],
     [/도면|용어/, '도면 읽는 순서와 토목 용어 50개', '표제란 → 평면 → 종단 → 횡단 → 상세 순서로 읽습니다', '#/learn/basics'],
-    [/토익|어학|toeic|텝스|오픽|토스|opic/i, '토익 점수를 서류 점수로 바꿔 보기', '코레일은 850점이면 40점 만점, LH는 70점 배점, 도로공사와 7급은 700점 이상 필요', '#/prep/checklist#cn-toeic-score'],
+    [/토익|어학|toeic|텝스|오픽|토스|opic/i, '토익 점수를 서류 점수로 바꿔 보기', '코레일은 850점이면 40점 만점, 수자원공사는 80점 · LH는 70점 배점, 도로공사와 7급은 700점 이상 필요', '#/prep/checklist#cn-toeic-score'],
     [/수자원\s*공사|k-?water|수공(?!학)/i, '한국수자원공사(K-water) 토목 채용 기준', '2027년 상반기: 접수 1월 7~14일(마지막 날 14시), 토목 101명. 필수 자격 없이 서류(어학 80점 + 자격증 20점)로 30배수를 뽑고 필기는 1월 30일입니다', '#/prep/intel#intel-kwater'],
     [/철도\s*공단/, '국가철도공단 채용 기준', '이 사이트에는 아직 정리되어 있지 않습니다. 알리오에서 공단 공고 원문을 확인하세요', '#/prep/intel#official-bookmarks-map'],
     [/경력\s*신고|최초\s*교육|기본\s*교육|법정\s*교육|기술인\s*교육|교육\s*이수|입사/, '입사 첫 달 체크리스트', '건설기술인 경력 신고 · 법정 기본교육과 최초교육 · 회사 규정 익히기', '#/planner/firstjob'],
@@ -430,7 +511,7 @@
     });
   }
   function goalAnswers(q) {
-    const keys = /코레일|철도공사/.test(q) ? ['korail'] : /도로공사|도공(?!단)/.test(q) ? ['ex_corp'] : /(^|[^a-z])lh([^a-z]|$)|토지주택/i.test(q) ? ['lh_corp']
+    const keys = /코레일|철도공사/.test(q) ? ['korail'] : /수자원\s*공사|k-?water|수공(?!학)/i.test(q) ? ['kwater'] : /도로공사|도공(?!단)/.test(q) ? ['ex_corp'] : /(^|[^a-z])lh([^a-z]|$)|토지주택/i.test(q) ? ['lh_corp']
       : /9급/.test(q) ? (/지방/.test(q) ? ['seoul_9'] : /국가/.test(q) ? ['nat_9'] : ['nat_9', 'seoul_9'])
       : /7급/.test(q) ? (/지방/.test(q) ? ['loc_7'] : ['molit_7']) : /시공사|건설사|현대건설|대우건설/.test(q) ? ['const_major'] : /설계사|엔지니어링사/.test(q) ? ['design_major'] : /안전\s*관리자|건설안전|시설물\s*진단/.test(q) ? ['safety_major'] : [];
     return keys.map((k) => ({ title: GOALS[k].name + ' — 필요한 것과 내 상태 점검', desc: GOALS[k].one, pillar: '바로 답', hash: '#/prep/checklist', action: 'quick:goal:' + k, quick: true }));
@@ -453,6 +534,7 @@
       else if (typeof window.showQuickToast === 'function') window.showQuickToast('Ctrl 키(맥은 ⌘)를 누른 채 + 또는 − 키를 누르면 글자 크기가 바뀝니다.');
       return;
     }
+    if (k === 'wf') { const [m, id] = v.split(':'), W = window.cnWritten; if (!W) { location.hash = '#/learn/written'; return; } W.start(/^\d$/.test(m) ? { subj: +m } : m === 'one' ? { mode: 'one', arg: id } : m === 'card' || m === 'list' ? { tab: m } : { mode: m || 'mix' }); return; }   // 필기 공식·계산: wf:0~5(과목) · wf:today · wf:wrong · wf:card · wf:one:공식
     if (k === 'mp') { if (typeof window.cnMalddaGo === 'function') window.cnMalddaGo(v); else location.hash = hash; return; }
     if (k === 'sched') { put('civil_nav_sched_cat', v); go('#/', () => { if (window.cnOps) window.cnOps.renderSchedule(); if (typeof window.scrollToSubSection === 'function') window.scrollToSubSection('cn-upcoming'); }); return; }
     if (k === 'goal') { go('#/prep/checklist', () => { const s = $('target_company_selector'); if (!s) return; if (s.value !== v) { s.value = v; showNone = false; if (typeof window.onTargetCompanyChange === 'function') window.onTargetCompanyChange(); applyGoal(); } const t = $('cn-goal'); if (t) t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); return; }
@@ -617,17 +699,17 @@
     }
     if (cur.k === 'two') return { cur, text: '말따먹기 오답 · 헷갈림 문제', go: '#/learn/practical', act: 'mp:wrongs', sub: '계산문제 실전 5제는 이틀에 한 번' };
     if (cur.k === 'mock') return { cur, text: '회차별 실전모드', go: '#/learn/practical', act: 'mp:round', sub: '1주에 2~3회, 계산문제와 함께 시간을 재고 풀기' };
-    if (cur.k === 'subj') { const g = SGO[cur.s]; return { cur, text: cur.s + ' (' + (dd(t, cur.b) ? mw(cur.b) + '까지' : '오늘까지') + ')', go: g ? g[0] : '#/prep/checklist#civil-pe-planner', btn: g ? g[1] : '6과목 점수 점검하기', sub: '개념을 짧게 보고, 가진 기출문제집을 과목별로 반복하세요' }; }
+    if (cur.k === 'subj') { const g = SGO[cur.s]; return { cur, text: cur.s + ' (' + (dd(t, cur.b) ? mw(cur.b) + '까지' : '오늘까지') + ')', go: g ? g[0] : '#/prep/checklist#civil-pe-planner', btn: g ? g[1] : '6과목 점수 점검하기', act: g ? g[2] : '', sub: '개념을 짧게 보고, 가진 기출문제집을 과목별로 반복하세요' }; }
     if (cur.k === 'past') return { cur, text: '기출 한 회 시간 재고 풀기', go: '#/prep/checklist#civil-pe-planner', btn: '과목별 점수 넣어 과락 점검하기', sub: '틀린 문제는 그날 개념까지 다시 보기' };
-    return { cur, text: '공식 모음과 오답만 보기', go: p.kind === 'p' ? '#/learn/calc' : '#/learn/exam#exam-day', btn: p.kind === 'p' ? '공식 모음 보기' : '시험장 준비물 보기', sub: '신분증 · 계산기 · 시험장 위치 확인' };
+    return { cur, text: '공식 모음과 오답만 보기', go: p.kind === 'p' ? '#/learn/calc' : '#/learn/written', btn: p.kind === 'p' ? '공식 모음 보기' : '틀린 공식 다시 풀기', act: p.kind === 'p' ? '' : 'wf:wrong', sub: '신분증 · 계산기 · 시험장 위치 확인' };
   }
   // 필기 과목 가운데 이 사이트에서 바로 연습할 수 있는 것
-  const SGO = { '응용역학': ['#/learn/beam', '단순보 손계산 연습하기'], '철근콘크리트 및 강구조': ['#/learn/calc', '계산문제로 연습하기'], '토질 및 기초': ['#/learn/calc', '계산문제로 연습하기'] };
+  const SGO = {}; ['응용역학', '측량학', '수리학 및 수문학', '철근콘크리트 및 강구조', '토질 및 기초', '상하수도공학'].forEach((s, i) => { SGO[s] = ['#/learn/written', '이 과목 공식·계산 풀기', 'wf:' + i]; });
   const DO = {
     one: (c, td) => (td ? `말따먹기 하루 ${td.day}문항${td.many ? ' (2회 이상 나온 문항부터)' : ''} · ` + (td.wk > 20 ? '계산문제 하루 5문제' : `계산문제 1주에 ${td.wk}유형`) : '말따먹기와 계산문제를 처음부터 한 번씩'),
     two: () => '틀린 문제와 헷갈림 문제만 다시 · 계산문제 실전 5제를 이틀에 한 번',
     mock: () => '회차별 실전모드를 1주에 2~3회 · 계산문제와 함께 3시간 재고 풀기',
-    subj: () => '개념을 짧게 보고 기출을 과목별로 반복 · 공식은 한 장에 모으기',
+    subj: () => '개념을 짧게 보고 기출을 과목별로 반복 · 공식은 이 사이트의 필기 공식·계산으로 외우기',
     past: () => '여러 회차를 시간 재고 풀기 · 40점 아래로 내려가는 과목부터 다시 보기',
     last: () => '새 문제는 멈추고 공식과 오답만 · 신분증, 허용 기종 계산기(리셋), 시험장 위치 확인'
   };

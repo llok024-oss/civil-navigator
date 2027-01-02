@@ -4,7 +4,7 @@
 import { chromium } from 'playwright';
 
 const BASE = process.env.BASE_URL || 'http://localhost:8080/';
-const ROUTES = ['#/', '#/learn/practical', '#/learn/calc', '#/learn/exam', '#/learn/basics', '#/learn/course', '#/learn/beam',
+const ROUTES = ['#/', '#/learn/practical', '#/learn/calc', '#/learn/written', '#/learn/exam', '#/learn/basics', '#/learn/course', '#/learn/beam',
   '#/careers/paths', '#/careers/explorer', '#/careers/grad', '#/careers/lifecycle', '#/careers/lifelong', '#/careers/pivoting',
   '#/careers/bridge_struct', '#/prep/checklist', '#/prep/intel', '#/prep/docs', '#/prep/interview', '#/planner', '#/grade',
   '#/grade/senior', '#/planner/firstjob', '#/all'];
@@ -395,9 +395,9 @@ console.log('[7-4] 올림 계산 · 진로 탐색 · 일정 데이터');
   const sch = await page.evaluate(() => {
     const d = /^20\d\d-\d\d-\d\d$/, seen = new Set(), bad = [], a = window.CN_SCHEDULE.items;
     for (const x of a) { const k = x.title + x.date; if (!d.test(x.date) || isNaN(new Date(x.date)) || (x.end && (!d.test(x.end) || x.end < x.date)) || !/^https:\/\//.test(x.link) || !x.who || seen.has(k)) bad.push(x.title); seen.add(k); }
-    return { n: a.length, bad, kw: (window.cnQuick('수자원공사')[0] || {}).title };
+    return { n: a.length, bad, kw: window.cnQuick('수자원공사').map((x) => x.title).join(' | ') };
   });
-  if (sch.bad.length || !/K-water/.test(sch.kw || '')) fail('일정 데이터 이상: ' + JSON.stringify(sch)); else ok(`일정 데이터 ${sch.n}건 형식 정상`);
+  if (sch.bad.length || !/한국수자원공사 토목 — .*K-water/.test(sch.kw || '')) fail('일정 데이터 이상: ' + JSON.stringify(sch)); else ok(`일정 데이터 ${sch.n}건 형식 정상`);
   if (errors.length) fail('올림 계산 · 진로 탐색 스크립트 오류: ' + errors.join(' | '));
   await ctx.close();
 }
@@ -415,7 +415,7 @@ console.log('[7-5] 저장한 것이 제자리에 보이는지 · 목표별 과�
   await page.evaluate(() => { location.hash = '#/prep/checklist'; }); await page.waitForTimeout(900);
   const wrong = await page.evaluate(() => {
     const s = document.getElementById('target_company_selector'), out = [];
-    const want = { molit_7: ['토익', '한능검'], const_major: [], nat_9: ['한능검'], design_major: [], loc_7: ['토익', '한능검'], seoul_9: ['한능검'], lh_corp: ['토목기사'], ex_corp: ['토목기사', '어학'], korail: [] };
+    const want = { molit_7: ['토익', '한능검'], const_major: [], nat_9: ['한능검'], design_major: [], loc_7: ['토익', '한능검'], seoul_9: ['한능검'], lh_corp: ['토목기사'], ex_corp: ['토목기사', '어학'], korail: [], kwater: [] };
     for (const k in want) {
       s.value = k; s.dispatchEvent(new Event('change', { bubbles: true }));
       const t = window.getMissingRequirementsData().categorizedTasks.filter((x) => x.cat === 'required').map((x) => x.text);
@@ -423,7 +423,7 @@ console.log('[7-5] 저장한 것이 제자리에 보이는지 · 목표별 과�
     }
     return out;
   });
-  if (wrong.length) fail('목표별 필수 과제 이상: ' + wrong.join(' | ')); else ok('목표를 바꿔도 필수 과제가 맞음 (9곳)');
+  if (wrong.length) fail('목표별 필수 과제 이상: ' + wrong.join(' | ')); else ok('목표를 바꿔도 필수 과제가 맞음 (10곳)');
   // 내 계획: 별표를 눌러도 목록이 접히지 않아야 함
   await page.evaluate(() => { localStorage.clear(); location.hash = '#/planner'; }); await page.reload(); await page.waitForTimeout(1300);
   const open = await page.evaluate(() => { const b = [...document.querySelectorAll('#plannerChecklistContainer button')].filter((x) => x.querySelector('.fa-star')); b[0].click(); const b2 = [...document.querySelectorAll('#plannerChecklistContainer button')].filter((x) => x.querySelector('.fa-star')); b2[3].click(); return document.getElementById('plannerRoadmapDetails').open; });
@@ -489,13 +489,112 @@ console.log('[7-6] 힌트 · 안내문 · 잘림');
   if (errors.length) fail('v14.4 스크립트 오류: ' + errors.join(' | '));
 }
 
+// [v15.1] 한국수자원공사 서류 점수 · 앱 안에서 열었을 때
+console.log('[7-7] 수자원공사 서류 점수 · 카카오톡 안내');
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage(); const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto(BASE + '#/prep/checklist', { waitUntil: 'load' }); await page.waitForTimeout(1200);
+  // 공고 방법: 1,000점 기준으로 바꾸고 버림 → 80점으로 바꾸고 버림 (정수 계산으로 다시 확인)
+  const kw = await page.evaluate(() => {
+    const K = window.cnKwater, bad = [];
+    for (let s = 10; s <= 990; s += 5) if (Math.round(K.lang(s) * 100) !== Math.floor(Math.floor(s * 100000 / 990) * 80 / 1000)) bad.push(s);
+    return { bad, ex: K.lang(917.5), need: [0, 10, 20].map((x) => K.need(x)).join(), cert: [K.cert(true, 'both', 'eng_con'), K.cert(false, 'none', 'eng_rail'), K.cert(false, 'none', 'ind_civil')].join() };
+  });
+  if (kw.bad.length || kw.ex !== 74.14 || kw.need !== '495,375,250' || kw.cert !== '4,0,0') fail('수자원공사 점수 계산 이상: ' + JSON.stringify(kw)); else ok('수자원공사 어학 환산 · 자격증 수 (TOEIC 10~990)');
+  const look = () => page.evaluate(() => ({ v: document.getElementById('tier-verdict-badge').innerText, warn: /warning/.test(document.getElementById('tier-verdict-badge').className), chk: document.getElementById('chk_toeic').checked, sp: !document.getElementById('cn-sp-box').hidden, out: document.getElementById('cn-sp-out').innerText }));
+  await page.selectOption('#target_company_selector', 'kwater'); await page.waitForTimeout(300); const a0 = await look();
+  await page.selectOption('#sel_civil_eng_state', 'certified'); await page.fill('#cn-toeic-score', '850'); await page.waitForTimeout(300); const a1 = await look();
+  await page.selectOption('#cn-sp-grade', 'op_ih'); await page.waitForTimeout(300); const a2 = await look();
+  await page.selectOption('#cn-sp-grade', ''); await page.fill('#cn-toeic-score', ''); await page.waitForTimeout(300); const a3 = await look();
+  if (!/0점 · 40점 미만은 탈락/.test(a0.v) || !a0.warn || !a0.sp || !/78\.68점/.test(a1.v) || a1.warn || !/80\.3점/.test(a2.v) || !/870점/.test(a2.out) || !/서류 10점/.test(a3.v) || a3.chk) fail('수자원공사 진단 화면 이상: ' + JSON.stringify([a0, a1, a2, a3])); else ok('수자원공사 진단: 점수 · 40점 기준 · 지우면 되돌아감');
+  await page.selectOption('#target_company_selector', 'ex_corp'); await page.waitForTimeout(300);
+  const other = await page.evaluate(() => [document.getElementById('cn-sp-box').hidden, document.getElementById('cn-goal').innerText.includes('도로공사')]);
+  if (!other[0] || !other[1]) fail('다른 목표에 수자원공사 등급 칸이 남음'); else ok('다른 목표에서는 등급 칸이 숨음');
+  await ctx.close();
+  // 접수 마감(1월 14일 14시) 전후
+  const at = async (iso) => { const c = await browser.newContext({ viewport: { width: 1280, height: 800 } }); await c.addInitScript((t) => { const D = Date, off = D.parse(t) - D.now(); window.Date = class extends D { constructor(...x) { if (x.length) super(...x); else super(D.now() + off); } static now() { return D.now() + off; } }; }, iso); const p = await c.newPage(); p.on('pageerror', (e) => errors.push(String(e))); await p.goto(BASE + '#/prep/checklist', { waitUntil: 'load' }); await p.waitForTimeout(1000); await p.selectOption('#target_company_selector', 'kwater'); await p.waitForTimeout(300); const r = await p.evaluate(() => document.getElementById('round-availability-badge').innerText + ' | ' + window.RECRUIT_RULES.kwater.applicationStatus); await c.close(); return r; };
+  const d1 = await at('2027-01-14T13:50:00+09:00'), d2 = await at('2027-01-14T14:10:00+09:00'), d3 = await at('2027-03-01T10:00:00+09:00');
+  if (!/^접수 2027/.test(d1) || !/접수 마감.*closed/.test(d2) || !/다음 공고 대기.*closed/.test(d3)) fail(`수자원공사 마감 표시 이상: ${d1} / ${d2} / ${d3}`); else ok('수자원공사 접수 마감 뒤에는 마감으로 표시');
+  // 카카오톡 안에서는 안내가 나오고, 닫으면 다시 안 나오고, 보통 브라우저에서는 안 나옴
+  const UA = 'Mozilla/5.0 (Linux; Android 14; SM-S921N; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36';
+  const shown = (p) => p.evaluate(() => { const e = document.getElementById('cn-inapp-bar'); return !!e && e.offsetParent !== null; });
+  for (const [name, ua, want] of [['카카오톡', UA + ';KAKAOTALK 2511320', true], ['네이버 앱', UA + ' NAVER(inapp; search; 2000; 12.14.1)', true], ['크롬', UA.replace('; wv', '').replace('Version/4.0 ', ''), false]]) {
+    const c = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, userAgent: ua }); const p = await c.newPage(); p.on('pageerror', (e) => errors.push(String(e)));
+    await p.goto(BASE + '#/learn/calc', { waitUntil: 'load' }); await p.waitForTimeout(1700);
+    const now = await shown(p); let again = false, btn = 0;
+    if (now) { btn = await p.evaluate(() => document.querySelectorAll('#cn-inapp-bar [data-ops="inapp-open"]').length); await p.locator('[data-ops="inapp-off"]').tap(); await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(1500); again = await shown(p); }
+    if (now !== want || again || btn !== (name === '카카오톡' ? 1 : 0)) fail(`${name}: 앱 안 안내 이상 (보임 ${now}, 닫은 뒤 ${again}, 단추 ${btn})`); else ok(`${name}: ${want ? '안내가 나오고 닫으면 다시 안 나옴' : '안내 없음'}`);
+    await c.close();
+  }
+  if (errors.length) fail('v15.1 스크립트 오류: ' + errors.join(' | '));
+}
+
+// [v15.1] 필기 공식·계산 · 전단력도·휨모멘트도 · 도면 그림 · 기술인 등급 · 홈 단계
+console.log('[7-8] 필기 공식 · 보 그림 · 도면 · 기술인 등급 · 홈 단계');
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage(); const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
+  const go = async (h) => { await page.goto(BASE + h, { waitUntil: 'load' }); await page.waitForTimeout(1000); };
+  // 필기: 공식마다 30문제를 만들어 보기 4개가 서로 다르고 정답이 하나이며 이상한 값이 없는지
+  await go('#/learn/written');
+  const wf = await page.evaluate(() => {
+    const W = window.cnWritten, bad = []; let n = 0;
+    for (const T of W.LIST) for (let s = 1; s <= 30; s++) { const c = W.build({ i: T.id, s: s * 7919 + 13 }); n++; if (c.list.length !== 4 || c.ans < 0 || new Set(c.list.map((x) => x.t)).size !== 4 || c.list.filter((x) => x.ok).length !== 1 || /NaN|undefined|Infinity/.test(c.p.q + c.p.st.join() + c.list.map((x) => x.t + (x.why || '')).join())) bad.push(T.id); }
+    return { n, bad: [...new Set(bad)], count: W.count, shown: [...document.querySelectorAll('[data-wf-count]')].map((e) => +e.textContent) };
+  });
+  if (wf.bad.length || wf.shown.some((x) => x !== wf.count)) fail('필기 문제 이상: ' + JSON.stringify(wf)); else ok(`필기 공식 ${wf.count}개 · ${wf.n}문제 (보기 4개 · 정답 1개 · 화면 숫자 일치)`);
+  const wfUI = await page.evaluate(async () => {
+    const W = window.cnWritten, S = W._state, wait = (ms) => new Promise((r) => setTimeout(r, ms)), out = [];
+    const click = async (s) => { const e = document.querySelector(s); if (!e) { out.push('없음 ' + s); return; } e.click(); await wait(40); };
+    await click(`[data-wf-opt="${S.cur.ans}"]`); out.push(document.querySelector('.wf-fb.is-ok') ? '' : '정답 표시 없음');
+    await click('[data-wf-act="next"]'); const no = (S.cur.ans + 1) % 4, id = S.cur.id; await click(`[data-wf-opt="${no}"]`); out.push(document.querySelector('.wf-fb.is-bad') && document.querySelector('.wf-why') ? '' : '틀린 까닭 없음'); out.push(W.load().w.some((x) => x.i === id) ? '' : '틀린 문제에 안 모임');
+    await click('[data-wf-mode="today"]'); for (let i = 0; i < 6; i++) { await click('[data-wf-opt="0"]'); await click('[data-wf-act="next"]'); } out.push(/마쳤어요/.test(document.getElementById('wf-body').innerText) ? '' : '오늘의 6제 마무리 없음');
+    await click('[data-wf-tab="card"]'); await click('[data-wf-act="show"]'); await click('[data-wf-act="know"]'); out.push(W.summary().known === 1 ? '' : '외운 공식 저장 안 됨');
+    await click('[data-wf-tab="list"]'); out.push(document.querySelectorAll('.wf-list li').length === W.count ? '' : '공식 모음 수 다름');
+    window.print = () => {}; await click('[data-wf-act="blank"]'); out.push(document.querySelectorAll('#wf-print .is-blank li').length === W.count ? '' : '빈칸 시험지 수 다름'); window.dispatchEvent(new Event('afterprint')); out.push(document.body.classList.contains('wf-print-mode') ? '인쇄 상태가 남음' : '');
+    return out.filter(Boolean);
+  });
+  if (wfUI.length) fail('필기 화면 이상: ' + wfUI.join(' / ')); else ok('필기 화면: 풀기 · 틀린 까닭 · 오늘의 6제 · 외우기 · 모음 · 인쇄');
+  // 보 그림: 평형식과 알려진 공식으로 확인
+  await go('#/learn/beam');
+  const beam = await page.evaluate(() => {
+    const s = window.cnTools.beam.solve, near = (a, b) => Math.abs(a - b) < 1e-6 * Math.max(1, Math.abs(b)), q = (type, L, w, P, a) => s({ type, L, w, P, a }), bad = [];
+    const A = q('simple', 6, 20, 0, 3), B = q('simple', 8, 0, 60, 4), C = q('cant', 3, 10, 20, 3), D = q('fix', 8, 20, 0, 4), E = q('prop', 8, 20, 0, 4);
+    if (!near(A.pos.m, 90) || !near(A.RA, 60)) bad.push('단순보 등분포'); if (!near(B.pos.m, 120)) bad.push('단순보 집중'); if (!near(C.MA, 105) || !near(C.RA, 50)) bad.push('캔틸레버'); if (!near(D.MA, 20 * 64 / 12) || !near(D.pos.m, 20 * 64 / 24)) bad.push('양단 고정'); if (!near(E.MA, 160) || !near(E.pos.m, 90) || !near(E.RB, 60)) bad.push('고정–이동');
+    for (const t of ['simple', 'cant', 'fix', 'prop']) for (let i = 0; i < 60; i++) { const L = 2 + i % 9, w = (i * 7) % 40, P = (i * 13) % 90, a = L * (i % 11) / 10, r = q(t, L, w, P, a); if (!near(r.RA + r.RB, w * L + P) || Math.abs(r.M(L) + r.MB) > 1e-6 * Math.max(1, w * L * L + P * L)) bad.push(t + ' 평형'); }
+    return { bad: [...new Set(bad)], num: document.getElementById('bv-num').innerText, svg: /NaN/.test(document.getElementById('bv-svg').innerHTML) };
+  });
+  if (beam.bad.length || beam.svg || !/90 kN·m/.test(beam.num)) fail('보 그림 계산 이상: ' + JSON.stringify(beam)); else ok('전단력도·휨모멘트도: 공식값 5가지 · 평형 240가지');
+  // 도면 그림
+  await go('#/learn/basics');
+  const draw = await page.evaluate(() => {
+    const T = window.cnTools.draw, bad = [];
+    for (const k in T.DR) { T.show(k, 0); const n = document.querySelectorAll('.dr-no').length, box = document.getElementById('dr-svg').getBoundingClientRect(); if (n !== T.DR[k].l.length) bad.push(k + ' 번호 수'); if (/NaN|undefined/.test(document.getElementById('cn-draw').innerHTML)) bad.push(k + ' 값'); document.querySelectorAll('.dr-no').forEach((b) => { const r = b.getBoundingClientRect(); if (r.left < box.left - 3 || r.right > box.right + 3 || r.top < box.top - 3 || r.bottom > box.bottom + 3) bad.push(k + ' ' + b.textContent + '번이 그림 밖'); }); }
+    document.getElementById('dr-hf').checked = true; document.getElementById('dr-mm').value = 42; document.getElementById('dr-mm').dispatchEvent(new Event('input', { bubbles: true }));
+    document.querySelector('[data-gl="k"]').click(); const g = [...document.querySelectorAll('.cn-glossary dt')].filter((x) => !x.hidden).length;
+    return { bad, out: document.getElementById('dr-out').innerText, g, all: document.querySelectorAll('.cn-glossary dt[data-g]').length };
+  });
+  if (draw.bad.length || !/4\.2 m/.test(draw.out) || draw.g !== 8 || draw.all !== 50) fail('도면 그림·용어 이상: ' + JSON.stringify(draw)); else ok('도면 그림 4장 · 축척 계산 · 용어 분야');
+  // 기술인 등급: 기사 + 4년제 = 50점 초급, 중급 1.59년 · 고급 3.99년 · 특급 10.03년
+  await go('#/careers/lifelong');
+  const gr = await page.evaluate(() => { const G = window.cnTools.grade; return { y: [55, 65, 75].map((c) => G.yearsTo(30, 20, 1, 0, c).toFixed(2)).join(), none: G.yearsTo(10, 20, 1, 0, 75), lab: [[10, 10, 0], [30, 20, 0], [30, 20, 2], [30, 20, 4], [40, 20, 4], [30, 20, 11]].map(([c, e, y]) => G.gradeIx(G.score(c, e, 1, y, 0))).join(), ui: document.getElementById('gr-out').innerText.replace(/\s+/g, ' ') }; });
+  if (gr.y !== '1.59,3.99,10.03' || gr.none !== null && isFinite(gr.none) || gr.lab !== '-1,0,1,2,3,3' || !/초급/.test(gr.ui)) fail('기술인 등급 계산 이상: ' + JSON.stringify(gr)); else ok('기술인 등급 계산');
+  // 홈 단계: 고르면 세 가지가 나오고 기억함
+  await go('#/');
+  const st = await page.evaluate(() => { const bad = []; for (const b of document.querySelectorAll('[data-st]')) { b.click(); const a = [...document.querySelectorAll('#st-out a')]; if (a.length !== 3) bad.push(b.dataset.st); a.forEach((x) => { const id = x.getAttribute('href').split('#')[2]; if (id && !document.getElementById(id)) bad.push(x.getAttribute('href')); }); } return { bad, key: localStorage.getItem('civil_nav_stage') }; });
+  if (st.bad.length || st.key !== 'work') fail('홈 단계 이상: ' + JSON.stringify(st)); else ok('홈 단계 5가지 · 연결된 자리 있음');
+  if (errors.length) fail('v15.1 새 화면 스크립트 오류: ' + errors.join(' | '));
+  await ctx.close();
+}
+
 // 8) 예외 상황: 손상된 저장 기록 · 문항 데이터 파일 실패 · 없는 주소
 console.log('[8] 예외 상황');
 {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await ctx.addInitScript(() => {
     if (sessionStorage.getItem('__smoke')) return; sessionStorage.setItem('__smoke', '1');
-    const bad = { civil_nav_prac_progress: 'null', civil_nav_recent_views: '"x"', civil_nav_planner_custom: '[null,1]', civil_nav_calc_marks: '{"a":1}', civil_nav_maldda_run: '[1]', civil_nav_firstjob_checks: 'null' };
+    const bad = { civil_nav_prac_progress: 'null', civil_nav_recent_views: '"x"', civil_nav_planner_custom: '[null,1]', civil_nav_calc_marks: '{"a":1}', civil_nav_maldda_run: '[1]', civil_nav_firstjob_checks: 'null', civil_nav_written: '{"f":{"ss-p":1},"w":"x","k":[1],"d":3}', civil_nav_grade: '{"c":99,"e":5,"y":"x"}', civil_nav_stage: 'zzz' };
     for (const k in bad) localStorage.setItem(k, bad[k]);
   });
   const page = await ctx.newPage(); const errors = [];

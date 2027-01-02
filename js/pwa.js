@@ -35,6 +35,27 @@
   function hideBar(id) { const el = $(id); if (el) el.hidden = true; syncSpace(); }
   window.addEventListener('resize', () => syncSpace());
 
+  // ---------- 0) [v15.1] 카카오톡 등 앱 안에서 열었을 때 ----------
+  // 앱 안 화면은 기록을 크롬·사파리와 따로 저장하므로, 기록이 쌓이기 전에 브라우저로 여는 길을 알려 준다
+  const UA = navigator.userAgent;
+  const INAPP = /KAKAOTALK/i.test(UA) ? '카카오톡' : /NAVER\(inapp/i.test(UA) ? '네이버 앱' : /Instagram/i.test(UA) ? '인스타그램' : /FBAN|FBAV/.test(UA) ? '페이스북' : /everytime/i.test(UA) ? '에브리타임' : /DaumApps/i.test(UA) ? '다음 앱' : /\bLine\//.test(UA) ? '라인' : '';
+  const IN_OFF = 'cn_inapp_off';   // 이 앱 안에서 안내를 닫은 기록 (백업 파일에는 넣지 않음)
+  function inappBar(help) {
+    const direct = INAPP === '카카오톡' && !help;   // 카카오톡만 단추 하나로 바깥 브라우저를 열 수 있음
+    bar('cn-inapp-bar', `<span><b>${INAPP} 안에서 보고 있어요.</b> 여기서 푼 기록은 크롬·사파리로 옮겨지지 않아요. ${direct ? '계속 쓰실 거면 브라우저로 열어 주세요.' : '화면 메뉴(⋮ 또는 ···)에서 <b>다른 브라우저로 열기</b>처럼 적힌 항목을 누르거나, 주소를 복사해 크롬이나 사파리에 붙여 넣으세요.'}</span><div class="cn-inapp-b">${direct ? '<button type="button" data-ops="inapp-open">브라우저로 열기</button>' : ''}<button type="button" data-ops="inapp-copy">주소 복사</button><button type="button" data-ops="inapp-off" aria-label="안내 닫기 (다시 나오지 않음)">닫기</button></div>`, 'is-inapp');
+  }
+  function inappAct(k) {
+    if (k === 'inapp-open') {
+      location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+      setTimeout(() => { if (document.visibilityState === 'visible') inappBar(true); }, 1800);   // 안 열렸으면 손으로 여는 방법
+    } else if (k === 'inapp-copy') {
+      const done = () => { if (typeof window.showQuickToast === 'function') window.showQuickToast('주소를 복사했어요. 크롬이나 사파리에 붙여 넣으세요.'); };
+      const old = () => { const t = document.createElement('textarea'); t.value = location.href; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:0;top:0;opacity:0;font-size:16px'; document.body.appendChild(t); t.select(); t.setSelectionRange(0, t.value.length); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); if (ok) done(); else window.prompt('이 주소를 길게 눌러 복사하세요.', location.href); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, old); else old();
+    } else if (k === 'inapp-off') { set(IN_OFF, String(Date.now())); hideBar('cn-inapp-bar'); }
+  }
+  if (INAPP && !get(IN_OFF)) window.addEventListener('load', () => setTimeout(() => inappBar(false), 600));
+
   // ---------- 1) 서비스워커: 오프라인 · 새 버전 알림 ----------
   if (isHttp && 'serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -58,6 +79,7 @@
     let n = 0;
     try { const p = JSON.parse(get('civil_nav_prac_progress') || '{}'); n += Object.values(p).filter(x => x && x.solved).length; } catch (e) {}
     try { const c = JSON.parse(get('civil_nav_calc_stats') || '{}'); Object.values(c).forEach(x => { n += (x && x.n) || 0; }); } catch (e) {}
+    try { const w = JSON.parse(get('civil_nav_written') || '{}').f || {}; Object.values(w).forEach((x) => { n += (Array.isArray(x) && +x[0]) || 0; }); } catch (e) {}
     try { const pl = JSON.parse(get('civil_nav_planner_custom') || '[]'); n += pl.length; } catch (e) {}
     return n;
   }
@@ -95,7 +117,8 @@
     const last = +get('civil_nav_last_backup_at') || 0;
     let html = `<span>마지막 백업: <b>${last ? new Date(last).toLocaleDateString('ko-KR') + (Math.floor((Date.now() - last) / DAY) ? ` (${Math.floor((Date.now() - last) / DAY)}일 전)` : ' (오늘)') : '아직 없음'}</b></span>`;
     if (recordSize() === 0) html += '<span class="cn-ops-tip">예전 HTML 파일로 풀던 기록은 그 파일에서 <b>기록 파일 저장</b> → 여기서 <b>기록 불러오기</b>로 옮길 수 있어요.</span>';
-    if (deferredPrompt) html += '<button type="button" data-ops="install">📲 앱으로 설치</button>';
+    if (INAPP) html += `<span class="cn-ops-tip cn-ops-warn">⚠️ 지금 ${INAPP} 안에서 보고 있어요. 여기서 푼 기록은 크롬·사파리로 옮겨지지 않아요. 계속 쓰실 거면 브라우저로 열어 주세요.</span>` + (INAPP === '카카오톡' ? '<button type="button" data-ops="inapp-open">브라우저로 열기</button>' : '<button type="button" data-ops="inapp-copy">주소 복사</button>');
+    else if (deferredPrompt) html += '<button type="button" data-ops="install">📲 앱으로 설치</button>';
     else if (isIOS && !standalone() && isHttp) html += '<span class="cn-ops-tip cn-ops-warn">⚠️ 아이폰·아이패드 Safari는 이 사이트를 7일 넘게 열지 않으면 저장된 풀이 기록을 지울 수 있어요. Safari 공유 버튼 → <b>홈 화면에 추가</b>로 설치해 쓰면 지워지지 않고, 그 전에 <b>기록 파일 저장</b>도 해 두세요.</span>';
     box.innerHTML = html;
   }
@@ -109,7 +132,7 @@
   });
   window.addEventListener('appinstalled', () => { hideBar('cn-install-bar'); deferredPrompt = null; persistStorage(); renderRecordsInfo(); });
   function iosHint() {
-    if (!isIOS || standalone() || !isHttp) return;
+    if (INAPP || !isIOS || standalone() || !isHttp) return;
     const visits = +get('civil_nav_visits') || 0, dismissed = +get('civil_nav_install_dismissed_at') || 0;
     if (visits >= 2 && recordSize() >= 5 && Date.now() - dismissed > 30 * DAY) bar('cn-install-bar', '<span>📲 Safari 아래쪽 공유 버튼 → <b>홈 화면에 추가</b>를 누르면 앱처럼 쓰고, 풀이 기록도 더 오래 보관돼요.</span><button type="button" data-ops="nodl" aria-label="닫기">알겠어요</button>', 'is-info');
   }
@@ -173,6 +196,7 @@
   // ---------- 이벤트 ----------
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-ops]'); if (!t) return;
+    if (/^inapp-/.test(t.dataset.ops)) { inappAct(t.dataset.ops); return; }
     const a = t.dataset.ops;
     if (a === 'update') { window._cnUpdating = true; if (window._cnWaitingSW) window._cnWaitingSW.postMessage({ type: 'SKIP_WAITING' }); else location.reload(); }
     else if (a === 'close') hideBar(t.dataset.for);

@@ -216,7 +216,7 @@
         }
 
         if (parsed.data.civil_nav_target_company !== undefined && parsed.data.civil_nav_target_company !== null) {
-          const validCompanies = ['korail', 'ex_corp', 'lh_corp', 'nat_9', 'seoul_9', 'molit_7', 'loc_7', 'const_major', 'design_major', 'safety_major'];
+          const validCompanies = ['korail', 'kwater', 'ex_corp', 'lh_corp', 'nat_9', 'seoul_9', 'molit_7', 'loc_7', 'const_major', 'design_major', 'safety_major'];
           const rawComp = String(parsed.data.civil_nav_target_company).trim();
           if (!validCompanies.includes(rawComp)) {
             return {
@@ -624,9 +624,10 @@
     if (cpmEl) {
       // [v14.0] 없어진 기능의 기록을 찾아 늘 '없음'으로 나오던 문제 수정: 말따먹기·계산문제 풀이 수를 셈
       const pj = (k) => { try { return JSON.parse((parsed.data || {})[k] || '{}') || {}; } catch (e) { return {}; } };
-      const pr = pj('civil_nav_prac_progress'), cs = pj('civil_nav_calc_stats');
+      const pr = pj('civil_nav_prac_progress'), cs = pj('civil_nav_calc_stats'), wf = pj('civil_nav_written').f || {};
       const solved = Object.keys(pr).filter(k => pr[k] && pr[k].solved).length, calc = Object.keys(cs).reduce((n, k) => n + ((cs[k] && cs[k].n) || 0), 0);
-      cpmEl.textContent = (solved || calc) ? [solved ? `말따먹기 ${solved}문항` : '', calc ? `계산문제 ${calc}회` : ''].filter(Boolean).join(' · ') : '없음';
+      const writ = Object.keys(wf).reduce((n, k) => n + ((Array.isArray(wf[k]) && +wf[k][0]) || 0), 0);
+      cpmEl.textContent = [solved ? `말따먹기 ${solved}문항` : '', calc ? `계산문제 ${calc}회` : '', writ ? `필기 공식 ${writ}회` : ''].filter(Boolean).join(' · ') || '없음';
     }
 
     const modal = document.getElementById('restore-confirm-modal');
@@ -1279,6 +1280,7 @@
     'grade-guide-section',
     'senior-roadmap',
     'calc-practice-section',
+    'written-section',
     'exam-guide-section',
     'starter-basics-section',
     'jobprep-docs-section',
@@ -1608,6 +1610,7 @@
     learn: [
       { id: 'practical', hash: '#/learn/practical', label: '📝 실기 말따먹기(서술형)', title: '토목기사 실기 말따먹기(서술형)' },
       { id: 'calc', hash: '#/learn/calc', label: '🧮 실기 계산문제', title: '토목기사 실기 계산문제' },
+      { id: 'written', hash: '#/learn/written', label: '📗 필기 공식·계산', title: '토목기사 필기 공식·계산' },
       { id: 'exam', hash: '#/learn/exam', label: '📘 기사 시험 안내', title: '토목기사 시험 안내' },
       { id: 'basics', hash: '#/learn/basics', label: '🌱 도면·용어 기초', title: '도면·용어·4년 전공 지도' },
       { id: 'course', hash: '#/learn/course', label: '📖 전공 교과 & 포트폴리오', title: '전공 교과 & 포트폴리오' }
@@ -1657,6 +1660,7 @@
     course: 'course-portfolio-guide',
     practical: 'practical-exam-section',
     calc: 'calc-practice-section',
+    written: 'written-section',
     exam: 'exam-guide-section',
     basics: 'starter-basics-section',
     docs: 'jobprep-docs-section',
@@ -3298,6 +3302,27 @@
       quotaInfo: '2027 상반기 신입 1,600명 계획 (전 직렬 합계 · 토목 인원은 공고에서 확인)',
       source: { name: '한국철도공사 「2027년 상반기 채용방식 변경 사전예고」 (채용공고 게시판, 2026.09.16 게시)', url: 'https://info.korail.com/info/selectBbsNttView.do?key=733&bbsNo=198&nttNo=27302&searchCtgry=&searchCnd=all&searchKrwd=&integrDeptCode=&pageIndex=1', verifiedDate: '2026.12.27' }
     },
+    // [v15.1] 한국수자원공사: 2027년 상반기 일반직 신입 공고문(본문 · 붙임 7) 기준
+    kwater: {
+      id: 'kwater',
+      noticeId: 'kwater:2027_h1_308558',
+      name: '한국수자원공사(K-water)',
+      year: '2027',
+      round: '상반기 (접수 1.7~1.14 14시)',
+      series: '일반직 5급 기술 (토목)',
+      track: 'public',
+      isPastReference: false,
+      applicationStatus: 'upcoming_2027',
+      applicationStatusBadge: '🔵 2027 상반기 접수 1.7~1.14 (마지막 날 14시)',
+      noticeStatusLabel: '2027년 상반기 신입 공고 · 원서접수 1월 7일~14일 14시 · 필기 1월 30일',
+      cutoffDate: '2027.01.14',
+      cutoffInfo: '어학은 2025년 3월 24일 이후에 본 국내 정기시험 성적 가운데 접수 마감(2027.1.14 14시) 전에 발표된 것, 자격증은 접수 마감 전에 취득한 것만 인정합니다.',
+      screeningType: 'ranked_multiplier',
+      screeningLabel: '서류 30배수 선발 (어학 80점 + 자격증 20점 · 40점 미만 탈락)',
+      mandatoryLang: { maxScore: 80, label: '어학 80점 배점 (토익은 점수 ÷ 990 × 80, 다른 시험은 공고 붙임 7의 환산표로 계산)' },
+      quotaInfo: '토목 101명 (한강 29 · 금강 14 · 영산강·섬진강 30 · 낙동강 28 · 한 곳만 지원)',
+      source: { name: '한국수자원공사 2027년 상반기 일반직 신입사원 공채 공고문 (잡알리오)', url: 'https://job.alio.go.kr/recruitview.do?idx=308558', verifiedDate: '2027.01.02' }
+    },
     ex_corp: {
       id: 'ex_corp',
       noticeId: 'ex_corp:2026_h2_394067',
@@ -3513,6 +3538,8 @@
       diagnosisTechLawUrl: 'https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=159691383&gubun='
     }
   };
+  // 수자원공사 원서접수가 끝나면 '접수 중'으로 보이지 않게 (시각은 js/guide.js의 kwOpen과 같게)
+  if (Date.now() >= Date.parse('2027-01-14T14:00:00+09:00')) Object.assign(RECRUIT_RULES.kwater, { isPastReference: true, applicationStatus: 'closed', applicationStatusBadge: '🔴 해당 회차 접수 마감 (2027.01.14 14시)', noticeStatusLabel: '2027년 상반기 신입 공고 · 1월 14일 접수 마감 (다음 공고 준비용 참고)' });
   window.RECRUIT_RULES = RECRUIT_RULES;
 
   // [v10.0 NEW] 공고번호(noticeId) 단위 기준일 확인 키 반환 헬퍼
@@ -4017,7 +4044,8 @@
       }
     }
     const cnTs = (typeof window.cnToeicScore === 'function') ? window.cnToeicScore() : 0;
-    lines.push('공인어학: ' + (cnTs ? 'TOEIC ' + cnTs + '점' : (profile.hasToeic ? '기준 이상 보유(TOEIC 700+ 등)' : (profile.hasSpeaking ? '스피킹 성적 보유' : '미보유/준비 전'))));
+    const cnSp = (typeof window.cnSpeakName === 'function') ? window.cnSpeakName() : '';
+    lines.push('공인어학: ' + (cnTs || cnSp ? [cnTs ? 'TOEIC ' + cnTs + '점' : '', cnSp].filter(Boolean).join(' · ') : (profile.hasToeic ? '기준 이상 보유(TOEIC 700+ 등)' : (profile.hasSpeaking ? '스피킹 성적 보유' : '미보유/준비 전'))));
     if (profile.selHistVal && profile.selHistVal !== 'none') {
       lines.push('한국사: ' + histText);
     }
@@ -4202,7 +4230,7 @@
       compKey = 'design_major';
     } else if (trackArg === 'safety' && !['safety_major'].includes(compKey) && compKey) {
       compKey = 'safety_major';
-    } else if (trackArg === 'public' && !['korail', 'ex_corp', 'lh_corp'].includes(compKey) && compKey) {
+    } else if (trackArg === 'public' && !['korail', 'kwater', 'ex_corp', 'lh_corp'].includes(compKey) && compKey) {
       compKey = 'korail';
     }
     targetKey = compKey;
@@ -4414,6 +4442,42 @@
                 ? '일반 자격증과 별도로 철도 직무 자격증에 원점수 8점(환산 24점)이 있습니다. 철도토목기사·철도토목산업기사가 여기에 들어갑니다.'
                 : '서류 점수 항목을 갖췄습니다. 필기 70문항(NCS 30·토목일반 30·철도법령 10)과 실기(레일 절손 시 응급조치)를 준비하세요.'));
       examDescText = '코레일 토목 일반(2026 상반기 기준): 필기 70분 — NCS 30문항 + 토목일반 30문항(측량학·토질역학·응용역학·토목시공학·철근콘크리트) + 철도법령 10문항 → 실기 → 면접. 최종은 필기 50%·실기 25%·면접 25%.';
+      return { isEligible, hasBonus, hasPref, needsVerify, tierBadgeText, tierBadgeClass, roundAvailabilityText, roundAvailabilityClass, statusSummaryText, statusSummaryClass, elBadgeText, elBadgeClass, elDescHtml, cardPrefBadgeText, cardPrefBadgeClass, cardPrefDescText, actBadgeText, actDescText, examDescText };
+    }
+
+    // [v15.1] 한국수자원공사 토목 — 필수 자격이 없고 서류 점수(어학 80 + 자격증 20)로 30배수, 40점 미만 탈락
+    if (targetKey === 'kwater') {
+      const kwRule = rule || recruitRules.kwater || {};
+      const s = (typeof window !== 'undefined' && typeof window.cnKwaterScore === 'function') ? window.cnKwaterScore(p) : { eq: 0, more: false, lang: 0, lic: 0, sum: 0 };
+      const n2 = (x) => Number(x || 0).toFixed(2).replace(/\.?0+$/, ''), pass = s.sum >= 40, more = s.more ? ' 이상' : '';
+      isEligible = true;
+      hasBonus = s.lic > 0;
+      needsVerify = true;
+      roundAvailabilityText = kwRule.applicationStatusBadge || '2027 상반기 공고';
+      tierBadgeText = pass ? `🟢 서류 ${n2(s.sum)}점${more} / 100점` : `🔴 서류 ${n2(s.sum)}점 · 40점 미만은 탈락`;
+      tierBadgeClass = pass ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40';
+      statusSummaryText = `한국수자원공사 토목은 필수 자격 없이 지원할 수 있습니다. 지금 넣은 것으로 서류 ${n2(s.sum)}점${more}입니다 (어학 ${n2(s.lang)} + 자격증 ${s.lic}).`;
+      statusSummaryClass = pass ? 'text-xs text-emerald-400 font-medium mb-2' : 'text-xs text-amber-300 font-medium mb-2';
+      elBadgeText = '필수 자격 없음 · 서류 30배수 경쟁';
+      elBadgeClass = pass ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200';
+      elDescHtml = `<p class="text-ink-800 font-bold">지금 넣은 것으로 계산한 서류 점수는 ${n2(s.sum)}점${more} / 100점입니다.</p>` +
+        '<p class="text-xs text-ink-600 mt-1">• <strong>어학 80점:</strong> 토익 점수를 1,000점 기준으로 바꾼 뒤 80점으로 환산합니다. 예: 700점은 56.56점, 850점은 68.68점.<br>' +
+        '• <strong>자격증 20점:</strong> 인정 자격증 1개에 10점, 2개까지입니다.<br>' +
+        '• <strong>탈락 기준:</strong> 가점을 뺀 합계가 40점이 안 되면 떨어집니다. 자격증 2개(20점)만으로는 채울 수 없습니다.<br>' +
+        '• <strong>유역 선택:</strong> 한강 29 · 금강 14 · 영산강·섬진강 30 · 낙동강 28명 가운데 한 곳만 지원합니다.<br>' +
+        `• 공고의 계산 방법을 따른 참고값입니다. <a href="${kwRule.source?.url || ''}" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline font-bold">한국수자원공사 공고 ↗</a></p>`;
+      const got = [];
+      if (hasCivilEng) got.push('토목기사');
+      if (hasSafety) got.push(safetyCertName);
+      if (['eng_con', 'eng_mat', 'eng_sur'].includes(addLicVal)) got.push(LICENSE_CODE_LABELS[addLicVal]);
+      if (addLicVal === 'pe_civil') got.push('기술사(종목 확인 필요)');
+      cardPrefBadgeText = `자격증 ${s.lic}점 / 20점`;
+      cardPrefBadgeClass = s.lic ? 'bg-purple-50 text-purple-700 border-purple-200' : 'bg-amber-50 text-amber-700 border-amber-200';
+      cardPrefDescText = (got.length ? `점수에 들어가는 자격증: ${got.join(', ')}. ` : '') +
+        '토목 직렬은 토목 · 건설재료시험 · 콘크리트 · 측량및지형공간정보 · 도시계획기사와 기술 공통(건설안전 · 산업안전 · 산업위생관리 · 정보처리)을 인정합니다. 같은 종류에서 등급만 다른 자격증은 1개만 들어갑니다. 산업기사 · 컴활 · 한국사는 기술 직렬 목록에 없습니다.';
+      actBadgeText = pass ? '지원할 유역 정하고 원서 쓰기' : '서류 40점 채우기';
+      actDescText = pass ? '유역마다 따로 뽑고 한 곳만 지원할 수 있습니다.' : '어학이 서류 100점 중 80점입니다.';
+      examDescText = '한국수자원공사 토목(2027 상반기): 필기 1월 30일 — NCS 40문항(40분) + 직무 40문항(40분: 수리수문학 · 토목시공학 · 상하수도공학 30문항 + 수행사업 10문항), 각각 40% 미만이면 탈락 → 면접 (직무PT 40 + 경험역량 60).';
       return { isEligible, hasBonus, hasPref, needsVerify, tierBadgeText, tierBadgeClass, roundAvailabilityText, roundAvailabilityClass, statusSummaryText, statusSummaryClass, elBadgeText, elBadgeClass, elDescHtml, cardPrefBadgeText, cardPrefBadgeClass, cardPrefDescText, actBadgeText, actDescText, examDescText };
     }
 
@@ -5601,6 +5665,35 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         note: '확인되지 않은 금액은 적지 않았습니다.'
       }
     },
+    kwater: {
+      name: '한국수자원공사(K-water)',
+      isOfficial: true,
+      sourceType: '2027 상반기 공고 원문 기준',
+      sourceLabel: '[공식 공고] 한국수자원공사 (접수 2027.1.7~1.14 14시 · 확인 2027.01.02)',
+      orgName: '한국수자원공사',
+      noticeName: '2027년 상반기 일반직 신입사원 공채',
+      yearRound: false,
+      series: '일반직 5급 기술 (토목)',
+      officialNoticeUrl: 'https://job.alio.go.kr/recruitview.do?idx=308558',
+      docBasis: '한국수자원공사 2027년 상반기 일반직 신입사원 공채 공고문 본문과 붙임 7(어학 환산기준 · 인정 자격증)',
+      checkDate: '2027.01.02',
+      isPastReference: false,
+      announcement: '2027년 상반기 신입 공채 / 원서접수 1월 7일(목)~14일(목) 14시 마감 / 토목 101명 (한강 29 · 금강 14 · 영산강·섬진강 30 · 낙동강 28, 한 곳만 지원)',
+      essential: '[지원 필수조건] 학력·전공·어학·자격증 제한 없음 / 입사일(2027.3.31)부터 전일 근무할 수 있어야 하고, 남성은 군필·면제(입사일 전날까지 전역 예정이면 가능), 공고 마감일 기준 만 60세 미만',
+      paper: '서류 30배수 선발: 어학 80점(1,000점 기준으로 바꾼 뒤 80점으로 환산) + 자격증 20점(1개 10점, 최대 2개) / 가점을 뺀 합계 40점 미만은 탈락 / 자기기술서는 필기 합격자만 작성',
+      licenses: '토목 직렬 인정: 토목 · 건설재료시험 · 콘크리트 · 측량및지형공간정보 · 도시계획 + 기술 공통(건설안전 · 산업안전 · 산업위생관리 · 정보처리 등) / 기술사는 상하수도 · 수자원개발 · 토목구조 · 토목시공 · 토질및기초 · 토목품질시험',
+      exam: '필기 1월 30일(토) 대전·서울·광주·대구: NCS 40문항(50점) + 직무 40문항(50점: 수리수문학·토목시공학·상하수도공학 30문항 + K-water 수행사업 10문항) → 면접 2.22~3.12 대전 (직무PT 40 + 경험역량 60)',
+      unconfirmed: '서류 합격선은 이 사이트에서 알 수 없습니다. 가점과 면제(취업지원대상자, 장애인, 체험형 인턴 수료자, 전문자격 등)는 계산에 넣지 않았으니 공고에서 확인하세요.',
+      link: 'https://job.alio.go.kr/recruitview.do?idx=308558',
+      date: '2027 상반기 공고 기준 (확인 2027.01.02)',
+      salaryDetails: {
+        baseSalary: '약 4,200만 원 / 년 (세전 · 통상근무)',
+        allowances: '성과급은 따로 지급',
+        dormSupport: '합숙소 제공 (공고 기준)',
+        source: '[2027 상반기 공고문]',
+        note: '뽑힌 유역에서 입사 후 10년 이상 근무하는 것이 원칙이고, 4~5급 동안 그 유역 안에서 순환근무합니다.'
+      }
+    },
     ex_corp: {
       name: '한국도로공사',
       isOfficial: true,
@@ -5950,6 +6043,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     // [v10.0] 목표 기관 드롭다운 변경 시 진로 트랙 탭 & 공무원 세부 전형 버튼도 양방향 동기화
     const compToTrackMap = {
       korail: { track: 'public' },
+      kwater: { track: 'public' },
       ex_corp: { track: 'public' },
       lh_corp: { track: 'public' },
       nat_9: { track: 'civil_service', sub: 'nat_9' },
@@ -6046,7 +6140,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
             : 'civil-sub-btn px-3 py-1 rounded-lg text-xs font-bold bg-ink-800 text-slate-300 hover:bg-ink-700';
         });
       } else if (track === 'public') {
-        if (!['korail', 'ex_corp', 'lh_corp'].includes(curVal)) nextComp = 'korail';
+        if (!['korail', 'kwater', 'ex_corp', 'lh_corp'].includes(curVal)) nextComp = 'korail';
       } else if (track === 'construction') {
         nextComp = 'const_major';
       } else if (track === 'consulting') {
@@ -6331,6 +6425,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       };
       const compToTrackMap = {
         korail: 'public',
+        kwater: 'public',
         ex_corp: 'public',
         lh_corp: 'public',
         nat_9: 'civil_service',
@@ -6813,7 +6908,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       : { isEligible: true, hasBonus: false };
 
     const isCivilServant = (track === 'civil' || track === 'civil_service' || compKey === 'molit_7' || compKey === 'loc_7' || compKey === 'nat_9' || compKey === 'seoul_7' || compKey === 'seoul_9');
-    const isPublicCorp = (track === 'public' || compKey === 'ex_corp' || compKey === 'lh_corp' || compKey === 'korail' || compKey === 'kr_network');
+    const isPublicCorp = (track === 'public' || compKey === 'ex_corp' || compKey === 'lh_corp' || compKey === 'korail' || compKey === 'kwater' || compKey === 'kr_network');
     const isPrivateCon = (track === 'con' || compKey === 'top_tier' || compKey === 'mid_tier' || compKey === 'const_major');
     const isPrivateDes = (track === 'des' || compKey === 'top_design' || compKey === 'mid_design' || compKey === 'design_major');
 
@@ -7075,6 +7170,19 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       }
       const isExCorp = (compKey === 'ex_corp');
       const isKorail = (compKey === 'korail');
+      // [v15.1] 한국수자원공사: 서류 점수(어학 80 + 자격증 20)와 40점 탈락 기준에 맞춘 과제
+      const isKwater = (compKey === 'kwater');
+      if (isKwater) {
+        const s = (typeof window.cnKwaterScore === 'function') ? window.cnKwaterScore(profile) : { eq: 0, lic: 0, sum: 0 };
+        const open = !!(window.cnKwater && window.cnKwater.open()), need = window.cnKwater ? window.cnKwater.need(s.lic) : 495;
+        if (!s.eq) categorizedTasks.push({ cat: 'bonus', catLabel: '서류 80점', catColor: 'purple', text: open ? '어학 성적표를 찾아 응시일과 발표일 확인하기 (2025년 3월 24일 이후 응시, 1월 14일 14시 전 발표)' : '토익 모의고사 1회 풀고 약한 파트 1개 정하기 (수자원공사 서류 100점 중 어학 80점)', desc: '어학이 없으면 자격증 2개를 채워도 20점이라 떨어집니다 (40점 미만 탈락)', source: '채용요건 보완' });
+        else if (s.sum < 40) categorizedTasks.push({ cat: 'bonus', catLabel: '40점 채우기', catColor: 'purple', text: `토익 ${need}점을 목표로 모의고사 1회 풀고 약한 파트 1개 정하기`, desc: '가점을 뺀 서류 합계가 40점이 안 되면 떨어집니다', source: '채용요건 보완' });
+        else if (open) categorizedTasks.push({ cat: 'bonus', catLabel: '원서 마감 1.14', catColor: 'purple', text: '유역 네 곳(한강 · 금강 · 영산강·섬진강 · 낙동강) 사업장 위치를 보고 지원할 한 곳 정하기', desc: '유역마다 따로 뽑고 한 곳만 지원할 수 있습니다. 뽑힌 유역에서 10년 이상 근무하는 것이 원칙입니다', source: '공고 일정 대조' });
+        if (s.lic < 20) categorizedTasks.push(!hasCivilEng
+          ? { cat: 'bonus', catLabel: '자격증 10점', catColor: 'purple', text: '토목기사 필기 기출 1회분 풀고 과목별 점수 적기', desc: '인정 자격증은 1개에 10점, 2개까지입니다. 접수 마감 전에 딴 것만 인정합니다', source: '가산점 확보' }
+          : { cat: 'bonus', catLabel: '자격증 10점', catColor: 'purple', text: '건설안전 · 산업안전 · 콘크리트 · 건설재료시험 · 측량및지형공간정보기사 중 하나 골라 2027년 시험일정 확인하기', desc: '토목기사와 다른 종류의 인정 자격증이 하나 더 있으면 10점이 붙습니다', source: '가산점 확보' });
+        categorizedTasks.push({ cat: 'recommend', catLabel: '필기 10문항', catColor: 'blue', text: '한국수자원공사가 하는 일(댐 · 광역상수도 · 수변도시 등) 5가지를 한 줄씩 정리하기', desc: '직무 40문항 중 10문항이 공사 수행사업에서 나옵니다', source: '실무역량 강화' });
+      }
       if (isKorail) {
         if (!profile.hasToeic) categorizedTasks.push({ cat: 'bonus', catLabel: '서류 40점', catColor: 'purple', text: 'TOEIC 850점 목표로 이번 주 LC·RC 모의고사 1회 풀고 약한 파트 1개 정하기', desc: '코레일 토목 서류 100점 중 어학 40점: 850점 이상 만점, 미만은 점수 ÷ 850 × 40', source: '코레일 사전예고' });
         if (!hasCivilEng) categorizedTasks.push({ cat: 'bonus', catLabel: '서류 60점', catColor: 'purple', text: '토목기사 기출 1회분 풀고 과목별 점수 적기', desc: '코레일 토목 서류 100점 중 자격증 60점: 기사 원점수 4점(2026 상반기 가점 기준), 원점수 합계에 3을 곱함', source: '코레일 사전예고' });
@@ -7083,7 +7191,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       }
       // LH는 서류 100점 중 어학이 70점이라 먼저 챙길 항목 (예전에는 빠져 있었음)
       if (compKey === 'lh_corp' && !profile.hasToeic) categorizedTasks.push({ cat: 'bonus', catLabel: '서류 70점', catColor: 'purple', text: '토익 모의고사 1회 풀고 약한 파트 1개 정하기 (LH 서류 100점 중 어학 70점)', desc: '성적이 없거나 565점 미만이면 기본 28점만 받습니다 (2026 하반기 공고 기준)', source: 'LH 2026 하반기 공고문' });
-      if (!hasSafety) {
+      if (!hasSafety && !isKwater) {
         categorizedTasks.push({
           cat: 'bonus',
           catLabel: isExCorp ? '필기 부가가점' : '가점·우대',
@@ -7095,7 +7203,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           source: isExCorp ? '필기 부가가점 확인' : '가산점 확보'
         });
       }
-      if (selHistVal === 'none' && !(isKorail && hasCom)) {   // 코레일은 공통직무 자격증 1개만 반영
+      if (selHistVal === 'none' && !(isKorail && hasCom) && !isKwater) {   // 코레일은 공통직무 자격증 1개만 반영, 수자원공사 기술 직렬은 한국사·컴활을 안 봄
         categorizedTasks.push({
           cat: 'bonus',
           catLabel: isExCorp ? '필기 부가가점' : '가점·우대',
@@ -7107,7 +7215,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           source: isExCorp ? '필기 부가가점 확인' : '가산점 확보'
         });
       }
-      if (comVal === 'need_reselect') {
+      if (comVal === 'need_reselect' && !isKwater) {
         categorizedTasks.push({
           cat: 'verify',
           catLabel: '선택 필요',
@@ -7116,7 +7224,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           desc: '이전 기록의 종목을 임의 확정하지 않도록 상단 사무자동화/컴활 드롭다운에서 보유 급수를 재선택 필요',
           source: '입력 확인'
         });
-      } else if (!hasCom && !isKorail) {
+      } else if (!hasCom && !isKorail && !isKwater) {
         categorizedTasks.push({
           cat: 'bonus',
           catLabel: isExCorp ? '필기 부가가점' : '가점·우대',
@@ -7176,6 +7284,15 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         catColor: 'blue',
         text: '응용역학개론 · 토목설계 기출을 25문항씩 시간 재고 풀기',
         desc: '2027년부터 4과목 각 25문항, 모두 100문항을 110분에 풉니다',
+        source: '실무역량 강화'
+      });
+    } else if (compKey === 'kwater') {
+      categorizedTasks.push({
+        cat: 'recommend',
+        catLabel: '필기 30문항',
+        catColor: 'blue',
+        text: '수리수문학 · 토목시공학 · 상하수도공학 기출 20문항 풀고 틀린 개념 3개 적기',
+        desc: '직무 40문항 중 30문항이 이 세 과목에서 나옵니다',
         source: '실무역량 강화'
       });
     } else {
@@ -10873,7 +10990,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     { title: '단순보 손계산·단위 점검 (기초 역학 복습 & MIDAS 연계)', pillar: '구조 직무(설계) · 기초 복습', hash: '#/learn/beam', desc: '단면2차모멘트, 전단력, 휨모멘트, 처짐 손계산 단위 점검 및 MIDAS 전산해석 상호 검산', tags: ['단순보', '처짐', '모멘트', '전단력', '검산', '단위', 'MIDAS', '보', '구조설계'] },
     { title: '토목기사 6과목 점수 진단 및 맞춤 학습계획', pillar: '취업 준비', hash: '#/prep/checklist#civil-pe-planner', desc: '응용역학·측량·수리·철콘·토질·상하수도 0~100점 과락 진단 및 맞춤 처방전', tags: ['기사', '토목기사', '점수', '과락', '학습계획', '필기', '처방전', '기사진단', '기사 진단', '토목 기사'] },
     { title: '진로별 초봉과 연봉 흐름 (시공사·설계사·공기업·공무원)', pillar: '진로 비교', hash: '#/careers/lifecycle', desc: '초임 공시값과 봉급표, 7~12년 차에 달라지는 점, 정년 이후 흐름과 기술사 이야기', tags: ['연봉', '초봉', '월급', '급여', '봉급', '실수령액', '시공사연봉', '설계사연봉', '공기업연봉', '생애주기', '커리어수명', '기술사'] },
-    { title: '목표 기관별 채용 요건 점검', pillar: '취업 준비', hash: '#/prep/checklist#recruitment-eligibility-checker', desc: '코레일·도로공사·LH·국가직/지방직 9급·7급·시공사·설계사 중 하나를 고르면 필수, 점수에 들어가는 것, 안 봐도 되는 것을 나눠 보여 줍니다', tags: ['채용공고', '채용 요건', '코레일', '도로공사', 'LH', '공무원', '7급', '9급', '국가직 7급', '국가직7급', '대형 시공사', '설계사', '자격요건', '스펙'] },
+    { title: '목표 기관별 채용 요건 점검', pillar: '취업 준비', hash: '#/prep/checklist#recruitment-eligibility-checker', desc: '코레일·수자원공사·도로공사·LH·국가직/지방직 9급·7급·시공사·설계사 중 하나를 고르면 필수, 점수에 들어가는 것, 안 봐도 되는 것을 나눠 보여 줍니다', tags: ['채용공고', '채용 요건', '코레일', '도로공사', 'LH', '공무원', '7급', '9급', '국가직 7급', '국가직7급', '대형 시공사', '설계사', '자격요건', '스펙'] },
 
     // [핵심 실전 학습 & 기술면접 가이드]
     { title: '단순보 손계산 워크시트 (반력 · 모멘트 · 처짐)', pillar: '전공 학습', hash: '#/learn/beam#kds-worksheet', desc: '경간 6 m 단순보를 손으로 계산하고 MIDAS 결과와 비교하는 순서', tags: ['KDS', 'KCS', '워크시트', '시방서', '설계기준', '탄성', '균열', 'MIDAS'] },
@@ -10985,7 +11102,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     'interview-cheatsheet': { hash: '#/prep/interview', label: '기술면접' }, 'course-portfolio-guide': { hash: '#/learn/course', label: '전공·포트폴리오' },
     'grade-guide-section': { hash: '#/grade', label: '학년별 로드맵' }, 'senior-roadmap': { hash: '#/grade/senior', label: '4학년 로드맵' },
     'action-planner': { hash: '#/planner', label: '내 계획' },
-    'calc-practice-section': { hash: '#/learn/calc', label: '실기 계산문제' }, 'exam-guide-section': { hash: '#/learn/exam', label: '기사 시험 안내' },
+    'calc-practice-section': { hash: '#/learn/calc', label: '실기 계산문제' }, 'written-section': { hash: '#/learn/written', label: '필기 공식·계산' }, 'exam-guide-section': { hash: '#/learn/exam', label: '기사 시험 안내' },
     'starter-basics-section': { hash: '#/learn/basics', label: '도면·용어 기초' }, 'jobprep-docs-section': { hash: '#/prep/docs', label: '자소서·NCS' },
     'first-job-section': { hash: '#/planner/firstjob', label: '입사 첫 달' },
     'cn-home-faq': { hash: '#/', label: '자주 찾는 질문' }
@@ -11015,6 +11132,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         out.push({ title: title, pillar: meta.label, hash: href || (meta.hash + '#' + h.id), desc: body.replace(title, '').trim().slice(0, 140), body: body, dyn: true, faq: !!href || dt });
       });
     });
+    if (window.cnWritten) window.cnWritten.LIST.forEach(x => out.push({ title: '필기 공식 · ' + x.name, pillar: '필기 공식·계산', hash: '#/learn/written', desc: window.cnWritten.SUBJ[x.s] + ' · 공식 보고 숫자 바꿔 풀기', body: x.ask.replace(/<[^>]+>/g, ''), action: 'quick:wf:one:' + x.id, dyn: true }));
     window._cnSearchIdx = out;
     return out;
   }
@@ -11829,6 +11947,12 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     if (calcSumEl && window.cnCalc && typeof window.cnCalc.summary === 'function') {
       const cs = window.cnCalc.summary();
       calcSumEl.innerHTML = cs.solved ? ('계산문제 <span class="text-brand-700 font-bold">' + cs.solved + '문제</span> · 정답 ' + cs.correct + '개 · 다시 풀 문제 <span class="text-rose-600 font-bold">' + cs.wrongs + '개</span>') : '계산문제 ' + cs.types + '개 유형 · 아직 풀지 않았습니다.';
+    }
+
+    const writSumEl = document.getElementById('my-records-written-summary');
+    if (writSumEl && window.cnWritten) {
+      const ws = window.cnWritten.summary();
+      writSumEl.innerHTML = (ws.n || ws.known) ? ('필기 공식 <span class="text-brand-700 font-bold">' + ws.done + ' / ' + ws.total + '개</span> 맞혀 봄 · 외운 공식 ' + ws.known + '개 · 다시 풀 문제 <span class="text-rose-600 font-bold">' + ws.wrongs + '개</span>') : '필기 공식 ' + ws.total + '개 · 아직 풀지 않았습니다.';
     }
 
     // 2. 전공 실습 완주 기록

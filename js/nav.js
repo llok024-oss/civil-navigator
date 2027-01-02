@@ -100,10 +100,31 @@
     const total = (window.PRACTICAL_EXAM_DB || []).length || 315;
     const b = a.querySelector('b'), sub = $('cn-qs-prac-sub');
     if (solved > 0) { b.textContent = '이어 풀기'; sub.textContent = solved + ' / ' + total + '문항'; }
-    else { b.textContent = '실기 문제 풀기'; sub.textContent = total + '문항'; }
+    else { b.textContent = '실기 문제'; sub.textContent = total + '문항'; }
   }
   window.addEventListener('hashchange', () => { const h = location.hash; if (!h || h === '#/' || h === '#') renderQuickStart(); });
   document.addEventListener('DOMContentLoaded', renderQuickStart);
+
+  // ---------- [v15.1] 홈 '지금 어느 단계인가요?': 단계마다 먼저 볼 것 3가지 ----------
+  const SKEY = 'civil_nav_stage';
+  const STAGE = {
+    new: [['입학 전에 챙길 것', '수학·물리 복습, 계산기와 노트북 고르기', '#/learn/basics#cn-fresh'], ['그림으로 보는 도면', '도로·옹벽·교량 도면을 번호로 읽기', '#/learn/basics#cn-draw-h'], ['4년 동안 배우는 과목', '학년별 과목과 이어지는 일', '#/learn/basics']],
+    mid: [['전단력도·휨모멘트도', '하중을 끌어 옮기면 그림이 바로 바뀜', '#/learn/beam#beam-viz'], ['필기 공식 외우기', '6과목 공식을 카드와 계산문제로', '#/learn/written', 'wf:card'], ['진로 비교', '설계사·시공사·공기업·공무원', '#/careers/paths']],
+    exam: [['필기 오늘의 6제', '과목마다 한 문제씩, 매일 새 문제', '#/learn/written', 'wf:today'], ['실기 서술형', '315문항을 나눠서 외우기', '#/learn/practical'], ['시험일까지 공부 계획', '하루에 몇 문항씩 풀지 계산', '#/learn/exam#cn-examplan']],
+    job: [['채용요건 진단', '기관마다 필요한 점수와 남은 것', '#/prep/checklist'], ['자소서·NCS·채용 달력', '쓰는 순서와 1년 채용 흐름', '#/prep/docs'], ['면접 말하기 연습', '질문을 뽑아 시간을 재며 연습', '#/prep/interview#cn-talk']],
+    work: [['건설기술인 등급 계산', '다음 등급까지 남은 경력', '#/careers/lifelong#cn-grade-box'], ['기술사 시험', '응시자격과 시험 방식', '#/careers/lifelong#cn-pe'], ['연차별로 쌓을 경험', '1·3·5·10년 차에 할 일', '#/careers/lifelong#cn-years']]
+  };
+  function renderStage(k) {
+    const out = $('st-out'); if (!out) return; const l = STAGE[k];
+    document.querySelectorAll('[data-st]').forEach((b) => { const on = b.dataset.st === k; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+    out.innerHTML = l ? l.map(([t, d, hr, act]) => `<a href="${hr}"${act ? ` data-st-act="${act}"` : ''}><b>${t}</b><small>${d}</small></a>`).join('') : '<p class="st-hint">단계를 고르면 먼저 볼 것 세 가지가 나옵니다.</p>';
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-st],[data-st-act]'); if (!b) return;
+    if (b.dataset.stAct) { if (e.ctrlKey || e.metaKey || e.shiftKey || typeof window.cnQuickAct !== 'function') return; e.preventDefault(); window.cnQuickAct(b.dataset.stAct, b.getAttribute('href')); return; }
+    const k = b.classList.contains('is-on') ? '' : b.dataset.st; try { if (k) localStorage.setItem(SKEY, k); else localStorage.removeItem(SKEY); } catch (x) {} renderStage(k);
+  });
+  document.addEventListener('DOMContentLoaded', () => { let k = ''; try { k = localStorage.getItem(SKEY) || ''; } catch (x) {} if (STAGE[k]) renderStage(k); });
 
   // ---------- [v13.2] 뒤로가기로 돌아오면 읽던 위치로 (Navigation API를 지원하는 브라우저) ----------
   (function () {
@@ -127,7 +148,7 @@
   };
 
   // ---------- 화면 목차 ----------
-  const SKIP = new Set(['practical-exam-section', 'calc-practice-section', 'closing-cta-section', 'dept-detail-view', 'beam-detail-view']);
+  const SKIP = new Set(['practical-exam-section', 'calc-practice-section', 'written-section', 'closing-cta-section', 'dept-detail-view', 'beam-detail-view']);
   let items = [], activeId = '';
   const short = (t) => { t = t.replace(/\s+/g, ' ').trim(); return t.length > 24 ? t.slice(0, 23) + '…' : t; };
   function visibleSections() { return [...document.querySelectorAll('section[id]')].filter(s => !s.classList.contains('hidden') && s.offsetHeight > 0); }
@@ -145,7 +166,7 @@
     items = [];
     if (secs.length === 1 && !SKIP.has(secs[0].id) && h.indexOf('#/all') !== 0) {
       const sec = secs[0];
-      let heads = [...sec.querySelectorAll('h2, h3')].filter(x => x.offsetParent && !x.closest('details:not([open])') && !x.closest('[role=dialog]') && x.textContent.trim().length > 1);
+      let heads = [...sec.querySelectorAll('h2, h3')].filter(x => x.offsetParent && !x.hasAttribute('data-toc-off') && !x.closest('details:not([open])') && !x.closest('[role=dialog]') && x.textContent.trim().length > 1);
       const h2 = heads.filter(x => x.tagName === 'H2');
       if (h2.length >= 3) heads = h2;
       heads = heads.slice(0, 16);

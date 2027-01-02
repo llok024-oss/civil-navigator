@@ -1,7 +1,7 @@
 {
   "name": "Civil Navigator · 토목 진로·토목기사 실기",
   "short_name": "Civil Navigator",
-  "description": "토목공학과 학생을 위한 진로 비교, 토목기사 실기 말따먹기·계산문제 연습, 채용요건 점검, 기술면접 준비",
+  "description": "토목공학과 학생을 위한 진로 비교, 토목기사 필기 공식과 실기 말따먹기·계산문제 연습, 채용요건 점검, 기술면접 준비",
   "lang": "ko",
   "start_url": "./#/",
   "scope": "./",

@@ -1,5 +1,5 @@
 <!--
-  Civil Navigator · 토목기사 공부와 토목 진로 (v15.4 | 프로그램 수정일: 2027.01.02 | 콘텐츠 확인일: 2026.12.16 (바뀐 항목은 화면에 따로 표시) | 백업 스키마 버전: 9.1 호환)
+  Civil Navigator · 토목기사 공부와 토목 진로 (v15.6 | 프로그램 수정일: 2027.01.02 | 콘텐츠 확인일: 2026.12.16 (바뀐 항목은 화면에 따로 표시) | 백업 스키마 버전: 9.1 호환)
   · 보는 사람: 토목공학과에 관심 있는 고등학생부터 졸업생까지
   · 쓰임: 토목기사 필기·실기 공부, 진로 비교, 채용 준비 (비영리)
   · 정보의 근거와 확인한 날은 화면 맨 아래 '이용 조건 · 출처 · 변경 이력'에 있습니다.
@@ -8,9 +8,9 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
-  <meta name="description" content="토목기사 필기 공식과 실기 서술형(말따먹기)·계산문제를 매일 조금씩 풀고, 토목 진로 비교와 공기업·설계사 채용 준비까지 할 수 있는 무료 사이트입니다." />
+  <meta name="description" content="토목기사 필기 공식·이론 문제와 실기 서술형(말따먹기)·계산문제를 매일 조금씩 풀고, 토목 진로 비교와 공기업·설계사 채용 준비까지 할 수 있는 무료 사이트입니다." />
   <meta name="theme-color" content="#3182f6" />
-  <link rel="manifest" href="manifest.webmanifest?v=717a86e58f" />
+  <link rel="manifest" href="manifest.webmanifest?v=ef257555e9" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -19,7 +19,7 @@
   <meta name="apple-mobile-web-app-title" content="Civil Navigator" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Civil Navigator · 토목기사 공부와 토목 진로" />
-  <meta property="og:description" content="매일 푸는 오늘의 공부, 필기 공식 106개, 실기 서술형 315문항과 계산문제 55유형, 진로 비교와 채용 준비" />
+  <meta property="og:description" content="매일 푸는 오늘의 공부, 필기 공식 106개와 이론 217문항, 실기 서술형 315문항과 계산문제 55유형, 진로 비교와 채용 준비" />
   <meta property="og:image" content="https://llok024-oss.github.io/civil-navigator/icons/og-image.png?v=3" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -29,29 +29,22 @@
   <link rel="canonical" href="https://llok024-oss.github.io/civil-navigator/" />
   <meta name="twitter:card" content="summary_large_image" />
   <!-- Critical Inline Fallback CSS (WCAG & CDN Resilience) -->
-  <link rel="stylesheet" href="css/base.css?v=717a86e58f" />
+  <link rel="stylesheet" href="css/base.css?v=ef257555e9" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>토목기사 필기·실기 공부와 토목 진로 · Civil Navigator</title>
-  <!-- [Release Metadata: Civil Navigator v15.4] -->
+  <!-- [Release Metadata: Civil Navigator v15.6] -->
   <meta name="author" content="Civil Navigator" />
   <meta name="copyright" content="Copyright (c) 2026 Civil Navigator. All rights reserved." />
   <meta name="robots" content="noarchive" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" />
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<!-- Font Awesome 6.4.0 Free (CSS: MIT, 아이콘: CC BY 4.0, 폰트: SIL OFL 1.1) · 오프라인에서도 아이콘이 보이도록 내장 -->
-  <link rel="stylesheet" href="css/icons.css?v=717a86e58f" />
-  <!-- KaTeX for accessible engineering math rendering -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<!-- 아이콘(Font Awesome 6.4.0 Free 가운데 쓰는 것만) + 본문 글꼴 Pretendard 규칙. tools/build_icons.py가 만듦 -->
+  <link rel="stylesheet" href="css/icons.css?v=ef257555e9" />
 <!-- [v10.9 Production CSS] Pre-built Tailwind v3 + @tailwindcss/forms static stylesheet (Tailwind Play CDN removed) -->
-  <link rel="stylesheet" href="css/app.css?v=717a86e58f" />
-  <link rel="stylesheet" href="css/site.css?v=717a86e58f" />
-  <script>try { if (localStorage.getItem('civil_nav_back') === '1') document.documentElement.classList.add('cn-back'); } catch (e) {}</script>
+  <link rel="stylesheet" href="css/app.css?v=ef257555e9" />
+  <link rel="stylesheet" href="css/site.css?v=ef257555e9" />
+  <script>try { if (localStorage.getItem('civil_nav_back') === '1') document.documentElement.classList.add('cn-back'); } catch (e) {}
+    if (/^#\/[a-z]/.test(location.hash)) { document.documentElement.classList.add('cn-deep'); setTimeout(function () { document.documentElement.classList.remove('cn-deep'); }, 5000); }   /* 링크로 바로 들어온 화면: 홈이 먼저 번쩍 보이지 않게. 스크립트를 못 받아도 5초 뒤에는 보임 */</script>
 </head>
 
 <body class="bg-white text-ink-900 font-sans antialiased selection:bg-brand-500 selection:text-white overflow-x-hidden">
@@ -70,7 +63,7 @@
       <span class="flex flex-col leading-tight">
         <span class="flex items-center gap-1.5">
           <span class="text-[16px] sm:text-[17px] font-extrabold tracking-tight text-ink-900 whitespace-nowrap">Civil Navigator</span>
-          <span class="rounded-full bg-brand-50 px-1.5 py-0.5 text-[10px] font-extrabold text-brand-600 border border-brand-100 shrink-0">v15.4</span>
+          <span class="rounded-full bg-brand-50 px-1.5 py-0.5 text-[10px] font-extrabold text-brand-600 border border-brand-100 shrink-0">v15.6</span>
         </span>
         <span class="mt-0.5 hidden text-xs font-medium text-ink-600 whitespace-nowrap sm:block">토목 진로와 토목기사 공부</span>
       </span>
@@ -100,7 +93,7 @@
       </button>
       <button onclick="openQuizModal()" class="ml-1.5 lg:ml-2 flex items-center gap-1.5 rounded-xl bg-ink-900 px-3 lg:px-4 py-2 text-xs lg:text-sm font-bold text-white shadow-soft transition hover:bg-brand-600 whitespace-nowrap shrink-0">
         <i class="fa-solid fa-wand-magic-sparkles text-xs shrink-0"></i>
-        <span>진로 선호 탐색</span>
+        <span>내게 맞는 진로</span>
       </button>
     </nav>
 
@@ -123,37 +116,19 @@
   </div>
 
   <!-- 모바일 메뉴 드롭다운 -->
-  <div id="mobileNav" class="hidden border-t border-ink-100 bg-white px-5 pb-4 pt-2 lg:hidden">
-    <button type="button" onclick="openMyRecordsModal()" class="mt-1 mb-1.5 flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-extrabold text-brand-700 bg-brand-50 hover:bg-brand-100 border border-brand-200 transition cursor-pointer">
-      <span class="flex items-center gap-2">
-        <i class="fa-solid fa-folder-open text-brand-600"></i>
-        <span>내 기록 (저장 관리·요약)</span>
-      </span>
-      <i class="fa-solid fa-chevron-right text-xs text-brand-400"></i>
-    </button>
-    <!-- [v9.6 NEW] 모바일 피드백 제보 버튼 -->
-    <button type="button" onclick="openFeedbackModal()" class="mb-2 flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition cursor-pointer">
-      <span class="flex items-center gap-2">
-        <i class="fa-solid fa-comment-dots text-amber-600"></i>
-        <span>💬 불편한 점 / 오류 제보</span>
-      </span>
-      <i class="fa-solid fa-chevron-right text-xs text-amber-400"></i>
-    </button>
+  <div id="mobileNav" class="hidden border-t border-ink-100 bg-white lg:hidden">
+    <!-- 화면 목록(#cn-menu)은 js/nav.js가 위쪽 탭과 같은 이름으로 채운다 -->
+    <div class="cn-mn-top">
+      <button type="button" onclick="openMyRecordsModal()"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> 내 기록</button>
+      <button type="button" onclick="openFeedbackModal()"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> 불편한 점 알리기</button>
+    </div>
     <div class="cn-fs-row" role="group" aria-label="글자 크기">
-      <span class="cn-fs-k">🔠 글자 크기</span>
+      <span class="cn-fs-k">글자 크기</span>
       <button type="button" data-fs="s" aria-pressed="false">작게</button>
       <button type="button" data-fs="m" aria-pressed="true">보통</button>
       <button type="button" data-fs="l" aria-pressed="false">크게</button>
     </div>
-    <a href="#/careers" class="block rounded-lg px-3 py-2 text-sm font-semibold text-ink-700 hover:bg-ink-50">🧭 진로·직무 탐색</a>
-    <a href="#/prep" class="block rounded-lg px-3 py-2 text-sm font-semibold text-ink-700 hover:bg-ink-50">📊 취업 준비 점검</a>
-    <a href="#/learn" class="block rounded-lg px-3 py-2 text-sm font-semibold text-ink-700 hover:bg-ink-50">📚 전공 학습 &amp; 실습</a>
-    <a href="#/grade" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold text-indigo-600 hover:bg-indigo-50">
-      <span>🎓 학년별 할 일</span>
-      
-    </a>
-    <a href="#/all" class="block rounded-lg px-3 py-2 text-sm font-semibold text-ink-500 hover:bg-ink-50">📖 전체 모아보기</a>
-    <button onclick="openQuizModal();" class="mt-2 w-full rounded-xl bg-brand-500 py-2.5 text-xs font-bold text-white">12문항 진로 선호 탐색 시작</button>
+    <div id="cn-menu" class="cn-mn"></div>
   </div>
 </header>
 
@@ -163,7 +138,7 @@
     <a href="#/learn" data-tab="learn" class="main-tab-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-extrabold transition-all duration-200 bg-white hover:bg-ink-50 text-ink-600 border border-ink-200/80">
       <span>📝 기사 공부</span>
     </a>
-    <a href="#/careers" data-tab="careers" class="main-tab-btn active shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-extrabold transition-all duration-200 bg-ink-900 text-white shadow-soft">
+    <a href="#/careers" data-tab="careers" class="main-tab-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-extrabold transition-all duration-200 bg-white hover:bg-ink-50 text-ink-600 border border-ink-200/80">
       <span>📊 진로 비교</span>
     </a>
     <a href="#/prep" data-tab="prep" class="main-tab-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-extrabold transition-all duration-200 bg-white hover:bg-ink-50 text-ink-600 border border-ink-200/80">
@@ -176,16 +151,12 @@
 </nav>
 
 <!-- ============================ GLOBAL BREADCRUMB NAVIGATION ============================ -->
-<nav id="global-breadcrumb-nav" aria-label="현재 위치" class="bg-white/95 backdrop-blur-md border-b border-ink-100 py-2 px-4 sm:px-8 text-xs font-semibold text-ink-600 transition-all">
+<nav id="global-breadcrumb-nav" aria-label="현재 위치" class="hidden bg-white/95 backdrop-blur-md border-b border-ink-100 py-2 px-4 sm:px-8 text-xs font-semibold text-ink-600 transition-all">
   <div class="mx-auto max-w-6xl flex items-center justify-between gap-2">
     <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="breadcrumb-trail">
       <a href="#/" class="hover:text-brand-600 transition flex items-center gap-1 text-ink-500 shrink-0"><i class="fa-solid fa-house text-[11px]"></i><span>홈</span></a>
       <span class="text-ink-300 shrink-0">›</span>
       <span class="text-ink-900 font-extrabold shrink-0" id="breadcrumb-current">진로·직무 탐색</span>
-    </div>
-    <div class="hidden sm:flex items-center gap-2 text-ink-400 text-[11px] shrink-0">
-      <i class="fa-solid fa-location-dot text-brand-500"></i>
-      <span>현재 위치 안내</span>
     </div>
   </div>
 </nav>
@@ -228,7 +199,7 @@
           <a class="cn-qs cn-qs-main is-first" href="#/learn/today"><span aria-hidden="true">✏️</span><b>오늘의 공부</b><small>12문제씩</small></a>
           <a id="cn-qs-prac" class="cn-qs" href="#/learn/practical#prac-workspace-card"><span aria-hidden="true">✍️</span><b>실기 문제</b><small id="cn-qs-prac-sub"><span class="dyn-total-q-count">315</span>문항</small></a>
           <a class="cn-qs is-again" href="#/learn/calc"><span aria-hidden="true">🧮</span><b>실기 계산</b><small>55개 유형</small></a>
-          <a class="cn-qs" href="#/learn/written"><span aria-hidden="true">📗</span><b>필기 공식</b><small><span data-wf-count>106</span>개</small></a>
+          <a class="cn-qs" href="#/learn/written"><span aria-hidden="true">📗</span><b>필기 문제</b><small>공식과 이론</small></a>
           <a class="cn-qs" href="#/prep/checklist"><span aria-hidden="true">🎯</span><b>채용요건</b><small>기관별 진단</small></a>
         </nav>
         <div class="cn-hchips reveal" aria-label="자주 찾는 검색어">
@@ -257,11 +228,12 @@
 
       <!-- [v15.2] 전체 메뉴: PC는 펼쳐 두고, 휴대폰은 접어 둠 (js/nav.js) -->
       <section id="hero-action-hub" class="hm" aria-label="전체 메뉴">
-        <details class="hm-g" open><summary><b>기사 공부</b><small>필기 공식, 서술형, 계산문제</small></summary><ul>
+        <details class="hm-g" open><summary><b>기사 공부</b><small>필기, 서술형, 계산문제</small></summary><ul>
           <li><a href="#/learn/today">오늘의 공부</a></li>
           <li><a href="#/learn/practical#prac-workspace-card">실기 서술형 <span class="dyn-total-q-count">315</span>문항</a></li>
           <li><a href="#/learn/calc">실기 계산문제 55개 유형</a></li>
           <li><a href="#/learn/written">필기 공식 <span data-wf-count>106</span>개</a></li>
+          <li><a href="#/learn/written?t=all">필기 이론 <span data-wf-th>217</span>문항</a></li>
           <li><button type="button" onclick="window.cnMalddaGo('round')">회차별 실전 풀기</button></li>
           <li><a href="#/learn/exam">시험 일정과 응시자격</a></li>
         </ul></details>
@@ -282,6 +254,7 @@
           <li><a href="#/planner/firstjob">입사 첫 달</a></li>
         </ul></details>
       </section>
+      <script>if (window.innerWidth < 768) document.querySelectorAll('.hm-g').forEach(function (d) { d.open = false; });   /* 휴대폰: 처음부터 접어 둬야 화면이 움직이지 않음 */</script>
       <!-- ===== 자주 찾는 질문 (홈) ===== -->
       <div id="cn-home-faq" class="cn-faq reveal">
         <h2 class="cn-faq-h">자주 찾는 질문</h2>
@@ -291,14 +264,14 @@
           <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/prep/intel">9급 토목직 시험 과목은? (2027년부터)</summary><div class="cn-faq-a"><p>국어·영어·응용역학개론·토목설계 4과목, 과목당 25문항(총 100문항, 110분)입니다. 한국사는 한능검 심화 3급 이상 성적으로 대체되며, 2027 국가직 9급은 2027.03.26까지 발표된 성적을 인정합니다.</p><a href="#/prep/intel" class="cn-faq-go">채용 기준 비교표 자세히 보기 →</a></div></details>
           <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/prep/checklist">공기업(코레일·수자원공사·도로공사·LH)은 어학 점수가 얼마나 필요하나요?</summary><div class="cn-faq-a"><p>코레일은 2027 상반기부터 토목 서류 100점 중 40점이 어학이고 TOEIC 850점이 만점입니다(사전예고 기준). 한국수자원공사는 2027 상반기 공고에서 토목 서류 100점 중 80점이 어학이고, 자격증(20점)과 합쳐 40점이 안 되면 떨어집니다. 2026 하반기 한국도로공사 5급 일반전형은 TOEIC 700·TEPS 264·TOEIC Speaking IM2·영어 OPIc IM1 중 1개 이상이 지원 조건이었습니다. LH 5급은 어학이 서류 70점 배점입니다. 공고마다 바뀌니 채용요건 진단에서 기관별로 확인하세요.</p><a href="#/prep/checklist" class="cn-faq-go">채용요건 진단 자세히 보기 →</a></div></details>
           <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/careers/paths">설계사·시공사·공기업은 무엇이 다른가요?</summary><div class="cn-faq-a"><p>설계사는 본사에서 구조·수리 계산과 도면·내역을 만들고, 시공사는 현장에 상주하며 공정·품질·안전을 관리합니다. 공기업·공무원은 발주처로 사업을 계획·발주·감독하고, 감리는 발주자를 대신해 시공을 검측합니다.</p><a href="#/careers/paths" class="cn-faq-go">4대 진로 비교 자세히 보기 →</a></div></details>
-          <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/prep/intel">한능검 다음 시험은 언제인가요?</summary><div class="cn-faq-a"><p>제82회 심화가 2027년 2월 13일(정기접수 1월 12일~19일, 발표 2월 26일)입니다. 접수는 지역마다 시작일이 다릅니다: 인천·경기 12일, 호남·충청 13일, 영남 14일, 서울·강원·제주 15일(모두 10시), 15일 13시부터는 전국. 시험 일정은 바뀔 수 있으니 국사편찬위원회 공지를 꼭 확인하세요.</p><a href="#/prep/intel" class="cn-faq-go">채용 기준 자세히 보기 →</a></div></details>
+          <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/prep/intel">한능검 다음 시험은 언제인가요?</summary><div class="cn-faq-a"><p data-hist="faq">제82회 심화가 2027년 2월 13일(정기접수 1월 12일~19일, 발표 2월 26일)입니다. 접수는 지역마다 시작일이 다릅니다: 인천·경기 12일, 호남·충청 13일, 영남 14일, 서울·강원·제주 15일(모두 10시), 15일 13시부터는 전국. 시험 일정은 바뀔 수 있으니 국사편찬위원회 공지를 꼭 확인하세요.</p><a href="#/prep/intel" class="cn-faq-go">채용 기준 자세히 보기 →</a></div></details>
           <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/prep/docs">자기소개서는 어떻게 쓰나요?</summary><div class="cn-faq-a"><p>항목마다 상황 → 과제 → 내가 한 행동 → 결과(숫자) → 배운 점 순서로 한 문단을 씁니다. 자주 나오는 항목, 1분 자기소개 틀, NCS 준비와 1년 채용 흐름을 한 화면에 모았습니다.</p><a href="#/prep/docs" class="cn-faq-go">자소서·NCS 자세히 보기 →</a></div></details>
           <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/prep/interview">기술면접에서는 무엇을 물어보나요?</summary><div class="cn-faq-a"><p>철근과 콘크리트가 함께 거동하는 이유, 과소·과다철근보, 압밀과 다짐의 차이처럼 전공 기본을 자기 말로 설명하는지 봅니다. 분야별 36개 질문과 답변 키워드를 정리했습니다.</p><a href="#/prep/interview" class="cn-faq-go">기술면접 질문 자세히 보기 →</a></div></details>
           <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/planner/firstjob">입사 전·첫 달에는 무엇을 준비하나요?</summary><div class="cn-faq-a"><p>건설기술인 경력 신고(업종별 신고기관 확인)와 법정 기본·최초교육 일정을 챙기고, 회사 보안 규정·사내 표준을 먼저 익히세요. 체크리스트는 이 브라우저에 저장됩니다.</p><a href="#/planner/firstjob" class="cn-faq-go">입사 첫 달 체크리스트 자세히 보기 →</a></div></details>
           <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/learn/basics">토목을 처음 접하는데 도면·용어가 어려워요.</summary><div class="cn-faq-a"><p>도면 읽는 순서(표제란 → 평면 → 종단 → 횡단 → 상세)와 자주 쓰는 용어 50개, 4년 전공 지도를 쉬운 말로 정리했습니다.</p><a href="#/learn/basics" class="cn-faq-go">도면·용어 기초 자세히 보기 →</a></div></details>
           <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/learn/beam">편입해서 3학년부터 다녀요. 무엇부터 해야 하나요?</summary><div class="cn-faq-a"><p>먼저 학과 사무실에서 인정받은 학점과 남은 전공필수 과목을 확인하세요. 3학년 철근콘크리트와 토질역학은 보의 반력, 휨모멘트, 응력을 안다고 보고 시작합니다. 이 부분은 전단력도·휨모멘트도 그림과 필기 응용역학 공식으로 먼저 채우면 됩니다. 토목기사는 큐넷 응시자격 자가진단으로 언제부터 볼 수 있는지 확인하세요.</p><a href="#/learn/beam#beam-viz">보 그림 움직여 보기 →</a></div></details>
           <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/prep/checklist">졸업했는데 아직 취업을 못 했어요. 공백기가 걱정돼요.</summary><div class="cn-faq-a"><p>관련 학과를 졸업했다면 토목기사에 바로 응시할 수 있습니다. 공백기는 자격증 취득일, 어학 성적, 직접 만든 계산서나 도면처럼 날짜가 남는 결과로 설명하는 편이 좋습니다. 공공기관 신입 공채는 대개 학력과 나이를 제한하지 않습니다(정년은 제외). 가고 싶은 기관을 고르고, 빠진 것부터 하나씩 채우세요.</p><a href="#/prep/checklist">채용요건 진단 →</a></div></details>
-          <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/learn/written">토목기사 필기 공식은 어디서 외우나요?</summary><div class="cn-faq-a"><p>필기 공식·계산 화면에 6과목 공식 <span data-wf-count>106</span>개가 있습니다. 카드로 외우고, 숫자가 매번 바뀌는 4지선다 문제로 확인하고, 공식만 모아 인쇄할 수 있습니다. 틀린 문제는 왜 틀렸는지 알려 주고 따로 모아 둡니다.</p><a href="#/learn/written">필기 공식·계산 →</a></div></details>
+          <details class="cn-faq-i"><summary data-cn-index data-cn-href="#/learn/written">토목기사 필기 공식은 어디서 외우나요?</summary><div class="cn-faq-a"><p>필기 공식·이론 화면에 6과목 공식 <span data-wf-count>106</span>개가 있습니다. 카드로 외우고, 숫자가 매번 바뀌는 4지선다 문제로 확인하고, 공식만 모아 인쇄할 수 있습니다. 수리수문과 상하수도는 이론 문제 <span data-wf-th>217</span>문항도 있습니다. 틀린 문제는 왜 틀렸는지 알려 주고 따로 모아 둡니다.</p><a href="#/learn/written">필기 공식·이론 →</a></div></details>
           <details class="cn-faq-i"><summary>예전 HTML 파일로 풀던 기록을 옮기려면?</summary><div class="cn-faq-a"><p>예전 파일을 열어 <b>내 기록 → 기록 파일 저장</b>으로 .json 파일을 받은 뒤, 이 사이트에서 <b>내 기록 → 기록 불러오기</b>로 그 파일을 고르면 됩니다. 휴대폰과 컴퓨터 사이에 기록을 옮길 때도 같은 방법을 써요.</p><button type="button" class="cn-faq-go" data-ops="records">내 기록 열기 →</button></div></details>
         </div>
         <p class="cn-faq-foot"><button type="button" class="cn-btn" data-faq-all aria-expanded="false">질문 더 보기</button><button type="button" class="cn-faq-use" onclick="openUsageGuideModal()">이 사이트 사용법</button></p>
@@ -364,10 +337,6 @@
           <i class="fa-solid fa-chevron-right opacity-60"></i>
         </div>
       </div>
-      <a href="#/all" class="text-[12px] font-semibold text-ink-400 hover:text-ink-800 transition whitespace-nowrap shrink-0 hidden sm:flex items-center gap-1 pl-2.5 border-l border-ink-200">
-        <i class="fa-solid fa-layer-group text-[10px]"></i>
-        <span>전체 모아보기</span>
-      </a>
     </div>
   </nav>
   <div id="cn-toc" class="cn-toc" hidden>
@@ -495,14 +464,14 @@
             <!-- MIDAS Civil 연계 목적 콜아웃 -->
             <div class="sm:col-span-2 p-3.5 rounded-xl bg-indigo-100/60 border border-indigo-200 text-xs sm:text-[13px] text-indigo-900 leading-relaxed">
               <strong>💡 MIDAS Civil 등 전산구조해석과의 연계 목적:</strong>
-              상용 구조해석 프로그램(MIDAS Civil 등)을 다룰 때 가장 빈번하게 발생하는 실수는 <strong>단위계 불일치(kN·m vs N·mm)</strong>와 <strong>지점 경계조건 오설정</strong>입니다. 프로그램의 해석 결과를 맹신하기 전에, 이 예제와 같이 단순보의 수작업 반력 합산(ΣRy = wL = 120 kN) 및 최대 휨모멘트(M_max = wL²/8 = 90 kN·m)를 손계산하여 <strong>전산 해석값과 오차 1% 이내로 일치하는지 자체 검산</strong>하는 능력이 실무 설계의 기본입니다.
+              상용 구조해석 프로그램(MIDAS Civil 등)을 다룰 때 가장 빈번하게 발생하는 실수는 <strong>단위계 불일치(kN·m vs N·mm)</strong>와 <strong>지점 경계조건 오설정</strong>입니다. 프로그램의 해석 결과를 맹신하기 전에, 이 예제와 같이 단순보의 수작업 반력 합산(ΣRy = wL = 120 kN) 및 최대 휨모멘트(M<sub>max</sub> = wL²/8 = 90 kN·m)를 손계산하여 <strong>전산 해석값과 오차 1% 이내로 일치하는지 자체 검산</strong>하는 능력이 실무 설계의 기본입니다.
             </div>
             <div class="p-3.5 rounded-xl bg-white border border-indigo-100 space-y-1.5 font-mono text-xs sm:text-[13px]">
               <strong class="text-indigo-900 block font-sans font-bold mb-1">📐 산출 공식:</strong>
               <div>① I = bh³ / 12</div>
-              <div>② V_max = wL / 2</div>
-              <div>③ M_max = wL² / 8</div>
-              <div>④ δ_max = 5wL⁴ / (384·Ec·I)</div>
+              <div>② V<sub>max</sub> = wL / 2</div>
+              <div>③ M<sub>max</sub> = wL² / 8</div>
+              <div>④ δ<sub>max</sub> = 5wL⁴ / (384·Ec·I)</div>
               <div>⑤ h=600mm 변경 시 처짐 비교 고찰</div>
             </div>
           </div>
@@ -534,30 +503,30 @@
             <!-- 2. 최대 전단력 Vmax -->
             <div class="p-3.5 rounded-xl bg-indigo-50/40 border border-indigo-100 space-y-1.5">
               <label for="solver_input_V" class="font-extrabold text-indigo-950 block text-[13px]">
-                ② 최대 전단력 V_max (kN)
+                ② 최대 전단력 V<sub>max</sub> (kN)
               </label>
               <input type="number" step="any" id="solver_input_V" aria-label="최대 전단력 Vmax (kN)" placeholder="예: kN 단위 수치 입력" class="w-full px-3 py-2 rounded-lg border border-ink-200 bg-white text-ink-900 font-mono text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
-              <p class="text-[11px] text-ink-500">V_max = R_A = wL/2</p>
+              <p class="text-[11px] text-ink-500">V<sub>max</sub> = R<sub>A</sub> = wL/2</p>
               <div id="solver_feedback_V" class="hidden text-[12px] p-2 rounded-lg leading-snug"></div>
             </div>
 
             <!-- 3. 최대 휨모멘트 Mmax -->
             <div class="p-3.5 rounded-xl bg-indigo-50/40 border border-indigo-100 space-y-1.5">
               <label for="solver_input_M" class="font-extrabold text-indigo-950 block text-[13px]">
-                ③ 최대 휨모멘트 M_max (kN·m)
+                ③ 최대 휨모멘트 M<sub>max</sub> (kN·m)
               </label>
               <input type="number" step="any" id="solver_input_M" aria-label="최대 휨모멘트 Mmax (kN·m)" placeholder="예: kN·m 단위 수치 입력" class="w-full px-3 py-2 rounded-lg border border-ink-200 bg-white text-ink-900 font-mono text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
-              <p class="text-[11px] text-ink-500">M_max = wL²/8</p>
+              <p class="text-[11px] text-ink-500">M<sub>max</sub> = wL²/8</p>
               <div id="solver_feedback_M" class="hidden text-[12px] p-2 rounded-lg leading-snug"></div>
             </div>
 
             <!-- 4. 최대 처짐 delta_max -->
             <div class="p-3.5 rounded-xl bg-indigo-50/40 border border-indigo-100 space-y-1.5">
               <label for="solver_input_def" class="font-extrabold text-indigo-950 block text-[13px]">
-                ④ 최대 처짐 δ_max (mm)
+                ④ 최대 처짐 δ<sub>max</sub> (mm)
               </label>
               <input type="number" step="any" id="solver_input_def" aria-label="최대 처짐 delta_max (mm)" placeholder="예: mm 단위 소수점 입력" class="w-full px-3 py-2 rounded-lg border border-ink-200 bg-white text-ink-900 font-mono text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
-              <p class="text-[11px] text-ink-500">δ_max = 5wL⁴ / (384 E_c I)</p>
+              <p class="text-[11px] text-ink-500">δ<sub>max</sub> = 5wL⁴ / (384 E<sub>c</sub> I)</p>
               <div id="solver_feedback_def" class="hidden text-[12px] p-2 rounded-lg leading-snug"></div>
             </div>
 
@@ -605,10 +574,10 @@
             </summary>
             <div class="mt-2.5 space-y-1.5 text-[12.5px] leading-relaxed border-t border-amber-200/60 pt-2">
               <p>• <strong>단면2차모멘트:</strong> I = (300 &times; 500&sup3;) / 12 = 3.125 &times; 10⁹ mm⁴ = 0.003125 m⁴ (1 m⁴ = 10¹² mm⁴)</p>
-              <p>• <strong>반력/전단력:</strong> wL = 20 &times; 6 = 120 kN &rarr; R_A = R_B = 60 kN (대칭 구조이므로 총 하중의 1/2)</p>
-              <p>• <strong>휨모멘트:</strong> M_max = (20 &times; 6&sup2;) / 8 = (20 &times; 36) / 8 = 90 kN&middot;m (L&sup2; 제곱 누락 주의!)</p>
-              <p>• <strong>탄성처짐:</strong> 분자 5 &times; 20 &times; 6⁴ = 129,600, 분모 384 &times; (2.5&times;10⁷) &times; 0.003125 = 30,000,000 &rarr; δ_max = 0.00432 m = 4.32 mm</p>
-              <p>• <strong>높이 600mm 변경:</strong> δ_600 = 4.32 &times; (500/600)&sup3; = 4.32 &times; (125/216) = 2.50 mm</p>
+              <p>• <strong>반력/전단력:</strong> wL = 20 &times; 6 = 120 kN &rarr; R<sub>A</sub> = R<sub>B</sub> = 60 kN (대칭 구조이므로 총 하중의 1/2)</p>
+              <p>• <strong>휨모멘트:</strong> M<sub>max</sub> = (20 &times; 6&sup2;) / 8 = (20 &times; 36) / 8 = 90 kN&middot;m (L&sup2; 제곱 누락 주의!)</p>
+              <p>• <strong>탄성처짐:</strong> 분자 5 &times; 20 &times; 6⁴ = 129,600, 분모 384 &times; (2.5&times;10⁷) &times; 0.003125 = 30,000,000 &rarr; δ<sub>max</sub> = 0.00432 m = 4.32 mm</p>
+              <p>• <strong>높이 600mm 변경:</strong> δ<sub>600</sub> = 4.32 &times; (500/600)&sup3; = 4.32 &times; (125/216) = 2.50 mm</p>
             </div>
           </details>
         </div>
@@ -627,16 +596,16 @@
           </summary>
           <div class="mt-4 pt-3 border-t border-indigo-200 text-ink-800 space-y-3 font-mono text-xs sm:text-[13.5px] leading-relaxed">
             <div>[1] I = 0.3 × 0.5³ / 12 = <strong class="text-indigo-700 font-bold">0.003125 m⁴</strong> (= 3.125 × 10⁹ mm⁴)</div>
-            <div>[2] R_A = R_B = V_max = 20 × 6 / 2 = <strong class="text-indigo-700 font-bold">60.0 kN</strong></div>
-            <div>[3] M_max = 20 × 6² / 8 = <strong class="text-indigo-700 font-bold">90.0 kN·m</strong></div>
-            <div>[4] δ_max = [5 × 20 × 6⁴] / [384 × (2.5×10⁷) × 0.003125] = <strong class="text-indigo-700 font-bold">4.32 mm</strong></div>
+            <div>[2] R<sub>A</sub> = R<sub>B</sub> = V<sub>max</sub> = 20 × 6 / 2 = <strong class="text-indigo-700 font-bold">60.0 kN</strong></div>
+            <div>[3] M<sub>max</sub> = 20 × 6² / 8 = <strong class="text-indigo-700 font-bold">90.0 kN·m</strong></div>
+            <div>[4] δ<sub>max</sub> = [5 × 20 × 6⁴] / [384 × (2.5×10⁷) × 0.003125] = <strong class="text-indigo-700 font-bold">4.32 mm</strong></div>
             <div class="pt-1 font-sans text-xs sm:text-sm">
-              • 가정 기준값 비교: δ_max (4.32 mm) ≤ 24.0 mm ➔ <strong class="text-emerald-700">[가정 기준값 만족]</strong>
+              • 가정 기준값 비교: δ<sub>max</sub> (4.32 mm) ≤ 24.0 mm ➔ <strong class="text-emerald-700">[가정 기준값 만족]</strong>
             </div>
             <div class="p-3.5 rounded-xl bg-white border border-indigo-200 font-sans text-xs sm:text-[13px] leading-relaxed text-indigo-950 space-y-1">
               <strong class="text-indigo-900 block font-bold">• [개념 점검 풀이] 보 높이 변경 (h = 500mm ➔ 600mm, 하중 w=20kN/m 및 경간 L=6m 동일):</strong>
-              <div>- I_600 = 0.3 × 0.6³ / 12 = <strong class="text-indigo-700">0.0054 m⁴</strong> (1.728배 증가)</div>
-              <div>- δ_max,600 = 4.32 / 1.728 = <strong class="text-indigo-700">2.50 mm</strong> (약 42.1% 처짐 대폭 감소)</div>
+              <div>- I<sub>600</sub> = 0.3 × 0.6³ / 12 = <strong class="text-indigo-700">0.0054 m⁴</strong> (1.728배 증가)</div>
+              <div>- δ<sub>max,600</sub> = 4.32 / 1.728 = <strong class="text-indigo-700">2.50 mm</strong> (약 42.1% 처짐 대폭 감소)</div>
               <div>- <strong>이유 설명:</strong> 단면 2차 모멘트(I)가 보 높이(h)의 세제곱에 비례하므로, 높이를 20%만 키워도 휨 강성(EI)이 72.8% 증가하여 처짐이 대폭 억제됩니다. 즉, 처짐 제어 시 폭(b)보다 높이(h)를 키우는 것이 훨씬 효과적입니다.</div>
             </div>
           </div>
@@ -1986,10 +1955,10 @@
       <div class="reveal text-center max-w-2xl mx-auto mb-8">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-full text-xs font-bold mb-2 shadow-sm">
           <i class="fa-solid fa-list-check"></i>
-          <span>취업 준비 점검</span>
+          <span>취업 준비</span>
         </div>
         <h2 class="text-[22px] sm:text-[34px] font-extrabold tracking-tight text-ink-900">
-          취업 준비 점검
+          채용요건 진단
         </h2>
         <p class="mt-2 text-xs sm:text-[13.5px] text-ink-600 leading-relaxed">
           가고 싶은 기관을 고르고 지금 가진 것만 체크하세요. <strong>필수 요건 · 점수에 들어가는 것 · 안 봐도 되는 것</strong>을 나눠 알려 드립니다.<br>
@@ -2174,7 +2143,7 @@
               <option value="lv1">심화 1급</option>
               <option value="need_reselect" hidden>⚠️ 기존 한국사 기록 — 급수를 다시 선택해 주세요</option>
               </select>
-            <details class="cn-si-d"><summary>기관별로 어떻게 보나요?</summary><ul><li><b>9급 공무원:</b> 2027년부터 심화 3급 이상이 필수입니다. 국가직은 3월 26일까지 발표된 성적만 인정합니다.</li><li><b>7급 공무원:</b> 2급 이상이 필수입니다. 국가직은 7월 16일까지 발표된 성적까지 인정합니다.</li><li><b>LH:</b> 2급 이상이면 배점 만점입니다(1급과 같음).</li><li><b>다음 시험:</b> 제82회 심화 2027년 2월 13일 · 접수 1월 12일~19일 17시 · 발표 2월 26일</li><li><b>접수 시작일(10시):</b> 인천·경기 12일 · 호남·충청 13일 · 영남 14일 · 서울·강원·제주 15일 · 15일 13시부터 전국</li></ul></details>
+            <details class="cn-si-d"><summary>기관별로 어떻게 보나요?</summary><ul><li><b>9급 공무원:</b> 2027년부터 심화 3급 이상이 필수입니다. 국가직은 3월 26일까지 발표된 성적만 인정합니다.</li><li><b>7급 공무원:</b> 2급 이상이 필수입니다. 국가직은 7월 16일까지 발표된 성적까지 인정합니다.</li><li><b>LH:</b> 2급 이상이면 배점 만점입니다(1급과 같음).</li><li data-hist="next"><b>다음 시험:</b> 제82회 심화 2027년 2월 13일 · 접수 1월 12일~19일 17시 · 발표 2월 26일</li><li data-hist="start"><b>접수 시작일(10시):</b> 인천·경기 12일 · 호남·충청 13일 · 영남 14일 · 서울·강원·제주 15일 · 15일 13시부터 전국</li></ul></details>
           </div>
           <div id="chk_item_com" data-cn-item="com" class="spec-item cn-si">
             <div class="cn-si-h"><span class="cn-si-ic" aria-hidden="true">💻</span><label class="cn-si-t" for="sel_com">컴퓨터활용능력</label><span class="cn-si-lv" data-cn-lv></span></div>
@@ -2711,7 +2680,7 @@
       <div data-chapter-footer="spec-checklist" class="mt-12 pt-8 border-t border-ink-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="text-[13px] sm:text-sm text-ink-500 font-medium">다음으로 볼 것</div>
         <a href="#/prep/intel" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-[13px] sm:text-sm font-bold shadow-soft transition flex items-center justify-center gap-2">
-          <span>다음: 채용 기준 비교</span>
+          <span>다음: 채용 기준과 공고</span>
           <i class="fa-solid fa-arrow-right text-xs"></i>
         </a>
       </div>
@@ -2735,7 +2704,7 @@
       </div>
 
       <!-- [v15.2] 접수 중인 공공기관 토목 공고: js/jobs.js가 채움 (목록이 없으면 안 보임) -->
-      <div id="cn-jobs" class="jb" aria-labelledby="cn-jobs-h" role="region" hidden></div>
+      <div id="cn-jobs" class="jb" aria-labelledby="cn-jobs-h" role="region"><h3 class="jb-h" id="cn-jobs-h">접수 중인 공공기관 건설·토목 공고</h3><p class="jb-wait">공고를 불러오고 있어요…</p></div>
 
       <!-- 기관별 채용 기준 비교표 -->
       <div id="hire-compare" class="reveal mb-8 bg-white rounded-2xl sm:rounded-3xl border border-ink-100 p-5 sm:p-7 shadow-soft">
@@ -2787,7 +2756,7 @@
                 </td>
                 <td class="py-3.5 px-3.5">
                   <p class="font-semibold text-ink-800">만 18세 이상 · 한능검 심화 3급 이상 필수(2027~)</p>
-                  <p id="comp-table-9-req" class="text-[13.5px] text-ink-700 mt-1 leading-relaxed">· <strong>2027 국가직 9급(필기 3.27):</strong> 한능검 심화 3급 이상은 <strong>2027.03.26까지 발표된 성적 인정</strong> (제82회 심화 2027.02.13[정기접수 1.12~1.19]) / 어학·NCS 불필요<br>· <a href="https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&cntId=4360&mode=view" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-bold">인사혁신처 일정 발표 ↗</a> · <a href="https://www.history.go.kr/board/boardDetail.do?itemId=000000066240&itemIndex=0&menuId=000000000944&totalCount=128" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-bold">한능검 일정 ↗</a></p>
+                  <p id="comp-table-9-req" class="text-[13.5px] text-ink-700 mt-1 leading-relaxed">· <strong>2027 국가직 9급(필기 3.27):</strong> 한능검 심화 3급 이상은 <strong>2027.03.26까지 발표된 성적 인정</strong> (<span data-hist="n9s">제82회 심화 2027.02.13[정기접수 1.12~1.19]</span>) / 어학·NCS 불필요<br>· <a href="https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&cntId=4360&mode=view" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-bold">인사혁신처 일정 발표 ↗</a> · <a href="https://www.history.go.kr/board/boardDetail.do?itemId=000000066240&itemIndex=0&menuId=000000000944&totalCount=128" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-bold">한능검 일정 ↗</a></p>
                 </td>
                 <td class="py-3.5 px-3.5">
                   <p class="text-sm font-semibold text-brand-700">· 1·2차 필기시험 + 3차 면접시험</p>
@@ -2913,7 +2882,7 @@
                     <span class="text-base">💧</span>
                     <div>
                       <p class="font-extrabold">한국수자원공사 <span class="cn-nw">(K-water)</span></p>
-                      <span class="text-xs text-brand-700 font-bold block">2027 상반기·1.7~1.14 14시 접수</span>
+                      <span class="text-xs text-brand-700 font-bold block"><span data-until="2027-01-14T14:00+09:00">2027 상반기·1.7~1.14 14시 접수</span><span data-from="2027-01-14T14:00+09:00" hidden>2027 상반기 (접수 끝남)</span></span>
                       <span class="text-[11px] text-ink-600 font-normal">일반직 5급 기술(토목 101명)</span>
                     </div>
                   </div>
@@ -3001,7 +2970,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 space-y-1 sm:col-span-2">
             <span class="font-extrabold text-sky-800 block text-[13px]">💧 K-water 2027 상반기 신입 공채</span>
-            <p class="text-ink-700 text-[11.5px] leading-relaxed">원서접수는 2027.1.7(목)~1.14(목)이고 마지막 날 14시에 자동으로 끝납니다. 일반직 305명 가운데 토목은 101명이며, 유역별로 따로 뽑아 한 곳만 지원할 수 있습니다. 필수 자격은 없지만 어학 80점 + 자격증 20점으로 30배수를 먼저 추립니다. 필기는 1월 30일(토), 최종 발표는 3월 24일입니다.</p>
+            <p class="text-ink-700 text-[11.5px] leading-relaxed"><b data-from="2027-01-14T14:00+09:00" hidden>접수는 끝났습니다.</b> 원서접수는 2027.1.7(목)~1.14(목)이고 마지막 날 14시에 자동으로 끝납니다. 일반직 305명 가운데 토목은 101명이며, 유역별로 따로 뽑아 한 곳만 지원할 수 있습니다. 필수 자격은 없지만 어학 80점 + 자격증 20점으로 30배수를 먼저 추립니다. 필기는 1월 30일(토), 최종 발표는 3월 24일입니다.</p>
             <p class="text-[11px] text-ink-500">출처: <a href="https://job.alio.go.kr/recruitview.do?idx=308558" target="_blank" rel="noopener noreferrer" class="underline">한국수자원공사 채용 공고문(잡알리오)</a> (2027.1.2 확인)</p>
             <p><button type="button" class="cn-goal-go" onclick="window.cnQuickAct('goal:kwater')">내 서류 점수 계산하기 →</button></p>
           </div>
@@ -3035,7 +3004,7 @@
             <p class="text-ink-700 text-[11.5px] leading-relaxed">2026.12.15 국무회의에서 국가기술자격법 시행령 개정안이 의결됐습니다. 필요한 실무 경력이 4년제 관련학과 졸업은 6년 → 5년, 3년제는 7년 → 6년, 2년제는 8년 → 7년, 경력만으로는 9년 → 8년으로 줄어듭니다. 기사 취득 뒤 4년, 산업기사 취득 뒤 5년은 그대로라, 여전히 토목기사를 먼저 따는 길이 가장 빠릅니다.</p>
             <p class="text-[11px] text-ink-500">출처: <a href="https://www.etoday.co.kr/news/view/2660862" target="_blank" rel="noopener noreferrer" class="underline">이투데이</a> · <a href="https://www.kado.net/news/articleView.html?idxno=2091497" target="_blank" rel="noopener noreferrer" class="underline">강원도민일보</a> (2026.12.29 확인)</p>
           </div>
-          <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-100 space-y-1">
+          <div data-until="2027-01-21T17:00+09:00" class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-100 space-y-1">
             <span class="font-extrabold text-teal-800 block text-[13px]">🎪 2027 공공기관 채용정보박람회</span>
             <p class="text-ink-700 text-[11.5px] leading-relaxed">2027.1.19(화)~1.21(목) 서울 양재 aT센터에서 열립니다. 10시~18시이고 마지막 날은 17시까지입니다. 기관별 상담과 채용설명회가 있으니, 가고 싶은 기관의 상담 시간을 누리집에서 먼저 확인하세요.</p>
             <p class="text-[11px] text-ink-500">출처: <a href="https://publicjob.kr" target="_blank" rel="noopener noreferrer" class="underline">박람회 공식 누리집</a> (2026.12.29 확인)</p>
@@ -3137,7 +3106,7 @@
                 <strong>2027년 1회에 도전한다면:</strong> 최종 발표가 6월 4일 또는 11일이라 상반기 공채보다는 하반기 공채에 맞는 일정입니다.
               </li>
               <li>
-                <strong>2027년 국가직 9급(3.27 필기) 대비 한능검 실전 일정:</strong> 2027년 국가직 9급은 <strong>2027년 3월 26일까지 발표된 한능검 심화 3급 이상</strong> 성적을 인정합니다. 지금 준비한다면 <strong>2027년 제82회 심화(시험일 2027년 2월 13일 · 정기접수 1월 12일~19일 17시 · 발표 2월 26일)</strong>에 응시해 사전 확보하세요. 접수는 지역마다 시작일이 다르고(인천·경기 12일, 호남·충청 13일, 영남 14일, 서울·강원·제주 15일) 15일 13시부터 전국이 열립니다 (<a href="https://www.history.go.kr/board/boardDetail.do?itemId=000000066240&itemIndex=0&menuId=000000000944&totalCount=128" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-bold">국사편찬위원회 한능검 일정 <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>).
+                <strong>2027년 국가직 9급(3.27 필기) 대비 한능검 실전 일정:</strong> 2027년 국가직 9급은 <strong>2027년 3월 26일까지 발표된 한능검 심화 3급 이상</strong> 성적을 인정합니다. <span data-hist="n9">지금 준비한다면 <strong>2027년 제82회 심화(시험일 2027년 2월 13일 · 정기접수 1월 12일~19일 17시 · 발표 2월 26일)</strong>에 응시해 사전 확보하세요. 접수는 지역마다 시작일이 다르고(인천·경기 12일, 호남·충청 13일, 영남 14일, 서울·강원·제주 15일) 15일 13시부터 전국이 열립니다</span> (<a href="https://www.history.go.kr/board/boardDetail.do?itemId=000000066240&itemIndex=0&menuId=000000000944&totalCount=128" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-bold">국사편찬위원회 한능검 일정 <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>).
               </li>
               <li>
                 <strong>자격증 입력란 허위·오기재 방지 원칙:</strong> 입사지원 시스템에 '취득예정' 선택 옵션이 명시된 경우에만 해당 체크를 활용하세요. 공고 인정기준일 이후 발표 예정인 자격증을 임의 입력하면 허위 기재로 불이익을 받을 수 있습니다.
@@ -3264,7 +3233,7 @@
           <div class="rounded-xl border border-ink-100 bg-slate-50/70 p-4 hover:border-sky-300 transition group">
             <div class="flex items-center justify-between mb-2">
               <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 text-[11px] font-bold">건설경력관리</span>
-              <a href="https://www.kocea.or.kr" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-purple-600 hover:text-purple-800 flex items-center gap-1">
+              <a href="https://homenet.kocea.or.kr:1443/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-purple-600 hover:text-purple-800 flex items-center gap-1">
                 <span>방문하기</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
             </div>
@@ -4836,7 +4805,7 @@
         <div data-chapter-footer="interview-cheatsheet" class="mt-12 pt-8 border-t border-ink-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
         <a href="#/prep/intel" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-ink-200 bg-white hover:bg-ink-50 text-ink-800 text-[13px] sm:text-sm font-bold shadow-soft transition flex items-center justify-center gap-2">
           <i class="fa-solid fa-arrow-left text-xs"></i>
-          <span>이전: 채용 기준 비교</span>
+          <span>이전: 채용 기준과 공고</span>
         </a>
         <a href="#/learn/course" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[13px] sm:text-sm font-bold shadow-soft transition flex items-center justify-center gap-2">
           <span>다음 단계: 전공 학습 &amp; 실습 ➔</span>
@@ -4859,10 +4828,10 @@
 
       <!-- 포트폴리오 3대 전환 원칙 요약 바 -->
       <div id="portfolio-rubric" class="reveal mt-6 p-4 sm:p-5 rounded-2xl bg-brand-50/60 border border-brand-200/80 shadow-xs">
-        <h4 class="text-xs sm:text-sm font-extrabold text-brand-900 mb-2 flex items-center gap-2">
+        <h3 class="text-xs sm:text-sm font-extrabold text-brand-900 mb-2 flex items-center gap-2">
           <i class="fa-solid fa-lightbulb text-brand-600"></i>
           <span>정리할 때 지킬 세 가지 (작성자 제안)</span>
-        </h4>
+        </h3>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-[13px] text-ink-800">
           <div class="bg-white p-3 rounded-xl border border-brand-100/80">
             <strong class="text-brand-800 block mb-0.5">① 순서</strong>
@@ -5074,7 +5043,7 @@
                 구조설계 체험: 단순보 반력·모멘트·처짐 산출 실습
               </h4>
               <p class="text-[13.5px] sm:text-sm text-ink-600 leading-relaxed max-w-2xl">
-                정역학과 재료역학 원리를 활용하여 비균열 선형탄성 상태에서 단순보의 지점 반력, 최대 휨모멘트, 순간 탄성 처짐(\(\delta_{\max}\))을 직접 손계산하고 학습용 가정 기준값(\(\Delta_{\text{limit}} = L/250 = 24.0\text{ mm}\))과 대조하는 기초 해석 실습입니다. (※ KDS 14 20 30에 따른 실제 RC 균열단면 유효단면2차모멘트(I_e) 및 장기처짐 검토는 실무 확장 과제로 분리 안내합니다)
+                정역학과 재료역학 원리를 활용하여 비균열 선형탄성 상태에서 단순보의 지점 반력, 최대 휨모멘트, 순간 탄성 처짐(\(\delta_{\max}\))을 직접 손계산하고 학습용 가정 기준값(\(\Delta_{\text{limit}} = L/250 = 24.0\text{ mm}\))과 대조하는 기초 해석 실습입니다. (※ KDS 14 20 30에 따른 실제 RC 균열단면 유효단면2차모멘트(I<sub>e</sub>) 및 장기처짐 검토는 실무 확장 과제로 분리 안내합니다)
               </p>
               <!-- 4개 핵심 안내 칩 -->
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-xs">
@@ -5298,7 +5267,7 @@
     <div class="cn-wrap td-wrap">
       <p class="cn-eyebrow">기사 공부</p>
       <h2 id="cn-today-title" class="cn-h2">오늘의 공부</h2>
-      <p class="cn-lead td-lead">필기 공식, 실기 서술형, 실기 계산에서 오늘 풀 문제를 골라 둡니다. 틀린 문제는 1일, 3일, 7일 뒤에 다시 나옵니다.</p>
+      <p class="cn-lead td-lead">필기, 실기 서술형, 실기 계산에서 오늘 풀 문제를 골라 둡니다. 틀린 문제는 1일, 3일, 7일 뒤에 다시 나옵니다.</p>
       <div id="td-body" class="cn-card td-box scroll-mt-24"><p class="cn-muted">문제를 고르는 중입니다…</p></div>
       <div class="cn-card td-info">
         <h3 class="cn-h3">문제를 고르는 방법</h3>
@@ -5306,11 +5275,11 @@
           <li>다시 볼 때가 된 문제를 먼저 넣고, 나머지를 새 문제로 채웁니다.</li>
           <li>틀린 문제는 다음 날 다시 나옵니다. 맞히면 3일 뒤, 또 맞히면 7일 뒤에 나오고, 그때도 맞히면 목록에서 빠집니다. 중간에 틀리면 다음 날부터 다시 시작합니다.</li>
           <li>서술형은 기출에 자주 나온 문제부터, 계산은 덜 풀어 본 유형부터 고릅니다.</li>
-          <li>서술형, 계산, 필기 공식 화면에서 따로 풀다 틀린 문제도 함께 모입니다.</li>
+          <li>서술형, 계산, 필기 화면에서 따로 풀다 틀린 문제도 함께 모입니다.</li>
         </ul>
         <p class="cn-note">1일·3일·7일은 만든 사람이 정한 간격입니다. 기록은 이 브라우저에만 저장됩니다.</p>
       </div>
-      <div class="cn-foot td-foot"><a href="#/learn/practical" class="cn-btn">실기 서술형</a><a href="#/learn/calc" class="cn-btn">실기 계산</a><a href="#/learn/written" class="cn-btn">필기 공식</a><a href="#/learn/exam#cn-examplan" class="cn-btn">시험일까지 계획 세우기</a></div>
+      <div class="cn-foot td-foot"><a href="#/learn/practical" class="cn-btn">실기 서술형</a><a href="#/learn/calc" class="cn-btn">실기 계산</a><a href="#/learn/written" class="cn-btn">필기 문제</a><a href="#/learn/exam#cn-examplan" class="cn-btn">시험일까지 계획 세우기</a></div>
     </div>
   </section>
 
@@ -5319,9 +5288,14 @@
 
       <!-- 1. 상단: 페이지 제목 & 글자 크기 조절 -->
       <div class="prac-header-area">
+        <!-- 휴대폰: 문제를 먼저 보여 주고, 문제 고르는 도구는 눌러서 편다 (넓은 화면에서는 안 보임) -->
+        <div class="prac-pick">
+          <p id="prac-pick-now" class="prac-pick-now">오늘의 10문제</p>
+          <button type="button" id="prac-pick-btn" class="prac-pick-btn" aria-expanded="false" onclick="window.cnPracPick()">문제 고르기</button>
+        </div>
         <div class="prac-head">
           <div>
-            <h2 id="prac-screen-title" class="prac-screen-title">토목기사 실기 연습</h2>
+            <h2 id="prac-screen-title" class="prac-screen-title">실기 말따먹기(서술형)</h2>
             <p class="prac-screen-sub">토목기사 실기 말따먹기(단답·서술형) <span id="prac-count-total-header" class="prac-num">315</span>문항 · <a href="#/learn/calc" class="prac-calc-link">계산문제 연습으로 →</a></p>
           </div>
           <div class="prac-head-tools">
@@ -5392,6 +5366,7 @@
             </label>
           </div>
         </div>
+        <div id="prac-search-note" class="prac-search-note" role="status" hidden><span></span><button type="button" onclick="window.clearPracticalSearch()">모두 보기</button></div>
 
         <!-- [접이식 패널] 학습 범위 필터 (유형/회차/빈도) -->
         <div id="prac-filter-panel" class="prac-collapsible-panel collapsed">
@@ -5490,12 +5465,12 @@
 
   <!-- ============================ SECTION: 대학원 진학 판단 체크리스트 & 실무 도구 도달 기준 ============================ -->
 
-  <!-- ============================ [v15.1] 필기 공식·계산 연습 (js/written.js) ============================ -->
+  <!-- ============================ [v15.1] 필기 공식·계산과 이론 연습 (js/written.js, 이론 자료는 js/theory.js) ============================ -->
   <section id="written-section" class="scroll-mt-20 hidden cn-sec" aria-labelledby="cn-written-title">
     <div class="cn-wrap wf-wrap">
       <p class="cn-eyebrow">기사 공부 · 필기</p>
-      <h2 id="cn-written-title" class="cn-h2">토목기사 필기 공식·계산 연습</h2>
-      <p class="cn-lead wf-lead">6과목 공식 <b data-wf-count>106</b>개를 네 개의 보기에서 고르며 익힙니다. 풀 때마다 숫자가 바뀌고, 틀리면 어떤 실수를 했는지 알려 줍니다.</p>
+      <h2 id="cn-written-title" class="cn-h2">토목기사 필기 공식·이론 연습</h2>
+      <p class="cn-lead wf-lead">공식 <b data-wf-count>106</b>개로 만든 계산 문제와 이론 <b data-wf-th>217</b>문항입니다. 틀리면 왜 틀렸는지 알려 줍니다.</p>
       <div id="wf-head" class="wf-head"></div>
       <div id="wf-body" class="cn-card wf-box scroll-mt-24"><p class="cn-muted">문제를 불러오는 중입니다…</p></div>
       <div class="cn-grid2">
@@ -5510,9 +5485,10 @@
         <div class="cn-card">
           <h3 class="cn-h3">이 화면의 범위</h3>
           <ul class="cn-list">
-            <li>공식으로 푸는 계산문제만 다룹니다. 용어와 이론 문제는 기출문제집으로 함께 공부하세요.</li>
+            <li>이론 문제는 지금 수리수문과 상하수도 두 과목만 있습니다. 나머지 네 과목의 이론은 기출문제집으로 함께 공부하세요.</li>
+            <li>상하수도의 기준 숫자는 상수도·하수도설계기준(2022년)에서 확인하고 문제마다 근거를 적었습니다. 오래된 문제집과 숫자가 다를 수 있습니다.</li>
             <li>철근콘크리트는 지금의 국가건설기준(KDS 14 20)을 따랐습니다. 오래된 문제집과 계수가 다를 수 있습니다.</li>
-            <li>기출문제가 아니라 공식에 맞춰 숫자를 새로 만든 연습문제입니다.</li>
+            <li>기출문제를 옮긴 것이 아니라 새로 만든 연습문제입니다. <a href="guide/theory-water-supply.html">상하수도 이론</a>과 <a href="guide/theory-hydraulics.html">수리수문 이론</a>은 해설까지 글로 읽고 인쇄할 수 있습니다.</li>
           </ul>
         </div>
       </div>
@@ -5641,7 +5617,7 @@
         <div class="cn-card">
           <h3 class="cn-h3">공부 순서 제안 (4학년 기준)</h3>
           <ol class="cn-list cn-ol">
-            <li><b>필기:</b> 최근 기출을 과목별로 반복하고, 계산이 많은 응용역학·수리학은 공식 노트를 따로 만듭니다. <a href="#/learn/written">필기 공식·계산</a>에서 6과목 공식을 외우고 인쇄할 수 있습니다.</li>
+            <li><b>필기:</b> 최근 기출을 과목별로 반복하고, 계산이 많은 응용역학·수리학은 공식 노트를 따로 만듭니다. <a href="#/learn/written">필기 공식·이론</a>에서 6과목 공식을 외우고 인쇄할 수 있고, 수리수문과 상하수도는 이론 문제도 풀 수 있습니다.</li>
             <li><b>필기 때 토질을 확실히:</b> 실기 계산문제의 상당수가 토질·기초에서 나와 그대로 이어집니다.</li>
             <li><b>실기 계산:</b> 토질 → 공정관리(네트워크·공기단축) → 토공·건설기계 → 콘크리트 배합 순으로 <a href="#/learn/calc">계산형 연습</a>을 돌립니다.</li>
             <li><b>실기 서술형:</b> <a href="#/learn/practical">서술형 연습</a>에서 '자주 나온 기출'부터, 오답노트로 반복합니다.</li>
@@ -6018,7 +5994,7 @@
           <div><dt>3주차</dt><dd><p><b>전단력도와 휨모멘트도</b> 하중, 전단력, 모멘트의 관계(dV/dx = −w, dM/dx = V)를 익힙니다. 부호는 하나로 정해 끝까지 지킵니다. 여기서는 전단력은 보의 왼쪽 부분에서 위로 향하면 (+), 휨모멘트는 아래가 늘어나면 (+)로 씁니다.</p><p class="lc-g">연습: 내민보와 삼각형 분포하중 5개 그리기 · <a href="#/learn/beam#beam-viz">하중을 움직여 보는 그림</a></p></dd></div>
           <div><dt>4주차</dt><dd><p><b>처짐과 기사 문제</b> 처짐곡선 미분방정식(EIv″ = M)과 모멘트면적법을 익히고 토목기사 응용역학 문제를 풀어 봅니다.</p><p class="lc-g">연습: 응용역학 기출 한 회 · <a href="#/learn/written">필기 공식 연습</a></p></dd></div>
         </dl>
-        <p class="cn-note">무료 강의는 <a href="http://www.kocw.net" target="_blank" rel="noopener noreferrer">KOCW</a>에서 정역학, 재료역학을 찾아보세요.</p>
+        <p class="cn-note">무료 강의는 <a href="https://www.kocw.net" target="_blank" rel="noopener noreferrer">KOCW</a>에서 정역학, 재료역학을 찾아보세요.</p>
       </div>
 
       <div class="cn-foot"><a href="#/planner" class="cn-btn">이번 주 할 일 정하기</a><a href="#/careers/paths" class="cn-btn">진로 비교</a></div>
@@ -6612,13 +6588,13 @@
             <div class="font-bold text-sm text-ink-900">토목기사 풀이 기록</div>
             <div id="my-records-exam-summary" class="text-xs text-ink-600 mt-0.5">말따먹기(서술형) 풀이 기록</div>
             <div id="my-records-calc-summary" class="text-xs text-ink-600 mt-0.5">계산문제 풀이 기록</div>
-            <div id="my-records-written-summary" class="text-xs text-ink-600 mt-0.5">필기 공식 풀이 기록</div>
+            <div id="my-records-written-summary" class="text-xs text-ink-600 mt-0.5">필기 풀이 기록</div>
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <a href="#/learn/practical" onclick="closeMyRecordsModal()" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-ink-50 border border-ink-200 text-ink-800 text-xs font-bold transition">말따먹기</a>
           <a href="#/learn/calc" onclick="closeMyRecordsModal()" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-ink-50 border border-ink-200 text-ink-800 text-xs font-bold transition">계산문제</a>
-          <a href="#/learn/written" onclick="closeMyRecordsModal()" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-ink-50 border border-ink-200 text-ink-800 text-xs font-bold transition">필기 공식</a>
+          <a href="#/learn/written" onclick="closeMyRecordsModal()" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-ink-50 border border-ink-200 text-ink-800 text-xs font-bold transition">필기 문제</a>
         </div>
       </div>
 
@@ -6866,7 +6842,7 @@
             ✏️ 오늘의 공부
           </a>
           <a href="#/learn/written" onclick="closeUsageGuideModal()" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-ink-100 border border-ink-200 text-ink-800 font-bold text-xs transition">
-            📗 필기 공식
+            📗 필기 문제
           </a>
           <a href="#/learn/beam#beam-viz" onclick="closeUsageGuideModal()" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-ink-100 border border-ink-200 text-ink-800 font-bold text-xs transition">
             📐 보 그림
@@ -7221,7 +7197,7 @@
   <div class="cn-ft-in">
     <div class="cn-ft-top">
       <div class="cn-ft-brand">
-        <p><span class="cn-ft-logo" aria-hidden="true">CN</span><b>Civil Navigator</b><span class="cn-ft-ver">v15.4</span></p>
+        <p><span class="cn-ft-logo" aria-hidden="true">CN</span><b>Civil Navigator</b><span class="cn-ft-ver">v15.6</span></p>
         <p>토목기사 공부와 토목 진로</p>
       </div>
       <p class="cn-ft-note">학부생이 만든 비영리 정보 정리 자료입니다. 지원하기 전에는 기관·회사의 공식 채용 공고를 꼭 확인하세요.</p>
@@ -7230,7 +7206,7 @@
         <button type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})">맨 위로 ↑</button>
       </div>
     </div>
-    <p class="cn-ft-nav"><a href="guide/">필기 공식 · 기출 · 시험일정을 글로 읽고 인쇄하기 →</a></p>
+    <p class="cn-ft-nav"><a href="guide/">필기 공식과 이론 · 기출 · 시험일정을 글로 읽고 인쇄하기 →</a></p>
     <p class="cn-ft-c">© 2026–2027 <strong>Civil Navigator</strong> · 화면 구성과 자체 작성 글 기준</p>
 
     <details class="cn-ft-d">
@@ -7256,11 +7232,11 @@
       <p>Tailwind CSS(MIT), Font Awesome Free(CC BY 4.0 · SIL OFL 1.1 · MIT), Pretendard(SIL OFL 1.1), KaTeX(MIT)</p>
       <h4>최근 변경</h4>
       <ul class="cn-ft-log">
+        <li><strong>v15.6 (2027.01.02 · 필기 이론 문제):</strong> <strong>새 기능:</strong> 수리수문 109문항과 상하수도 108문항. 답을 고르면 보기 네 개가 왜 맞고 틀린지 모두 알려 줌. 단원을 고르거나 20문항을 풀고 점수를 볼 수 있음. 오늘의 공부에도 나옴. <strong>고침:</strong> 계획표의 별이 3개를 넘던 것, '브이컷'처럼 한글로 쓴 약어를 못 알아보던 것, 휴대폰에서 실기 도구 단추가 잘리던 것.</li>
+        <li><strong>v15.5 (2027.01.02 · 전체 점검):</strong> 모든 화면을 다시 살펴보고 고침. 창을 두 개 열고 풀면 한쪽 기록이 지워지던 문제를 없앰. 휴대폰 실기 화면에서 문제와 답칸이 위로 올라오고, 전체 메뉴를 새로 묶음. 계산문제 공식을 분수 모양으로 보여 줌. 지난 검색어가 남아 한 문제만 보일 때 알려 줌. 한국사능력검정시험 안내가 날짜에 맞춰 바뀜. 공고를 기관별로 골라 봄. 보안 경고가 뜨던 바깥 링크 두 개를 바꿈. 첫 화면이 더 빨리 뜸.</li>
         <li><strong>v15.4 (2027.01.02 · 서술형 답 새로 쓰기):</strong> 실기 서술형(말따먹기) 315문항을 모두 손봄. 문장으로 쓰는 답 100문항을 시험에 쓰는 말은 남기고 쉬운 말로 새로 썼고, 모든 답 아래에 왜 그런지 한 줄씩 붙임. 채점하면 모범답안 목록에 맞힌 것과 빠진 것이 바로 표시됨. 한 줄에 이어 쓴 답을 못 알아보거나, 순서를 바꿔 쓴 답을 맞다고 하던 채점 오류를 고침.</li>
         <li><strong>v15.3 (2027.01.02 · 채용공고 목록 다듬기):</strong> 처음 들어온 실제 공고를 보고 고침. LH 체험형 인턴처럼 공고 요약에 '토목'이라는 말이 없어 접혀 있던 건설 분야 공고를 한 목록에 합치고, 토목이라는 말이 있는 공고에는 표시를 붙임. 공고마다 잡알리오의 그 공고로 바로 열림. 정규직·인턴과 계약직·경력으로 나눠 보고, 지사마다 따로 올린 비슷한 공고는 한 줄로 묶음.</li>
         <li><strong>v15.2 (2027.01.02 · 오늘의 공부·쉬운 글·채용공고 목록):</strong> <strong>새 기능:</strong> 필기·서술형·계산을 섞어 하루 분량만 주고 틀린 문제는 1일·3일·7일 뒤에 다시 내는 '오늘의 공부', 다시 온 사람에게 시험까지 남은 날과 오늘 분량을 먼저 보여 주는 첫 화면, 접수 중인 공공기관 토목 공고 목록(하루 한 번 자동으로 모음), 검색으로 찾고 인쇄할 수 있는 글 28쪽. <strong>고친 내용:</strong> 진로·학년별·연봉·대학원 화면을 쉬운 말로 다시 쓰고 근거 없는 표현을 뺌. 실제 선배에게 받은 말이 아닌데 '선배의 조언'이라고 적혀 있던 곳을 '작성자 의견'으로 바로잡음.</li>
-        <li><strong>v15.1 (2027.01.02 · 필기 공식·그림으로 배우기·수자원공사 진단):</strong> <strong>새 기능:</strong> 토목기사 필기 6과목 공식 106개 외우기와 숫자가 바뀌는 4지선다(고른 답이 왜 틀렸는지 설명, 오늘의 6제, 인쇄와 빈칸 시험지), 하중을 움직여 보는 전단력도·휨모멘트도, 번호를 눌러 읽는 도면 그림 네 장과 축척 계산, 건설기술인 등급 계산, 홈의 '지금 어느 단계인가요?'. <strong>채용:</strong> 채용요건 진단에 한국수자원공사 추가(토익이나 OPIc·TOEIC Speaking 등급과 자격증으로 서류 점수를 계산하고 40점이 안 되면 탈락이라고 알려 줌). <strong>안내:</strong> 카카오톡 안에서 열면 기록이 따로 저장된다는 안내, 새내기 준비, 기술사 시험 방식, 연구실에 보내는 메일 글. 토익 점수를 지워도 '기준 점수 이상' 표시가 남던 것, 목표 기관을 바꿔도 화면 목차에 예전 이름이 남던 것 고침</li>
-        <li><strong>v14.4 (2027.01.02 · 받은 의견 확인·수정):</strong> 사용해 본 분이 알려 준 13가지를 하나씩 시험해 보고 고침. 공정표 문제를 틀렸을 때 토질 힌트(안전율·H/3)가 나오던 것을 그 문제 공식에 맞는 힌트만 나오게 바꿈, 기술사 카드에 2027년부터 바뀐 응시자격과 출처 추가, 10월에 큐넷이 쉬는 기간(10.8~10.18) 안내, 진로 탐색 안내문을 실제 선택지와 맞춤, 옛 기록용 자격 항목이 모두에게 보이던 것과 준비 계획을 '90일'·'12주'·'3단계'로 다르게 부르던 것 정리, 실기 연습의 '진행 중' 표시(결과 보기·✕)가 잘리던 것과 PC에서 화면 첫머리가 비어 보이던 것 고침, 메뉴를 ESC나 바깥 누르기로 닫기</li>
       </ul>
       <p><a href="https://github.com/llok024-oss/civil-navigator/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">전체 변경 이력 보기 ↗</a></p>
     </details>
@@ -7314,7 +7290,7 @@
   <div id="quiz-modal" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title" class="fixed inset-0 z-50 hidden bg-ink-900/60 backdrop-blur-sm overflow-y-auto p-3 sm:p-4">
   <div class="min-h-full flex items-start justify-center py-4 sm:py-8 modal-backdrop-wrap" onclick="if(event.target===this) closeQuizModal()">
     <div class="bg-white w-full max-w-2xl rounded-2xl sm:rounded-3xl shadow-lift p-4 sm:p-8 relative border border-ink-100 my-auto text-left transition-all duration-300">
-    <h2 id="quiz-modal-title" class="sr-only">12문항 진로 선호 탐색</h2>
+    <h2 id="quiz-modal-title" class="sr-only">나에게 맞는 진로 찾기 (12문항)</h2>
     
     <!-- 설문 진행 뷰 -->
     <div id="quiz-content">
@@ -7340,7 +7316,7 @@
       <div id="quiz-intro" class="mb-3 px-3.5 py-2.5 rounded-xl bg-ink-50 border border-ink-200 text-xs sm:text-[13px] text-ink-700 leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div class="flex items-center gap-2">
           <i class="fa-solid fa-circle-info text-brand-500 shrink-0 text-xs"></i>
-          <span>지금 신분을 고르면 결과에 맞는 <strong>90일 과제</strong>를 보여 줍니다. 직접 겪어 봐야 아는 4~9번에는 <strong>잘 모르겠어요</strong>도 있습니다.</span>
+          <span>입학 전인지 재학 중인지 고르면 결과에 맞는 <strong>90일 과제</strong>를 보여 줍니다. 직접 겪어 봐야 아는 4~9번에는 <strong>잘 모르겠어요</strong>도 있습니다.</span>
         </div>
         <div class="flex items-center gap-1.5 shrink-0" role="group" aria-label="설문 결과 과제 대상 선택">
           <button type="button" id="quiz-aud-btn-pre" aria-pressed="false" onclick="setQuizAudience('pre')" class="px-2.5 py-1 rounded-lg text-[11.5px] font-bold border transition cursor-pointer bg-white text-ink-600 border-ink-200 hover:bg-teal-50">
@@ -7494,19 +7470,20 @@
 </div>
 
 <!-- ============================ JAVASCRIPT ============================ -->
-<script src="data/practical-db.js?v=717a86e58f"></script>
-<script src="data/schedule.js?v=717a86e58f"></script>
-<script src="js/app.js?v=717a86e58f"></script>
+<script src="data/practical-db.js?v=ef257555e9"></script>
+<script src="data/schedule.js?v=ef257555e9"></script>
+<script src="js/app.js?v=ef257555e9"></script>
 
-<script src="js/calc.js?v=717a86e58f"></script>
-<script src="js/written.js?v=717a86e58f"></script>
-<script src="js/tools.js?v=717a86e58f"></script>
-<script src="js/guide.js?v=717a86e58f"></script>
-<script src="js/today.js?v=717a86e58f"></script>
-<script src="js/nav.js?v=717a86e58f"></script>
-<script src="js/maldda.js?v=717a86e58f"></script>
-<script src="js/config.js?v=717a86e58f"></script>
-<script src="js/pwa.js?v=717a86e58f"></script>
-<script src="js/jobs.js?v=717a86e58f"></script>
+<script src="js/calc.js?v=ef257555e9"></script>
+<script src="js/theory.js?v=ef257555e9"></script>
+<script src="js/written.js?v=ef257555e9"></script>
+<script src="js/tools.js?v=ef257555e9"></script>
+<script src="js/guide.js?v=ef257555e9"></script>
+<script src="js/today.js?v=ef257555e9"></script>
+<script src="js/nav.js?v=ef257555e9"></script>
+<script src="js/maldda.js?v=ef257555e9"></script>
+<script src="js/config.js?v=ef257555e9"></script>
+<script src="js/pwa.js?v=ef257555e9"></script>
+<script src="js/jobs.js?v=ef257555e9"></script>
 </body>
 </html>

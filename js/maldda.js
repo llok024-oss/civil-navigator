@@ -57,12 +57,22 @@
     const a = load(K.att, {}); const arr = a[id] || [];
     arr.push(Object.assign({ t: Date.now(), ok }, extra || {})); a[id] = arr.slice(-30); save(K.att, a);
     if (ok === false) { const m = memSet(); if (m.has(id)) { m.delete(id); save(K.mem, [...m]); } }
-    afterAttempt(id);
+    review(id, ok); afterAttempt(id);
+  }
+  const review = (id, ok) => { if (window.cnReview) window.cnReview.mark('m', id, ok); };   // [v15.2] 틀린 문제는 1·3·7일 뒤에 다시
+  // [v15.2] '오늘의 공부'에서 스스로 판정한 결과: 풀이 기록·오답 목록·계획의 '오늘 푼 문항'에 함께 반영
+  function daily(id, ok) {
+    const p = prog(), r = p[id] || { userAnswer: '' };
+    p[id] = Object.assign(r, { solved: true, isCorrect: !!ok, selfPending: false, userOverride: true, evaluatedBy: ok ? 'self_correct' : 'self_wrong', solvedAt: new Date().toISOString() });
+    MP.suppress = true; save(K.prog, p); MP.suppress = false; setWrong(id, !ok);
+    const a = load(K.att, {}), l = a[id] || []; l.push({ t: Date.now(), ok: !!ok, d: 1 }); a[id] = l.slice(-30); save(K.att, a);
+    if (!ok) { const m = memSet(); if (m.has(id)) { m.delete(id); save(K.mem, [...m]); } }
+    review(id, !!ok);
   }
   function updateLastAttempt(id, ok) {
     const a = load(K.att, {}); const arr = a[id] || [];
     if (!arr.length) { addAttempt(id, ok); return; }
-    arr[arr.length - 1].ok = ok; a[id] = arr; save(K.att, a); afterAttempt(id);
+    arr[arr.length - 1].ok = ok; a[id] = arr; save(K.att, a); review(id, ok); afterAttempt(id);
   }
   function installHook() {
     const ss = window.safeStorage; if (!ss || ss._mpHooked) return;
@@ -100,7 +110,7 @@
   function runStatus(run) {
     if (!run || !Array.isArray(run.ids)) return { done: 0, ok: 0, pend: 0, total: 0 };
     const a = attempts(); let done = 0, ok = 0, pend = 0;
-    run.ids.forEach(id => { const arr = (a[id] || []).filter(x => x.t >= run.start && !x.c); if (arr.length) { done++; const l = arr[arr.length - 1]; if (l.ok === true) ok++; else if (l.ok === null) pend++; } });
+    run.ids.forEach(id => { const arr = (a[id] || []).filter(x => x.t >= run.start && !x.c && !x.d); if (arr.length) { done++; const l = arr[arr.length - 1]; if (l.ok === true) ok++; else if (l.ok === null) pend++; } });
     return { done, ok, pend, total: run.ids.length };
   }
   function afterAttempt(id) {
@@ -114,7 +124,7 @@
   }
   function finishRun(run) {
     const a = attempts(), p = prog();
-    const items = run.ids.map(id => { const arr = (a[id] || []).filter(x => x.t >= run.start && !x.c); const l = arr[arr.length - 1]; return { id, ok: l ? l.ok : null, user: (p[id] && p[id].userAnswer) || '' }; });
+    const items = run.ids.map(id => { const arr = (a[id] || []).filter(x => x.t >= run.start && !x.c && !x.d); const l = arr[arr.length - 1]; return { id, ok: l ? l.ok : null, user: (p[id] && p[id].userAnswer) || '' }; });
     const s = saveSession({ kind: run.kind, label: run.label, items, start: run.start });
     save(K.run, null);
     showPanel('done', { sid: s.id });
@@ -364,7 +374,7 @@
     const run = load(K.run, null); if (!run) return head('진행 중인 세트 없음', '');
     const st = runStatus(run), a = attempts(), p = prog();
     return head(esc(run.label), `${hm(run.start)} 시작 · ${st.done}/${st.total} 채점 · 정답 ${st.ok}${st.pend ? ` · 판정 필요 ${st.pend}` : ''}`) +
-      `<div class="mp-list">${run.ids.map((id, i) => { const arr = (a[id] || []).filter(x => x.t >= run.start && !x.c); const l = arr[arr.length - 1]; const mark = !l ? '·' : l.ok === true ? '✓' : l.ok === false ? '✕' : '?'; return `<button type="button" class="mp-qrow mp-jump" data-mp-jump="${i}"><span class="mp-mk ${!l ? '' : l.ok === true ? 'ok' : l.ok === false ? 'bad' : 'pend'}">${mark}</span><span class="mp-qt">${i + 1}. ${esc(Q(id).question.replace(/\s+/g, ' ').slice(0, 90))}</span></button>`; }).join('')}</div>
+      `<div class="mp-list">${run.ids.map((id, i) => { const arr = (a[id] || []).filter(x => x.t >= run.start && !x.c && !x.d); const l = arr[arr.length - 1]; const mark = !l ? '·' : l.ok === true ? '✓' : l.ok === false ? '✕' : '?'; return `<button type="button" class="mp-qrow mp-jump" data-mp-jump="${i}"><span class="mp-mk ${!l ? '' : l.ok === true ? 'ok' : l.ok === false ? 'bad' : 'pend'}">${mark}</span><span class="mp-qt">${i + 1}. ${esc(Q(id).question.replace(/\s+/g, ' ').slice(0, 90))}</span></button>`; }).join('')}</div>
       <div class="mp-row"><button type="button" class="mp-go2" data-mp="runfinish">지금까지로 마치고 기록</button></div>`;
   }
   function pDaily() {
@@ -413,7 +423,7 @@
         items.push({ id, ok, user: text, gr });
       });
       MP.suppress = true; save(K.prog, p); save(K.wrongs, w); MP.suppress = false;
-      const a = load(K.att, {}); items.forEach(it => { const arr = a[it.id] || []; arr.push({ t: Date.now(), ok: it.ok }); a[it.id] = arr.slice(-30); }); save(K.att, a);
+      const a = load(K.att, {}); items.forEach(it => { const arr = a[it.id] || []; arr.push({ t: Date.now(), ok: it.ok }); a[it.id] = arr.slice(-30); }); save(K.att, a); items.forEach(it => review(it.id, it.ok));
       const m = memSet(); items.forEach(it => { if (it.ok === false) m.delete(it.id); }); save(K.mem, [...m]);
       if (s.freqN) { const fd = load(K.fdone, {}); const k = String(s.freqN); fd[k] = Array.from(new Set((fd[k] || []).concat(s.ids))); save(K.fdone, fd); }
       const ses = saveSession({ kind: 'exam', label: s.label, items: items.map(x => ({ id: x.id, ok: x.ok, user: x.user })), secs: Math.round((Date.now() - s.start) / 1000), round: s.round });
@@ -455,7 +465,7 @@
     },
     judge(ok) {
       const s = this.st, id = s.ids[s.idx]; s.res[id] = ok;
-      const a = load(K.att, {}); const arr = a[id] || []; arr.push({ t: Date.now(), ok, c: 1 }); a[id] = arr.slice(-30); save(K.att, a);
+      const a = load(K.att, {}); const arr = a[id] || []; arr.push({ t: Date.now(), ok, c: 1 }); a[id] = arr.slice(-30); save(K.att, a); review(id, ok);
       if (!ok) { setWrong(id, true); const m = memSet(); if (m.has(id)) { m.delete(id); save(K.mem, [...m]); } }
       else if (s.fromWrongs) setWrong(id, false);
       if (s.freqN) { const fd = load(K.fdone, {}); const k = String(s.freqN); fd[k] = Array.from(new Set((fd[k] || []).concat([id]))); save(K.fdone, fd); }
@@ -589,5 +599,5 @@
   // [v14.0] 시험일까지 계획: 아직 안 푼 문항을 자주 나온 순서로 n개 뽑아 바로 시작
   const nextIds = (n) => { const p = prog(); return DB().filter(q => !(p[q.id] && p[q.id].solved)).sort((a, b) => (b.frequency || 1) - (a.frequency || 1) || a.id.localeCompare(b.id)).slice(0, n).map(q => q.id); };
   window.cnMalddaToday = function (n) { const go = () => { const ids = nextIds(n); if (ids.length) launch('cn', ids, `오늘 할 일 ${ids.length}문항`, { kind: 'custom' }); else showPanel('wrongs'); }; if ((location.hash || '').indexOf('#/learn/practical') === 0) go(); else { location.hash = '#/learn/practical'; setTimeout(go, 500); } };
-  window.cnMaldda = { launch, nextIds, showPanel, hidePanel, Exam, Card, setMem, fresh: () => { const a = attempts(), t = ymd(Date.now()); return Object.keys(a).filter(id => { const r = a[id].filter(x => !x.c); return r.length && r.every(x => ymd(x.t) === t); }).length; }, left: (n) => { const p = prog(); return DB().filter(q => (q.frequency || 1) >= (n || 1) && !(p[q.id] && p[q.id].solved)).length; }, stats: () => ({ attempts: allAttempts().length, sessions: load(K.ses, []).length, memorized: memSet().size }), _keys: K };
+  window.cnMaldda = { launch, nextIds, daily, showPanel, hidePanel, Exam, Card, setMem, fresh: () => { const a = attempts(), t = ymd(Date.now()); return Object.keys(a).filter(id => { const r = a[id].filter(x => !x.c); return r.length && r.every(x => ymd(x.t) === t); }).length; }, left: (n) => { const p = prog(); return DB().filter(q => (q.frequency || 1) >= (n || 1) && !(p[q.id] && p[q.id].solved)).length; }, stats: () => ({ attempts: allAttempts().length, sessions: load(K.ses, []).length, memorized: memSet().size }), _keys: K };
 })();

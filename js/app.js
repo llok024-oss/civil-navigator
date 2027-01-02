@@ -742,87 +742,79 @@
   const VS_MATCHUPS = {
     con_vs_eng: {
       left: {
-        title: '🏗️ 시공사 (건설사)',
-        salary: '계약 기본급 4,800만~5,300만 원[2025~2026 업계 참고] (현장수당 합산 세전 5,600만~6,400만 원 선, 경영성과급 별도 · 작성자 추정)',
-        life: '야근/주말 격주 근무, 전국 현장 숙소 생활',
-        work: '현장 공정 관리, 협력업체 노무 지휘, 안전 총괄',
-        pros: '현장 숙식 제공으로 높은 초기 시드머니 저축, 실물 완공 성취감',
-        pe: '토목기사 (건설안전기사 쌍기사 우대)',
-        target: '돈을 가장 빠르게 모으고 싶고, 현장에서 직접 만들어지는 실물 스케일에 피가 끓는 분'
+        title: '🏗️ 시공사',
+        salary: '기본급 4,800만~5,300만 원[2025~2026 업계 참고]. 현장수당을 더하면 세전 5,600만~6,400만 원 정도(작성자 추정), 성과급은 따로',
+        life: '현장 숙소에서 지내고, 공사 일정에 따라 야근과 주말 근무가 있습니다',
+        work: '공정 관리, 협력업체 관리, 안전 관리',
+        pros: '숙식이 나와 초기에 돈을 모으기 쉽고, 만든 것이 눈앞에 남습니다',
+        target: '현장에서 사람들과 움직이며 일하고 싶은 분'
       },
       right: {
-        title: '📐 설계사 (엔지니어링)',
-        salary: '초봉 4,200만 ~ 4,700만 원 선[2025~2026 업계 참고] (성과급·OT 별도 / 기술사 취득 후 총괄PM·임원 단계 시 8,500만~1억+ 수준 · 작성자 추정)',
-        life: '본사 중심 근무(성과품 납품 집중기 제외 시 비교적 규칙적인 출퇴근)',
-        work: '도면 캐드(CAD), 수치해석 모델링(MIDAS), 설계보고서',
-        pros: '본사 오피스 출퇴근, 기술사(PE) 취득 시 정년 이후에도 기술자문 활약',
-        pe: '토목기사(회사에 따라 필수 또는 우대), 이후 분야별 기술사',
-        target: '지방 현장 숙소는 절대 싫고, 컴퓨터 앞에서 기술 역량 쌓으며 평생 전문가로 롱런할 분'
+        title: '📐 설계사',
+        salary: '기본급 4,200만~4,700만 원[2025~2026 업계 참고], 성과급과 시간외수당은 따로',
+        life: '본사 사무실에서 일하고, 납품을 앞두면 야근이 몰립니다',
+        work: 'CAD 도면, 해석 모델(MIDAS), 계산서와 보고서',
+        pros: '한곳에서 오래 살 수 있고, 기술사를 따면 정년 뒤에도 자문을 맡을 수 있습니다',
+        target: '앉아서 계산하고 도면을 다듬는 일이 맞는 분'
       },
-      verdict: '초기 5년간 압도적 목돈을 모으려면 "시공사", 본사에서 기술 자산을 쌓아 정년 이후에도 롱런하려면 "설계사"!'
+      verdict: '사는 곳이 자주 바뀌어도 괜찮고 초기에 돈을 모으고 싶다면 시공사, 한곳에서 계산과 도면을 깊이 다루고 싶다면 설계사가 맞습니다.'
     },
     pub_vs_con: {
       left: {
-        title: '🏛️ SOC 공기업 (수자원/도로/LH)',
-        salary: 'ALIO 신입 초임 합계(대졸 사무직 표준 산정, 2025 결산→2026 예산): 한국도로공사 4,236.9만→4,385만 원 · LH 4,118.4만→4,218.4만 원 (토목 채용공고상 신입/인턴 처우 및 2년차 이후 경영평가 성과급 별도)',
-        life: '비교적 규칙적인 근무 환경(풍수해/제설 등 재난 대응 및 당직 존재), 권역별/전국 순환근무',
-        work: '인프라 사업 발주, 인허가 감독, 공문서 행정',
-        pros: '법정보장 60세 정년, 국민연금 및 퇴직연금 적용, 공공기관 복지 인프라',
-        pe: 'NCS 전공필기 + 토목기사 + 한국사/어학 가점',
-        target: '돈보다 법정 정년 기반 고용 안정성과 예측 가능한 일과를 가장 선호하는 분 (비상근무·당직 분리 인지)'
+        title: '🏛️ 공기업',
+        salary: '신입 초임(ALIO 공시, 2026년 예산): 한국도로공사 4,385만 원, LH 4,218.4만 원. 경영평가 성과급은 따로',
+        life: '일과가 규칙적인 편이고 정해진 해마다 근무지가 바뀝니다. 폭우나 폭설 때는 비상근무를 섭니다',
+        work: '사업 계획, 발주와 계약, 공사 감독, 공문서',
+        pros: '60세 정년이 보장되고 하루를 예측할 수 있습니다',
+        target: '안정적으로 오래 일하는 것을 가장 중요하게 보는 분'
       },
       right: {
-        title: '🏗️ 대형 종합건설사',
-        salary: '계약 기본급 4,800만~5,300만 원[2025~2026 업계 참고] + 현장수당 합산 세전 총보상 5,600만~6,400만 원 선(경영성과급 별도 · 작성자 추정)',
-        life: '현장 일정 맞추기 위한 고강도 몰입 근무',
-        work: '실제 흙 파고 콘크리트 치는 현장 총괄',
-        pros: '현장 숙식 무료 제공을 활용해 20대 초반 시드머니를 가장 공격적으로 모을 수 있는 환경',
-        pe: '토목기사 (건설안전기사 쌍기사 우대)',
-        target: '정년보다 당장의 현금 파워로 30대 초반 내 집 마련과 공격적 투자를 원하는 분'
+        title: '🏗️ 시공사',
+        salary: '기본급 4,800만~5,300만 원[2025~2026 업계 참고]. 현장수당을 더하면 세전 5,600만~6,400만 원 정도(작성자 추정), 성과급은 따로',
+        life: '공사 일정에 맞춰 일하고, 바쁜 때는 늦게까지 합니다',
+        work: '현장의 공정, 품질, 안전 관리',
+        pros: '숙식이 나와 초기에 돈을 모으기 쉽습니다',
+        target: '현장 경험과 돈을 빨리 쌓고 싶은 분'
       },
-      verdict: '본사/지사 순환 및 당직·비상근무를 감수하더라도 예측 가능한 삶을 선호한다면 "공기업", 전국 현장 체류와 초기 집중 근무를 통해 빠른 자산 형성과 현장 총괄 역량을 원한다면 "시공사"!'
+      verdict: '근무지 이동과 비상근무를 받아들일 수 있고 안정이 먼저라면 공기업, 현장에서 지내며 초기에 돈과 경험을 쌓고 싶다면 시공사가 맞습니다.'
     },
     str_vs_road: {
       left: {
-        title: '📐 구조설계부 (MIDAS Civil)',
-        salary: '신입 기본급 4,200만~4,700만 원(성과급·OT 별도)[2025~2026 업계 참고] → 기술사 보유 책임기술인 도달 시 8,500만~1억+ 선 (기업 규모·직책별 상이, 작성자 추정)',
-        life: '납품 마감(공기) 시기 고강도 야근 발생',
-        work: '교량/구조물 유한요소해석, 내진설계, 계산서 작성',
-        pros: '구조기술사의 높은 전문 희소성과 주요 구조물 구조안전 확인 참여 권한',
-        pe: '토목구조기술사 (높은 역학·수치해석 전문성 요구)',
-        target: '역학 계산과 3D 유한요소 수치해석을 깊이 있게 다루며 구조 안전성 검토 전문성을 쌓고 싶은 분'
+        title: '📐 구조부',
+        salary: '설계사 신입 기본급 4,200만~4,700만 원[2025~2026 업계 참고]. 부서에 따른 차이는 확인하지 못했습니다',
+        life: '납품을 앞두면 야근이 몰립니다',
+        work: '교량과 구조물 해석, 내진설계, 구조계산서',
+        pros: '역학을 깊이 다루고 토목구조기술사로 이어집니다',
+        target: '계산이 맞아떨어질 때까지 파고드는 분'
       },
       right: {
-        title: '🛣️ 도로및공항부 (설계사 메인)',
-        salary: '신입 기본급 4,200만~4,700만 원(성과급·OT 별도)[2025~2026 업계 참고] → 총괄PM/임원 단계 시 8,500만~1억+ 선 (기업 규모·직책별 상이, 작성자 추정)',
-        life: '상대적으로 안정적인 프로젝트 호흡',
-        work: '노선 선형 계획, 토공량 계산, 종횡단면도 설계',
-        pros: '대형 국책 도로망 사업 수주 기반으로, 다공종 인터페이스 조율 및 사업관리(PM) 경험 폭이 넓은 부서',
-        pe: '도로및공항기술사, 토목기사',
-        target: '세부 부재 단면 계산보다 전체 노선 선형 계획과 다공종 인터페이스 조율·사업관리(PM)를 선호하는 분'
+        title: '🛣️ 도로부',
+        salary: '설계사 신입 기본급 4,200만~4,700만 원[2025~2026 업계 참고]. 부서에 따른 차이는 확인하지 못했습니다',
+        life: '다른 부서, 발주처와 협의가 많고 납품 전에 바쁩니다',
+        work: '노선 계획, 토공량 계산, 종단·횡단 도면',
+        pros: '여러 공종을 함께 보면서 사업 전체를 이끄는 경험을 쌓습니다',
+        target: '부재 하나보다 노선 전체를 그리는 일이 재미있는 분'
       },
-      verdict: '정밀 구조해석·내진설계 등 깊이 있는 해석 전문성을 추구한다면 "구조부", 노선 계획·인허가 조율·다공종 사업관리(PM)를 선호한다면 "도로부"!'
+      verdict: '한 구조물을 깊이 계산하고 싶다면 구조부, 노선 전체를 정하고 여러 부서와 맞추는 일이 좋다면 도로부가 맞습니다.'
     },
     pf_vs_safe: {
       left: {
-        title: '🏢 부동산 PF & 인프라 대체투자',
-        salary: '초봉 5,000만 ~ 6,500만 (시공사 개발사업본부, 신탁사 기술실사 대안 · 작성자 추정치)',
-        life: '여의도 증권가/자산운용사 근무, 딜(Deal) 마감 시 몰입',
-        work: '사업성 분석, 시공사 개발사업 및 신탁사 기술실사',
-        pros: '자본시장의 거대한 돈줄을 쥐는 고수익 금융 커리어',
-        pe: '투자자산운용사 + 도면 해독력',
-        target: '공학도지만 숫자, 돈, 자본시장, 부동산 가치 평가에 가슴이 뛰는 분'
+        title: '🏢 부동산·인프라 금융',
+        salary: '초봉 5,000만~6,500만 원 정도 (작성자 추정)',
+        life: '서울 사무실에서 일하고, 계약을 앞두면 일이 몰립니다',
+        work: '사업성 분석, 공사비 검토, 기술 실사',
+        pros: '도면과 공사비를 읽는 힘을 그대로 씁니다',
+        target: '숫자와 돈의 흐름을 따지는 일이 재미있는 분'
       },
       right: {
-        title: '🛡️ 대기업 건설안전 & ESG팀',
-        salary: '초봉 5,500만 ~ 6,500만 (대기업 공고·복지 동등 기준 · 작성자 추정치)',
-        life: '안전보건 관리 강화로 조직 내 역할 확대 (현장 안전관리직의 조기 출근·순회점검 vs 본사 안전기획 근무조건 구분 확인 필요)',
-        work: '안전 매뉴얼 기획, 위험성평가, ESG 지속가능경영',
-        pros: '고난도 수치 계산 대비 법규·매뉴얼 체계 중심, 기업 안전보건 핵심 인력',
-        pe: '건설안전기사 또는 산업안전기사 (또는 산안법 시행령 별표 4 안전 관련 학위 등 인정 경로)',
-        target: '수식 계산보다 법규 검토·위험성평가·현장 안전보건 체계 관리에 강점이 있는 분'
+        title: '🛡️ 건설안전',
+        salary: '초봉 5,500만~6,500만 원 정도 (큰 회사 공고 기준, 작성자 추정)',
+        life: '현장 안전관리자는 아침이 이르고 돌아다니며 점검합니다. 본사 안전 부서는 조건이 다르니 공고에서 확인하세요',
+        work: '위험성평가, 안전 점검, 안전교육과 서류',
+        pros: '법에 따라 안전관리자를 두어야 해서 필요한 자리가 정해져 있습니다',
+        target: '법규와 절차를 꼼꼼히 챙기는 일이 맞는 분'
       },
-      verdict: '사업성 검토·기술실사 등 부동산·인프라 투자 금융 직무를 희망한다면 "부동산 개발/PF", 산업안전보건 법규·위험성평가·안전보건체계 관리를 중시한다면 "안전/ESG" (현장 안전직과 본사 기획직의 근무조건 차이 확인 필수)!'
+      verdict: '사업성과 돈의 흐름에 관심이 있다면 금융, 사람이 다치지 않게 하는 일에 마음이 간다면 안전이 맞습니다.'
     }
   };
 
@@ -859,113 +851,113 @@
   const CAREER_PROFILES = {
     con: {
       key: 'con',
-      name: '시공사 (대형 종합건설사)',
+      name: '시공사 (건설사)',
       icon: '🏗️',
-      work: '현장 공정·품질·안전 총괄 관리, 협력업체 노무 지휘, 시공계획서 작성 및 기성 정산',
-      env: '전국 현장 숙소 체류, 야근/주말 격주 근무, 현장 중심(80% 이상)',
+      work: '공정·품질·안전 관리, 협력업체 관리, 시공계획서와 기성 서류',
+      env: '전국 현장과 숙소, 공사 일정에 따른 야근과 주말 근무',
       courses: '철근콘크리트공학, 토질역학, 건설시공학, 공정관리',
-      prep: '토목기사(회사에 따라 필수 또는 우대), 건설안전기사 우대, 영어 성적(회사별 기준), 현장실습 경험',
-      conditions: '시평 순위(10대 건설사 여부), 현장 수당 및 복지, 지방 파견 주기',
-      target: '초기 5년간 공격적으로 목돈(시드머니)을 모으고 실물 스케일 현장을 총괄하고 싶은 분'
+      prep: '토목기사(회사에 따라 필수이거나 우대), 건설안전기사 우대, 영어 성적(회사마다 기준이 다름), 현장실습',
+      conditions: '배치될 현장과 기간, 현장수당, 숙소와 귀향 지원',
+      target: '현장에서 만들어지는 과정을 직접 이끌고 싶은 분'
     },
     eng: {
       key: 'eng',
-      name: '설계사 (종합 엔지니어링)',
+      name: '설계사 (엔지니어링)',
       icon: '📐',
-      work: '인프라 타당성 검토, 수치해석 모델링(MIDAS), 전산 구조 계산, 3D CAD/BIM 도면 납품',
-      env: '수도권 본사 오피스 상주(90% 이상), 정시 출퇴근(납품 마감 집중기 집중 야근)',
+      work: '구조·수리·지반 계산, 해석 모델, CAD·BIM 도면, 보고서',
+      env: '수도권 본사 사무실, 납품 전에 몰리는 야근',
       courses: '응용역학, 구조역학, 철근콘크리트, 전산구조해석',
-      prep: '토목기사(회사에 따라 필수 또는 우대), 전공 학점과 역학 기본기, MIDAS·CAD 사용 경험',
-      conditions: '기술사(PE) 자격 수당, 부서별(구조/도로/지반/수자원) 업무 강도 차이',
-      target: '현장 숙소 생활을 피하고, 수도권 본사에서 전산 모델링 기술 자산을 쌓아 롱런할 분'
+      prep: '토목기사(회사에 따라 필수이거나 우대), 전공 학점과 역학 기본기, MIDAS·CAD 사용 경험',
+      conditions: '부서마다 다른 업무 강도, 기술사 수당, 교육 지원',
+      target: '사무실에서 계산과 도면을 깊이 다루고 싶은 분'
     },
     pub: {
       key: 'pub',
-      name: 'SOC 공기업 (도로공사/LH/수자원)',
+      name: '공기업 (도로공사·LH·수자원공사 등)',
       icon: '🏛️',
-      work: '국가 인프라 사업 기획·발주, 설계·시공사 감독 관리, 공문서 행정 및 정책 집행',
-      env: '본사/지사 권역별 순환근무, 규칙적인 워라밸, 재난 발생 시 비상대기',
+      work: '사업 계획과 발주, 계약, 공사 감독, 공문서',
+      env: '본사와 지사를 옮겨 다니는 순환근무, 재난 때 비상대기',
       courses: '토목공학 전반, 토목계획학, 수문학, 도로공학',
-      prep: 'NCS + 토목 전공필기, 기관별 자격 요건(도로공사 토목기사 필수·LH 기사 9종·코레일과 K-water는 필수 없음), 어학·한국사',
-      conditions: '순환 주기(2~3년), 본사 소재지(김천/진주/대전 등), 기관별 고유 사업 영역',
-      target: '높은 초봉보다는 법정보장 60세 정년과 고용 안정성, 공공 복지를 최우선하는 분'
+      prep: 'NCS와 토목 전공 시험, 기관마다 다른 자격(도로공사는 토목기사 필수, LH는 기사 9종 가운데 1개, 코레일과 수자원공사는 필수 없음), 어학·한국사',
+      conditions: '근무지를 옮기는 주기, 본사 위치(김천·진주·대전 등), 기관이 맡은 사업',
+      target: '안정적으로 오래 일하면서 사업 전체를 맡고 싶은 분'
     },
     gov: {
       key: 'gov',
-      name: '공무원 (국가직 / 지방직 토목직)',
+      name: '공무원 (국가직·지방직 토목직)',
       icon: '📜',
-      work: '인프라 인허가 행정, 지자체 도로·하천 정비 사업 관리, 재난안전 관리 총괄',
-      env: '시·군·구청 및 국토부 상주, 법정 정년 보장, 풍수해/제설 비상근무',
+      work: '인허가, 도로·하천 정비 사업, 재난 대응',
+      env: '시·군·구청이나 국가기관, 60세 정년, 폭우·폭설 때 비상근무',
       courses: '응용역학, 측량학, 수리수문학, 토목시공학',
-      prep: '2027년부터 9급 필기 4과목(국어·영어·응용역학개론·토목설계, 각 25문항) + 한능검 심화 3급 이상 + 토목기사 5% 가산',
-      conditions: '국가직(세종/전국 순환) vs 지방직(연고지 정착), 진급 적체 여부',
-      target: '연고지 중심 안정적인 정착과 국민을 위한 공직 사명감을 중시하는 분'
+      prep: '2027년부터 9급 필기 4과목(국어·영어·응용역학개론·토목설계, 각 25문항), 한능검 심화 3급 이상, 토목기사 가산점 5%',
+      conditions: '국가직은 세종과 전국을 옮겨 다니고, 지방직은 한 지역에서 일합니다',
+      target: '한 지역에서 주민과 가까운 일을 하고 싶은 분'
     },
     safe: {
       key: 'safe',
-      name: '건설사업관리(CM) & 안전진단',
+      name: '감리(CM) · 안전진단',
       icon: '🛡️',
-      work: '시공 현장 품질·안전 감리 감독, 공정 준수 점검, 노후 구조물 정밀안전진단',
-      env: '현장 감리단 사무실 상주 또는 점검 출장, 시공사 대비 상대적으로 규칙적인 일과',
+      work: '공사가 도면과 시방서대로 되는지 확인, 공정 점검, 오래된 구조물 안전진단',
+      env: '현장 감리단 사무실 상주 또는 점검 출장, 시공사보다 규칙적인 편',
       courses: '건설관리학, 비파괴검사, 구조역학, 시설물유지관리학',
-      prep: '안전관리자 선임(산안법 시행령 별표 4: 건설안전·산업안전기사 또는 안전 관련 학위 등 인정 경로) / 진단기관 기술인력(시설물안전법 시행령 별표 11: 토목기사 등 + 등록분야·기술등급·법정 교육 확인, 쌍기사 우대)',
-      conditions: '감리비 기준 및 현장 상주 여부, 기술자 등급(특급기술인) 도달 기간',
-      target: '시공사의 고강도 야근을 피하면서 현장 관리 경험과 안전 전문성을 쌓고 싶은 분'
+      prep: '감리는 토목기사와 경력신고, 안전관리자는 건설안전·산업안전기사나 안전 관련 학위(산업안전보건법 시행령 별표 4), 진단기관은 토목기사 등과 법정 교육(시설물안전법 시행령 별표 11)',
+      conditions: '현장 상주인지 점검 출장인지, 기술인 등급이 오르는 데 걸리는 기간',
+      target: '현장을 알면서 품질과 안전을 지키는 쪽에 서고 싶은 분'
     },
     str: {
       key: 'str',
-      name: '구조설계부 (교량·특수구조)',
+      name: '구조부 (교량)',
       icon: '🌉',
-      work: 'MIDAS Civil 활용 교량 3D 해석, 단면 산정, 내진 설계, 가설 단계별 해석',
-      env: '수도권 본사 오피스 근무, 역학 모델링 집중, 도면 검토',
+      work: '교량 해석(MIDAS Civil), 단면과 철근, 내진설계, 시공 단계 해석',
+      env: '수도권 본사 사무실, 계산서와 도면 검토',
       courses: '응용역학, 구조역학, 동역학, 프리스트레스트콘크리트(PSC)',
-      prep: '응용·구조역학 기본기, MIDAS Civil 튜토리얼 실습, 구조계산서 1건 정리, 장기적으로 토목구조기술사',
-      conditions: '해석·계산서 비중이 높고 납품 전 집중 근무가 있음. 토목구조기술사까지 준비할지 함께 고려',
-      target: '수학·역학 문제 해결에 흥미가 깊고 토목의 꽃인 대형 교량을 직접 설계하고 싶은 분'
+      prep: '응용·구조역학 기본기, MIDAS Civil 따라 해 보기, 구조계산서 1건 정리, 길게는 토목구조기술사',
+      conditions: '해석과 계산서 비중이 높고 납품 전에 바쁩니다. 토목구조기술사까지 준비할지 함께 생각하세요',
+      target: '역학 문제를 끝까지 파고드는 일이 좋은 분'
     },
     road: {
       key: 'road',
-      name: '도로부 (노선·선형 계획)',
+      name: '도로부 (노선·선형)',
       icon: '🛣️',
-      work: 'Civil 3D 활용 지형 분석, 최적 평면/종단 선형 확정, 토공량 산정, 종합 PM',
-      env: '수도권 본사 근무, 유관 부서(구조/지반/배수) 협의 및 발주처 미팅 빈번',
+      work: '지형 분석(Civil 3D), 평면·종단 선형, 토공량, 여러 부서 성과품 모으기',
+      env: '수도권 본사 사무실, 다른 부서·발주처와 잦은 협의',
       courses: '도로공학, 측량학, 토목계획학, 교통공학',
-      prep: 'Civil 3D/AutoCAD 활용 능력, 측량기사, 팀워크 및 조율 역량',
-      conditions: '설계사 내 가장 큰 부서이자 PM 진출 기회 최다, 납품 마감기 야근',
-      target: '넓은 시야로 전체 프로젝트를 조율하는 종합 PM(사업총괄)으로 성장하고 싶은 분'
+      prep: 'Civil 3D·AutoCAD, 팀 과제에서 일정을 맞춰 본 경험',
+      conditions: '협의와 회의가 많고 납품 전에 바쁩니다',
+      target: '노선 전체를 보며 여러 사람의 일을 맞추고 싶은 분'
     },
     water: {
       key: 'water',
       name: '수자원부 (하천·댐·방재)',
       icon: '🌧️',
-      work: '수문 통계 해석, HEC-RAS 등 유출 해석, 하천기본계획 수립, 도심 침수 방재 설계',
-      env: '수도권 본사 오피스 근무, 지방 하천 현장답사 및 유량 측정 출장 병행',
+      work: '강우 통계, 하천 흐름 해석(HEC-RAS), 하천기본계획, 도심 침수 대책',
+      env: '수도권 본사 사무실, 하천 현장답사',
       courses: '수리학, 수문학, 하천공학, 상하수도공학',
-      prep: '수리학 학점, HEC-RAS 수치모형 이해, 기후변화 방재 지식',
-      conditions: '국가 하천 정비 및 기후변화 홍수 대책으로 지속적 안정 수요',
-      target: '기후변화와 도시 침수 문제를 해결하는 물환경 엔지니어로 성장하고 싶은 분'
+      prep: '수리학 학점, HEC-RAS로 수위를 구해 본 경험',
+      conditions: '정부와 지자체가 맡기는 일이 대부분이라 예산과 정책을 탑니다',
+      target: '홍수와 침수를 막는 일을 하고 싶은 분'
     },
     geo: {
       key: 'geo',
       name: '지반부 (토질·기초·터널)',
       icon: '⛰️',
-      work: '지반 시추 주상도 분석, 사면안정 해석, 흙막이 가시설 및 말뚝 기초 지지력 계산',
-      env: '수도권 본사 해석 작업 및 시추 조사 현장 출장 병행',
+      work: '시추주상도 분석, 비탈면 안정 해석, 흙막이와 말뚝 지지력 계산',
+      env: '수도권 본사 사무실, 시추 현장 출장',
       courses: '토질역학, 기초공학, 암반공학, 지반공학',
-      prep: '토질역학 탄탄한 기본기, 지반기술사 지향, 수치해석 툴 학습',
-      conditions: '건축·토목 모든 공사 필수 착공 요소로 불황기 방어력 우수',
-      target: '땅속 미지의 지반 불확실성을 과학적으로 규명하고 기초 안전을 책임지고 싶은 분'
+      prep: '토질역학 기본기, 지지력과 침하량 손계산, 지반 해석 프로그램',
+      conditions: '현장 출장이 다른 설계 부서보다 많은 편입니다',
+      target: '눈에 안 보이는 땅속을 자료로 따져 보고 싶은 분'
     },
     pf: {
       key: 'pf',
-      name: '부동산개발 / 건설금융(PF)',
+      name: '부동산 개발 · 건설금융',
       icon: '🏢',
-      work: '시공 타당성 분석, 공사비 원가 검토, 개발 사업 인허가 및 금융 구조화 조율',
-      env: '여의도·강남 오피스 상주, 금융기관·시행사 미팅 다수',
-      courses: '건설경제학, 프로젝트파이낸싱, 도시계획, 공정관리',
-      prep: '토목 지식 + 투자자산운용사, 부동산 개발론, 재무제표 분석',
-      conditions: '초기 금융권 인센티브 고수익 가능, 부동산 경기 변동성 민감',
-      target: '공학 기술을 넘어 자본과 금융의 힘으로 대규모 부동산 개발 사업을 주도하고 싶은 분'
+      work: '사업성 분석, 공사비 검토, 인허가와 자금 조달 조율',
+      env: '서울 사무실, 금융회사·시행사와 회의가 많음',
+      courses: '건설경제학, 도시계획, 공정관리, 회계 기초',
+      prep: '투자자산운용사, 재무제표 읽기, 부동산 개발 교육',
+      conditions: '부동산 경기에 따라 일과 성과급이 크게 달라집니다',
+      target: '공사를 넘어 사업과 돈의 흐름을 다루고 싶은 분'
     }
   };
 
@@ -1164,11 +1156,11 @@
       <!-- 준비 계획 이동 CTA 바 -->
       <div class="p-3.5 bg-ink-900 text-white rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-soft">
         <div class="text-xs">
-          <strong class="text-brand-400 block font-bold mb-0.5">준비 방향을 정하셨나요?</strong>
-          <span>선택한 진로에 맞춰 이번 주 할 일 체크리스트를 바로 생성하고 실천하세요.</span>
+          <strong class="text-brand-400 block font-bold mb-0.5">방향을 정했다면</strong>
+          <span>이번 주에 할 일을 골라 계획표에 담아 보세요.</span>
         </div>
         <a href="#/planner" onclick="closeVSModal()" class="shrink-0 px-3.5 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-extrabold text-xs transition text-center shadow-2xs">
-          📝 내 준비 계획 만들기 &rarr;
+          내 준비 계획 &rarr;
         </a>
       </div>
     `;
@@ -1212,11 +1204,11 @@
             <span class="text-[10px] px-2 py-0.5 rounded bg-white text-brand-600 font-bold border border-ink-100">A</span>
           </h4>
           <ul class="space-y-2 text-xs">
-            <li><strong class="text-ink-900">💵 연봉:</strong> <span class="text-ink-700">${data.left.salary}</span></li>
-            <li><strong class="text-ink-900">🌙 라이프:</strong> <span class="text-ink-700">${data.left.life}</span></li>
-            <li><strong class="text-ink-900">💼 핵심업무:</strong> <span class="text-ink-700">${data.left.work}</span></li>
-            <li><strong class="text-ink-900">⭐ 핵심매력:</strong> <span class="text-ink-700">${data.left.pros}</span></li>
-            <li class="pt-1 text-ink-500 bg-white p-2 rounded-lg border border-ink-100/60">👉 <strong>추천대상:</strong> ${data.left.target}</li>
+            <li><strong class="text-ink-900">연봉</strong> <span class="text-ink-700">${data.left.salary}</span></li>
+            <li><strong class="text-ink-900">생활</strong> <span class="text-ink-700">${data.left.life}</span></li>
+            <li><strong class="text-ink-900">하는 일</strong> <span class="text-ink-700">${data.left.work}</span></li>
+            <li><strong class="text-ink-900">좋은 점</strong> <span class="text-ink-700">${data.left.pros}</span></li>
+            <li class="pt-1 text-ink-500 bg-white p-2 rounded-lg border border-ink-100/60"><strong>이런 분께</strong> ${data.left.target}</li>
           </ul>
         </div>
 
@@ -1227,11 +1219,11 @@
             <span class="text-[10px] px-2 py-0.5 rounded bg-white text-brand-600 font-bold border border-brand-100">B</span>
           </h4>
           <ul class="space-y-2 text-xs">
-            <li><strong class="text-ink-900">💵 연봉:</strong> <span class="text-ink-700">${data.right.salary}</span></li>
-            <li><strong class="text-ink-900">🌙 라이프:</strong> <span class="text-ink-700">${data.right.life}</span></li>
-            <li><strong class="text-ink-900">💼 핵심업무:</strong> <span class="text-ink-700">${data.right.work}</span></li>
-            <li><strong class="text-ink-900">⭐ 핵심매력:</strong> <span class="text-ink-700">${data.right.pros}</span></li>
-            <li class="pt-1 text-ink-500 bg-white p-2 rounded-lg border border-brand-100/60">👉 <strong>추천대상:</strong> ${data.right.target}</li>
+            <li><strong class="text-ink-900">연봉</strong> <span class="text-ink-700">${data.right.salary}</span></li>
+            <li><strong class="text-ink-900">생활</strong> <span class="text-ink-700">${data.right.life}</span></li>
+            <li><strong class="text-ink-900">하는 일</strong> <span class="text-ink-700">${data.right.work}</span></li>
+            <li><strong class="text-ink-900">좋은 점</strong> <span class="text-ink-700">${data.right.pros}</span></li>
+            <li class="pt-1 text-ink-500 bg-white p-2 rounded-lg border border-brand-100/60"><strong>이런 분께</strong> ${data.right.target}</li>
           </ul>
         </div>
       </div>
@@ -1240,7 +1232,7 @@
       <div class="p-3.5 bg-ink-900 text-white rounded-2xl text-xs sm:text-[13px] font-semibold flex items-center gap-3 shadow-soft">
         <span class="text-xl">⚖️</span>
         <div>
-          <span class="text-[10px] font-extrabold text-brand-400 uppercase block tracking-wider">Senior's Verdict · 선배의 3줄 판정</span>
+          <span class="text-[10px] font-extrabold text-brand-400 uppercase block tracking-wider">정리하면 (작성자 의견)</span>
           <p class="leading-relaxed mt-0.5">${data.verdict}</p>
         </div>
       </div>
@@ -1281,6 +1273,7 @@
     'senior-roadmap',
     'calc-practice-section',
     'written-section',
+    'today-section',
     'exam-guide-section',
     'starter-basics-section',
     'jobprep-docs-section',
@@ -1298,7 +1291,7 @@
     if (btn && typeof btn.setAttribute === 'function') btn.setAttribute('aria-expanded', anyClosed ? 'true' : 'false');
     const textEl = document.getElementById('toggleAllFactsText');
     if (textEl) {
-      textEl.innerText = anyClosed ? '💡 업계 실무 참고사항 전체 접기' : '💡 업계 실무 참고사항 전체 펼치기';
+      textEl.innerText = anyClosed ? '회사와 보수 정보 모두 접기' : '회사와 보수 정보 모두 펼치기';
     }
   };
 
@@ -1425,8 +1418,8 @@
 
     if (iconEl) iconEl.innerText = dept.icon;
     if (catEl) catEl.innerText = catLabel;
-    if (titleEl) titleEl.innerText = `${dept.name} 엔지니어링 직무 가이드`;
-    if (taglineEl) taglineEl.innerText = `"${dept.tagline}"`;
+    if (titleEl) titleEl.innerText = dept.name;
+    if (taglineEl) taglineEl.innerText = dept.tagline;
     const starEl = document.getElementById('dept-view-star');
     if (starEl) starEl.innerHTML = deptStarBtn(dept);
 
@@ -1438,14 +1431,14 @@
         <div class="p-6 rounded-3xl bg-white border border-ink-200/90 shadow-xs space-y-4" id="dept-sec-summary">
           <div class="flex items-center gap-2 border-b border-ink-100 pb-3">
             <span class="flex h-7 w-7 rounded-xl bg-brand-50 text-brand-600 text-sm font-black items-center justify-center border border-brand-100">📌</span>
-            <h3 class="text-lg font-black text-ink-900">1. 부서 역할 및 수행 업무 개요</h3>
+            <h3 class="text-lg font-black text-ink-900">하는 일</h3>
           </div>
           <p class="text-sm sm:text-base leading-relaxed text-ink-800 font-medium">
             ${esc(dept.summary)}
           </p>
           <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 text-xs sm:text-sm text-amber-950 flex items-start gap-2.5">
             <i class="fa-solid fa-circle-info text-amber-600 mt-0.5 shrink-0"></i>
-            <div class="leading-relaxed"><strong class="text-ink-800">[작성자 실무 참고 의견]</strong> ${esc(dept.note)}</div>
+            <div class="leading-relaxed"><strong class="text-ink-800">작성자 의견</strong> ${esc(dept.note)}</div>
           </div>
         </div>
 
@@ -1453,7 +1446,7 @@
         <div class="p-6 rounded-3xl bg-white border border-ink-200/90 shadow-xs space-y-4" id="dept-sec-jobs">
           <div class="flex items-center gap-2 border-b border-ink-100 pb-3">
             <span class="flex h-7 w-7 rounded-xl bg-brand-50 text-brand-600 text-sm font-black items-center justify-center border border-brand-100">📐</span>
-            <h3 class="text-lg font-black text-ink-900">2. 4대 핵심 실무 업무</h3>
+            <h3 class="text-lg font-black text-ink-900">맡는 업무</h3>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             ${dept.jobs.map((job, idx) => `
@@ -1469,10 +1462,10 @@
         <div class="p-6 rounded-3xl bg-white border border-ink-200/90 shadow-xs space-y-5" id="dept-sec-tools">
           <div class="flex items-center gap-2 border-b border-ink-100 pb-3">
             <span class="flex h-7 w-7 rounded-xl bg-brand-50 text-brand-600 text-sm font-black items-center justify-center border border-brand-100">💻</span>
-            <h3 class="text-lg font-black text-ink-900">3. 실무 도구 &amp; 3대 직무 지표</h3>
+            <h3 class="text-lg font-black text-ink-900">프로그램과 근무</h3>
           </div>
           <div>
-            <span class="text-xs font-bold text-ink-500 block mb-2">실무에서 주로 사용하는 소프트웨어 / 도구:</span>
+            <span class="text-xs font-bold text-ink-500 block mb-2">자주 쓰는 프로그램</span>
             <div class="flex flex-wrap gap-2">
               ${dept.programs.map(p => `
                 <span class="rounded-xl border border-brand-200 bg-brand-50/80 px-3 py-1.5 text-xs font-bold text-brand-900 shadow-2xs">${esc(p)}</span>
@@ -1480,7 +1473,7 @@
             </div>
           </div>
           <div>
-            <span class="text-xs font-bold text-ink-500 block mb-2">3대 직무 지표 점검 (야근 빈도 · 기술사 필요도 · 현장 출장):</span>
+            <span class="text-xs font-bold text-ink-500 block mb-2">야근, 기술사, 출장 (만든 사람이 부서끼리 견주어 매긴 값입니다. 통계가 아닙니다)</span>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-ink-50/60 border border-ink-100">
               ${RATING_META.map(m => gaugeHTML(dept.ratings[m.key], m.label, m.icon, m.key)).join('')}
             </div>
@@ -1491,10 +1484,10 @@
         <div class="p-6 rounded-3xl bg-white border border-ink-200/90 shadow-xs space-y-4" id="dept-sec-courses">
           <div class="flex items-center gap-2 border-b border-ink-100 pb-3">
             <span class="flex h-7 w-7 rounded-xl bg-brand-50 text-brand-600 text-sm font-black items-center justify-center border border-brand-100">📚</span>
-            <h3 class="text-lg font-black text-ink-900">4. 학부 추천 선수 과목 &amp; 적성 매칭</h3>
+            <h3 class="text-lg font-black text-ink-900">과목과 성향</h3>
           </div>
           <div>
-            <span class="text-xs font-bold text-ink-500 block mb-2">학부에서 특히 열심히 들어두면 좋은 전공 과목:</span>
+            <span class="text-xs font-bold text-ink-500 block mb-2">학교에서 들어 두면 좋은 과목</span>
             <div class="flex flex-wrap gap-2">
               ${dept.courses.map(c => `
                 <span class="rounded-full bg-indigo-50 border border-indigo-200/80 px-3.5 py-1 text-xs font-bold text-indigo-900">${esc(c)}</span>
@@ -1502,7 +1495,7 @@
             </div>
           </div>
           <div class="pt-2 border-t border-ink-100">
-            <span class="text-xs font-bold text-ink-500 block mb-2">이런 성향과 강점을 가진 분께 잘 맞습니다:</span>
+            <span class="text-xs font-bold text-ink-500 block mb-2">이런 분께 맞습니다</span>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               ${dept.keywords.map(k => `
                 <div class="p-2.5 rounded-xl bg-ink-50/70 border border-ink-100 flex items-center gap-2 text-xs sm:text-[13px] text-ink-800">
@@ -1518,7 +1511,7 @@
         <div class="p-6 rounded-3xl bg-white border border-ink-200/90 shadow-xs space-y-4" id="dept-sec-tips">
           <div class="flex items-center gap-2 border-b border-ink-100 pb-3">
             <span class="flex h-7 w-7 rounded-xl bg-brand-50 text-brand-600 text-sm font-black items-center justify-center border border-brand-100">💡</span>
-            <h3 class="text-lg font-black text-ink-900">5. 선배 실무 조언 &amp; 노하우</h3>
+            <h3 class="text-lg font-black text-ink-900">알아 둘 것</h3>
           </div>
           <div class="space-y-3">
             ${dept.tips.map((tip, idx) => `
@@ -1534,24 +1527,22 @@
         <div class="p-6 rounded-3xl bg-white border border-ink-200/90 shadow-xs space-y-4" id="dept-sec-practice">
           <div class="flex items-center gap-2 border-b border-ink-100 pb-3">
             <span class="flex h-7 w-7 rounded-xl bg-brand-50 text-brand-600 text-sm font-black items-center justify-center border border-brand-100">🎯</span>
-            <h3 class="text-lg font-black text-ink-900">6. 학부생 추천 실습 과제</h3>
+            <h3 class="text-lg font-black text-ink-900">해 볼 과제</h3>
           </div>
           <div class="p-4 rounded-2xl bg-brand-50/50 border border-brand-100 text-xs sm:text-sm text-brand-950 flex items-start gap-3">
-            <span class="text-brand-600 font-extrabold mt-0.5">과제:</span>
             <span class="font-bold">${esc(dept.task)}</span>
           </div>
           ${dept.id === 'bridge_struct' ? `
             <div class="p-5 rounded-2xl bg-gradient-to-r from-brand-50 via-white to-indigo-50 border-2 border-brand-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
               <div>
                 <div class="flex items-center gap-2 mb-1">
-                  <span class="px-2 py-0.5 rounded-full bg-brand-600 text-white text-[11px] font-black">실전 전공 실습 연계</span>
-                  <span class="text-xs font-bold text-brand-900">비균열 선형탄성 해석</span>
+                  <span class="px-2 py-0.5 rounded-full bg-brand-600 text-white text-[11px] font-black">바로 해 보기</span>
                 </div>
-                <h4 class="text-sm sm:text-base font-extrabold text-ink-900">단순보 손계산·단위 점검 (기초 역학 복습 &amp; MIDAS 전산해석 연계)</h4>
-                <p class="text-xs text-ink-600 mt-0.5">평형방정식(반력·모멘트)과 단면 2차 모멘트, 처짐 손계산으로 단위를 점검하고 MIDAS 해석 결과를 상호 검증합니다.</p>
+                <h4 class="text-sm sm:text-base font-extrabold text-ink-900">단순보 손계산</h4>
+                <p class="text-xs text-ink-600 mt-0.5">반력, 모멘트, 처짐을 손으로 구하고 답을 맞춰 봅니다.</p>
               </div>
               <a href="#/learn/beam" class="shrink-0 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition shadow-soft flex items-center justify-center gap-2">
-                <span>📐 단순보 손계산·단위 점검 바로가기</span>
+                <span>단순보 손계산 열기</span>
                 <i class="fa-solid fa-arrow-right text-xs"></i>
               </a>
             </div>
@@ -1564,26 +1555,19 @@
     const footerEl = document.getElementById('dept-view-footer');
     if (footerEl) {
       footerEl.innerHTML = `
-        <div class="p-5 rounded-2xl bg-brand-50/70 border border-brand-200">
-          <strong class="text-xs sm:text-sm font-extrabold text-brand-950 block mb-1">🎯 [핵심 요약 및 다음 단계] ${esc(dept.name)} 직무 가이드</strong>
-          <p class="text-[13.5px] sm:text-sm leading-relaxed text-brand-900">
-            ${esc(dept.name)}는 ${esc(dept.summary.split('.')[0])}. 
-            학점 이수에 그치지 말고 관련 설계 과목의 과제물을 정리하여 나만의 직무 포트폴리오로 발전시켜 보세요.
-          </p>
-        </div>
         <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
           <a href="#/careers#explorer" onclick="returnToExplorer(); return false;" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-ink-200 bg-white hover:bg-ink-50 text-ink-800 text-xs sm:text-sm font-bold shadow-soft transition flex items-center justify-center gap-2 cursor-pointer">
             <i class="fa-solid fa-arrow-left text-xs"></i>
-            <span>8대 직무 목록으로 돌아가기</span>
+            <span>설계 직무 목록</span>
           </a>
           ${dept.id === 'bridge_struct' ? `
             <a href="#/learn/beam" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-soft transition flex items-center justify-center gap-2 cursor-pointer">
-              <span>📐 단순보 탄성해석 실습 바로가기</span>
+              <span>단순보 손계산 열기</span>
               <i class="fa-solid fa-arrow-right text-xs"></i>
             </a>
           ` : `
             <a href="#/prep" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-ink-900 hover:bg-brand-600 text-white text-xs sm:text-sm font-bold shadow-soft transition flex items-center justify-center gap-2 cursor-pointer">
-              <span>취업 준비 점검표로 이동</span>
+              <span>채용요건 진단</span>
               <i class="fa-solid fa-arrow-right text-xs"></i>
             </a>
           `}
@@ -1595,7 +1579,7 @@
     updateBreadcrumbs([
       { label: '홈', href: '#/' },
       { label: '진로 비교', href: '#/careers' },
-      { label: '8대 설계 직무', href: '#/careers/explorer' },
+      { label: '설계 직무', href: '#/careers/explorer' },
       { label: `${dept.name}` }
     ]);
 
@@ -1608,19 +1592,20 @@
    * ------------------------------------------------------------------ */
   const SUBPILL_CONFIG = window.SUBPILL_CONFIG = {
     learn: [
+      { id: 'today', hash: '#/learn/today', label: '✏️ 오늘의 공부', title: '오늘의 공부' },
       { id: 'practical', hash: '#/learn/practical', label: '📝 실기 말따먹기(서술형)', title: '토목기사 실기 말따먹기(서술형)' },
       { id: 'calc', hash: '#/learn/calc', label: '🧮 실기 계산문제', title: '토목기사 실기 계산문제' },
       { id: 'written', hash: '#/learn/written', label: '📗 필기 공식·계산', title: '토목기사 필기 공식·계산' },
       { id: 'exam', hash: '#/learn/exam', label: '📘 기사 시험 안내', title: '토목기사 시험 안내' },
       { id: 'basics', hash: '#/learn/basics', label: '🌱 도면·용어 기초', title: '도면·용어·4년 전공 지도' },
-      { id: 'course', hash: '#/learn/course', label: '📖 전공 교과 & 포트폴리오', title: '전공 교과 & 포트폴리오' }
+      { id: 'course', hash: '#/learn/course', label: '📖 전공과 포트폴리오', title: '전공과 포트폴리오' }
     ],
     careers: [
-      { id: 'paths', hash: '#/careers/paths', label: '🏛️ 4대 주요 진로 비교', title: '4대 주요 진로 비교' },
-      { id: 'explorer', hash: '#/careers/explorer', label: '🏗️ 8대 설계 직무', title: '8대 설계 직무' },
-      { id: 'grad', hash: '#/careers/grad', label: '🎓 대학원 진학 가이드', title: '대학원 진학 가이드' },
-      { id: 'lifecycle', hash: '#/careers/lifecycle', label: '📈 연봉·커리어 길게 보기', title: '연봉·커리어 길게 보기' },
-      { id: 'lifelong', hash: '#/careers/lifelong', label: '🧭 입사 후 커리어 관리', title: '입사 후 커리어 관리' },
+      { id: 'paths', hash: '#/careers/paths', label: '🏛️ 진로 비교', title: '진로 비교' },
+      { id: 'explorer', hash: '#/careers/explorer', label: '🏗️ 설계 직무', title: '설계 직무' },
+      { id: 'grad', hash: '#/careers/grad', label: '🎓 대학원', title: '대학원 진학' },
+      { id: 'lifecycle', hash: '#/careers/lifecycle', label: '📈 연봉', title: '진로별 연봉' },
+      { id: 'lifelong', hash: '#/careers/lifelong', label: '🧭 입사한 뒤', title: '입사한 뒤의 경력 관리' },
       { id: 'pivoting', hash: '#/careers/pivoting', label: '💡 토목 + 다른 길', title: '토목 + 다른 길' }
     ],
     prep: [
@@ -1631,15 +1616,15 @@
     ],
     planner: [
       { id: 'planner', hash: '#/planner', label: '📅 내 준비 계획', title: '내 준비 계획' },
-      { id: 'guide', hash: '#/grade', label: '🎓 학년별 로드맵', title: '학년별 로드맵' },
-      { id: 'senior', hash: '#/grade/senior', label: '🚀 4학년 취업 로드맵', title: '4학년 취업 로드맵' },
-      { id: 'firstjob', hash: '#/planner/firstjob', label: '🏢 입사 첫 달 & 선배 후기', title: '입사 첫 달 & 선배 후기' }
+      { id: 'guide', hash: '#/grade', label: '🎓 학년별 할 일', title: '학년별 할 일' },
+      { id: 'senior', hash: '#/grade/senior', label: '🚀 4학년 취업 준비', title: '4학년 취업 준비' },
+      { id: 'firstjob', hash: '#/planner/firstjob', label: '🏢 입사 첫 달', title: '입사 첫 달과 선배 후기' }
     ],
     grade: [
       { id: 'planner', hash: '#/planner', label: '📅 내 준비 계획', title: '내 준비 계획' },
-      { id: 'guide', hash: '#/grade', label: '🎓 학년별 로드맵', title: '학년별 로드맵' },
-      { id: 'senior', hash: '#/grade/senior', label: '🚀 4학년 취업 로드맵', title: '4학년 취업 로드맵' },
-      { id: 'firstjob', hash: '#/planner/firstjob', label: '🏢 입사 첫 달 & 선배 후기', title: '입사 첫 달 & 선배 후기' }
+      { id: 'guide', hash: '#/grade', label: '🎓 학년별 할 일', title: '학년별 할 일' },
+      { id: 'senior', hash: '#/grade/senior', label: '🚀 4학년 취업 준비', title: '4학년 취업 준비' },
+      { id: 'firstjob', hash: '#/planner/firstjob', label: '🏢 입사 첫 달', title: '입사 첫 달과 선배 후기' }
     ]
   };
 
@@ -1661,6 +1646,7 @@
     practical: 'practical-exam-section',
     calc: 'calc-practice-section',
     written: 'written-section',
+    today: 'today-section',
     exam: 'exam-guide-section',
     basics: 'starter-basics-section',
     docs: 'jobprep-docs-section',
@@ -1671,7 +1657,7 @@
   };
 
   const DEFAULT_SUBROUTES = window.DEFAULT_SUBROUTES = {
-    learn: 'practical',
+    learn: 'today',
     careers: 'paths',
     prep: 'checklist',
     planner: 'planner',
@@ -1760,11 +1746,11 @@
         const dObj = typeof DEPARTMENTS !== 'undefined' ? DEPARTMENTS.find(d => d.id === pId) : null;
         vTitle = dObj ? (dObj.name || dObj.title) + ' 직무 상세' : '직무 상세';
       } else if (hash.startsWith('#/planner')) vTitle = '내 준비 계획';
-      else if (hash.startsWith('#/compare')) vTitle = '진로 탐색 & 4대 비교';
-      else if (hash.startsWith('#/prep')) vTitle = '취업 준비 로드맵';
-      else if (hash.startsWith('#/careers')) vTitle = '진로 탐색 & 4대 비교';
+      else if (hash.startsWith('#/compare')) vTitle = '진로 비교';
+      else if (hash.startsWith('#/prep')) vTitle = '취업 준비';
+      else if (hash.startsWith('#/careers')) vTitle = '진로 비교';
       else if (hash.startsWith('#/learn')) vTitle = '전공 학습 및 기사';
-      else if (hash.startsWith('#/grade')) vTitle = '학년별 로드맵';
+      else if (hash.startsWith('#/grade')) vTitle = '학년별 할 일';
       else if (hash.startsWith('#/community')) vTitle = '선배 커뮤니티';
       else if (hash.startsWith('#/all')) vTitle = '전체 모아보기';
       else vTitle = '이전 열람 페이지';
@@ -1820,6 +1806,11 @@
     // [v13.2] 없는 주소(#/foo 등)는 엉뚱한 화면 대신 홈으로 보내고 알려 줌
     if (hash && hash.indexOf('#/') === 0) {
       const seg = hash.slice(2).split(/[\/?#]/)[0];
+      if (seg === 'feedback') {   // 글 모음(guide/)의 '알려 주세요' → 홈을 열고 의견 창 띄우기
+        window.location.replace('#/');
+        setTimeout(() => { if (typeof window.openFeedbackModal === 'function') window.openFeedbackModal(); }, 500);
+        return;
+      }
       if (seg && ['all', 'careers', 'community', 'compare', 'grade', 'home', 'learn', 'planner', 'prep'].indexOf(seg) < 0) {
         if (typeof window.showQuickToast === 'function') window.showQuickToast('찾는 화면이 없어 홈으로 이동했어요.');
         window.location.replace('#/');
@@ -2657,108 +2648,40 @@
    * ------------------------------------------------------------------ */
   const GRADE_ROADMAP_DATA = {
     g12: {
-      tag: '1~2학년 · 복학생 · 문과 전입생',
-      title: '방황을 멈추고 8대 부서와 전공 지도를 눈에 익히는 시기',
-      seniorTip: '역학 첫 수업을 듣고 생소하거나 어렵게 느껴지셨나요? 지극히 자연스러운 과정입니다. 모든 유도 과정을 처음부터 완벽히 외울 필요는 없으나, 공식이 나타내는 물리적 현상, 단위(Dimension), 적용 조건(한계)은 명확히 설명할 수 있어야 합니다. 기출문제는 단순 정답 암기가 아니라 개념 이해를 점검하고 풀이 정확도를 높이는 훈련 도구로 활용하며, 계산기는 보조 도구일 뿐 입력값과 결과의 물리적 타당성은 엔지니어 자신의 몫입니다. 역학이 일시적으로 어렵다고 전공 이탈을 성급히 결론짓기보다, 물(수자원), 흙(지반), 콘크리트(구조), 도로, 건설관리 등 다양한 세부 전공을 폭넓게 탐색해 보세요.',
-      actions: [
-        '공식의 물리적 의미, 단위 검산, 적용 한계를 정리하는 나만의 공학 계산 노트 습관 만들기',
-        '설계사 8대 부서 탐색기를 둘러보고 흥미 있는 세부 전공 분야 1~2개 파악하기',
-        '방학 기간을 활용해 기초 전공 선수과목 보완 및 공통 기초 자격 점검하기'
-      ],
-      links: [
-        { label: '📐 설계사 8대 부서 탐색기', href: '#explorer', cls: 'bg-brand-500 text-white' },
-        { label: '🎖️ 군 복무·복학 4주 역학 리셋', href: '#military-bridge-guide', cls: 'bg-emerald-600 text-white' },
-        { label: '💡 탈토·피보팅 4대 대안', href: '#pivoting-guide', cls: 'bg-amber-100 text-amber-800' }
-      ]
+      title: '전공을 둘러보며 재미있는 과목을 찾는 때',
+      tip: '역학이 처음에 어려운 것은 자연스러운 일입니다. 유도 과정을 모두 외우기보다 공식이 무엇을 뜻하는지, 단위가 맞는지, 언제 쓸 수 있는지 설명할 수 있으면 됩니다. 한 과목이 어렵다고 전공이 안 맞는다고 정하지 말고 물, 흙, 콘크리트, 도로, 공사 관리를 골고루 들어 보세요.',
+      actions: ['수업마다 공식의 뜻, 단위, 쓸 수 있는 조건을 한 줄씩 적는 계산 노트 만들기', '설계 직무를 훑어보고 관심 가는 곳 한두 개 고르기', '방학에 부족한 기초 과목 채우기'],
+      links: [['설계 직무 보기', '#/careers/explorer'], ['도면·용어 기초', '#/learn/basics'], ['복학 전 4주 역학', '#/grade#military-mechanics-reset']]
     },
     g3: {
-      tag: '3학년 · 본격 스펙 빌드업기',
-      title: '진로 방향(시공/설계/공기업)을 확정하고 기사 준비에 돌입하는 시기',
-      seniorTip: '가장 바쁘고 중요한 분기점입니다. 시공(현장) vs 설계(오피스) vs 공기업(워라밸) 중 내 성향을 확실히 결정해야 수강신청과 자격증 로드맵이 잡힙니다. 3학년 2학기 겨울방학부터는 본격적으로 토목기사 필기 준비에 집중할 것을 강력히 권장합니다.',
-      actions: [
-        '12문항 진로 선호 탐색으로 1순위 진로(시공/설계/공기업) 검토하기',
-        '어학 성적(토익 800+ or 토스 AL/IH) 3학년 겨울방학 전 완성하기',
-        '관심 부서 심화 전공(철근콘크리트, 토질역학, 도로공학 등) 집중 수강'
-      ],
-      links: [
-        { label: '🎯 12문항 진로 선호 탐색', href: 'javascript:openQuizModal()', cls: 'bg-brand-500 text-white' },
-        { label: '📊 토목기사 모의 점수 진단기', href: '#civil-pe-planner', cls: 'bg-emerald-600 text-white' },
-        { label: '📈 연봉·커리어 수명 곡선', href: '#career-lifecycle', cls: 'bg-emerald-100 text-emerald-800' }
-      ]
+      title: '가고 싶은 쪽을 정하고 기사 준비를 시작하는 때',
+      tip: '시공, 설계, 공기업 가운데 어디가 맞을지 정하면 들을 과목과 준비할 자격증이 정해집니다. 3학년 겨울방학부터 토목기사 필기를 준비하면 4학년 1회차를 노릴 수 있습니다.',
+      actions: ['진로 선호 탐색 12문항으로 방향 잡기', '가고 싶은 기관의 어학 기준을 보고 3학년 안에 점수 만들기', '관심 분야 심화 과목 듣기 (철근콘크리트, 토질역학, 도로공학 등)'],
+      links: [['두 진로 비교하기', '#/careers/paths'], ['토목기사 시험 안내', '#/learn/exam'], ['필기 공식 연습', '#/learn/written']]
     },
     g4: {
-      tag: '4학년 & 취준 졸업생 · 실전 공채 돌파',
-      title: '전공 핵심 질문 점검과 준비도 확인으로 실전 전형을 체계적으로 준비하는 시기',
-      seniorTip: '발등에 불 떨어진 취준생 여러분, 서류 마감과 면접 전형이 코앞입니다! 시공사는 현장 적응력과 직무 열정, 설계사는 구조/토질 역학과 프로그램, 공기업은 전공 필기와 NCS가 당락을 가릅니다. 전공 핵심 개념 점검과 취업 준비 점검표로 마지막 빈틈을 확인하세요.',
-      actions: [
-        '채용요건 진단에서 목표 기관을 고르고 부족한 항목 확인하기',
-        '기술면접 질문 36선을 소리 내어 답해 보고, 막히는 질문만 다시 정리하기',
-        '자소서에 녹여낼 직무 키워드(BIM, 연약지반, 수화열, 지하연속벽 등) 정리'
-      ],
-      links: [
-        { label: '📝 전공 핵심 면접 연습문제 보기', href: '#interview-cheatsheet', cls: 'bg-brand-500 text-white' },
-        { label: '📊 채용요건 진단', href: '#spec-checklist', cls: 'bg-emerald-600 text-white' }
-      ]
+      title: '지원할 곳을 정하고 시험과 면접을 준비하는 때',
+      tip: '시공사는 현장 일을 얼마나 알고 있는지, 설계사는 역학과 프로그램, 공기업은 서류 점수와 NCS·전공 시험을 주로 봅니다. 목표 기관의 공고부터 읽고 부족한 것을 하나씩 채우세요.',
+      actions: ['채용요건 진단에서 목표 기관을 고르고 부족한 것 확인하기', '기술면접 질문에 소리 내어 답해 보고 막히는 질문만 다시 정리하기', '자기소개서에 쓸 경험을 상황, 행동, 결과로 정리하기'],
+      links: [['채용요건 진단', '#/prep/checklist'], ['면접 말하기 연습', '#/prep/interview#cn-talk'], ['자소서·NCS', '#/prep/docs']]
     },
     pivot: {
-      tag: '문과 출신 & 전공 비적합 · 탈토 피보팅',
-      title: '토목 공학 백그라운드를 무기로 IT·금융·안전 시장을 선점하는 전략',
-      seniorTip: '수학·역학 계산이 적성에 맞지 않더라도 학부에서 익힌 도면 해독과 엔지니어링 기초 지식은 다양한 인접 직무에서 유용하게 활용됩니다. ConTech IT, 부동산 PF 기술실사, 건설사 공무·계약, 안전·ESG 분야는 공학 기초 위에 문서·법규·데이터 역량을 결합하여 진입할 수 있는 현실적인 진로입니다.',
-      actions: [
-        '피보팅 4대 트랙(ConTech, 부동산PF, 대기업안전/ESG, 변리사/감평사) 분석',
-        '타겟 분야 우대 자격증(건설안전기사, 투자자산운용사, 공인중개사 등) 파악',
-        '문과 교차지원 & 비전공 출신 3대 학습 가이드 확인'
-      ],
-      links: [
-        { label: '💡 탈토 & 피보팅 4대 가이드', href: '#pivoting-guide', cls: 'bg-amber-500 text-white' },
-        { label: '🧭 4대 진로 비교', href: '#paths', cls: 'bg-ink-900 text-white' }
-      ]
+      title: '배운 것을 살려 옆으로 옮기는 길',
+      tip: '계산이 맞지 않더라도 도면을 읽고 공사 과정을 아는 것은 다른 일에서도 쓰입니다. 건설 IT, 부동산·금융의 기술 검토, 공무와 계약, 안전 분야가 가깝습니다.',
+      actions: ['네 가지 길(건설 IT, 부동산·금융, 안전, 변리사·감정평가사) 읽어 보기', '가고 싶은 분야에서 우대하는 자격증 확인하기', '채용공고 두 개를 골라 이미 가진 것과 없는 것 나눠 적기'],
+      links: [['토목 + 다른 길', '#/careers/pivoting'], ['진로 비교', '#/careers/paths']]
     }
   };
 
   window.selectGradeTab = function(gradeKey) {
-    const data = GRADE_ROADMAP_DATA[gradeKey];
-    if (!data) return;
-
-    // 탭 버튼 스타일 갱신
-    const btnIds = ['g12', 'g3', 'g4', 'pivot'];
-    btnIds.forEach(k => {
+    const data = GRADE_ROADMAP_DATA[gradeKey], box = document.getElementById('grade-content-box');
+    if (!data || !box) return;
+    Object.keys(GRADE_ROADMAP_DATA).forEach(k => {
       const btn = document.getElementById('grade-btn-' + k);
-      if (!btn) return;
-      if (k === gradeKey) {
-        btn.className = 'grade-tab-btn active text-left p-2.5 sm:p-3 rounded-2xl border transition-all duration-200 bg-brand-50 border-brand-300 text-brand-950 shadow-xs ring-2 ring-brand-400/20';
-      } else {
-        btn.className = 'grade-tab-btn text-left p-2.5 sm:p-3 rounded-2xl border transition-all duration-200 bg-white hover:bg-ink-50/80 border-ink-200 text-ink-700';
-      }
+      if (btn) { btn.classList.toggle('is-on', k === gradeKey); btn.setAttribute('aria-pressed', k === gradeKey); }
     });
-
-    const box = document.getElementById('grade-content-box');
-    if (!box) return;
-
-    const actionItems = data.actions.map(a => 
-      '<li class="flex items-start gap-2 text-[14.5px] sm:text-[15px] leading-relaxed text-ink-800"><span class="text-brand-600 font-bold shrink-0 mt-0.5">✔</span><span>' + a + '</span></li>'
-    ).join('');
-
-    const linkButtons = data.links.map(l => {
-      const isRoute = l.href.indexOf('#/') === 0;
-      const isHash = !isRoute && l.href.startsWith('#');
-      const clickAttr = isHash ? 'onclick="switchMainTab(null, \'' + l.href.replace('#', '') + '\'); return false;"' : '';
-      const hrefAttr = isHash ? '#/all' + l.href : l.href;
-      return '<a href="' + hrefAttr + '" ' + clickAttr + ' class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold shadow-soft transition hover:-translate-y-0.5 ' + l.cls + '">' +
-        l.label + ' <i class="fa-solid fa-chevron-right text-[10px] opacity-70"></i></a>';
-    }).join('');
-
-    box.innerHTML = 
-      '<div class="flex items-center justify-between gap-2 mb-2">' +
-        '<span class="text-xs sm:text-[12.5px] font-bold text-brand-700 px-2.5 py-1 rounded-full bg-brand-50 border border-brand-200">' + data.tag + '</span>' +
-      '</div>' +
-      '<h4 class="text-base sm:text-lg font-bold text-ink-900 mb-2">' + data.title + '</h4>' +
-      '<p class="text-[15px] sm:text-base text-ink-800 leading-[1.75] mb-3.5 bg-white p-3.5 sm:p-4 rounded-xl border border-ink-200/80">💬 <strong class="font-bold text-ink-900">선배의 실전 조언:</strong> ' + data.seniorTip + '</p>' +
-      '<div class="mb-4">' +
-        '<p class="text-xs sm:text-[13px] font-bold text-ink-700 uppercase tracking-wider mb-2">지금 당장 실천할 3대 액션 플랜</p>' +
-        '<ul class="space-y-2">' + actionItems + '</ul>' +
-      '</div>' +
-      '<div class="flex flex-wrap gap-2 pt-3 border-t border-ink-200/80">' + linkButtons + '</div>';
+    box.innerHTML = '<h3 class="cn-h3">' + data.title + '</h3><p class="gg-p">' + data.tip + '</p><p class="gg-k">먼저 할 일</p><ol class="cn-list cn-ol">' +
+      data.actions.map(a => '<li>' + a + '</li>').join('') + '</ol><div class="gg-l">' + data.links.map(l => '<a href="' + l[1] + '" class="cn-btn">' + l[0] + '</a>').join('') + '</div>';
   };
 
   'use strict';
@@ -2780,48 +2703,48 @@
       id: 'road_main',
       cat: 'road', icon: '🛣️',
       name: '도로부 (노선·선형 설계)',
-      tagline: '땅 위에 길의 뼈대를 그리는 총괄 부서',
-      summary: '지형·법규·비용을 동시에 만족하는 노선을 찾아 평면·종단·횡단으로 확정합니다. 설계사에서 인원이 가장 많은 대표 부서이며, 구조·토질·배수 등 타 부서 성과품을 통합하는 PM 역할을 맡습니다.',
+      tagline: '노선을 정하고 다른 부서의 성과품을 모읍니다',
+      summary: '지형, 법규, 공사비를 함께 보고 노선을 정한 뒤 평면·종단·횡단 도면으로 옮깁니다. 구조, 지반, 배수 부서가 만든 것을 하나의 설계로 묶는 일도 합니다.',
       jobs: [
-        '노선 대안 비교 및 최적 선형(평면·종단) 계획',
-        '토공 물량(절토·성토) 산정과 사토·유용 계획',
-        '교차로·인터체인지(IC) 계획, 도로 부속시설 배치 및 도로배수·지하차도 침수위험 검토(2026.10.02 개정)',
-        '타 부서(구조·지반·배수) 성과 취합 및 종합 도면 납품'
+        '노선 대안을 비교하고 평면·종단 선형 정하기',
+        '깎고 쌓는 흙의 양(토공량)과 남는 흙 처리 계획',
+        '교차로·인터체인지(IC) 계획, 도로배수와 지하차도 침수 위험 검토',
+        '구조·지반·배수 부서의 성과품을 모아 도면으로 납품'
       ],
       programs: ['AutoCAD', 'Civil 3D', 'OpenRoads Designer', 'RoadProject / RD', 'Excel'],
-      keywords: ['거시적 조율을 잘하는 분', '전체 그림을 먼저 보는 리더형', '유관 부서 협의가 두렵지 않은 분', '지형 공간 감각이 뛰어난 분'],
+      keywords: ['여러 부서와 이야기하는 일이 편한 분', '부분보다 전체 흐름을 먼저 보는 분', '지형과 공간을 잘 떠올리는 분'],
       courses: ['도로공학', '측량학 및 실습', '교통공학', '토목계획학'],
-      task: 'Civil 3D를 활용한 노선 평면·종단 선형 모델링 및 도로배수(지역별 강우·설계빈도, 1·2종 지하차도 침수검토) 실습',
+      task: 'Civil 3D로 노선의 평면·종단 선형을 만들고, 도로배수 기준으로 지하차도 침수를 검토해 보기',
       ratings: { night: 4, pe: 5, trip: 3 },
-      note: '설계사 취업 시 가장 문이 넓고, 사업 전체 흐름과 PM 역량을 배우기 좋은 입구 부서입니다.',
+      note: '여러 공종이 함께 들어가는 사업이라 전체가 어떻게 돌아가는지 보기 좋습니다.',
       tips: [
-        '도로부는 설계사 내에서 프로젝트 총괄(PM)을 맡는 비중이 높아, 사업 종합 관리 역량을 쌓기에 유리하다는 실무 평가가 많습니다. <span class="text-ink-500 font-normal">[작성자 실무 참고 의견 (공식 직무기술서 및 엔지니어링 실무 종합)]</span>',
-        '<strong>[2026.10.02 도로배수설계기준 개정 반영]</strong> 지역별 강우 특성과 설계빈도를 강화하고 1·2종 지하차도의 침수위험을 검토하도록 한 최신 기준(<a href="https://kcsc.re.kr/board/notdetail/9891" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline font-bold">KCSC 도로설계기준 개정 고시 ↗</a>)을 읽어 두면 면접에서 최신 기준을 아는 지원자로 보입니다.',
-        '신입 채용 시 <strong>Civil 3D나 AutoCAD 기본 툴 다뤄본 경험</strong>과 대외활동에서의 조율 능력을 구체적인 결과물로 보여 주면 좋습니다.'
+        '여러 부서의 일정과 도면을 맞추는 일이 많습니다. 팀 과제에서 일정을 챙겨 본 경험이 이야깃거리가 됩니다.',
+        '2026년 10월 2일에 바뀐 도로배수 기준은 지역마다 다른 비의 양과 설계빈도를 더 엄격하게 보고, 1·2종 지하차도의 침수 위험을 검토하게 했습니다. 면접 전에 <a href="https://kcsc.re.kr/board/notdetail/9891" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline font-bold">개정 고시 ↗</a>를 읽어 두세요.',
+        'Civil 3D나 AutoCAD로 직접 만든 노선 도면이 한 장 있으면 좋습니다.'
       ]
     },
     {
       id: 'rail_airport',
       cat: 'road', icon: '🚇',
       name: '철도 · 공항 시설부',
-      tagline: 'GTX, 고속철도 궤도와 활주로 초정밀 선형',
-      summary: '활주로·계류장 및 KTX·GTX 등 철도 궤도의 선형과 노반을 설계합니다. 도로보다 허용 오차가 훨씬 작고 차량 동역학·신호·전력과의 복합 인터페이스가 중요합니다.',
+      tagline: '철도 궤도와 활주로의 선형을 정합니다',
+      summary: '철도 궤도의 선형과 노반, 공항의 활주로와 계류장을 설계합니다. 도로보다 허용 오차가 작고, 차량·신호·전력 분야와 맞춰야 하는 것이 많습니다.',
       jobs: [
-        '철도 궤도 선형(곡선반경·캔트·구배) 및 노반 계획',
-        '정거장 환승 시스템 및 환승센터 입체 계획',
-        '활주로·유도로·계류장 평면 및 포장 두께 설계',
-        '국내외 철도·항공 설계기준 검토 및 시스템 인터페이스'
+        '철도 궤도 선형(곡선반경·캔트·기울기)과 노반 계획',
+        '정거장과 환승센터의 입체 계획',
+        '활주로·유도로·계류장의 평면과 포장 두께 설계',
+        '철도·공항 설계기준 검토와 신호·전력 분야 협의'
       ],
       programs: ['AutoCAD', 'Civil 3D', 'Bentley Rail Track / PowerRail', 'FAARFIELD', 'MIDAS'],
-      keywords: ['정밀한 선형 계산을 좋아하는 분', '대규모 국책·민자사업(BTO) 선호', '기계·전기 복합 시스템 연계 이해', '희소성 높은 분야를 원하는 분'],
+      keywords: ['꼼꼼한 선형 계산을 좋아하는 분', '기계·전기 분야와 함께 일하는 것이 괜찮은 분', '철도나 공항에 관심이 큰 분'],
       courses: ['철도공학', '측량학 및 GIS', '도로공학', '응용역학'],
-      task: '철도 궤도 캔트(Cant) 및 곡선반경 설계기준(KDS) 검토',
+      task: '설계속도에 맞는 곡선반경과 캔트(바깥 레일을 높이는 양)를 기준에서 찾아 계산해 보기',
       ratings: { night: 4, pe: 5, trip: 3 },
-      note: 'GTX 등 광역급행철도 및 도심 철도 지하화 사업 추진으로 관련 과업 수요가 지속되며, 철도기술사의 전문적 희소성이 높습니다.',
+      note: '철도와 공항은 국가 계획에 따라 사업이 나오므로 발주 시기를 타는 편입니다.',
       tips: [
-        '국가 철도망 구축 계획 등 대형 공공 인프라 사업 발주 시기에 따라 <strong>수주 안정성이 우수하게 유지되는 경향</strong>이 있는 전문 부서입니다.',
-        '철도기술사는 <a href="https://www.q-net.or.kr" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline">한국산업인력공단 Q-Net 자격별 통계</a> 기준 연도별 최종 합격자 수가 적은 편에 속하는 전문 종목으로, <strong>자격 취득 시 궤도·선형 및 철도 민자사업 분야에서 기술인 PQ 평가 및 전문성</strong>에서 강점을 발휘합니다 (최신 연도별 합격 인원은 Q-Net 공식 통계 확인 필요).',
-        '국가철도공단, 한국공항공사 등 공공 발주처와의 협업 경험이 쌓여 향후 커리어 선택지가 매우 넓어집니다.'
+        '국가철도공단, 한국공항공사 같은 발주처와 함께 일합니다.',
+        '철도기술사를 볼 생각이라면 해마다 몇 명이 붙는지 <a href="https://www.q-net.or.kr" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline">큐넷 통계</a>에서 먼저 확인하세요.',
+        '곡선반경과 캔트를 손으로 한 번 계산해 보면 어떤 일을 하는지 감이 옵니다.'
       ]
     },
 
@@ -2830,48 +2753,48 @@
       id: 'bridge_struct',
       cat: 'structure', icon: '🌉',
       name: '구조부 (교량)',
-      tagline: '숫자 하나가 안전율을 바꾸는 역학의 꽃',
-      summary: '교량 상부·하부 구조를 해석하고 단면과 철근을 결정합니다. 학부 역학 과목이 실무에 가장 직접적으로 연결되는 부서이며, 정밀한 수치해석 모델링과 계산서 작성을 담당합니다.',
+      tagline: '교량이 버틸 수 있는지 계산합니다',
+      summary: '교량의 상부와 하부 구조를 해석하고 단면과 철근을 정합니다. 학교에서 배운 역학을 가장 많이 쓰고, 해석 모델을 만들어 구조계산서를 쓰는 일이 중심입니다.',
       jobs: [
-        '교량 형식 비교(PSC, 강교, 사장교, 라멘 등) 및 경간 계획',
-        '구조 해석 모델링과 부재 단면·철근 상세 배근 결정',
-        '내진 성능 검토 및 받침·신축이음 상세 설계',
-        '구조 계산서 작성과 발주처 기술 심의 대응'
+        '교량 형식(PSC, 강교, 사장교, 라멘 등)을 비교하고 경간 정하기',
+        '해석 모델을 만들고 부재의 단면과 철근 정하기',
+        '내진 성능 검토, 받침과 신축이음 설계',
+        '구조계산서를 쓰고 발주처 심의에 답하기'
       ],
-      programs: ['MIDAS Civil (업계 표준)', 'SAP2000', 'RM Bridge', 'AutoCAD', 'Excel VBA'],
-      keywords: ['수학적 계산을 즐기는 분', '디테일과 오타를 끝까지 잡는 집념', '독립적인 기술 장인 성향', '컴퓨터 모델링을 깊이 파고드는 분'],
+      programs: ['MIDAS Civil', 'SAP2000', 'RM Bridge', 'AutoCAD', 'Excel VBA'],
+      keywords: ['계산을 끝까지 맞춰 보는 일이 즐거운 분', '작은 오타도 그냥 넘기지 않는 분', '혼자 오래 집중하는 일이 맞는 분'],
       courses: ['구조역학', '철근콘크리트공학(RC)', '강구조공학', '재료역학', '구조동역학'],
-      task: '단순보 손계산(SFD/BMD/처짐)과 MIDAS 해석 결과 비교 실습',
+      task: '단순보의 전단력·휨모멘트·처짐을 손으로 계산하고 MIDAS 결과와 비교해 보기',
       ratings: { night: 5, pe: 5, trip: 2 },
-      note: '토목구조기술사는 구조 엔지니어링 분야 최고 수준의 전문 자격이며, 오피스 실내 계산 업무 위주로 출장이 가장 적은 편입니다.',
+      note: '계산서와 도면을 다루는 사무실 일이 대부분이고 출장은 적은 편입니다.',
       tips: [
-        '토목공학계의 대표적인 <strong>"고숙련 기술직"</strong> 부서로 꼽히며, \'토목구조기술사\' 취득 시 임원 승진 및 전문 이직 시장에서 기술적 희소성과 높은 처우 경쟁력을 갖춥니다. <span class="text-ink-500 font-normal">[작성자 실무 참고 의견]</span>',
-        '외근이나 현장 출장이 비교적 적고 컴퓨터 수치해석 및 계산서 작성 위주로 진행되므로 <strong>실내 연구형 근무</strong>를 선호하는 분께 적합합니다. <span class="text-ink-500 font-normal">[작성자 실무 참고 의견]</span>',
-        '학부 시절 재료/구조역학 학점과 이해도가 실무 면접에서 비중 있게 검토되며, 졸업설계 구조계산서를 포트폴리오로 정리해두면 강력한 강점이 됩니다. <span class="text-ink-500 font-normal">[작성자 실무 참고 의견 (공식 채용 평가 기준 및 실무 면접 경향 종합)]</span>'
+        '토목구조기술사는 이 분야에서 오래 일할 사람이 목표로 삼는 자격입니다. 실무 경력을 쌓은 뒤에 볼 수 있습니다.',
+        '프로그램 결과를 그대로 믿지 않고, 반력의 합과 하중의 합이 같은지 손으로 확인하는 습관이 중요합니다.',
+        '졸업설계 구조계산서를 한두 쪽으로 줄여 두면 지원서와 면접에서 쓸 수 있습니다.'
       ]
     },
     {
       id: 'tunnel_underground',
       cat: 'structure', icon: '🕳️',
       name: '터널 및 지하구조부',
-      tagline: '보이지 않는 땅속을 뚫고 지지하는 개척자',
-      summary: '산악 터널과 도심 대심도 지하철의 굴착 공법과 지보 패턴을 결정합니다. 구조 계산과 지반 수치해석을 함께 다뤄 구조·토질의 융합 성격을 가지며 안전성과 직결됩니다.',
+      tagline: '터널을 어떻게 뚫고 받칠지 정합니다',
+      summary: '산악 터널과 도심 지하철을 어떤 공법으로 뚫고 무엇으로 받칠지 정합니다. 구조 계산과 지반 해석을 함께 다룹니다.',
       jobs: [
-        '터널 노선 및 굴착 공법(NATM / TBM) 선정',
-        '지보 패턴(숏크리트, 록볼트, 강지보재) 설계',
-        '연속체/불연속체 수치해석 기반 지반 안정성 평가',
-        '터널 갱구부 설계, 방배수 및 환기/방재 설비 계획'
+        '터널 노선과 굴착 공법(NATM, TBM) 정하기',
+        '숏크리트, 록볼트, 강지보재로 터널을 받치는 방법 설계',
+        '수치해석으로 지반이 안정한지 검토',
+        '터널 입구 설계, 방수·배수·환기·방재 계획'
       ],
       programs: ['MIDAS GTS NX', 'PLAXIS 2D/3D', 'FLAC', 'UDEC', 'AutoCAD'],
-      keywords: ['불확실한 조건에서 최적해를 찾는 분', '수치해석 시뮬레이션을 즐기는 분', '지반과 구조를 둘 다 다루고 싶은 분'],
+      keywords: ['답이 하나로 떨어지지 않는 문제를 즐기는 분', '해석 프로그램을 오래 들여다볼 수 있는 분', '구조와 지반을 둘 다 다루고 싶은 분'],
       courses: ['터널공학', '암반공학', '토질역학', '구조역학'],
-      task: '수치해석(FEM) 기반 터널 막장 안정성 및 지보 패턴 검토',
+      task: 'NATM과 TBM의 시공 순서를 그림으로 그리고 차이를 한 쪽으로 정리해 보기',
       ratings: { night: 4, pe: 5, trip: 3 },
-      note: 'GTX 및 도심 지하화로 수요가 지속 증가 중이며, 구조와 지반을 모두 이해하는 대체 불가능한 인재로 성장합니다.',
+      note: '구조와 지반을 모두 공부해야 하는 분야입니다.',
       tips: [
-        '구조와 지반 두 영역의 지식을 모두 요구하기 때문에 <strong>진입 장벽이 있지만 그만큼 희소성이 높습니다</strong>.',
-        'TBM(터널보링머신) 등 기계화 굴착 공법이 글로벌 표준이 되면서 <strong>해외 프로젝트 진출 기회</strong>가 많습니다.',
-        '터널 현장 답사 및 막장 관찰 등으로 현장과 오피스의 균형이 잘 잡혀 있는 편입니다.'
+        '막장(굴착하는 맨 앞면)을 살피러 현장에 나가는 일이 있습니다.',
+        '기계로 뚫는 TBM과, 발파로 뚫고 지반이 스스로 버티는 힘을 쓰는 NATM의 차이를 먼저 알아 두세요.',
+        '토목기사 실기 서술형에도 터널 문제가 나오니 기사 공부가 그대로 도움이 됩니다.'
       ]
     },
 
@@ -2880,48 +2803,48 @@
       id: 'geotech_soil',
       cat: 'geotech', icon: '⛰️',
       name: '지반부 (토질·기초)',
-      tagline: '불확실한 대지를 꿰뚫어 보는 지반의 수호자',
-      summary: '시추 자료와 토질 시험 결과를 분석해 말뚝/직접기초 지지력, 연약지반 개량, 사면 안정성을 설계합니다. 보이지 않는 땅속의 불확실성을 공학적 판단으로 풀어냅니다.',
+      tagline: '땅이 무게를 버틸 수 있는지 봅니다',
+      summary: '시추 자료와 토질시험 결과를 읽고 말뚝과 직접기초의 지지력, 연약지반 개량, 비탈면 안정을 설계합니다.',
       jobs: [
-        '지반조사 계획 수립 및 시추코어/토질시험 결과 분석',
-        '말뚝/직접기초 형식 선정과 지지력·침하량 검토',
-        '연약지반 개량 공법(PVD, DCM 등) 및 압밀 침하 예측',
-        '비탈면 사면 안정 해석과 쏘일네일링·옹벽 보강 설계'
+        '지반조사 계획을 세우고 시추 코어와 토질시험 결과 분석',
+        '말뚝기초와 직접기초를 고르고 지지력·침하량 검토',
+        '연약지반 개량 공법(PVD, DCM 등)과 압밀 침하 예측',
+        '비탈면 안정 해석과 쏘일네일링·옹벽 보강 설계'
       ],
       programs: ['GeoStudio (SLOPE/W, SEEP/W)', 'PLAXIS', 'Settle3', 'MIDAS GTS NX'],
-      keywords: ['자연 재료의 불확실성을 다루는 유연성', '시추코어와 현장 흙을 보는 게 좋은 분', '경험 데이터로 논리적 설득을 잘하는 분'],
+      keywords: ['딱 떨어지지 않는 자료를 다루는 데 익숙한 분', '현장에서 흙과 시추 코어를 보는 일이 좋은 분', '자료를 근거로 설명하기를 좋아하는 분'],
       courses: ['토질역학', '기초공학', '암반공학', '지반조사및시험'],
-      task: '시추 주상도 분석 기반 말뚝기초 지지력 및 연약지반 침하량 산정 실습',
+      task: '시추주상도를 읽고 말뚝 지지력과 연약지반 침하량을 계산해 보기',
       ratings: { night: 3, pe: 5, trip: 4 },
-      note: '토질및기초기술사는 구조기술사와 함께 지반 안전 및 인허가 분야에서 전문 희소성이 매우 높으며, 기술적 자문과 컨설팅 독립이 용이합니다.',
+      note: '시추와 비탈면을 보러 현장에 나가는 일이 다른 부서보다 많은 편입니다.',
       tips: [
-        '토목 구조물이 서 있는 땅(지반)은 늘 불확실성이 크기 때문에 항상 현업의 <strong>문제 해결사 역할</strong>을 합니다.',
-        '시추 현장 확인 및 사면 현장 조사를 위해 <strong>적당한 현장 출장</strong>이 수반되므로 야외 활동을 선호하는 분께 좋습니다.',
-        '토질및기초기술사는 높은 전문 희소성으로 인해 정년 이후에도 기술 심의 및 지하안전 자문 활동이 가장 활발한 분야 중 하나입니다.'
+        '땅속은 다 볼 수 없어서 몇 군데 시추한 자료로 전체를 판단합니다. 근거를 글로 설명하는 힘이 필요합니다.',
+        '토질및기초기술사가 이 분야의 대표 자격입니다.',
+        '시추주상도에서 N값을 찾아 지지력을 계산해 보는 연습이 좋은 출발점입니다.'
       ]
     },
     {
       id: 'geotech_underground_safety',
       cat: 'geotech', icon: '🧱',
       name: '가시설 · 지하안전평가부',
-      tagline: '도심 굴착 붕괴를 막는 실무 밀착형 분야',
-      summary: '도심지 건축·토목 공사 시 흙막이 가시설 구조와 차수 공법을 설계하고, 주변 지반 침하 위험도를 예측하는 지하안전평가를 전담합니다.',
+      tagline: '도심에서 땅을 팔 때 무너지지 않게 합니다',
+      summary: '도심 공사의 흙막이와 물막이를 설계하고, 굴착 때문에 주변 땅이 얼마나 내려앉을지 예측하는 지하안전평가를 맡습니다.',
       jobs: [
-        '흙막이 벽체(H-Pile, CIP, 슬러리월) 및 지지보강재(Strut, 앵커) 설계',
-        '도심 굴착 단계별 배면 침하 및 인접 구조물 영향성 해석',
-        '지하안전평가서(지반침하 위험도) 작성 및 인허가 협의',
-        '시공 중 지하수위 변동 및 계측 관리 기준 수립'
+        '흙막이 벽(H-Pile, CIP, 슬러리월)과 버팀대·앵커 설계',
+        '굴착 단계마다 뒤쪽 땅의 침하와 옆 건물에 주는 영향 해석',
+        '지하안전평가서 작성과 인허가 협의',
+        '공사 중 지하수위와 계측 관리 기준 정하기'
       ],
       programs: ['SUNEX', 'MIDAS GeoX', 'PLAXIS', 'AutoCAD'],
-      keywords: ['빠른 피드백과 실무 적용을 선호하는 분', '시공사 현장과 긴밀히 소통하는 게 좋은 분', '실무형 지반 전문성을 빨리 쌓고 싶은 분'],
+      keywords: ['결과가 빨리 보이는 일을 좋아하는 분', '시공사 현장과 자주 이야기하는 일이 괜찮은 분', '현장 사례를 많이 겪어 보고 싶은 분'],
       courses: ['토질역학', '기초공학', '토목시공학', '구조역학'],
-      task: '도심 흙막이 가시설(H-Pile+토류판/Strut) 안정성 및 배면 침하 검토',
+      task: 'H-Pile과 토류판, 버팀대를 쓴 흙막이의 안정과 뒤쪽 땅 침하를 검토해 보기',
       ratings: { night: 3, pe: 4, trip: 4 },
-      note: '과업 회전이 비교적 빠르고 도심지 지하안전평가 수요가 꾸준하며, 시공사와 함께 일할 기회가 많습니다.',
+      note: '과업 기간이 비교적 짧아 여러 현장을 빨리 겪어 볼 수 있습니다.',
       tips: [
-        '「지하안전관리에 관한 특별법」에 따라 일정 규모 이상 굴착 공사는 <strong>지하안전평가</strong>를 받아야 해서 꾸준한 수요가 있습니다.',
-        '프로젝트 호흡이 비교적 짧아 신입 시절에 다양한 현장 케이스를 빠르게 경험하며 실무 감각을 익힐 수 있습니다.',
-        '시공사 현장소장 및 공무팀과의 소통이 잦아 현장 감각을 유지하기 좋습니다.'
+        '「지하안전관리에 관한 특별법」에 따라 일정 규모 이상 굴착하는 공사는 지하안전평가를 받아야 합니다.',
+        '시공사 현장과 연락할 일이 많습니다.',
+        '히빙, 보일링, 파이핑의 차이를 설명할 수 있으면 면접에 도움이 됩니다. 실기 서술형에도 나옵니다.'
       ]
     },
 
@@ -2930,56 +2853,56 @@
       id: 'water_river',
       cat: 'water', icon: '💧',
       name: '수자원부 (하천·댐·방재)',
-      tagline: '기후위기 시대, 극한 홍수와 가뭄을 막는 생명선',
-      summary: '강우-유출 수문 모형을 통해 홍수량을 산정하고, 하천 정비 기본계획과 댐·도심 침수 방지 지하방수로를 설계합니다. 자연현상을 수치 모델링하는 부서입니다.',
+      tagline: '비가 얼마나 올지 계산해 홍수를 막습니다',
+      summary: '강우 자료로 홍수량을 구하고 하천기본계획, 댐, 도심 침수를 막는 방수로를 설계합니다. 물의 흐름을 수치 모형으로 계산하는 일이 많습니다.',
       jobs: [
-        '확률강우량·홍수량 산정 및 유역 유출 수문 해석 (지역별 강우 특성과 설계빈도 반영)',
-        '하천 1D/2D 흐름 해석 및 제방·호안 안정성 검토',
-        '하천기본계획 수립, 댐·저수지, 도심 대심도 방수로 및 1·2종 지하차도 침수위험 검토(2026.10.02 도로배수 기준 개정)',
-        '기후변화 대응 풍수해 저감 종합계획 수립'
+        '확률강우량과 홍수량 계산',
+        '하천 흐름 해석과 제방·호안 안정성 검토',
+        '하천기본계획, 댐·저수지, 대심도 방수로 계획과 지하차도 침수 위험 검토',
+        '자연재해저감 종합계획 세우기'
       ],
       programs: ['HEC-RAS (1D/2D)', 'HEC-HMS', 'SWMM', 'ArcGIS / QGIS', 'iRIC'],
-      keywords: ['자연현상을 수식과 데이터로 해석하는 흥미', '데이터·통계 분석 및 공간 GIS 선호', '국가 방재와 환경 공공성에 기여하고 싶은 분'],
+      keywords: ['자료와 통계를 다루는 일이 재미있는 분', '지도와 공간 자료를 좋아하는 분', '재해를 막는 일에 마음이 가는 분'],
       courses: ['수리학', '수문학', '하천공학', '유체역학'],
-      task: 'HEC-RAS 1차원 부등류 해석을 활용한 하천 계획홍수위 산정 및 제방고 결정',
+      task: 'HEC-RAS로 하천의 계획홍수위를 구하고 제방 높이를 정해 보기',
       ratings: { night: 3, pe: 4, trip: 3 },
-      note: '타 부서 대비 상대적으로 규칙적인 근무와 워라밸을 갖추고 있으며, 기후에너지환경부(옛 환경부)·지자체·한국수자원공사 발주 사업이 주를 이룹니다.',
+      note: '기후에너지환경부(옛 환경부), 지자체, 한국수자원공사가 주로 일을 맡깁니다.',
       tips: [
-        '설계사 내에서 <strong>상대적으로 야근이 적고 업무 강도가 규칙적인 편</strong>이라 워라밸을 중시하는 분들에게 인기가 높습니다.',
-        '극한호우 대응으로 하천·도시 침수 대책 사업이 이어지고 있어, <strong>수문 통계와 침수 해석 경험</strong>이 강점이 됩니다. 연도별 예산은 정부 발표에서 확인하세요.',
-        '한국수자원공사(K-water), 기후에너지환경부, 지자체 등 공공 발주처와 함께 일할 기회가 많습니다.'
+        '확률강우량을 구하거나 침수 해석을 해 본 경험이 바로 쓰입니다.',
+        'HEC-RAS는 무료로 내려받을 수 있어 학생 때 연습하기 좋습니다.',
+        '2026년 10월에 바뀐 도로배수 기준에서 지하차도 침수 검토가 강화되었습니다.'
       ]
     },
     {
       id: 'water_supply',
       cat: 'water', icon: '🚰',
       name: '상하수도 · 환경설비부',
-      tagline: '도시의 거대한 혈관과 깨끗한 물 순환 시스템',
-      summary: '상수도 송배수 관망과 하수 처리시설, 정수장을 설계합니다. 토목 구조뿐 아니라 수처리 공정, 배관망 수리 계산, 기계·환경 설비를 융합하여 다룹니다.',
+      tagline: '수돗물과 하수가 지나는 길을 만듭니다',
+      summary: '상수도 관망, 하수관로, 정수장과 하수처리장을 설계합니다. 토목 구조에 수처리 공정과 기계·전기 설비가 함께 들어갑니다.',
       jobs: [
-        '상수도 배급수 관망 수리해석 및 블록화 시스템 계획',
-        '우·오수 관로 및 도심 빗물펌프장·저류조 설계',
-        '정수장 현대화 및 하수처리장 지하화 공정 설계',
-        '스마트 관망 관리(SWM) 및 노후관로 정비사업'
+        '상수도 관망의 수압 계산과 구역 나누기',
+        '오수·우수 관로, 빗물펌프장, 저류조 설계',
+        '정수장 개량과 하수처리장 지하화 설계',
+        '새는 물을 줄이는 관망 관리와 낡은 관로 정비'
       ],
       programs: ['WaterGEMS / WaterCAD', 'EPANET', 'SWMM', 'AutoCAD'],
-      keywords: ['네트워크 흐름 시스템을 설계하는 흥미', '기계·환경 등 다양한 분야 협업이 편한 분', '생활에 직결되는 인프라를 만들고 싶은 분'],
+      keywords: ['물이 흐르는 길을 따져 보는 일이 재미있는 분', '기계·환경 분야와 함께 일하는 것이 괜찮은 분', '생활에 바로 쓰이는 시설을 만들고 싶은 분'],
       courses: ['상하수도공학', '수리학', '수질환경공학', '위생공학'],
-      task: 'EPANET을 활용한 상수관망 수압 및 노후관 교체 유량 시뮬레이션 실습',
+      task: 'EPANET으로 관망의 수압을 계산하고 낡은 관을 바꾸면 어떻게 달라지는지 비교해 보기',
       ratings: { night: 3, pe: 4, trip: 3 },
-      note: '지자체 노후 관로 정비 및 환경 인프라 유지관리 사업의 특성상 경기 변동기에도 비교적 안정적인 발주 기반을 가집니다.',
+      note: '지자체의 낡은 관로를 바꾸는 사업이 주로 나오는 분야입니다.',
       tips: [
-        '지자체 노후 관로 정비와 국고보조 사업 기반의 지속적인 발주 수요로 일반 개발 사업 대비 경기 변동 리스크가 완화되는 특성이 있으며, 부서 규모와 사업 포트폴리오가 안정적으로 형성되어 있습니다.',
-        '지자체 국고보조사업 및 인프라 유지관리 기반으로 <strong>건설 경기 변동기에도 수주 안정성이 상대적으로 높은 편</strong>이나, 성과품 납품 및 발주처 협의 집중 시기에는 업무 편차가 발생할 수 있습니다.',
-        '상하수도기술사 취득 시 엔지니어링사 및 공공기관 자문위원으로 60~70대까지 롱런할 수 있습니다.'
+        '지자체와 협의할 일이 많습니다.',
+        'EPANET은 무료라서 관망 수압 계산을 직접 해 볼 수 있습니다.',
+        '상하수도기술사가 이 분야의 대표 자격입니다.'
       ]
     }
   ];
 
   const RATING_META = [
-    { key: 'night', label: '야근 강도',    icon: '🌙' },
-    { key: 'pe',    label: '기술사 메리트', icon: '📜' },
-    { key: 'trip',  label: '출장 빈도',    icon: '🚗' }
+    { key: 'night', label: '야근', icon: '🌙' },
+    { key: 'pe', label: '기술사의 쓰임', icon: '📜' },
+    { key: 'trip', label: '출장', icon: '🚗' }
   ];
 
   /* ------------------------------------------------------------------
@@ -2990,25 +2913,25 @@
 
   const RATING_CONDITIONS = {
     night: {
-      1: '통상 정시퇴근 위주',
-      2: '대부분 정시퇴근, 비상시 제한적',
-      3: '성과품 납품 직전 집중 야근',
-      4: '마감 시즌 및 심의 야근 빈번',
-      5: '납품/심의/준공 직전 고강도 야근'
+      1: '대체로 제때 퇴근',
+      2: '바쁠 때만 야근',
+      3: '납품 직전에 야근',
+      4: '납품과 심의 때 야근이 잦음',
+      5: '납품과 심의 직전에 야근이 많음'
     },
     pe: {
-      1: '실무 역량 우선',
-      2: '진급 및 가점 보조',
-      3: '승진 가점 및 실무 경쟁력',
-      4: '책임기술인 선임 및 부서 관리자 우대',
-      5: '설계 책임기술인 수행 및 사업수행능력평가(PQ) 참여 시 핵심 우대 (건설기술 진흥법 제48조 설계도서 서명·날인 등)'
+      1: '거의 쓰이지 않음',
+      2: '승진에 조금 도움',
+      3: '승진에 도움',
+      4: '책임자를 맡을 때 유리',
+      5: '책임기술인과 입찰 평가에서 크게 쓰임'
     },
     trip: {
-      1: '사무실 내업 중심',
-      2: '가끔 사전답사 및 회의 출장',
-      3: '인허가 협의 및 외관조사 출장',
-      4: '현장 시추·측량·합동점검 빈번',
-      5: '전국 현장 상주/출장 비중 큼'
+      1: '거의 사무실',
+      2: '가끔 답사와 회의',
+      3: '협의와 현장조사 출장',
+      4: '시추·점검으로 자주 나감',
+      5: '현장에 오래 머묾'
     }
   };
 
@@ -3056,7 +2979,7 @@
 
             <!-- 관련 핵심 공부 -->
             <div class="mt-3.5">
-              <span class="text-xs font-extrabold text-ink-800 block mb-1.5">📚 관련 핵심 전공</span>
+              <span class="text-xs font-extrabold text-ink-800 block mb-1.5">이어지는 과목</span>
               <div class="flex flex-wrap gap-1.5">${courses}</div>
             </div>
 
@@ -3075,7 +2998,7 @@
           <!-- 상세 직무 보기 버튼 (모달 오픈) -->
           <div class="mt-5 pt-3.5 border-t border-ink-100">
             <a href="#/careers/${d.id}" onclick="saveExplorerState('${d.id}')" class="w-full py-2.5 sm:py-3 rounded-xl bg-ink-900 hover:bg-brand-600 text-white text-xs sm:text-sm font-bold shadow-soft transition-all duration-200 flex items-center justify-center gap-1.5 hover:-translate-y-0.5 cursor-pointer">
-              <span>${esc(d.name)} 직무 가이드 보기</span>
+              <span>자세히 보기<span class="cn-sr"> (${esc(d.name)})</span></span>
               <i class="fa-solid fa-arrow-right text-[10px] opacity-75"></i>
             </a>
           </div>
@@ -4674,7 +4597,7 @@
       } else {
         tierBadgeText = '🟢 2027 한능검(3급+) 충족 · 🟡 가산점 미보유 (0%)';
         tierBadgeClass = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
-        statusSummaryText = '2027년 9급 한능검 심화 3급 이상 요건은 충족했으나, 합격선 돌파를 위해 법정 직렬 가산점(산업기사·기사 5%) 확보가 중요합니다.';
+        statusSummaryText = '2027년 9급 한능검 심화 3급 이상 요건은 충족했으나, 합격선에 가까워지려면 가산점(산업기사·기사 5%)이 중요합니다.';
         statusSummaryClass = 'text-xs text-amber-300 font-medium mb-2';
         elBadgeText = '한능검 충족 · 가산점 미보유 (0%)';
         elBadgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
@@ -4853,7 +4776,7 @@
       } else {
         tierBadgeText = '🟢 2027 한능검(3급+) 충족 · 🟡 가산점 미보유 (0%)';
         tierBadgeClass = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
-        statusSummaryText = '2027년 국가직 9급 한능검 심화 3급+ 요건은 충족했으나, 합격선 돌파를 위해 법정 직렬 가산점(산업기사 이상 5%) 확보가 중요합니다.';
+        statusSummaryText = '2027년 국가직 9급 한능검 심화 3급+ 요건은 충족했으나, 합격선에 가까워지려면 가산점(산업기사 이상 5%)이 중요합니다.';
         statusSummaryClass = 'text-xs text-amber-300 font-medium mb-2';
         elBadgeText = '한능검 충족 · 가산점 미보유 (0%)';
         elBadgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
@@ -5557,11 +5480,11 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     const track = trackArg || window.currentSpecTrack || 'all';
     const badgeMap = {
       all: '전체 공통 종합',
-      construction: '🏗️ 건설 시공사 트랙',
-      consulting: '📐 설계사 (엔지니어링) 트랙',
-      public: '🏢 주요 SOC 공기업 트랙',
-      civil_service: '🏛️ 국가직·지방직 공무원 트랙',
-      safety: '🦺 안전관리·인프라 공학 트랙'
+      construction: '🏗️ 건설 시공사',
+      consulting: '📐 설계사',
+      public: '🏢 공기업',
+      civil_service: '🏛️ 국가직·지방직 공무원',
+      safety: '🦺 안전·시설물진단'
     };
     const badgeText = badgeMap[track] || '전체 공통 종합';
     const b1 = document.getElementById('track-active-badge');
@@ -6180,7 +6103,6 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     const stageEl = document.getElementById('sel_senior_stage');
     const hoursEl = document.getElementById('sel_senior_hours');
     const listEl = document.getElementById('senior_micro_actions_list');
-    const badgeEl = document.getElementById('senior_plan_summary_badge');
     if (!stageEl || !hoursEl || !listEl) return;
 
     const stage = stageEl.value;
@@ -6188,87 +6110,29 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
 
     const planDb = {
       undergrad_last: {
-        low: [
-          '학부 캡스톤 설계 결과물 1장 요약 포트폴리오 PDF 제작 (주 4시간)',
-          '취약 역학 공식 암기 및 기사 필기 3개년 기출 요약집 복습 (주 3시간)',
-          '희망 기업 2곳 공채 서류 접수일 캘린더 등록 및 필수 자격 요건 대조 (주 2시간)'
-        ],
-        mid: [
-          '토목기사 실기 물량산출·공정표 취약 유형 10제 오답노트 완성 (주 8시간)',
-          '공기업 NCS 또는 건설사 인적성 주 1회 실전 모의고사 풀이 및 리뷰 (주 6시간)',
-          '캡스톤 프로젝트 구조해석/도면화 포트폴리오 정리 및 기술면접 구술 스크립트 작성 (주 6시간)'
-        ],
-        high: [
-          '전공 필기 4대 역학 매일 30제 풀이 및 단권화 노트 보완 (주 14시간)',
-          'NCS 모의고사 주 3회 풀이 및 오답 유형 심층 분석 (주 10시간)',
-          '목표 기관별 자기소개서 직무수행계획서 초안 작성 및 선배 피드백 (주 8시간)'
-        ]
+        low: ['졸업설계를 한 장으로 요약하기 (4시간)', '약한 역학 공식 외우고 기출 몇 문제 풀기 (3시간)', '가고 싶은 기관 두 곳의 접수일과 지원 조건 확인하기 (2시간)'],
+        mid: ['토목기사 실기 약한 유형 10문제 풀고 오답 정리하기 (8시간)', 'NCS나 인적성 모의고사 한 번 풀고 틀린 까닭 적기 (6시간)', '졸업설계 정리하고 면접 질문 다섯 개에 말로 답해 보기 (6시간)'],
+        high: ['전공 시험 문제 매일 30문제 풀기 (14시간)', 'NCS 모의고사 세 번 풀고 틀린 유형 정리하기 (10시간)', '목표 기관 자기소개서 초안 쓰고 다른 사람에게 읽혀 보기 (8시간)']
       },
       grad_defer: {
-        low: [
-          '오픽 IM2+ 또는 토익 750+ 2주 단기 완성 모의고사 3회분 풀이 (주 4시간)',
-          '취약 전공 1과목(응용역학/토질역학) 핵심 개념 20제 풀이 (주 3시간)',
-          '취업 스터디 참여 및 서류 지원 캘린더 주간 점검 (주 2시간)'
-        ],
-        mid: [
-          '공기업 전공 필기 봉투모의고사 주 2회 풀이 및 전과목 오답정리 (주 10시간)',
-          '기사 자격 미보유 시 차기 1회차 실기 완성을 위한 공정·적산 집중 완성 (주 6시간)',
-          'STAR 기법 기반 실무 경험(현장실습/캡스톤) 면접 1분 스피치 연습 (주 4시간)'
-        ],
-        high: [
-          '주 5일 오전 전공역학 4시간 집중 풀이 (총 주 20시간)',
-          '오후 NCS 모의고사 2시간 및 오답 복습 (총 주 10시간)',
-          '저녁 스터디 참여 / 주 2회 모의 기술면접 진행 (총 주 5시간)'
-        ]
+        low: ['어학 모의고사 세 번 풀기 (4시간)', '약한 전공 한 과목 20문제 풀기 (3시간)', '이번 달 접수 일정 확인하고 지원할 곳 정하기 (2시간)'],
+        mid: ['공기업 전공 모의고사 두 번 풀고 오답 정리하기 (10시간)', '토목기사가 없다면 실기 계산문제부터, 있다면 NCS 모의고사 한 번 (6시간)', '경험 하나를 1분 안에 말하는 연습하기 (4시간)'],
+        high: ['오전마다 전공 문제 4시간씩 닷새 (20시간)', '오후마다 NCS 문제 풀고 오답 정리하기 (10시간)', '모의 면접 두 번 하기 (5시간)']
       },
       dual_prep: {
-        low: [
-          '토목기사 필기 4대 역학 핵심 공식 암기 및 일일 20제 풀이 (주 5시간)',
-          '토익 LC/RC 일일 1세트 집중 청취 및 단어 암기 (주 3시간)',
-          '큐넷(Q-Net) 시험일정 및 원서접수 일정 알림 등록 (주 1시간)'
-        ],
-        mid: [
-          '토목기사 필기 6과목 5개년 기출문제 풀이 및 취약과목 집중 보완 (주 12시간)',
-          '토익 700점 목표 실전 RC 문법 포인트 및 LC 쉐도잉 (주 6시간)',
-          '안전기사 또는 공무원 가산점 연계 학습 로드맵 점검 (주 2시간)'
-        ],
-        high: [
-          '토목기사 필기 전과목 7개년 기출 2회독 및 오답노트 작성 (주 18시간)',
-          '공인어학(토익 800+ 또는 오픽 IH) 단기 점수 확보 (주 8시간)',
-          '취약 역학(응용역학 부정정, 토질 전단강도) 기본서 개념 재정립 (주 6시간)'
-        ]
+        low: ['필기 공식 외우고 하루 20문제 풀기 (5시간)', '토익 하루 한 세트와 단어 (3시간)', '큐넷에서 접수일 확인하고 알림 맞추기 (1시간)'],
+        mid: ['필기 6과목 기출 풀고 약한 과목 보충하기 (12시간)', '목표 기관 어학 기준에 맞춰 토익 공부하기 (6시간)', '안전기사나 공무원 가산점이 필요한지 확인하기 (2시간)'],
+        high: ['필기 기출을 과목별로 두 번 풀고 오답 정리하기 (18시간)', '토익이나 오픽 점수 만들기 (8시간)', '약한 역학 과목 기본서 다시 보기 (6시간)']
       },
       grad_school: {
-        low: [
-          '희망 지도교수 최근 3개년 연구논문 2편 정독 및 초록 정리 (주 4시간)',
-          '학부 성적증명서 및 연구 관심분야 1장 에세이 초안 작성 (주 3시간)',
-          '연구실 선배 또는 학부 연구생 면담 질문지 작성 (주 2시간)'
-        ],
-        mid: [
-          '관심 연구실 사전 컨택 이메일 및 학술 포트폴리오 PDF 완성 (주 8시간)',
-          '구조/지반 해석 프로그램(MIDAS Civil, ABAQUS) 기초 튜토리얼 실습 (주 6시간)',
-          '학부 캡스톤 연구 데이터 분석 및 Python/MATLAB 코드 정리 (주 6시간)'
-        ],
-        high: [
-          '학부 연구생 상근 참여 및 연구실 과제 실험/수치해석 보조 (주 18시간)',
-          '대학원 입학 전형 구술면접(재료역학, 연속체역학 기초) 준비 (주 8시간)',
-          '관련 분야 국내외 최신 저널 리뷰 및 연구계획서(SOP) 작성 (주 6시간)'
-        ]
+        low: ['가고 싶은 연구실 논문 두 편 읽고 요약하기 (4시간)', '관심 분야를 한 쪽으로 쓰기 (3시간)', '연구실 대학원생에게 물어볼 것 적기 (2시간)'],
+        mid: ['연구실에 보낼 메일과 이력서 쓰기 (8시간)', 'MIDAS나 해석 프로그램 따라 해 보기 (6시간)', '졸업설계 자료를 파이썬이나 MATLAB으로 정리하기 (6시간)'],
+        high: ['학부 연구생으로 실험이나 해석 돕기 (18시간)', '입학 구술시험 과목(재료역학 등) 공부하기 (8시간)', '최근 논문을 읽고 연구계획서 쓰기 (6시간)']
       }
     };
 
     const actions = (planDb[stage] && planDb[stage][hours]) || planDb.undergrad_last.mid;
-    listEl.innerHTML = actions.map((act, idx) => 
-      '<li class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-ink-50 transition">' +
-      '<span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700 text-xs font-black">' + (idx + 1) + '</span>' +
-      '<span class="text-ink-800 leading-snug">' + act + '</span>' +
-      '</li>'
-    ).join('');
-
-    if (badgeEl) {
-      const badgeTexts = { low: '병행 압축형', mid: '표준 집중형', high: '몰입 전업형' };
-      badgeEl.innerText = badgeTexts[hours] || '맞춤 배분';
-    }
+    listEl.innerHTML = actions.map((act) => '<li><span class="text-ink-800">' + act + '</span></li>').join('');
   };
 
   function getLocalDateYMD(dArg) {
@@ -6284,7 +6148,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     if (!items.length) return;
 
     const stageEl = document.getElementById('sel_senior_stage');
-    const stageLabel = (stageEl && stageEl.options && stageEl.selectedIndex >= 0) ? stageEl.options[stageEl.selectedIndex].text.split('(')[0].trim() : '선배 추천';
+    const stageLabel = (stageEl && stageEl.options && stageEl.selectedIndex >= 0) ? stageEl.options[stageEl.selectedIndex].text.split('(')[0].trim() : '추천 과제';
 
     let savedCustom = [];
     try {
@@ -6683,11 +6547,11 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       practiceBanner = `
         <div class="mt-4 p-4 rounded-2xl bg-brand-50 border border-brand-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span class="text-xs font-extrabold text-brand-800 block">📐 연계 전공 실습 추천</span>
-            <span class="text-xs text-brand-700">KDS 14 20 30 단순보 휨모멘트 및 처짐 손계산 실습서</span>
+            <span class="text-xs font-extrabold text-brand-800 block">해 볼 과제</span>
+            <span class="text-xs text-brand-700">단순보 휨모멘트와 처짐 손계산</span>
           </div>
           <a href="#/learn/beam" onclick="closeDetailModal();" class="shrink-0 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition shadow-soft cursor-pointer inline-flex items-center gap-1">
-            <span>손계산 실습 바로가기 →</span>
+            <span>열기 →</span>
           </a>
         </div>`;
     }
@@ -6718,7 +6582,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         <div class="rounded-2xl bg-ink-50/70 p-4 border border-ink-100">
           <h5 class="text-xs font-extrabold text-ink-900 mb-1.5 flex items-center gap-1.5">
             <i class="fa-solid fa-circle-info text-brand-500 text-xs"></i>
-            <span>부서 역할 및 개요</span>
+            <span>하는 일</span>
           </h5>
           <p class="text-sm sm:text-[14.5px] leading-relaxed text-ink-700 break-keep">${esc(dept.summary)}</p>
         </div>
@@ -6727,7 +6591,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         <div>
           <h5 class="text-xs font-extrabold text-ink-900 mb-2 flex items-center gap-1.5">
             <i class="fa-solid fa-list-check text-brand-500 text-xs"></i>
-            <span>4대 핵심 직무</span>
+            <span>맡는 업무</span>
           </h5>
           <ul class="space-y-2 bg-white p-3.5 sm:p-4 rounded-2xl border border-ink-100">${jobs}</ul>
         </div>
@@ -6737,14 +6601,14 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           <div class="rounded-2xl border border-ink-100 p-4 bg-white">
             <h5 class="text-xs font-extrabold text-ink-900 mb-2 flex items-center gap-1.5">
               <i class="fa-solid fa-laptop-code text-indigo-500 text-xs"></i>
-              <span>실무 사용 프로그램</span>
+              <span>자주 쓰는 프로그램</span>
             </h5>
             <div class="flex flex-wrap gap-1.5">${programs}</div>
           </div>
           <div class="rounded-2xl border border-ink-100 p-4 bg-white">
             <h5 class="text-xs font-extrabold text-ink-900 mb-1 flex items-center gap-1.5">
               <i class="fa-solid fa-chart-simple text-amber-500 text-xs"></i>
-              <span>직무 특성 지표 (5점 척도)</span>
+              <span>야근 · 기술사 · 출장 (작성자가 견주어 매김)</span>
             </h5>
             <div class="space-y-2.5 mt-2.5">${gauges}</div>
           </div>
@@ -6754,14 +6618,14 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         <div class="rounded-2xl bg-white p-4 border border-ink-100">
           <h5 class="text-xs font-extrabold text-ink-900 mb-2 flex items-center gap-1.5">
             <i class="fa-solid fa-book text-brand-500 text-xs"></i>
-            <span>연관 학부 과목</span>
+            <span>이어지는 과목</span>
           </h5>
           <div class="flex flex-wrap gap-1.5">${courses}</div>
         </div>
 
         <!-- 5. 적성 매칭 키워드 -->
         <div class="rounded-2xl bg-ink-50/50 p-4 border border-ink-100">
-          <h5 class="text-xs font-extrabold text-ink-900 mb-2">⭐ 이런 성향의 학우에게 적극 추천합니다</h5>
+          <h5 class="text-xs font-extrabold text-ink-900 mb-2">이런 분께 맞습니다</h5>
           <ul class="space-y-1.5">${keywords}</ul>
         </div>
 
@@ -6769,7 +6633,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         <div>
           <h5 class="text-xs font-extrabold text-ink-900 mb-2 flex items-center gap-1.5">
             <i class="fa-solid fa-lightbulb text-amber-500 text-xs"></i>
-            <span>현직 선배의 실무 조언 &amp; 취업 팁</span>
+            <span>알아 둘 것</span>
           </h5>
           <div class="space-y-2.5">${tips}</div>
         </div>
@@ -7709,7 +7573,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         { val: 2, score: 2, icon: '⛅', title: '오피스에만 갇혀 있기보다 현장 출장이 섞인 업무 선호', desc: '실내 검토와 실물 확인이 5:5로 균형 잡힌 업무 스타일' },
         { val: 3, score: 3, icon: '💻', title: '필요하다면 특별한 거부감 없이 묵묵히 수행 가능', desc: '업무 도구로서 CAD나 프로그램을 성실하게 다룸' },
         { val: 4, score: 4, icon: '📐', title: '혼자 몰입해서 도면 치고 모델링 해석하는 시간이 즐거움', desc: '컴퓨터로 구조물과 지반의 거동을 시뮬레이션할 때 흥미를 느낌' },
-        { val: 5, score: 5, icon: '🔬', title: '완벽히 적성에 맞음 (정밀 수치해석 기술 장인 지향)', desc: 'MIDAS, Civil 3D 등 툴을 마스터해 대체불가 기술력을 쌓고 싶음' },
+        { val: 5, score: 5, icon: '🔬', title: '아주 잘 맞음 (계산과 해석을 깊이 파고 싶음)', desc: 'MIDAS, Civil 3D를 능숙하게 다루고 싶음' },
         { val: 0, score: null, isUnknown: true, icon: '🌱', title: '아직 경험이 없어 잘 모르겠어요 (점수 산출에서 제외 · 입학 준비생·저학년 선택 가능)', desc: 'CAD 도면이나 구조해석 프로그램을 아직 다뤄보지 않았다면 선택하세요. 3점(중간값)으로 계산하지 않고 해당 문항을 점수 산출에서 제외(응답 문항 가중평균 적용)합니다.' }
       ]
     },
@@ -7823,7 +7687,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         { val: 2, score: 2, icon: '🥱', title: '회사 일 적응하기도 벅찬데 자격증 공부까지는 부담스러움', desc: '필수 업무 교육 외에 별도 기술사 수험은 고려하지 않음' },
         { val: 3, score: 3, icon: '📈', title: '승진이나 자격수당을 위해 필요하다면 도전해 볼 생각 있음', desc: '동기부여가 생기거나 회사 지원이 있으면 차분히 준비' },
         { val: 4, score: 4, icon: '📜', title: '내 이름 석 자의 평생 전문가가 되기 위해 기술사 취득은 필수', desc: '30대 기술사 취득을 목표로 실무 전문성과 처우 경쟁력을 확실히 입증 희망' },
-        { val: 5, score: 5, icon: '👑', title: '기술사 취득을 확고한 목표로 설정 (정년 이후에도 기술 전문성을 인정받는 장인 지향)', desc: '토목구조·토질·시공 기술사를 거머쥐고 업계 최고 정점에 서겠음' }
+        { val: 5, score: 5, icon: '👑', title: '기술사 취득을 확고한 목표로 설정 (정년 이후에도 기술 전문성을 인정받는 장인 지향)', desc: '토목구조·토질·시공 기술사까지 따고 싶음' }
       ]
     }
   ];
@@ -7834,7 +7698,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       id: 'con_site',
       name: '대형 종합건설사 [현장 공사·공정]',
       category: '시공사 (현장 중심)',
-      tagline: '거대한 실물을 세우는 압도적 성취감과 초기 최고의 현금 보상',
+      tagline: '현장에서 공사를 직접 이끌고, 숙식이 나와 초기에 돈을 모으기 쉽습니다',
       target: { field: 95, tech: 40, stability: 30, comm: 85, reward: 95, mobility: 95 },
       companies: '현대건설, 대우건설, GS건설, 삼성물산, DL이앤씨, 포스코이앤씨',
       strength: '다직종 현장 소통, 현장 적응력, 공정 일정 조율 관심',
@@ -7861,7 +7725,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       id: 'con_office',
       name: '대형 종합건설사 [본사/현장 공무·견적]',
       category: '시공사 (공무/기획)',
-      tagline: '현장의 돈과 계약을 쥐는 살림꾼이자 본사 사업기획의 브레인',
+      tagline: '공사비와 계약을 맡아 현장과 본사를 잇습니다',
       target: { field: 50, tech: 75, stability: 45, comm: 80, reward: 85, mobility: 50 },
       companies: '현대건설 공무팀, 대우건설 견적부, 대형건설사 사업관리팀',
       strength: '원가·계약 분석력, 공문서 기획력, 현장과 본사를 잇는 조율력',
@@ -7888,7 +7752,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       id: 'cm',
       name: '건설사업관리 (감리 · CM 엔지니어)',
       category: '감리 · CM',
-      tagline: '발주처의 눈과 귀가 되어 품질과 안전을 독립적으로 검증하는 감독관',
+      tagline: '발주처를 대신해 품질과 안전을 확인합니다',
       target: { field: 70, tech: 65, stability: 65, comm: 85, reward: 60, mobility: 70 },
       companies: '도화/유신/건화 CM본부, 한미글로벌, 희림CM, 건원엔지니어링',
       strength: '객관적 품질 검증력, 법령·시방서 해석력, 중립적 갈등 중재력',
@@ -7905,7 +7769,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       ],
       nextAction: '1~2학년: 콘크리트 품질시험(슬럼프, 압축강도) 실무 원리 이해 / 3~4학년: 토목기사+건설재료시험기사 취득 및 KOCEA 건설기술인 등급(PQ) 기준 점검',
       plan90: [
-        '토목기사 + 건설재료시험기사(건재기) 취득으로 품질 검측 우위 확보',
+        '토목기사와 건설재료시험기사 취득',
         '건설기술인협회 PQ 점수 체계 및 등급 산정 기준 확인',
         '시방서 시공오차 기준 및 품질시험(슬럼프, 압축강도) 실무 정리'
       ],
@@ -7915,10 +7779,10 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       id: 'eng_struct',
       name: '엔지니어링 설계사 (본사 설계·해석 직무)',
       category: '설계사 (기술장인형)',
-      tagline: '본사·설계실 중심 내근 근무! 전문 수치해석 역량과 기술사(PE) 성장 경로',
+      tagline: '본사에서 구조와 지반을 계산하고 계산서를 씁니다',
       target: { field: 20, tech: 95, stability: 60, comm: 45, reward: 70, mobility: 25 },
       companies: '도화엔지니어링 구조부, 유신 교량부, 삼안, 다산컨설턴트, 건화 지반부',
-      strength: '수치해석 모델링, 역학적 원리 증명, 오차 없는 완벽주의 디테일',
+      strength: '수치해석 모델링, 역학적 원리 증명, 오차를 끝까지 줄이는 꼼꼼함',
       risk: '과업 납품 마감 직전 집중 야근, 초반 2~3년 방대한 기술 학습량',
       subRole: '교량 구조해석 엔지니어, 지반 수치해석 전문가, 기술사 자문위원',
       avoidTrack: '전국 순환 및 야외 현장 노무 지휘 위주 시공 직무 (오피스 상주 및 안정적 거주 선호 대비 부담)',
@@ -7930,10 +7794,10 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         '지원 희망 대학 토목공학과 교육과정(이수체계도)에서 2~3학년 구조·지반 역학 커리큘럼 비교',
         '학과 선택 가이드에서 토목구조 vs 건축구조의 대상 구조물 차이 살펴보기'
       ],
-      nextAction: '1~2학년: 재료역학·구조역학 손계산 및 단위 검산 노트 작성 / 3~4학년: MIDAS Civil 튜토리얼 1편 마스터 및 캡스톤 계산서 포트폴리오 PDF 제작',
+      nextAction: '1~2학년: 재료역학·구조역학 손계산 및 단위 검산 노트 작성 / 3~4학년: MIDAS Civil 따라 해 보기, 졸업설계 계산서 정리',
       plan90: [
         '토목기사 취득 및 4대 역학(구조/재료/토질) B+ 이상 학점 및 개념 정립',
-        'MIDAS Civil 또는 GTS NX 프로그램 튜토리얼 1편 마스터',
+        'MIDAS Civil이나 GTS NX 기초 예제 하나 따라 해 보기',
         '졸업설계/캡스톤 구조계산서 및 도면 포트폴리오 PDF 제작'
       ],
       anchor: '#explorer'
@@ -7942,10 +7806,10 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       id: 'eng_road',
       name: '엔지니어링 설계사 [도로부 · 수자원부 사업PM]',
       category: '설계사 (사업PM형)',
-      tagline: '여러 부서의 설계를 모아 사업 전체를 이끄는 총괄 PM',
+      tagline: '노선을 정하고 여러 부서의 설계를 모아 사업을 이끕니다',
       target: { field: 40, tech: 75, stability: 65, comm: 80, reward: 65, mobility: 35 },
       companies: '도화 도로부/상하수도부, 유신 도로부, 한국종합기술, 동명기술공단',
-      strength: '거시적 선형 조율력, 발주처 네트워크, 유관 부서 통합 PM 역량',
+      strength: '전체를 보는 눈, 여러 부서를 맞추는 힘',
       risk: '타 부서 성과품 취합에 따른 납품 마감 야근, 지자체 인허가 협의 피로',
       subRole: '도로 노선계획 PM, 상하수도 관망 설계관, 지자체 인허가 총괄',
       avoidTrack: '전국 단위 잦은 현장 이동 및 격오지 숙소 상주 환경 (본사·도심 정착 선호 대비 부담)',
@@ -7955,21 +7819,21 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       prePlan90: [
         '고교 수학(곡선의 접선·기울기·기하) 및 물리(원운동 원심력·유체의 압력과 연속방정식) 복습',
         '지원 희망 대학별 토목공학과·도시공학과·환경공학과 교육과정 차이 비교',
-        '8대 설계 부서 탐색기에서 도로·철도·수자원·상하수도 부서가 하는 일 살펴보기'
+        '설계 직무 화면에서 도로·철도·수자원·상하수도 부서가 하는 일 살펴보기'
       ],
       nextAction: '1~2학년: 도로공학 및 수리학 이수 / 3~4학년: Civil 3D/AutoCAD 선형 설계 실습 및 최신 국가기간교통망 기본계획 리서치',
       plan90: [
         '토목기사 취득 + AutoCAD / Civil 3D 기본기 완성',
         '관심 부서(도로, 상하수도, 수자원) 최근 국가 인프라 기본계획 리서치',
-        '부서별 수주 규모와 채용 수요를 고려한 전략적 지원 포지셔닝 수립'
+        '관심 부서가 최근에 맡은 사업 찾아보기'
       ],
       anchor: '#explorer'
     },
     {
       id: 'public',
-      name: '주요 SOC 공기업 & 국토교통부 토목직 공무원',
+      name: '공기업 · 토목직 공무원',
       category: '공공기관 / 공무원',
-      tagline: '원칙과 규정 중심의 공공성! 국가 인프라 사업의 최종 발주처',
+      tagline: '규정에 따라 사업을 계획하고 공사를 맡기고 감독합니다',
       target: { field: 35, tech: 50, stability: 98, comm: 75, reward: 40, mobility: 45 },
       companies: '한국도로공사, 한국수자원공사(K-water), LH, 국가철도공단(KR), 국토부/지자체',
       strength: '원칙과 규정 준수, 공공성 사명감, 안정적인 장기 수험 인내심',
@@ -7982,7 +7846,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       prePlan90: [
         '고교 수학(미적분·함수) 및 물리(힘과 운동·역학적 에너지) 기초 개념 탄탄히 복습',
         '지원 희망 대학 토목공학과 교육과정(응용역학·수리학·토질역학·측량학 등 핵심 전공) 확인 및 비교',
-        '4대 진로 비교표에서 SOC 공기업(도공·LH·K-water)과 토목직 공무원의 역할 차이 탐색'
+        '진로 비교표에서 공기업과 토목직 공무원이 하는 일의 차이 살펴보기'
       ],
       nextAction: '1~2학년: 한능검 2급 이상 먼저 따기 (토익은 성적이 2년만 유효하니 3학년 이후에) / 3~4학년: 토익, 토목기사, 전공 6과목 기출, NCS 모의고사',
       plan90: [
@@ -7994,12 +7858,12 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     },
     {
       id: 'pivot_pf_it',
-      name: '부동산 개발(PF) & ConTech 스마트건설 IT',
+      name: '부동산 개발·금융 · 건설 IT',
       category: '진로 전환 · 공학 융합 트랙',
-      tagline: '도면을 읽는 공학 감각에 자본과 디지털 역량을 장착한 고부가가치 융합 인재',
+      tagline: '도면을 읽는 힘에 금융이나 프로그램을 더합니다',
       target: { field: 25, tech: 75, stability: 40, comm: 85, reward: 90, mobility: 30 },
       companies: '마이다스IT, 엔젤스윙, 증권사 부동산PF본부, 자산운용사 인프라펀드, 신탁사',
-      strength: '공학과 비즈니스를 잇는 번역력, 금융/IT 트렌드 흡수력, 높은 야망',
+      strength: '공학과 비즈니스를 잇는 번역력, 새로운 분야를 배우는 힘',
       risk: '부동산 경기 변동성, 스타트업/금융권의 치열한 성과 압박',
       subRole: 'ConTech 프로덕트 매니저(PM), 부동산PF 심사역, 디벨로퍼 기획자',
       avoidTrack: '수직적 의사결정 및 현장 중심의 전통적 조직 문화 (유연하고 독립적인 업무 선호 대비 부담)',
@@ -8021,9 +7885,9 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     },
     {
       id: 'safety_esg',
-      name: '대기업 건설안전 & 중대재해 ESG 컨설팅',
+      name: '건설안전',
       category: '안전 · ESG 전문직',
-      tagline: '공학 백그라운드를 접목한 인접 전문 분야! 법정 안전관리 전문성과 대형 건설사 수준 처우',
+      tagline: '위험을 미리 찾고 사람이 다치지 않게 관리합니다',
       target: { field: 65, tech: 40, stability: 75, comm: 85, reward: 80, mobility: 55 },
       companies: '대형 종합건설사 안전보건실, 한국산업안전보건공단, 회계법인 ESG본부',
       strength: '법규 매뉴얼 준수, 꼼꼼한 위험성평가, 인명 안전을 지키는 사명감',
@@ -8512,7 +8376,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         if (a[1] <= 2) matchedReasons.push('희망 지역 본사·사무실 중심 근무 선호(Q1)');
         if (a[2] <= 2) checkConditions.push('턴키·기본설계 납품 마감 시 집중 야근 일정');
       } else if (c.id === 'pivot_pf_it') {
-        roleDesc = '신산업 피보팅은 스마트건설 기술(BIM, 디지털 트윈)이나 인프라 금융(PF, 대체투자)을 융합하는 성장 분야입니다.';
+        roleDesc = '건설 IT(BIM, 디지털 트윈)나 부동산·인프라 금융처럼 토목 바깥과 이어지는 일입니다.';
         if (a[10] === 4) matchedReasons.push('신기술 융합(IT/BIM) 및 금융·개발(Q10)');
         if (isKnown(4) && a[4] >= 3) matchedReasons.push('소프트웨어 및 3D 데이터 모델링 관심(Q4)');
         if (a[1] <= 2) matchedReasons.push('거주지 안정 및 도심 오피스 상주(Q1)');
@@ -8557,7 +8421,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     if (q11Val <= 2) {
       q11Label = '단기 속전속결형 (6개월 내)';
     } else if (q11Val === 3) {
-      q11Label = '1년 로드맵 균형형';
+      q11Label = '1년 계획 균형형';
     } else {
       q11Label = '장기 수험 몰입형 (1~2년+)';
     }
@@ -8729,14 +8593,14 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
             <!-- 접이식 세부 실천 로드맵 -->
             <details class="mt-3 pt-2.5 border-t border-ink-100 text-xs text-ink-600" ${isPreStudent ? 'open' : ''}>
               <summary class="cursor-pointer font-bold text-ink-500 hover:text-brand-600 flex items-center justify-between">
-                <span>🔍 ${isPreStudent ? '입학 준비생 권장 과제 &amp; 입학 전 90일 기초 계획' : '다음 권장 과제 &amp; 90일 로드맵 확인'}</span>
+                <span>🔍 ${isPreStudent ? '입학 전에 할 일과 90일 계획' : '다음에 할 일과 90일 계획'}</span>
                 <span class="text-[10px] text-brand-600 font-bold">상세 펼치기 ▾</span>
               </summary>
               <div class="mt-3 space-y-2 pt-2 border-t border-ink-100/60 leading-relaxed">
                 <p><strong>• ${isPreStudent ? '입학 전 권장 준비:' : '다음 학기 권장 과제:'}</strong> ${activeNextAction}</p>
                 <p><strong>• 대표 기업/기관:</strong> ${job.companies}</p>
                 <div class="p-2.5 rounded-xl ${isPreStudent ? 'bg-teal-50/70 border border-teal-100 text-teal-950' : 'bg-ink-50'} text-[11.5px] leading-relaxed">
-                  <strong class="text-ink-900 block mb-1">📅 ${isPreStudent ? '입학 준비생 90일 기초 다지기 (고교 수학·물리 복습 &amp; 교육과정 비교):' : '90일 집중 실천 로드맵:'}</strong>
+                  <strong class="text-ink-900 block mb-1">📅 ${isPreStudent ? '입학 전 90일' : '90일 계획'}</strong>
                   ${activePlan90.map((p, idx) => '<div>' + (idx+1) + '. ' + p + '</div>').join('')}
                 </div>
               </div>
@@ -8755,7 +8619,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
           </button>
           <button type="button" onclick="closeQuizModal(); switchMainTab('explorer', 'explorer');" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-extrabold flex items-center justify-center gap-1.5 transition shadow-soft">
             <i class="fa-solid fa-compass-drafting text-xs"></i>
-            <span>설계사 8대 부서 둘러보기</span>
+            <span>설계 직무 둘러보기</span>
           </button>
           <button type="button" onclick="restartQuiz()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-ink-200 bg-white hover:bg-ink-50 text-ink-700 font-extrabold flex items-center justify-center gap-1.5 transition shadow-xs">
             <i class="fa-solid fa-rotate-left text-xs"></i>
@@ -8780,8 +8644,8 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         <div class="mt-2.5 pt-2 border-t border-slate-200 text-[11.5px] leading-relaxed space-y-1">
           <div>• <strong>6축 지표:</strong> 현장성(${axes.field !== null ? axes.field + '점' : '산출 제외'}), 기술성(${axes.tech !== null ? axes.tech + '점' : '산출 제외'}), 안정성(${axes.stability !== null ? axes.stability + '점' : '산출 제외'}), 소통(${axes.comm !== null ? axes.comm + '점' : '산출 제외'}), 보상(${axes.reward !== null ? axes.reward + '점' : '산출 제외'}), 유동성(${axes.mobility !== null ? axes.mobility + '점' : '산출 제외'})</div>
           <div>• <strong>'잘 모르겠어요' 처리 기준:</strong> 미경험 문항('잘 모르겠어요')은 3점(중간값)으로 치환하지 않고 해당 축의 점수 산출에서 제외하며, 실제 응답한 문항들의 가중평균으로만 축 점수를 산출합니다(축 전체 문항이 보류된 경우 해당 축은 거리 계산에서 제외).</div>
-          <div>• <strong>매칭 방식:</strong> 8대 진로 아키타입 기준 벡터와의 가중 유클리드 거리 및 근무 여건 제약(Q1 전국순환, Q2 야근) 공정 필터링 적용</div>
-          <div>• <strong>결과 활용:</strong> 본 진로 선호 탐색은 법적·공식 채용 당락을 결정하지 않으며, 학부생의 진로 탐색 및 교수·선배 상담 기초 자료로 활용을 권장합니다.</div>
+          <div>• <strong>매칭 방식:</strong> 여덟 가지 진로의 기준 점수와 내 점수가 얼마나 가까운지 재고, 전국 근무(Q1)와 야근(Q2)을 꺼리면 그 진로를 낮춥니다</div>
+          <div>• <strong>결과 활용:</strong> 진로를 생각해 보는 참고용입니다. 교수님이나 선배와 이야기할 때 꺼내 보세요.</div>
         </div>
       </details>
     `;
@@ -8824,147 +8688,9 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     if (typeof selectGradeTab === 'function') {
       selectGradeTab('g12');
     }
+    if (typeof window.generateSeniorMicroPlan === 'function') window.generateSeniorMicroPlan();
   });
 
-
-  /* ==================================================================
-   * [v4.1 ENGINE] 1. 직무별 하루 일과 예시 타임라인 데이터 & 인터랙션
-   * ================================================================== */
-  let currentRoutineTrack = 'con';
-  let currentRoutineRank = 'fresh';
-
-  const ROUTINE_DATA = {
-    // 1. 시공사
-    con: {
-      title: '대형 종합건설사 현장',
-      fresh: [
-        { time: '06:50', icon: '🚗', title: '현장 숙소 출발 & 현장사무실 도착', desc: '작업복, 각반, 안전화 착용 및 오늘 타설·철근 배근 도면 최종 확인' },
-        { time: '07:00', icon: '📢', title: 'TBM (위험예지활동) & 아침 체조', desc: '수백 명의 협력업체 반장·작업자들과 당일 고소작업·중장비 안전수칙 교육' },
-        { time: '08:30', icon: '🏗️', title: '오전 현장 시공 관리 & 작업 지시', desc: '철근 간격 검측, 거푸집 동바리 결속 상태 확인 및 하도급사 공정 조율' },
-        { time: '11:30', icon: '🍱', title: '현장식당 점심 식사 & 30분 꿀잠', desc: '협력업체 소장님들과 식사 후 사무실 야전침대에서 체력 비축 낮잠' },
-        { time: '14:00', icon: '🧪', title: '감리단 합동 검측 (레미콘 시험 입회)', desc: '감리원 입회 하에 슬럼프 시험, 공기량 측정, 압축강도 공시체 제작' },
-        { time: '16:30', icon: '📋', title: '작업일보 작성 & 내일 자재 발주', desc: '오늘 투입된 인원·장비 집계 및 내일 레미콘 루베(m³) 예약 확정' },
-        { time: '17:30~', icon: '🌅', title: '저녁 일일 공정회의 & 야간 타설 없으면 퇴근', desc: '야간 콘크리트 타설이 없는 날은 숙소로 복귀하여 헬스 및 저녁 휴식' }
-      ],
-      senior: [
-        { time: '07:30', icon: '☕', title: '출근 & 당일 핵심 공정 체크', desc: '후배 기사들이 올린 TBM 결과 확인 및 크리티컬 패스(CP) 공정 점검' },
-        { time: '09:00', icon: '💰', title: '설계변경 내역서 및 기성 청구 검토', desc: '발주처에 청구할 이번 달 공사비 기성 및 설계변경 변경계약 서류 작성' },
-        { time: '11:30', icon: '🤝', title: '발주처 감독관 & 감리단장 점심 미팅', desc: '당일 콘크리트 타설 및 주요 공종 품질 검측 현장 입회 스케줄 사전 조율' },
-        { time: '14:00', icon: '⚖️', title: '하도급 협력업체 기성 정산 & 단가 협상', desc: '철근/토공 하도급사 청구 내역 대조 및 원가 절감(VE) 방안 협의' },
-        { time: '16:00', icon: '📊', title: '본사 사업관리팀 월간 공정 보고서 송부', desc: '예산 집행률, 안전 점검 결과 및 공정률 차트 본사 보고' },
-        { time: '18:00', icon: '📜', title: '퇴근 후 토목시공기술사 스터디', desc: '현장 노하우를 바탕으로 기술사 1차 필기 기출문제 풀이 및 체력 관리' }
-      ]
-    },
-
-    // 2. 설계사
-    eng: {
-      title: '종합 엔지니어링 설계사 본사',
-      fresh: [
-        { time: '08:50', icon: '☕', title: '수도권 본사 출근 & 모닝 커피', desc: '양재/안양/강남 본사 오피스 출근, 오늘 작성할 계산서 일정 확인' },
-        { time: '09:30', icon: '💻', title: 'MIDAS Civil 구조 모델링 & 수치해석', desc: '교량 상부 슬래브 하중 조합 계산 및 모멘트 다이어그램 해석' },
-        { time: '11:30', icon: '🍽️', title: '도심 맛집 점심 & 동기 산책', desc: '오피스 상권 맛집 탐방 및 선배들과 차분한 티타임' },
-        { time: '13:30', icon: '📐', title: 'AutoCAD 도면 작도 & 배근 간격 검수', desc: '해석 결과에 맞추어 철근 배근도 작성 및 소수점 오차 크로스체크' },
-        { time: '16:00', icon: '📑', title: '도로공사/지자체 발주처 보완 공문 검토', desc: '심의 위원 지적 사항에 대한 기술적 비교 검토서 작성 보좌' },
-        { time: '18:00~', icon: '🌿', title: '정시 퇴근 (납품 마감 주간엔 집중 근무)', desc: '평상시엔 정시 퇴근 후 자기계발, 과업 성과품 납품 1~2주 전엔 집중 근무' }
-      ],
-      senior: [
-        { time: '09:00', icon: '📑', title: '출근 & 신규 인프라 턴키/입찰 심의 검토', desc: '국토부 기본계획 고시 확인 및 기술제안서(TK) 공법 비교 분석' },
-        { time: '10:30', icon: '👥', title: '부서 간 간섭 회의 (구조-도로-지반-수자원)', desc: '교량 하부 교각 위치와 도로 선형 간섭 사항 조율 총괄' },
-        { time: '13:30', icon: '🏛️', title: '발주처(도로공사/LH) 기술자문 회의 참석', desc: '총괄 책임기술인으로서 심의위원들 앞에서 설계 성과품 기술 브리핑' },
-        { time: '16:00', icon: '✍️', title: '후배 엔지니어 구조계산서 최종 감수', desc: '단면력 계산 및 안전율 검토 확인 후 날인 결재' },
-        { time: '18:30', icon: '🎓', title: '토목구조/토질및기초 기술사 활동 & 자문', desc: '지자체 설계심의위원 자문 참석 및 업계 기술 네트워크 관리' }
-      ]
-    },
-
-    // 3. 공기업 / 공무원
-    pub: {
-      title: '주요 SOC 공기업 & 공무원',
-      fresh: [
-        { time: '08:50', icon: '🏛️', title: '지사 출근 & 온나라 전자결재 접수', desc: '오늘 접수된 국토부 시책 공문 및 시공사 제출 보고서 확인' },
-        { time: '10:00', icon: '🚗', title: '관할 인프라 현장 안전 점검 패트롤', desc: '공사구간 교통통제 차선, 안전표지판 설치 상태 기습 현장 확인' },
-        { time: '12:00', icon: '🥗', title: '사내 구내식당 식사 & 호수공원 산책', desc: '사내 동호회 활동 및 구내식당에서 여유로운 점심 시간' },
-        { time: '13:30', icon: '📞', title: '지자체 인허가 협의 & 토지보상 민원 응대', desc: '토지 수용 관련 민원인 면담 및 시청 도로과 협의 공문 발송' },
-        { time: '15:30', icon: '📝', title: '시공사 설계변경 요청 품의서 검토', desc: '현장 암반선 변경에 따른 공사비 증액 타당성 검토 및 내부 결재' },
-        { time: '18:00', icon: '🏃', title: '정시 퇴근 (정시 소등제) & 저녁 헬스/취미', desc: '정시 소등일 활용, 사내 복지시설 이용 및 가족과의 저녁 시간 확보' }
-      ],
-      senior: [
-        { time: '08:45', icon: '📰', title: '출근 & 국회/국토부 정책 동향 모니터링', desc: 'SOC 예산 국회 상임위 통과 현황 및 신규 노선 타당성조사 점검' },
-        { time: '10:00', icon: '📊', title: '총사업비 변경(재정당국 협의) 서류 주관', desc: '물가변동(ESC) 및 공기 연장에 따른 예산 승인 총괄' },
-        { time: '14:00', icon: '⚖️', title: '감사원 감사 & 국회 국정감사 질의서 대비', desc: '과거 3년간 발주한 토목공사 설계변경 및 입찰 적격성 증빙 완비' },
-        { time: '16:30', icon: '🤝', title: '팀원 직무 면담 및 공사감독관 현장 배치 조율', desc: '신입 기사들 업무 애로사항 청취 및 관할 지사 인력 안배' },
-        { time: '18:00', icon: '🌿', title: '법정 정년 기반의 안정적 일상과 저녁 여가', desc: '예측 가능한 정규 근무와 법정 정년(60세)을 바탕으로 장기적 커리어 영위 (비상근무 편성 시 예외)' }
-      ]
-    },
-
-    // 4. 감리 · CM
-    cm: {
-      title: '건설사업관리 (감리 · CM 엔지니어)',
-      fresh: [
-        { time: '08:30', icon: '🏢', title: '감리단 사무실 출근 & 당일 검측표 확인', desc: '시공사에서 전날 제출한 검측요청서(공종, 부위, 도면) 확인' },
-        { time: '09:30', icon: '📐', title: '현장 배근 및 시공오차 정밀 검측', desc: '버니어캘리퍼스·레벨기로 철근 피복두께, 배근 간격이 시방서 기준치인지 점검' },
-        { time: '11:30', icon: '🍲', title: '감리단 선배들과 여유 있는 점심', desc: '시공사와 독립된 감리단 전용 식당 이용 및 공정 논의' },
-        { time: '13:30', icon: '🧪', title: '콘크리트 압축강도 공시체 파괴 시험 입회', desc: '시험실에서 28일 양생 공시체 압축강도 측정 확인 후 시험 성적서 서명' },
-        { time: '15:30', icon: '⚠️', title: '불합격 부위 시정조치 요구서 발송', desc: '오차 초과 구간 사진 첨부하여 시공사에 재시공 지시 공문 발송' },
-        { time: '17:30', icon: '📝', title: '일일 감리일지 전산 입력 & 정시 퇴근', desc: '일일 검측 일지 및 시험 기록 전산 등록 완료 후 정시 퇴근' }
-      ],
-      senior: [
-        { time: '09:00', icon: '☕', title: '출근 & 발주처 주간 공정 보고', desc: '주간 계획 대비 실적률 분석 및 지연 공정 만회대책(Catch-up) 승인' },
-        { time: '10:30', icon: '🏛️', title: '발주처-시공사 공사비 설계변경 중재 회의', desc: '양측 입장을 시방서와 계약조건에 입각해 공정하게 조율' },
-        { time: '14:00', icon: '🛡️', title: '현장 특별 안전점검 및 중대재해 예방 확인', desc: '타워크레인, 비계 등 위험 기계장비 안전 인증서 재검수' },
-        { time: '16:00', icon: '📜', title: '준공 검사 서류 및 PQ 기술인 등급 관리', desc: '특급 감리원 유지 및 다음 대형 프로젝트 수주를 위한 PQ 실적 관리' },
-        { time: '18:00', icon: '👑', title: '지속 가능한 시니어 전문직 라이프 & 기술사 네트워킹', desc: '기술인협회 자문위원 활동 및 60대 이후에도 단장직 지속 가능' }
-      ]
-    }
-  };
-
-
-
-  function renderRoutineTimeline() {
-    const container = document.getElementById('routineTimelineContainer');
-    if (!container) return;
-
-    const data = ROUTINE_DATA[currentRoutineTrack];
-    const items = data[currentRoutineRank];
-
-    container.innerHTML = `
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 mb-6 pb-4 border-b border-ink-100">
-        <div>
-          <span class="text-xs font-bold text-brand-600">${data.title}</span>
-          <h4 class="text-base sm:text-lg font-black text-ink-900 mt-0.5 break-keep-all">
-            ${currentRoutineRank === 'fresh' ? '🌱 신입 1년 차의 생생한 하루' : '💼 5년 차 대리·과장의 주도적인 하루'}
-          </h4>
-        </div>
-        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-ink-50 text-ink-700 border border-ink-200 shrink-0 self-start sm:self-auto">
-          타임라인 07:00 ~ 18:00
-        </span>
-      </div>
-
-      <div class="relative pl-6 sm:pl-8 border-l-2 border-brand-200 space-y-6 sm:space-y-7">
-        ${items.map((item) => `
-          <div class="relative group">
-            <!-- 타임라인 불릿 점 -->
-            <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full bg-white border-2 border-brand-500 text-xs shadow-xs">
-              ${item.icon}
-            </div>
-            
-            <div class="p-3.5 sm:p-4 rounded-2xl bg-ink-50/60 border border-ink-100 hover:border-brand-200 hover:bg-brand-50/20 transition-all">
-              <div class="flex flex-wrap items-center gap-2 mb-1">
-                <span class="px-2.5 py-1 rounded-md bg-brand-600 text-white font-bold text-xs tracking-wider">
-                  ${item.time}
-                </span>
-                <h5 class="text-xs sm:text-sm font-extrabold text-ink-900">
-                  ${item.title}
-                </h5>
-              </div>
-              <p class="text-xs sm:text-[13px] text-ink-600 leading-relaxed mt-1 font-medium">
-                ${item.desc}
-              </p>
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    `;
-  }
 
   /* ==================================================================
    * [v8.6 UTILITIES] HTML Escaping & Strict Integer Parsing & Track Dictionary
@@ -8986,7 +8712,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     eng: '📐 엔지니어링 설계사 (구조·도로·지반)',
     pub: '🏛️ 주요 SOC 공기업 & 기술직 공무원',
     cm: '👷 감리 · 건설사업관리(CM) & 품질안전',
-    pivot: '💡 탈토 피보팅 (스마트건설IT·부동산금융)'
+    pivot: '💡 다른 분야 (IT·금융·안전)'
   };
   window.TRACK_NAMES = TRACK_NAMES;
 
@@ -9296,11 +9022,11 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     },
     pivot: {
       id: 'pivot',
-      title: '전공 확장 피보팅 (IT·금융·안전) 준비 순서 예시',
+      title: '다른 분야 (IT·금융·안전) 준비 순서 예시',
       p1: [
         {
           id: 'pivot_p1_job_req',
-          title: '관심 피보팅 분야 최신 채용공고 2개 탐색하기',
+          title: '관심 분야 채용공고 2개 찾아보기',
           desc: '스마트건설 IT/BIM, 건설안전, 부동산PF/개발 등 관심 직무 공고를 확인합니다.',
           criteria: '목표 직군 필수 자격 및 우대 역량 비교 메모 작성',
           example: '작성 틀: [분야] 스마트건설 BIM 코디네이터 / [요건] 토목공학 전공, Revit/Navisworks 활용 능력, 데이터 분석 기초 / [우대] 토목기사'
@@ -9314,8 +9040,8 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         },
         {
           id: 'pivot_p1_target_notes',
-          title: '타깃 직군 준비 로드맵 및 필요 자격 정리하기',
-          desc: '목표 분야 진입에 필요한 자격증 및 포트폴리오 준비 로드맵을 작성합니다.',
+          title: '필요한 자격과 준비 순서 정리하기',
+          desc: '그 분야에 들어가는 데 필요한 자격증과 결과물을 순서대로 적습니다.',
           criteria: '자격증, 포트폴리오, 직무 지식 준비 3단계 일정표 작성',
           example: '작성 틀: [1단계] 토목기사 완료 / [2단계] Python 데이터 분석 또는 BIM 도구 1개 실습 / [3단계] 토목 도메인 융합 미니 프로젝트 수행'
         }
@@ -9349,7 +9075,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         {
           id: 'pivot_p3_hybrid_cover',
           title: '전공 융합 자기소개서 초안 작성하기',
-          desc: '토목 전공 역량과 피보팅 직무 강점을 결합한 자기소개서 초안을 완성합니다.',
+          desc: '토목에서 배운 것이 그 일에 어떻게 쓰이는지 담아 자기소개서 초안을 씁니다.',
           criteria: '토목 도메인 지식 + 신기술 역량 결합 자기소개서 초안 완성',
           example: '작성 틀: [스토리] "토목의 물리적 실체를 이해하는 엔지니어가 디지털 기술로 건설 생산성을 혁신합니다."'
         },
@@ -9413,7 +9139,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     'pub_2_0': '토목기사 취득으로 공기업 서류 기본 가점 요건 확보',
     'pub_2_1': '응용역학·토질역학·수리수문학 3대 전공필기 기출문제집 1회독',
     'pub_2_2': 'NCS 직업기초능력(의사소통, 수리, 문제해결) 모의고사 주 2회 풀이',
-    'pub_3_0': '공기업 전공필기 오답노트 정리 및 기출문제 3회독 회독수 극대화',
+    'pub_3_0': '공기업 전공필기 오답노트 정리와 기출문제 세 번 풀기',
     'pub_3_1': 'LH, 도로공사, 철도공단 기출 면접 질문 및 공사감독 상황면접 대비',
     'pub_3_2': 'SOC 공공기관 채용 시즌 서류 지원 및 봉투모의고사 실전 훈련',
 
@@ -9427,8 +9153,8 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     'cm_3_1': 'PQ 기술인 입찰 가점 구조 분석 및 CM 인턴/신입 공채 지원',
     'cm_3_2': '발주처와 시공사 사이의 갈등 중재 및 협업 사례 면접 답변 정리',
 
-    'pivot_1_0': '희망 피보팅 경로(스마트건설 IT vs 부동산PF 금융 vs 대기업 안전) 확정',
-    'pivot_1_1': '도면 독해 공학 백그라운드를 차별화 무기로 삼는 자소서 스토리라인 구상',
+    'pivot_1_0': '가고 싶은 분야(건설 IT, 부동산·금융, 안전) 정하기',
+    'pivot_1_1': '도면을 읽는 힘을 어떻게 쓸지 자기소개서에 적어 보기',
     'pivot_1_2': '목표 업계(마이다스IT, 프롭테크, 증권사 PF, 대형사 안전실) 동향 조사',
     'pivot_2_0': '타깃 킬러 자격증 집중: 투자자산운용사(금융) or 산업안전(안전) or Python/BIM',
     'pivot_2_1': 'DART 전자공시 부동산PF 대출 및 스마트건설 프로젝트 사례 분석',
@@ -9472,7 +9198,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     };
 
     const tracks = ['con', 'eng', 'pub', 'cm', 'pivot'];
-    const trackNames = { con: '시공', eng: '설계', pub: '공기업', cm: '감리/CM', pivot: '피보팅' };
+    const trackNames = { con: '시공', eng: '설계', pub: '공기업', cm: '감리/CM', pivot: '다른 분야' };
 
     tracks.forEach(t => {
       for (let p = 1; p <= 3; p++) {
@@ -9706,7 +9432,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
               idx: cIdx,
               task: (typeof it.text === 'object' && it.text) ? (it.text.text || it.text) : (it.text || '맞춤 과제'),
               isChecked: it.done,
-              memoVal: it.tag || '선배 맞춤 추천',
+              memoVal: it.tag || '추천 과제',
               isCustom: true,
               id: it.id
             });
@@ -9736,7 +9462,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
                       <div>
                         <span class="text-sm sm:text-[14.5px] leading-relaxed font-semibold select-none ${item.done ? 'line-through text-ink-400' : ''}">${escapeHtml(item.text)}</span>
                         <div class="flex items-center gap-2 mt-1">
-                          <span class="text-[11px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">${escapeHtml(item.tag || '선배 추천')}</span>
+                          <span class="text-[11px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">${escapeHtml(item.tag || '추천 과제')}</span>
                           ${item.date ? `<span class="text-[11px] text-ink-400">${escapeHtml(item.date)}</span>` : ''}
                         </div>
                       </div>
@@ -9910,7 +9636,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     }
     if (barEl) barEl.style.width = trackPct + '%';
 
-    // 이번 주 집중 실행 목표 위젯 렌더링
+    // 이번 주에 할 일 위젯 렌더링
     renderFocusWidget(getAllFocusItems());
   }
   window.renderPlannerChecklist = renderPlannerChecklist;
@@ -10002,7 +9728,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       eng: '설계',
       pub: '공기업',
       cm: '감리/CM',
-      pivot: '피보팅'
+      pivot: '다른 분야'
     };
 
     // 1. 5개 트랙 표준 집중 과제 순회
@@ -10091,7 +9817,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     }
   };
 
-  // 이번 주 집중 실행 목표 위젯 (v11.0)
+  // 이번 주에 할 일 위젯 (v11.0)
   function renderFocusWidget(focusItems) {
     const box = document.getElementById('plannerFocusWidget');
     if (!box) return;
@@ -10103,9 +9829,9 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       box.innerHTML = `
         <div class="flex items-center gap-2">
           <span class="text-amber-600 font-black text-sm">⭐</span>
-          <span><strong>이번 주 집중 실행 목표 (0/3):</strong> 아래 준비 순서 예시 중 당장 이번 주에 집중할 1~3개 과제의 별표(⭐)를 눌러 등록하세요.</span>
+          <span><strong>이번 주에 할 일 (0/3)</strong> 아래 과제에서 별표(⭐)를 누르면 여기에 모입니다.</span>
         </div>
-        <span class="text-[11px] text-amber-700">과제를 좁힐수록 실천 확률이 크게 올라갑니다.</span>
+        <span class="text-[11px] text-amber-700">세 개까지 고를 수 있습니다.</span>
       `;
       return;
     }
@@ -10122,7 +9848,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
             <span class="text-base text-amber-600">⚠️</span>
             <span><strong>집중 과제가 ${items.length}개 있습니다. 이번 주에 진행할 3개를 골라주세요.</strong></span>
           </div>
-          <span class="text-[11px] text-amber-800 font-medium">별표(⭐)를 눌러 3개로 정리하면 실천 집중도를 극대화할 수 있습니다.</span>
+          <span class="text-[11px] text-amber-800 font-medium">별표(⭐)를 눌러 3개로 줄여 보세요.</span>
         </div>
       `;
     }
@@ -10131,7 +9857,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       <div class="flex items-center justify-between pb-2 border-b border-amber-200/80">
         <span class="font-extrabold text-sm text-amber-950 flex items-center gap-1.5">
           <i class="fa-solid fa-star text-amber-500"></i>
-          <span>이번 주 집중 실행 목표 (${isOverLimit ? `${items.length}개 선택 · 권장 3개` : `${items.length}/3개 선택됨`})</span>
+          <span>이번 주에 할 일 (${isOverLimit ? `${items.length}개 선택 · 권장 3개` : `${items.length}/3개 선택됨`})</span>
         </span>
         <span class="text-[11px] text-amber-800 font-bold">이번 주 안에 마칠 핵심 과제</span>
       </div>
@@ -10247,7 +9973,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
       if (currentFocusCount >= 3) {
         const currentItems = getAllFocusItems();
         let listText = currentItems.map((it, idx) => (idx + 1) + '. [' + (it.trackLabel || it.track) + '] ' + (typeof it.task === 'object' ? it.task.text : it.task)).join('\n');
-        alert('이번 주 집중 실행 목표는 최대 3개까지 선택할 수 있습니다.\n\n[현재 선택된 집중 과제 (' + currentItems.length + '개)]:\n' + listText + '\n\n상단 \'이번 주 집중 실행 목표\' 상자의 별표(⭐)를 눌러 기존 과제를 해제한 후 새 과제를 선택해 주세요.');
+        alert('이번 주에 할 일는 최대 3개까지 선택할 수 있습니다.\n\n[현재 선택된 집중 과제 (' + currentItems.length + '개)]:\n' + listText + '\n\n상단 \'이번 주에 할 일\' 상자의 별표(⭐)를 눌러 기존 과제를 해제한 후 새 과제를 선택해 주세요.');
         return;
       }
       safeStorage.setItem(key, 'true');
@@ -10373,9 +10099,9 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     let lastTitle = safeStorage.getItem('civil_nav_last_view_title');
     if (lastTitle && lastTitle.includes('Civil Navigator')) {
       if (lastView && lastView.startsWith('#/planner')) lastTitle = '내 준비 계획';
-      else if (lastView && lastView.startsWith('#/compare')) lastTitle = '진로 탐색 & 4대 비교';
+      else if (lastView && lastView.startsWith('#/compare')) lastTitle = '진로 비교';
       else if (lastView && lastView.startsWith('#/learn/practical')) lastTitle = '토목기사 실기 연습';
-      else if (lastView && lastView.startsWith('#/prep')) lastTitle = '취업 준비 로드맵';
+      else if (lastView && lastView.startsWith('#/prep')) lastTitle = '취업 준비';
       else lastTitle = '이전에 본 화면';
     }
     const cnLabel = lastView && typeof window.cnRouteLabel === 'function' ? window.cnRouteLabel(lastView) : '';   // 위쪽 메뉴와 같은 이름으로
@@ -10452,7 +10178,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     const isReturning = (action.type !== 'initial');
     const quickBanner = document.getElementById('hero-saved-work-banner');
     const firstTimeBanner = document.getElementById('hero-first-time-guide-banner');
-    if (quickBanner) quickBanner.classList.toggle('hidden', !isReturning);
+    if (quickBanner) quickBanner.classList.toggle('hidden', action.type !== 'planner');   // [v15.2] 최근 본 화면은 위의 단추로 충분하므로 계획이 있을 때만
     if (firstTimeBanner) firstTimeBanner.classList.toggle('hidden', isReturning);
   }
   window.updateHeroResumeStatus = updateHeroResumeStatus;
@@ -10715,7 +10441,6 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
 
   // 초기 로드 시 렌더링 호출 등록
   window.addEventListener('DOMContentLoaded', function() {
-    if (typeof renderRoutineTimeline === 'function') renderRoutineTimeline();
     if (typeof renderPlannerChecklist === 'function') renderPlannerChecklist();
     if (typeof updateHeroResumeStatus === 'function') updateHeroResumeStatus();
   });
@@ -10726,29 +10451,6 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
   /* ==================================================================
    * 평생 토목 엔지니어 가이드: 실무 공무 vs 디지털 도구 탭 스위처 (REFACTORED OPTION 1)
    * ================================================================== */
-  window.switchLifelongTab = function(tabName) {
-    const btnFlow = document.getElementById('btn-lifelong-flow');
-    const btnTools = document.getElementById('btn-lifelong-tools');
-    const panelFlow = document.getElementById('panel-lifelong-flow');
-    const panelTools = document.getElementById('panel-lifelong-tools');
-
-    if (!btnFlow || !btnTools || !panelFlow || !panelTools) return;
-
-    if (tabName === 'flow') {
-      btnFlow.className = 'px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-xl text-xs sm:text-sm font-extrabold transition-all duration-200 bg-ink-900 text-white shadow-soft scale-[1.02] flex items-center gap-1.5';
-      btnTools.className = 'px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-xl text-xs sm:text-sm font-extrabold transition-all duration-200 bg-transparent hover:bg-white/60 text-ink-600 flex items-center gap-1.5';
-      panelFlow.classList.remove('hidden');
-      panelTools.classList.add('hidden');
-    } else {
-      btnTools.className = 'px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-xl text-xs sm:text-sm font-extrabold transition-all duration-200 bg-ink-900 text-white shadow-soft scale-[1.02] flex items-center gap-1.5';
-      btnFlow.className = 'px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-xl text-xs sm:text-sm font-extrabold transition-all duration-200 bg-transparent hover:bg-white/60 text-ink-600 flex items-center gap-1.5';
-      panelTools.classList.remove('hidden');
-      panelFlow.classList.add('hidden');
-    }
-  };
-
-
-
   // =========================================================================
   // [v8.0 CIVIL PE PLANNER JAVASCRIPT ENGINE]
   // =========================================================================
@@ -10818,7 +10520,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
     var s6 = sanitizePeScore(parseFloat(document.getElementById('pe-sub6')?.value) || 0);
 
     var scores = [
-      { name: '응용역학', score: s1, keyTip: '단순보·캔틸레버 반력/SFD/BMD 3대 기본형 + 처짐 공식 5개 암기 + 모멘트분배법 2주 집중' },
+      { name: '응용역학', score: s1, keyTip: '단순보·캔틸레버 반력/SFD/BMD 기본형 세 가지, 처짐 공식 5개, 모멘트분배법을 2주 동안' },
       { name: '측량학', score: s2, keyTip: '수준측량 오차조정 + 트래버스 폐합비 + GPS/사진측량 공식 1주 집중' },
       { name: '수리학·수문학', score: s3, keyTip: '정수역학 전수압 + 베르누이 방정식 + 달시 마찰손실 + 합리식 유출량 2주 집중' },
       { name: '철근콘크리트·강구조', score: s4, keyTip: '등가응력블록 a + 설계휨강도 phi*Mn + 전단철근 간격 s + 처짐균열 2주 집중' },
@@ -10981,49 +10683,48 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
   // =========================================================================
   const GLOBAL_SEARCH_INDEX = [
     // [입학 준비생 · 학과 선택 · 대학원 가이드]
-    { title: '입학 준비생을 위한 학과 선택 한 페이지 (토목 vs 건축·도시·환경 비교 & 고교 수학·물리 연결)', pillar: '입학 · 학과 선택', hash: '#/intro/major-choice', action: 'openIntroMajorChoice', desc: '고등학생·수험생·예비 신입생을 위한 토목공학과 vs 건축학과·건축공학과·도시공학과·환경공학과 차이점, 고교 수학(미적분·기하)·물리 연계 및 대학별 교육과정 비교법', tags: ['입학', '입학 준비', '입학준비', '입학 준비생', '고등학생', '고교생', '수험생', '신입생', '예비 신입생', '학과 선택', '학과선택', '전공 선택', '진학', '건축', '건축학과', '건축공학', '건축공학과', '도시공학', '환경공학', '건설환경공학', '수학', '물리', '미적분', '기하', '벡터', '교육과정', '커리큘럼'] },
-    { title: '생활 속 토목공학 1분 입문 가이드 (교량·터널·상하수도·스마트건설)', pillar: '입학 · 입문', hash: '#/intro', action: 'openCivilIntroModal', desc: '고등학생·신입생 눈높이에서 쉽게 이해하는 우리 주변의 6대 토목 분야와 5단계 엔지니어 역할 안내', tags: ['입학', '입문', '고등학생', '신입생', '1학년', '생활 속 토목', '토목이란', '토목공학 소개', '교량', '터널', '상하수도', '스마트건설', '학부모', '시작 안내'] },
-    { title: '대학원 진학 판단 7단계 체크리스트 & 연구실(석사·박사) 선택 가이드', pillar: '진로 비교 → 대학원', hash: '#/careers/grad', desc: '학부 취업 vs 대학원(석사·박사) 진학 의사결정 7단계 기준, 구조·지반·수자원 연구실 확인사항 및 실무 툴 도달 기준', tags: ['대학원', '대학원 가이드', '대학원 진학', '석사', '박사', '학석사', '학석사연계', '연구실', '랩실', '구조 석사', '지반 석사', '수자원 석사', '진학', '학부 연구생'] },
-
-    // [4대 실무 도구]
-    { title: '내 준비 계획 (이번 주 할 일 · 3단계 준비 예시)', pillar: '내 계획', hash: '#/planner', desc: '시공·설계·주요 SOC 공기업·감리·피보팅 5대 트랙 3단계 준비 예시 및 이번 주 할 일 체크리스트', tags: ['이번 주', '이번주', '할 일', '할일', '준비 계획', '준비계획', '체크리스트', '내 계획', '내계획', '액션플래너', '플래너', '로드맵', '진행률'] },
-    { title: '단순보 손계산·단위 점검 (기초 역학 복습 & MIDAS 연계)', pillar: '구조 직무(설계) · 기초 복습', hash: '#/learn/beam', desc: '단면2차모멘트, 전단력, 휨모멘트, 처짐 손계산 단위 점검 및 MIDAS 전산해석 상호 검산', tags: ['단순보', '처짐', '모멘트', '전단력', '검산', '단위', 'MIDAS', '보', '구조설계'] },
-    { title: '토목기사 6과목 점수 진단 및 맞춤 학습계획', pillar: '취업 준비', hash: '#/prep/checklist#civil-pe-planner', desc: '응용역학·측량·수리·철콘·토질·상하수도 0~100점 과락 진단 및 맞춤 처방전', tags: ['기사', '토목기사', '점수', '과락', '학습계획', '필기', '처방전', '기사진단', '기사 진단', '토목 기사'] },
+    { title: '학과 고르기: 토목·건축·도시·환경은 무엇이 다를까', pillar: '입학 · 학과 선택', hash: '#/intro/major-choice', action: 'openIntroMajorChoice', desc: '고등학생을 위한 학과 비교, 고등학교 수학·물리와 이어지는 과목, 대학마다 다른 교육과정 보는 법', tags: ['입학', '입학 준비', '입학준비', '입학 준비생', '고등학생', '고교생', '수험생', '신입생', '예비 신입생', '학과 선택', '학과선택', '전공 선택', '진학', '건축', '건축학과', '건축공학', '건축공학과', '도시공학', '환경공학', '건설환경공학', '수학', '물리', '미적분', '기하', '벡터', '교육과정', '커리큘럼'] },
+    { title: '토목공학이 하는 일 쉽게 보기', pillar: '입학 · 입문', hash: '#/intro', action: 'openCivilIntroModal', desc: '다리, 터널, 상하수도처럼 생활 속 토목과 여러 기술자가 하는 일', tags: ['입학', '입문', '고등학생', '신입생', '1학년', '생활 속 토목', '토목이란', '토목공학 소개', '교량', '터널', '상하수도', '스마트건설', '학부모', '시작 안내'] },
+    { title: '대학원에 갈지, 연구실을 어떻게 고를지', pillar: '진로 비교 → 대학원', hash: '#/careers/grad', desc: '연구실을 고르기 전에 확인할 일곱 가지와 교수님께 처음 보내는 메일', tags: ['대학원', '대학원 가이드', '대학원 진학', '석사', '박사', '학석사', '학석사연계', '연구실', '랩실', '구조 석사', '지반 석사', '수자원 석사', '진학', '학부 연구생'] },
+    // [도구]
+    { title: '내 준비 계획 (이번 주 할 일)', pillar: '내 계획', hash: '#/planner', desc: '시공·설계·공기업·감리·다른 분야마다 단계별 예시 과제를 골라 이번 주 할 일로 담기', tags: ['이번 주', '이번주', '할 일', '할일', '준비 계획', '준비계획', '체크리스트', '내 계획', '내계획', '액션플래너', '플래너', '로드맵', '진행률'] },
+    { title: '단순보 손계산과 단위 점검', pillar: '구조 직무(설계) · 기초 복습', hash: '#/learn/beam', desc: '단면2차모멘트, 전단력, 휨모멘트, 처짐을 손으로 구하고 답 맞춰 보기', tags: ['단순보', '처짐', '모멘트', '전단력', '검산', '단위', 'MIDAS', '보', '구조설계'] },
+    { title: '토목기사 필기 6과목 점수 점검', pillar: '취업 준비', hash: '#/prep/checklist#civil-pe-planner', desc: '과목별 점수를 넣으면 과락 위험과 먼저 볼 과목을 알려 줍니다', tags: ['기사', '토목기사', '점수', '과락', '학습계획', '필기', '처방전', '기사진단', '기사 진단', '토목 기사'] },
     { title: '진로별 초봉과 연봉 흐름 (시공사·설계사·공기업·공무원)', pillar: '진로 비교', hash: '#/careers/lifecycle', desc: '초임 공시값과 봉급표, 7~12년 차에 달라지는 점, 정년 이후 흐름과 기술사 이야기', tags: ['연봉', '초봉', '월급', '급여', '봉급', '실수령액', '시공사연봉', '설계사연봉', '공기업연봉', '생애주기', '커리어수명', '기술사'] },
     { title: '목표 기관별 채용 요건 점검', pillar: '취업 준비', hash: '#/prep/checklist#recruitment-eligibility-checker', desc: '코레일·수자원공사·도로공사·LH·국가직/지방직 9급·7급·시공사·설계사 중 하나를 고르면 필수, 점수에 들어가는 것, 안 봐도 되는 것을 나눠 보여 줍니다', tags: ['채용공고', '채용 요건', '코레일', '도로공사', 'LH', '공무원', '7급', '9급', '국가직 7급', '국가직7급', '대형 시공사', '설계사', '자격요건', '스펙'] },
-
-    // [핵심 실전 학습 & 기술면접 가이드]
+    // [공부와 면접]
     { title: '단순보 손계산 워크시트 (반력 · 모멘트 · 처짐)', pillar: '전공 학습', hash: '#/learn/beam#kds-worksheet', desc: '경간 6 m 단순보를 손으로 계산하고 MIDAS 결과와 비교하는 순서', tags: ['KDS', 'KCS', '워크시트', '시방서', '설계기준', '탄성', '균열', 'MIDAS'] },
     { title: '구조계산서 자체 검토 체크리스트 6가지', pillar: '전공 학습', hash: '#/learn/beam#checklist-6rules', desc: '단위 일치, 하중 정의, 경계조건, 가정의 한계, 기준 판본, 반력 합 검산', tags: ['검산', '체크리스트', '점검표', '구조계산서', '단위', '반력'] },
-    { title: '토목 4대 진로별 상황면접(인성면접) 5선', pillar: '취업 준비', hash: '#/prep/interview#situational-interview-guide', desc: '타설 강행 요구, 계산서 반려, 소음 민원, 시험성적서 없는 자재 반입 상황에서 확인할 기준 · 보고 · 소통 순서', tags: ['상황면접', '인성면접', '면접', '타설', '피복', '감리', '민원', '시험성적서', '답변법', '구조화'] },
-    { title: '미래 건설엔지니어링 심층 기술면접 3선', pillar: '취업 준비', hash: '#/prep/interview#future-tech-interview', desc: 'OSC/모듈러 양중 위험, 스마트토공 드론 측량 오차, 저탄소 배합 및 KCS 표준시방', tags: ['기술면접', '모듈러', 'OSC', '스마트건설', '드론', '측량', 'KCS', '저탄소', '양생'] },
-    { title: '기술면접 · 전공 구술 핵심 질문 11개와 모범 답변', pillar: '취업 준비', hash: '#/prep/interview#interview-faq-10', desc: '매스콘크리트 수화열, 연약지반 개량, 휨모멘트와 전단력, 유효응력, 한계상태설계법, 베르누이, 부정정 구조, 클로소이드, 하수관로 등', tags: ['면접', '기술면접', '구술면접', '전공면접', '모멘트', '수화열', '연약지반', '유효응력', '클로소이드', '하수관로'] },
-    { title: '부서별 기술면접 질문 36선 (키워드 + 말할 순서)', pillar: '취업 준비', hash: '#/prep/interview#interview-question-bank', desc: '구조 8 · 지반 7 · 수자원·상하수도 6 · 도로·교통·측량 5 · 시공·공무·안전 6 · 공기업·공무원 4문항', tags: ['면접', '기술면접', '전공면접', '질문', '구조', '지반', '수자원', '도로', '시공', '공기업', '말하기 연습'] },
+    { title: '상황면접 질문 다섯 개', pillar: '취업 준비', hash: '#/prep/interview#situational-interview-guide', desc: '타설 강행 요구, 계산서 반려, 소음 민원, 시험성적서 없는 자재가 들어왔을 때 확인하고 보고하는 순서', tags: ['상황면접', '인성면접', '면접', '타설', '피복', '감리', '민원', '시험성적서', '답변법', '구조화'] },
+    { title: '스마트건설·탄소중립 면접 질문 세 개', pillar: '취업 준비', hash: '#/prep/interview#future-tech-interview', desc: '모듈러 부재 들어올리기, 드론 측량 오차, 저탄소 콘크리트', tags: ['기술면접', '모듈러', 'OSC', '스마트건설', '드론', '측량', 'KCS', '저탄소', '양생'] },
+    { title: '전공 구술 질문 11개와 모범 답변', pillar: '취업 준비', hash: '#/prep/interview#interview-faq-10', desc: '매스콘크리트 수화열, 연약지반 개량, 휨모멘트와 전단력, 유효응력, 한계상태설계법, 베르누이, 부정정 구조, 클로소이드, 하수관로 등', tags: ['면접', '기술면접', '구술면접', '전공면접', '모멘트', '수화열', '연약지반', '유효응력', '클로소이드', '하수관로'] },
+    { title: '부서별 면접 질문 36개 (키워드와 말할 순서)', pillar: '취업 준비', hash: '#/prep/interview#interview-question-bank', desc: '구조 8 · 지반 7 · 수자원·상하수도 6 · 도로·교통·측량 5 · 시공·공무·안전 6 · 공기업·공무원 4문항', tags: ['면접', '기술면접', '전공면접', '질문', '구조', '지반', '수자원', '도로', '시공', '공기업', '말하기 연습'] },
     { title: '반도체·배터리 공장 같은 산업시설 토목', pillar: '진로·직무 탐색', hash: '#/careers/pivoting#hitech-infra-track', desc: '부지조성, 대형 기초(매스콘크리트), 진동 관리, 용수·폐수 시설과 채용공고 검색 요령', tags: ['하이테크', 'FAB', '반도체', '배터리', '플랜트', '산업시설', '진동', '부지조성'] },
     { title: '복학 전 4주 역학 다시 잡기 (군 복무 · 장기 휴학)', pillar: '학년별 계획', hash: '#/grade#military-mechanics-reset', desc: '1주차 힘의 평형과 자유물체도, 2주차 단면의 성질과 응력부터 하루 60분씩', tags: ['군대', '복학', '복학생', '휴학', '전역', '역학', '리셋', 'FBD', '단면계수'] },
-    { title: '토목 직무별 추천 실습 도구 및 검산 가이드 (AutoCAD · MIDAS · Excel · QGIS · Civil 3D)', pillar: '전공 실습 · 직무 도구', hash: '#/learn/course#software-mini-templates', desc: '직무별 관련 도구, 추천 실습 주제, 예상 산출물 및 손계산 상호 검산 기준', tags: ['소프트웨어', '캐드', '마이더스', '엑셀', 'QGIS', 'Civil 3D', 'MIDAS', 'AutoCAD', '검산'] },
-    { title: '수업 과제를 취업 포트폴리오로 바꾸는 6대 분야 과제', pillar: '전공 학습', hash: '#/learn/course#portfolio-rubric', desc: '구조·지반·수자원·도로·사업관리·GIS 과제와 1~2쪽 결과물 만드는 원칙', tags: ['포트폴리오', '평가', '보고서', '도면', '설계성과품', '과제'] },
+    { title: '직무마다 쓰는 프로그램과 연습 주제 (AutoCAD · MIDAS · Excel · QGIS · Civil 3D)', pillar: '전공 실습 · 직무 도구', hash: '#/learn/course#software-mini-templates', desc: '프로그램마다 해 볼 연습, 만들 결과물, 손계산으로 확인하는 법', tags: ['소프트웨어', '캐드', '마이더스', '엑셀', 'QGIS', 'Civil 3D', 'MIDAS', 'AutoCAD', '검산'] },
+    { title: '수업 과제를 포트폴리오로 바꾸기', pillar: '전공 학습', hash: '#/learn/course#portfolio-rubric', desc: '구조·지반·수자원·도로·시공·사업관리 과제와 한두 쪽으로 정리하는 법', tags: ['포트폴리오', '평가', '보고서', '도면', '설계성과품', '과제'] },
     { title: '공식 사이트 모음 (큐넷 · 알리오 · 국가건설기준센터 등)', pillar: '취업 준비', hash: '#/prep/intel#official-bookmarks-map', desc: '시험·채용·설계기준 원문을 직접 확인할 수 있는 공공 포털 바로가기', tags: ['북마크', 'ALIO', '알리오', 'DART', 'KDS', 'KCS', 'Q-Net', '큐넷', '건설기술인', '역량지수', '공식 사이트'] },
-    { title: '12문항 6축 다면 진로 선호 탐색', pillar: '진로 선호 탐색', hash: '#/quiz', action: 'openQuizModal', desc: '근무지, 수리계산, 현장지향, 워라밸, 전문자격 선호 성향 탐색 및 TOP 3 진로 후보 매칭', tags: ['진로 선호 탐색', '선호 탐색', '진단', '퀴즈', '적성', '선호도', '성향', '6축', '테스트', '진로진단', '진로 퀴즈'] },
-
-    // [8대 설계 부서 직무 가이드 - 8대 부서 1:1 정합 동기화]
-    { title: '8대 설계 부서 탐색기 (직무 카드 & 상세 뷰)', pillar: '진로·직무 탐색', hash: '#/careers/explorer', desc: '도로, 철도/공항, 구조(교량), 터널/지하, 지반(토질), 가시설/지하안전, 수자원, 상하수도 8대 핵심 직무 분석', tags: ['설계', '구조', '도로', '지반', '수자원', '철도', '터널', '상하수도', '엔지니어링'] },
-    { title: '도로부 (노선·선형 설계) 직무 가이드', pillar: '진로·직무 탐색', hash: '#/careers/road_main', desc: '평면·종단 선형설계, 토공 밸런스, Civil 3D, 스마트 도로 BIM', tags: ['도로', '선형', '토공', 'Civil 3D', '고속도로', '도로부', '노선'] },
-    { title: '철도 · 공항 시설부 직무 가이드', pillar: '진로·직무 탐색', hash: '#/careers/rail_airport', desc: '철도 선형, 궤도구조, 정거장 배선 계획, 공항 활주로 및 에어사이드 인프라', tags: ['철도', '공항', '궤도', '선형', 'GTX', '고속철도', '활주로', '철도부'] },
-    { title: '구조부 (교량) 직무 가이드', pillar: '진로·직무 탐색', hash: '#/careers/bridge_struct', desc: '상부공·하부공 구조해석, 교량 계획, MIDAS Civil 실무, 내진 성능 평가', tags: ['구조', '교량', 'MIDAS', '내진', '교량설계', '상부구조', '구조부'] },
-    { title: '터널 및 지하구조부 직무 가이드', pillar: '진로·직무 탐색', hash: '#/careers/tunnel_underground', desc: 'NATM/TBM 터널 굴착, 지보패턴 설계, 개착식 지하구조물 및 환기·방재 계획', tags: ['터널', 'NATM', 'TBM', '지하구조물', '지보재', '터널부'] },
-    { title: '지반부 (토질·기초) 직무 가이드', pillar: '진로·직무 탐색', hash: '#/careers/geotech_soil', desc: '시추 주상도 분석, 사면안정 해석, 얕은기초·말뚝기초 지지력, 연약지반 개량', tags: ['지반', '토질', '기초', '사면안정', '말뚝', '연약지반', '지반부'] },
-    { title: '가시설 · 지하안전평가부 직무 가이드', pillar: '진로·직무 탐색', hash: '#/careers/geotech_underground_safety', desc: '도심 흙막이 가시설, 지하수 흐름 해석, 지반침하(싱크홀) 방지 지하안전평가', tags: ['지하안전', '가시설', '흙막이', '싱크홀', '지반침하', '안전진단'] },
-    { title: '수자원부 (하천·댐·방재) 직무 가이드', pillar: '진로·직무 탐색', hash: '#/careers/water_river', desc: 'HEC-RAS 수리계산, 강우 유출 해석, 하천 기본계획, 제방 안정성 검토', tags: ['수자원', '하천', 'HEC-RAS', '홍수', '수문', '수자원부', '물관리', '방재'] },
-    { title: '상하수도 · 환경설비부 직무 가이드', pillar: '진로·직무 탐색', hash: '#/careers/water_supply', desc: '상수 송배수 관망 해석(EPANET), 하수처리장 지하화, 빗물펌프장 및 환경 인프라', tags: ['상하수도', '상수도', '하수도', '수처리', 'EPANET', '관망', '환경'] },
-
-    // [종합 커리어 & 로드맵]
-    { title: '정년 이후 평생 커리어 (감리·안전·진단·평가)', pillar: '진로 참고자료', hash: '#/careers/lifelong', desc: '건설사업관리(감리), 안전점검·정밀안전진단, 지하안전평가, 공공평가위원 로드맵', tags: ['정년', '감리', '안전', '진단', '시니어', '평가위원', '건설사업관리'] },
-    { title: '탈토 및 인접 유망 분야 다른 분야로 진출하기', pillar: '진로·직무 탐색', hash: '#/careers/pivoting', desc: '부동산 개발(디벨로퍼), 부동산신탁사, 건설금융(PF), 환경·ESG 컨설팅', tags: ['탈토', '피보팅', '디벨로퍼', '신탁사', 'PF', '금융', 'ESG'] },
-    { title: '토목 4대 진로 종합 비교표 (공공 발주처[공기업·공무원] · 설계 · 시공 · CM/감리)', pillar: '진로·직무 탐색', hash: '#/careers/paths', desc: '공공 발주처(SOC 공기업·토목직 공무원), 엔지니어링 설계사, 종합건설 시공사, 건설사업관리(CM·감리) 4대 진로 심층 비교', tags: ['진로', '비교', '시공사', '설계사', '공기업', '공무원', '감리', 'CM', '4대진로'] },
-    { title: '학년별 전공 학점 & 포트폴리오 관리 가이드 (입학 전~4학년)', pillar: '학년별 계획', hash: '#/grade', desc: '입학 준비생(고교 수학·물리·교육과정 비교), 1학년 기초, 2학년 3대 역학, 3학년 응용역학/기사, 4학년 취업 공채 전략', tags: ['입학', '입학 준비', '고등학생', '신입생', '1학년', '2학년', '3학년', '4학년', '학점', '포트폴리오', '로드맵', '학년별', '교육과정', '커리큘럼'] },
-    { title: '4학년 로드맵 · 이번 주 추천 과제 3가지', pillar: '학년별 계획', hash: '#/grade/senior', desc: '지금 준비 단계와 한 주에 쓸 수 있는 시간을 고르면 이번 주에 할 일을 추천합니다', tags: ['4학년', '졸업예정', '취업 준비', '로드맵', '이번 주'] },
-    { title: '학부생이 많이 묻는 현실 Q&A 4가지 (학점·대학원·자격증·복수전공)', pillar: '취업 준비', hash: '#/prep/interview#freshman-qa', desc: '학점이 낮을 때, 석사 진학과 취업, 사설 자격증, 비전공·복수전공 진입', tags: ['FAQ', '질문', '학점', '대학원', '석사', '자격증', '비전공자', '복수전공', '문과', '건축', '고민'] }
+    { title: '나에게 맞는 진로 찾기 (12문항)', pillar: '진로 선호 탐색', hash: '#/quiz', action: 'openQuizModal', desc: '근무지, 계산, 현장, 생활, 자격증을 어떻게 생각하는지 답하면 맞는 진로 세 가지를 보여 줍니다', tags: ['진로 선호 탐색', '선호 탐색', '진단', '퀴즈', '적성', '선호도', '성향', '6축', '테스트', '진로진단', '진로 퀴즈'] },
+    // [설계 부서]
+    { title: '설계사의 부서 여덟 곳', pillar: '진로·직무 탐색', hash: '#/careers/explorer', desc: '도로, 철도·공항, 교량, 터널, 지반, 가시설, 수자원, 상하수도 부서가 하는 일', tags: ['설계', '구조', '도로', '지반', '수자원', '철도', '터널', '상하수도', '엔지니어링'] },
+    { title: '도로부 (노선·선형 설계)', pillar: '진로·직무 탐색', hash: '#/careers/road_main', desc: '평면·종단 선형설계, 토공 밸런스, Civil 3D, 스마트 도로 BIM', tags: ['도로', '선형', '토공', 'Civil 3D', '고속도로', '도로부', '노선'] },
+    { title: '철도 · 공항 시설부', pillar: '진로·직무 탐색', hash: '#/careers/rail_airport', desc: '철도 선형, 궤도구조, 정거장 배선 계획, 공항 활주로 및 에어사이드 인프라', tags: ['철도', '공항', '궤도', '선형', 'GTX', '고속철도', '활주로', '철도부'] },
+    { title: '구조부 (교량)', pillar: '진로·직무 탐색', hash: '#/careers/bridge_struct', desc: '상부공·하부공 구조해석, 교량 계획, MIDAS Civil 실무, 내진 성능 평가', tags: ['구조', '교량', 'MIDAS', '내진', '교량설계', '상부구조', '구조부'] },
+    { title: '터널 및 지하구조부', pillar: '진로·직무 탐색', hash: '#/careers/tunnel_underground', desc: 'NATM/TBM 터널 굴착, 지보패턴 설계, 개착식 지하구조물 및 환기·방재 계획', tags: ['터널', 'NATM', 'TBM', '지하구조물', '지보재', '터널부'] },
+    { title: '지반부 (토질·기초)', pillar: '진로·직무 탐색', hash: '#/careers/geotech_soil', desc: '시추 주상도 분석, 사면안정 해석, 얕은기초·말뚝기초 지지력, 연약지반 개량', tags: ['지반', '토질', '기초', '사면안정', '말뚝', '연약지반', '지반부'] },
+    { title: '가시설 · 지하안전평가부', pillar: '진로·직무 탐색', hash: '#/careers/geotech_underground_safety', desc: '도심 흙막이 가시설, 지하수 흐름 해석, 지반침하(싱크홀) 방지 지하안전평가', tags: ['지하안전', '가시설', '흙막이', '싱크홀', '지반침하', '안전진단'] },
+    { title: '수자원부 (하천·댐·방재)', pillar: '진로·직무 탐색', hash: '#/careers/water_river', desc: 'HEC-RAS 수리계산, 강우 유출 해석, 하천 기본계획, 제방 안정성 검토', tags: ['수자원', '하천', 'HEC-RAS', '홍수', '수문', '수자원부', '물관리', '방재'] },
+    { title: '상하수도 · 환경설비부', pillar: '진로·직무 탐색', hash: '#/careers/water_supply', desc: '상수 송배수 관망 해석(EPANET), 하수처리장 지하화, 빗물펌프장 및 환경 인프라', tags: ['상하수도', '상수도', '하수도', '수처리', 'EPANET', '관망', '환경'] },
+    // [진로와 계획]
+    { title: '토목이 안 맞는다고 느낀다면: 다른 길 네 가지', pillar: '진로·직무 탐색', hash: '#/careers/pivoting', desc: '건설 IT, 부동산 개발과 금융, 안전, 변리사·감정평가사', tags: ['탈토', '피보팅', '디벨로퍼', '신탁사', 'PF', '금융', 'ESG'] },
+    { title: '진로 비교표 (공무원·공기업, 설계사, 시공사, 감리)', pillar: '진로·직무 탐색', hash: '#/careers/paths', desc: '하는 일, 근무 환경, 보수, 준비할 것을 나란히 비교', tags: ['진로', '비교', '시공사', '설계사', '공기업', '공무원', '감리', 'CM', '4대진로'] },
+    { title: '학년별로 할 일', pillar: '학년별 계획', hash: '#/grade', desc: '1~2학년, 3학년, 4학년·졸업생이 먼저 할 일 세 가지', tags: ['입학', '입학 준비', '고등학생', '신입생', '1학년', '2학년', '3학년', '4학년', '학점', '포트폴리오', '로드맵', '학년별', '교육과정', '커리큘럼'] },
+    { title: '4학년 취업 준비 · 이번 주에 할 일 세 가지', pillar: '학년별 계획', hash: '#/grade/senior', desc: '지금 준비 단계와 한 주에 쓸 수 있는 시간을 고르면 이번 주에 할 일을 추천합니다', tags: ['4학년', '졸업예정', '취업 준비', '로드맵', '이번 주'] },
+    { title: '진로 고민 질문과 답 (학점·대학원·자격증·복수전공)', pillar: '취업 준비', hash: '#/prep/interview#freshman-qa', desc: '학점이 낮을 때, 석사 진학과 취업, 사설 자격증, 비전공·복수전공 진입', tags: ['FAQ', '질문', '학점', '대학원', '석사', '자격증', '비전공자', '복수전공', '문과', '건축', '고민'] },
+    { title: '오늘의 공부 (틀린 문제는 1일·3일·7일 뒤에 다시)', pillar: '기사 공부', hash: '#/learn/today', desc: '필기 공식, 실기 서술형, 실기 계산에서 오늘 풀 문제를 골라 줍니다', tags: ['오늘', '매일', '복습', '오답', '하루', '말따먹기', '실기', '필기', '기사 공부', '루틴'] },
+    { title: '건설기술인 등급 계산', pillar: '진로 비교', hash: '#/careers/lifelong#cn-grade-box', desc: '자격증, 학력, 경력으로 초급부터 특급까지 몇 점인지, 다음 등급까지 몇 년 남았는지', tags: ['등급', '역량지수', '초급', '중급', '고급', '특급', '경력', '건설기술인', '기술인 등급'] },
+    { title: '기술사 시험: 응시자격과 시험 방식', pillar: '진로 비교', hash: '#/careers/lifelong#cn-pe', desc: '2027년부터 바뀐 응시자격, 필기 400분과 면접', tags: ['기술사', '응시자격', '토목구조기술사', '토목시공기술사', '토질및기초기술사', 'PE'] },
+    { title: '입사한 뒤의 경력 관리', pillar: '진로 비교', hash: '#/careers/lifelong', desc: '연차마다 쌓을 경험, 적어 둘 기록, 다른 자리로 옮길 때 준비할 것, 공무에서 쓰는 말', tags: ['이직', '경력', '공무', '기성', '설계변경', '유지관리', '안전진단', '연차', '정년', '감리'] },
   ];
 
   window._lastActiveSearchElement = null;
@@ -11095,14 +10796,14 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
 
   // 화면 제목(h2~h4·접힘 제목)을 자동으로 색인해 본문 키워드도 검색되도록 보강
   window.CN_SECTION_ROUTES = window.CN_SECTION_ROUTES || {
-    'paths': { hash: '#/careers/paths', label: '진로 비교' }, 'explorer': { hash: '#/careers/explorer', label: '8대 설계 직무' },
-    'career-lifecycle': { hash: '#/careers/lifecycle', label: '연봉·커리어' }, 'lifelong-career-guide': { hash: '#/careers/lifelong', label: '입사 후 커리어' },
+    'paths': { hash: '#/careers/paths', label: '진로 비교' }, 'explorer': { hash: '#/careers/explorer', label: '설계 직무' },
+    'career-lifecycle': { hash: '#/careers/lifecycle', label: '진로별 연봉' }, 'lifelong-career-guide': { hash: '#/careers/lifelong', label: '입사한 뒤' },
     'pivoting-guide': { hash: '#/careers/pivoting', label: '토목 + 다른 길' }, 'grad-school-guide': { hash: '#/careers/grad', label: '대학원' },
     'spec-checklist': { hash: '#/prep/checklist', label: '채용요건 진단' }, 'career-intel': { hash: '#/prep/intel', label: '채용 기준' },
     'interview-cheatsheet': { hash: '#/prep/interview', label: '기술면접' }, 'course-portfolio-guide': { hash: '#/learn/course', label: '전공·포트폴리오' },
-    'grade-guide-section': { hash: '#/grade', label: '학년별 로드맵' }, 'senior-roadmap': { hash: '#/grade/senior', label: '4학년 로드맵' },
+    'grade-guide-section': { hash: '#/grade', label: '학년별 할 일' }, 'senior-roadmap': { hash: '#/grade/senior', label: '4학년 취업 준비' },
     'action-planner': { hash: '#/planner', label: '내 계획' },
-    'calc-practice-section': { hash: '#/learn/calc', label: '실기 계산문제' }, 'written-section': { hash: '#/learn/written', label: '필기 공식·계산' }, 'exam-guide-section': { hash: '#/learn/exam', label: '기사 시험 안내' },
+    'today-section': { hash: '#/learn/today', label: '오늘의 공부' }, 'calc-practice-section': { hash: '#/learn/calc', label: '실기 계산문제' }, 'written-section': { hash: '#/learn/written', label: '필기 공식·계산' }, 'exam-guide-section': { hash: '#/learn/exam', label: '기사 시험 안내' },
     'starter-basics-section': { hash: '#/learn/basics', label: '도면·용어 기초' }, 'jobprep-docs-section': { hash: '#/prep/docs', label: '자소서·NCS' },
     'first-job-section': { hash: '#/planner/firstjob', label: '입사 첫 달' },
     'cn-home-faq': { hash: '#/', label: '자주 찾는 질문' }
@@ -11220,7 +10921,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
               <i class="fa-solid fa-chevron-right text-[10px]"></i>
             </button>
             <button type="button" onclick="closeGlobalSearch(); window.location.hash='#/careers';" class="p-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 flex items-center justify-between cursor-pointer">
-              <span>🏛️ 4대 진로 비교표 보기</span>
+              <span>🏛️ 진로 비교표 보기</span>
               <i class="fa-solid fa-chevron-right text-[10px]"></i>
             </button>
             <button type="button" onclick="closeGlobalSearch(); window.location.hash='#/grade';" class="p-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 flex items-center justify-between cursor-pointer">
@@ -11831,7 +11532,7 @@ window.evaluateSpecReadiness = evaluateSpecReadiness;
         eng: '설계사 준비 계획',
         pub: '공기업·공무원 계획',
         cm: 'CM·감리 준비 계획',
-        pivot: '신산업 피보팅 계획'
+        pivot: '다른 분야 계획'
       };
       const activeTrackName = trackNameMap[activeTrack] || '선택 진로 계획';
 

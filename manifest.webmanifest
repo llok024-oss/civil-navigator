@@ -1,7 +1,7 @@
 {
-  "name": "Civil Navigator · 토목 진로·토목기사 실기",
+  "name": "Civil Navigator · 토목기사 공부와 토목 진로",
   "short_name": "Civil Navigator",
-  "description": "토목공학과 학생을 위한 진로 비교, 토목기사 필기 공식과 실기 말따먹기·계산문제 연습, 채용요건 점검, 기술면접 준비",
+  "description": "토목기사 필기 공식과 실기 서술형·계산문제를 매일 조금씩 풀고, 토목 진로와 채용을 준비하는 무료 사이트",
   "lang": "ko",
   "start_url": "./#/",
   "scope": "./",
@@ -15,7 +15,8 @@
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "말따먹기 오늘의 10제", "short_name": "말따먹기", "url": "./#/learn/practical" },
+    { "name": "오늘의 공부", "short_name": "오늘의 공부", "url": "./#/learn/today" },
+    { "name": "서술형(말따먹기) 연습", "short_name": "서술형", "url": "./#/learn/practical" },
     { "name": "계산문제 연습", "short_name": "계산문제", "url": "./#/learn/calc" },
     { "name": "채용요건 진단", "short_name": "채용요건", "url": "./#/prep/checklist" }
   ]

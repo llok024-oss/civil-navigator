@@ -88,7 +88,7 @@
     const titles = knownTitles();
     el.querySelector('.cn-recent-list').innerHTML = arr.filter(x => x && x.h)
       .map(x => { const t = routeLabel(x.h); return { h: x.h, l: t || (titles.has(x.l) ? '' : x.l) }; })
-      .filter(x => x.l && x.l !== '홈').slice(0, 5)
+      .filter(x => x.l && x.l !== '홈').slice(0, 4)
       .map(x => `<a class="cn-chip" href="${esc(x.h)}">${esc(x.l)}</a>`).join('');
   }
 
@@ -110,7 +110,7 @@
   const STAGE = {
     new: [['입학 전에 챙길 것', '수학·물리 복습, 계산기와 노트북 고르기', '#/learn/basics#cn-fresh'], ['그림으로 보는 도면', '도로·옹벽·교량 도면을 번호로 읽기', '#/learn/basics#cn-draw-h'], ['4년 동안 배우는 과목', '학년별 과목과 이어지는 일', '#/learn/basics']],
     mid: [['전단력도·휨모멘트도', '하중을 끌어 옮기면 그림이 바로 바뀜', '#/learn/beam#beam-viz'], ['필기 공식 외우기', '6과목 공식을 카드와 계산문제로', '#/learn/written', 'wf:card'], ['진로 비교', '설계사·시공사·공기업·공무원', '#/careers/paths']],
-    exam: [['필기 오늘의 6제', '과목마다 한 문제씩, 매일 새 문제', '#/learn/written', 'wf:today'], ['실기 서술형', '315문항을 나눠서 외우기', '#/learn/practical'], ['시험일까지 공부 계획', '하루에 몇 문항씩 풀지 계산', '#/learn/exam#cn-examplan']],
+    exam: [['오늘의 공부', '오늘 풀 문제만 골라 두고, 틀린 것은 다시', '#/learn/today'], ['실기 서술형', '315문항을 나눠서 외우기', '#/learn/practical'], ['시험일까지 공부 계획', '하루에 몇 문항씩 풀지 계산', '#/learn/exam#cn-examplan']],
     job: [['채용요건 진단', '기관마다 필요한 점수와 남은 것', '#/prep/checklist'], ['자소서·NCS·채용 달력', '쓰는 순서와 1년 채용 흐름', '#/prep/docs'], ['면접 말하기 연습', '질문을 뽑아 시간을 재며 연습', '#/prep/interview#cn-talk']],
     work: [['건설기술인 등급 계산', '다음 등급까지 남은 경력', '#/careers/lifelong#cn-grade-box'], ['기술사 시험', '응시자격과 시험 방식', '#/careers/lifelong#cn-pe'], ['연차별로 쌓을 경험', '1·3·5·10년 차에 할 일', '#/careers/lifelong#cn-years']]
   };
@@ -124,6 +124,15 @@
     if (b.dataset.stAct) { if (e.ctrlKey || e.metaKey || e.shiftKey || typeof window.cnQuickAct !== 'function') return; e.preventDefault(); window.cnQuickAct(b.dataset.stAct, b.getAttribute('href')); return; }
     const k = b.classList.contains('is-on') ? '' : b.dataset.st; try { if (k) localStorage.setItem(SKEY, k); else localStorage.removeItem(SKEY); } catch (x) {} renderStage(k);
   });
+  // [v15.2] 다시 온 사람에게는 단계 고르기를 접어 두고, 질문은 여섯 개만 먼저 보임
+  function stageTg() { const s = document.querySelector('.st'), t = s && s.querySelector('[data-st-open]'); if (!t) return; const on = s.classList.contains('is-open'), k = !!s.querySelector('[data-st].is-on'); t.textContent = on ? '접기' : k ? '바꾸기' : '고르기'; t.setAttribute('aria-expanded', on);
+    const h = $('st-h'), nm = s.querySelector('[data-st].is-on'); if (h) h.textContent = nm && !on && document.documentElement.classList.contains('cn-back') ? '지금 단계: ' + nm.textContent : '지금 어느 단계인가요?'; s.classList.toggle('is-exam', !!nm && nm.dataset.st === 'exam'); }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-st-open],[data-faq-all],[data-st]'); if (!b) return;
+    if (b.dataset.faqAll !== undefined) { const f = b.closest('.cn-faq'), on = f.classList.toggle('is-all'); b.setAttribute('aria-expanded', on); b.textContent = on ? '질문 접기' : '질문 더 보기'; return; }
+    if (b.dataset.stOpen !== undefined) b.closest('.st').classList.toggle('is-open'); stageTg();
+  });
+  window.addEventListener('hashchange', () => setTimeout(stageTg, 30)); document.addEventListener('DOMContentLoaded', () => { setTimeout(stageTg, 30); if (window.innerWidth < 768) document.querySelectorAll('.hm-g').forEach((d) => { d.open = false; }); });
   document.addEventListener('DOMContentLoaded', () => { let k = ''; try { k = localStorage.getItem(SKEY) || ''; } catch (x) {} if (STAGE[k]) renderStage(k); });
 
   // ---------- [v13.2] 뒤로가기로 돌아오면 읽던 위치로 (Navigation API를 지원하는 브라우저) ----------
@@ -148,7 +157,7 @@
   };
 
   // ---------- 화면 목차 ----------
-  const SKIP = new Set(['practical-exam-section', 'calc-practice-section', 'written-section', 'closing-cta-section', 'dept-detail-view', 'beam-detail-view']);
+  const SKIP = new Set(['today-section', 'practical-exam-section', 'calc-practice-section', 'written-section', 'closing-cta-section', 'dept-detail-view', 'beam-detail-view']);
   let items = [], activeId = '';
   const short = (t) => { t = t.replace(/\s+/g, ' ').trim(); return t.length > 24 ? t.slice(0, 23) + '…' : t; };
   function visibleSections() { return [...document.querySelectorAll('section[id]')].filter(s => !s.classList.contains('hidden') && s.offsetHeight > 0); }

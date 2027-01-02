@@ -1,28 +1,30 @@
 /* Civil Navigator 서비스워커 — 오프라인 사용과 빠른 재방문을 위한 캐시.
    VERSION과 CORE는 tools/release.py가 자동으로 채웁니다. 직접 고치지 마세요. */
-const VERSION = '121d6006e8';
+const VERSION = '9723e72168';
 const CORE = [
   './',
   './index.html',
-  'manifest.webmanifest?v=121d6006e8',
+  'manifest.webmanifest?v=9723e72168',
   'icons/icon.svg',
   'icons/icon-192.png',
   'icons/apple-touch-icon.png',
-  'css/base.css?v=121d6006e8',
-  'css/icons.css?v=121d6006e8',
-  'css/app.css?v=121d6006e8',
-  'css/site.css?v=121d6006e8',
-  'data/practical-db.js?v=121d6006e8',
-  'data/schedule.js?v=121d6006e8',
-  'js/app.js?v=121d6006e8',
-  'js/calc.js?v=121d6006e8',
-  'js/written.js?v=121d6006e8',
-  'js/tools.js?v=121d6006e8',
-  'js/guide.js?v=121d6006e8',
-  'js/nav.js?v=121d6006e8',
-  'js/maldda.js?v=121d6006e8',
-  'js/config.js?v=121d6006e8',
-  'js/pwa.js?v=121d6006e8',
+  'css/base.css?v=9723e72168',
+  'css/icons.css?v=9723e72168',
+  'css/app.css?v=9723e72168',
+  'css/site.css?v=9723e72168',
+  'data/practical-db.js?v=9723e72168',
+  'data/schedule.js?v=9723e72168',
+  'js/app.js?v=9723e72168',
+  'js/calc.js?v=9723e72168',
+  'js/written.js?v=9723e72168',
+  'js/tools.js?v=9723e72168',
+  'js/guide.js?v=9723e72168',
+  'js/today.js?v=9723e72168',
+  'js/nav.js?v=9723e72168',
+  'js/maldda.js?v=9723e72168',
+  'js/config.js?v=9723e72168',
+  'js/pwa.js?v=9723e72168',
+  'js/jobs.js?v=9723e72168',
   'fonts/fa-1-fb363d27cf.woff2',
   'fonts/fa-2-6b99aa650b.woff2',
   'icons/icon-512.png',
@@ -59,11 +61,14 @@ self.addEventListener('fetch', (e) => {
     if (req.mode === 'navigate') {
       let fresh = req;
       try { fresh = new Request(req, { cache: 'no-cache' }); } catch (err) { /* 오래된 브라우저: 기본 요청 사용 */ }
+      // 저장할 이름: 첫 화면은 ./index.html, 글 모음(guide/)은 자기 주소 그대로 (한 번 읽은 글은 인터넷 없이도 열림)
+      const base = new URL('./', self.location).pathname;
+      const key = url.pathname === base || url.pathname === base + 'index.html' ? './index.html' : url.pathname;
       e.respondWith(
         fetch(fresh).then((res) => {
-          if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put('./index.html', copy)); }
+          if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(key, copy)); }
           return res;
-        }).catch(() => caches.match('./index.html'))
+        }).catch(() => caches.match(key).then((hit) => hit || (key === './index.html' ? Response.error() : Response.redirect(new URL('./', self.location).href))))   // 읽은 적 없는 글은 첫 화면으로
       );
       return;
     }

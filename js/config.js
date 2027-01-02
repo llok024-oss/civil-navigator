@@ -1,6 +1,7 @@
 /* ===== Civil Navigator 유지보수 설정: 정보 확인일 · 오프라인 수식 대체 ===== */
 document.documentElement.classList.add('cn-ready');   // 스크립트가 모두 실행됨 → '불러오는 중' 줄 끄기
 window.CN_FEEDBACK_URL = '';   // 의견 받을 주소 (구글 폼 · 네이버 폼 · 오픈채팅 링크). 비워 두면 의견 창에 '내용 복사하기'만 보임
+window.CN_JOBS_URL = 'https://raw.githubusercontent.com/llok024-oss/civil-navigator/jobs-data/jobs.json';   // 접수 중인 공고 목록 (.github/workflows/jobs.yml이 매일 만듦)
 window.CN_CONTENT_CHECKED = '2026-12-16';   // 공고·일정·제도 정보를 마지막으로 모두 확인한 날
 window.CN_CONTENT_PART = '2027-01-02';   // 그 뒤에 일부만 다시 확인한 날 (모두 확인했으면 위 날짜를 바꾸고 여기는 빈 따옴표)
 (function () {
@@ -56,3 +57,5 @@ window.CN_CONTENT_PART = '2027-01-02';   // 그 뒤에 일부만 다시 확인�
     window.addEventListener('hashchange', function () { setTimeout(function () { texFallback(document.body); }, 400); });
   });
 })();
+// [v15.2] 숫자와 단위 사이에서 줄이 바뀌지 않게 (예: '15 km²'). 태그 안은 건드리지 않음
+window.cnNb = function (s) { return String(s).replace(/(<[^>]*>)|(\d|<\/su[bp]>) (?=[a-zA-Zμ°℃])/g, function (m, tag, d) { return tag || d + '\u00a0'; }); };

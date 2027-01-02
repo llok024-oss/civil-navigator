@@ -180,17 +180,18 @@
     const faq = $('cn-home-faq'); if (!faq) return;
     if (!box) { box = document.createElement('section'); box.id = 'cn-upcoming'; box.className = 'cn-upc reveal is-in'; box.setAttribute('aria-labelledby', 'cn-upc-h'); faq.parentNode.insertBefore(box, faq); }
     let c = schCat(); const has = new Set(all.map(catOf)); if (c !== 'all' && !has.has(c)) c = 'all';
-    const up = all.filter((x) => c === 'all' || catOf(x) === c), show = schAll ? up : up.slice(0, 5);
+    const up = all.filter((x) => c === 'all' || catOf(x) === c), few = window.innerWidth < 640 ? 3 : 5, show = schAll ? up : up.slice(0, few);
     const dday = (x) => { if (x.date <= today && (x.end || x.date) >= today) return x.end && x.end !== x.date ? '진행 중' : '오늘'; const n = Math.round((new Date(x.date + 'T00:00:00') - new Date(today + 'T00:00:00')) / DAY); return 'D-' + n; };
     const soon = (d) => d === '진행 중' || d === '오늘' || /^D-[0-7]$/.test(d);
     let month = '';
     box.innerHTML = `<div class="cn-upc-head"><h2 id="cn-upc-h" class="cn-faq-h">다가오는 일정</h2><span class="cn-upc-chk">확인일 ${esc(data.checked || '')}${data.checkedNote ? ' (' + esc(data.checkedNote) + ')' : ''} · 지원 전 공식 공고를 꼭 확인하세요</span></div>
       <div class="cn-upc-cats" role="group" aria-label="일정 분야">${SCH_CAT.filter((x) => x[0] === 'all' || has.has(x[0])).map((x) => `<button type="button" data-ops="schcat" data-c="${x[0]}" aria-pressed="${x[0] === c}">${x[1]}</button>`).join('')}</div>
       <ol class="cn-upc-list">${show.map((x) => { const d = dday(x), m = x.date.slice(0, 7); let h = ''; if (schAll && m !== month) { month = m; h = `<li class="cn-upc-m">${+m.slice(0, 4)}년 ${+m.slice(5)}월</li>`; }
-        return h + `<li><span class="cn-upc-d${soon(d) ? ' is-soon' : ''}">${d}</span><span class="cn-upc-b"><b>${esc(x.title)}</b><small>${fmt(x.date)}${x.end ? ' ~ ' + fmt(x.end) : ''} · ${esc(x.who || '')}</small></span><span class="cn-upc-as">${x.link ? `<a class="cn-upc-a" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${esc(x.src || '공식 안내')} ↗</a>` : ''}<a class="cn-upc-a" href="${esc(gcal(x))}" target="_blank" rel="noopener noreferrer" aria-label="구글 달력에 추가: ${esc(x.title)}">＋ 구글 달력</a></span></li>`; }).join('')}</ol>
-      <div class="cn-upc-foot">${up.length > 5 ? `<button type="button" data-ops="schall" aria-expanded="${schAll}">${schAll ? '가까운 5개만 보기' : `전체 일정 보기 (${up.length}개)`}</button>` : ''}<button type="button" data-ops="schics">📅 ${c === 'all' ? '모든 일정' : SCH_CAT.find((x) => x[0] === c)[1] + ' 일정'} 달력에 넣기</button></div>
+        return h + `<li><span class="cn-upc-d${soon(d) ? ' is-soon' : ''}">${d}</span><span class="cn-upc-b"><b>${esc(x.title)}</b><small>${fmt(x.date)}${x.end ? ' ~ ' + fmt(x.end) : ''} · ${esc(x.who || '')}</small></span><span class="cn-upc-as">${x.link ? `<a class="cn-upc-a" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${esc(x.src || '공식 안내')} ↗</a>` : ''}${schAll ? `<a class="cn-upc-a" href="${esc(gcal(x))}" target="_blank" rel="noopener noreferrer" aria-label="구글 달력에 추가: ${esc(x.title)}">＋ 구글 달력</a>` : ''}</span></li>`; }).join('')}</ol>
+      <div class="cn-upc-foot">${up.length > few ? `<button type="button" data-ops="schall" aria-expanded="${schAll}">${schAll ? `가까운 ${few}개만 보기` : `전체 일정 보기 (${up.length}개)`}</button>` : ''}<button type="button" data-ops="schics">📅 ${c === 'all' ? '모든 일정' : SCH_CAT.find((x) => x[0] === c)[1] + ' 일정'} 달력에 넣기</button></div>
       <p class="cn-upc-help">달력 파일(.ics)을 열면 휴대폰·컴퓨터 달력에 한꺼번에 들어갑니다. 전날 오전 9시와 접수 마지막 날 오전 9시에 알림이 울립니다.</p>`;
     box.hidden = false;
+    if (window.cnJobs) window.cnJobs.home();   // 접수 중인 공고 한 줄 (js/jobs.js)
   }
 
   // ---------- 이벤트 ----------

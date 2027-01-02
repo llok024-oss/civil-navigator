@@ -974,6 +974,14 @@
   }
   function sameTypeNew() { const it = S.list[S.idx]; if (!it) return; if (S.mode !== 'random' && S.mode !== 'type') { setMode('type', it.t); return; } S.list.splice(S.idx + 1, 0, { t: it.t, s: newSeed() }); go(1); }
 
+  // 푼 결과 남기기 (이 화면과 '오늘의 공부'가 함께 씀). 같은 문제를 다시 채점하면 오답 목록만 고침
+  function record(it, allOk, first) {
+    const k = keyOf(it);
+    if (first !== false) { const st = load(KEY.stats, {}); const s = st[it.t] || { n: 0, ok: 0 }; s.n++; if (allOk) s.ok++; s.last = Date.now(); st[it.t] = s; save(KEY.stats, st); if (window.cnReview) window.cnReview.mark('c', it.t, allOk); }
+    let w = load(KEY.wrongs, []);
+    if (allOk) w = w.filter(x => keyOf(x) !== k); else if (!w.some(x => keyOf(x) === k)) w.unshift({ t: it.t, s: it.s, d: Date.now() });
+    save(KEY.wrongs, w.slice(0, 200));
+  }
   function check() {
     if (!S.cur) return;
     const it = S.list[S.idx], k = keyOf(it);
@@ -983,12 +991,7 @@
     const okN = results.filter(r => r.st === 'ok').length, allOk = okN === results.length;
     const first = !(k in S.graded);
     S.graded[k] = { results, allOk };
-    if (first) {
-      const st = load(KEY.stats, {}); const s = st[it.t] || { n: 0, ok: 0 }; s.n++; if (allOk) s.ok++; s.last = Date.now(); st[it.t] = s; save(KEY.stats, st);
-    }
-    let w = load(KEY.wrongs, []);
-    if (allOk) w = w.filter(x => keyOf(x) !== k); else if (!w.some(x => keyOf(x) === k)) w.unshift({ t: it.t, s: it.s, d: Date.now() });
-    save(KEY.wrongs, w.slice(0, 200));
+    record(it, allOk, first);
     if (S.mode === 'today') { const t = todaySet(); if (!(S.idx in t.res)) { t.res[S.idx] = allOk; save(KEY.today, t); } }
     S.showSteps = true;
     render();
@@ -1048,7 +1051,7 @@
         <span class="cn-tag cc-tag">${T.group}</span><span class="cc-tname">${T.name}</span>
         <button type="button" class="cc-mark${marked ? ' is-on' : ''}" data-cc-act="mark" aria-pressed="${marked}" title="헷갈림 표시">🔖 ${marked ? '헷갈림 해제' : '헷갈림'}</button>
       </div>
-      <div class="cn-calc-q cc-q">${S.cur.q}</div>
+      <div class="cn-calc-q cc-q">${window.cnNb ? window.cnNb(S.cur.q) : S.cur.q}</div>
       <div class="cc-hintrow"><button type="button" class="cc-link" data-cc-act="hint">${S.showHint ? '공식 힌트 숨기기' : '💡 공식 힌트 보기'}</button>${S.showHint ? `<div class="cc-formula">${T.formula}</div>` : ''}</div>
       <div class="cc-parts">${partsHtml}</div>
       <p class="cc-help">숫자만 입력하세요. 1.23e-3, 1.23×10^-3도 됩니다. ±1% 안이거나 입력한 자릿수로 반올림한 값이 맞으면 정답입니다.</p>
@@ -1132,6 +1135,8 @@
       inited = true;
     }
     renderFormulaSheet();
+    const adr = /^#\/learn\/calc\?t=([\w-]+)$/.exec(location.hash || '');   // 주소로 유형 고르기 (글 모음에서 씀)
+    if (adr) { history.replaceState(history.state, '', '#/learn/calc'); if (TYPES.some((t) => t.id === adr[1])) { window._cnCalcPending = null; setMode('type', adr[1]); return; } }
     const pend = window._cnCalcPending;
     if (pend) { window._cnCalcPending = null; setMode(pend); }
     else if (force || !S.cur) { const last = load(KEY.last, null); setMode(last && last.mode ? last.mode : 'today', last && last.typeId); }
@@ -1142,7 +1147,7 @@
     const st = load(KEY.stats, {}); let n = 0, ok = 0; Object.values(st).forEach(s => { n += s.n || 0; ok += s.ok || 0; });
     return { solved: n, correct: ok, wrongs: load(KEY.wrongs, []).length, types: TYPES.length };
   }
-  window.cnCalc = { init, start, TYPES, build, gradePart, parseNum, summary, setMode, _state: S };
+  window.cnCalc = { init, start, TYPES, build, record, fmt: fa, gradePart, parseNum, summary, setMode, _state: S };
   window.cnCalcGo = start;
   document.addEventListener('DOMContentLoaded', () => { renderFormulaSheet(); if ((location.hash || '').indexOf('#/learn/calc') === 0) init(); });
   window.addEventListener('hashchange', () => { if ((location.hash || '').indexOf('#/learn/calc') === 0) setTimeout(() => init(), 0); });

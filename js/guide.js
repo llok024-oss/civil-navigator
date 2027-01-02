@@ -457,6 +457,7 @@
     [/계산\s*(문제|형|연습)/, '실기 계산문제 55개 유형 연습', '풀 때마다 숫자가 바뀌고 풀이를 단계별로 보여 줍니다', '#/learn/calc'],
     [/필기(?!구)|CBT/i, '필기 공식·계산 연습 (6과목 106개)', '네 개의 보기에서 고르고, 틀리면 어떤 실수를 했는지 알려 줍니다. 외우기 카드와 공식 모음도 있어요', '#/learn/written', 'wf:mix'],
     [/응용\s*역학|측량학|수리\s*수문|수리학|상하수도|철근\s*콘크리트\s*(공식|계산|필기)|토질\s*(공식|필기)|공식(?!\s*(사이트|홈|누리집|공고|채용|발표|일정|자료|문서|계정|페이지))/, '필기 과목별 공식 외우기와 계산 연습', '응용역학 · 측량학 · 수리수문학 · 철근콘크리트 · 토질 · 상하수도를 과목별로 고를 수 있습니다', '#/learn/written', 'wf:card'],
+    [/오늘|매일|하루\s*(분량|공부|몇)|복습|다시\s*풀/, '오늘의 공부: 오늘 풀 문제만 모아 풀기', '필기 공식 · 서술형 · 계산을 섞어 주고, 틀린 문제는 1일 · 3일 · 7일 뒤에 다시 나옵니다', '#/learn/today'],
     [/오답|틀린/, '틀린 문제만 골라 다시 풀기', '말따먹기에서 틀린 문제를 모아 다시 풉니다', '#/learn/practical', 'mp:wrongs'],
     [/암기|플래시\s*카드/, '암기 카드로 넘겨 보기', '글자를 치지 않고 문제와 정답만 넘겨 봅니다', '#/learn/practical', 'mp:card'],
     [/실전\s*모드|모의|회차/, '회차별 실전모드', '한 회차를 끝까지 풀고 한 번에 채점합니다', '#/learn/practical', 'mp:round'],
@@ -520,9 +521,13 @@
     const q = String(raw || '').trim().toLowerCase(); if (q.length < 2) return [];
     const money = /연봉|초봉|월급|급여/.test(q);
     const qa = QA.filter((x) => x[0].test(q)).map((x) => ({ title: x[1], desc: x[2], pillar: '바로 답', hash: x[3], action: x[4] ? 'quick:' + x[4] : '', quick: true }));
-    const goal = goalAnswers(q), day = dayAnswers(q);
+    const goal = goalAnswers(q), day = dayAnswers(q), jb = /공고|접수\s*중|채용\s*중|모집|잡알리오/.test(q) && window.cnJobs ? window.cnJobs.live().filter((x) => x.c).length : 0;
+    if (jb) return [{ title: `접수 중인 공공기관 토목 공고 ${jb}건`, desc: '마감이 가까운 순서로 보고, 신입·정규직·지역으로 고를 수 있습니다', pillar: '바로 답', hash: '#/prep/intel#cn-jobs', action: '', quick: true }].concat(qa, goal).slice(0, 3);
     return (day.length ? day.concat(qa, goal) : money ? qa.concat(goal) : goal.concat(qa)).slice(0, 3);
   };
+  // 주소로 목표 고르기: #/prep/checklist?goal=kwater (글 모음에서 씀)
+  const goalAdr = () => { const m = /^#\/prep\/checklist\?goal=(\w+)$/.exec(location.hash || ''); if (!m) return; history.replaceState(history.state, '', '#/prep/checklist'); setTimeout(() => window.cnQuickAct('goal:' + m[1]), 400); };
+  window.addEventListener('hashchange', goalAdr); window.addEventListener('load', goalAdr);
   window.cnQuickAct = function (act, hash) {
     const i = act.indexOf(':'), k = i < 0 ? act : act.slice(0, i), v = i < 0 ? '' : act.slice(i + 1);
     const go = (h, fn) => { if ((location.hash || '#/') !== h) location.hash = h; setTimeout(fn, 320); };
@@ -537,7 +542,7 @@
     if (k === 'wf') { const [m, id] = v.split(':'), W = window.cnWritten; if (!W) { location.hash = '#/learn/written'; return; } W.start(/^\d$/.test(m) ? { subj: +m } : m === 'one' ? { mode: 'one', arg: id } : m === 'card' || m === 'list' ? { tab: m } : { mode: m || 'mix' }); return; }   // 필기 공식·계산: wf:0~5(과목) · wf:today · wf:wrong · wf:card · wf:one:공식
     if (k === 'mp') { if (typeof window.cnMalddaGo === 'function') window.cnMalddaGo(v); else location.hash = hash; return; }
     if (k === 'sched') { put('civil_nav_sched_cat', v); go('#/', () => { if (window.cnOps) window.cnOps.renderSchedule(); if (typeof window.scrollToSubSection === 'function') window.scrollToSubSection('cn-upcoming'); }); return; }
-    if (k === 'goal') { go('#/prep/checklist', () => { const s = $('target_company_selector'); if (!s) return; if (s.value !== v) { s.value = v; showNone = false; if (typeof window.onTargetCompanyChange === 'function') window.onTargetCompanyChange(); applyGoal(); } const t = $('cn-goal'); if (t) t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); return; }
+    if (k === 'goal') { go('#/prep/checklist', () => { const s = $('target_company_selector'); if (!s || ![...s.options].some((o) => o.value === v)) return; if (s.value !== v) { s.value = v; showNone = false; if (typeof window.onTargetCompanyChange === 'function') window.onTargetCompanyChange(); applyGoal(); } const t = $('cn-goal'); if (t) t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); return; }
     if (hash) location.hash = hash;
   };
 
@@ -746,11 +751,6 @@
       <p class="cn-note">날짜는 2027년 시행계획 기준입니다. 접수 전에 큐넷 공고를 다시 확인하세요.</p>
       <div class="cn-talk-btns"><button type="button" data-pl="edit">시험 바꾸기</button><button type="button" data-pl="del">계획 지우기</button></div>`;
   }
-  function planLine() {
-    const a = $('cn-plan-line'); if (!a) return; const p = load1(); if (!p || dd(today(), p.date) < 0) { a.hidden = true; return; }
-    const D = dd(today(), p.date), ph = phases(p), td = todo(p, ph, counts());
-    a.innerHTML = `<b>${D === 0 ? 'D-DAY' : 'D-' + D}</b><span>${esc(shortT(p.title))}</span><em>${D === 0 ? '오늘이 시험일입니다' : td ? '오늘 ' + esc(td.text) + (td.day ? ` · ${Math.min(td.done, td.day)}/${td.day}` : '') : ''}</em>`; a.hidden = false;
-  }
   document.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('[data-pl]'); if (!b) return; const a = b.dataset.pl;
     if (a === 'make') {
@@ -759,11 +759,11 @@
       if (typeof window.scrollToSubSection === 'function') window.scrollToSubSection('cn-examplan');
     } else if (a === 'edit') { planEdit = true; planDraw(); } else if (a === 'back') { planEdit = false; planDraw(); }
     else if (a === 'del') { if (window.confirm('이 계획을 지울까요? 풀이 기록은 그대로 남습니다.')) { put(PKEY, null); planEdit = false; planDraw(); } }
-    else if (a === 'go') { const p = load1(), td = p && todo(p, phases(p), counts()); if (!td) return; if (td.act === 'today') { if (window.cnMalddaToday) window.cnMalddaToday(td.done >= td.day ? 5 : td.n); } else if (td.act) window.cnQuickAct(td.act, td.go); else location.hash = td.go; }
+    else if (a === 'go') { const p = load1(), td = p && todo(p, phases(p), counts()); if (!td) return; if (td.act === 'today') { const T = window.cnToday, I = T && T.info(); if (I && !(I.D && I.done >= I.N)) return T.go(); if (window.cnMalddaToday) window.cnMalddaToday(td.done >= td.day ? 5 : td.n); } else if (td.act) window.cnQuickAct(td.act, td.go); else location.hash = td.go; }
   });
   document.addEventListener('change', (e) => { if (e.target.id === 'cn-pl-ex') planSync(); });
-  function planShow() { const h = location.hash; if (!h || h === '#/' || h === '#') planLine(); if (/^#\/(learn\/exam|all)/.test(h)) planDraw(); }
-  window.cnPlan = { phases, todo, counts, draw: planDraw, line: planLine };
+  function planShow() { const h = location.hash; if (/^#\/(learn\/exam|all)/.test(h)) planDraw(); }
+  window.cnPlan = { phases, todo, counts, draw: planDraw };
 
   function onShow() { if (!/^#\/prep(\/checklist)?(\b|$)/.test(location.hash) && location.hash.indexOf('#/all') !== 0) return; restoreToeic(); applyGoal(); }
   document.addEventListener('change', (e) => { if (e.target.id === 'target_company_selector') { showNone = false; applyGoal(); } });

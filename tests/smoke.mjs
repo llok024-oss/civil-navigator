@@ -4,7 +4,7 @@
 import { chromium } from 'playwright';
 
 const BASE = process.env.BASE_URL || 'http://localhost:8080/';
-const ROUTES = ['#/', '#/learn/practical', '#/learn/calc', '#/learn/written', '#/learn/exam', '#/learn/basics', '#/learn/course', '#/learn/beam',
+const ROUTES = ['#/', '#/learn/today', '#/learn/practical', '#/learn/calc', '#/learn/written', '#/learn/exam', '#/learn/basics', '#/learn/course', '#/learn/beam',
   '#/careers/paths', '#/careers/explorer', '#/careers/grad', '#/careers/lifecycle', '#/careers/lifelong', '#/careers/pivoting',
   '#/careers/bridge_struct', '#/prep/checklist', '#/prep/intel', '#/prep/docs', '#/prep/interview', '#/planner', '#/grade',
   '#/grade/senior', '#/planner/firstjob', '#/all'];
@@ -209,10 +209,10 @@ console.log('[7] 화면 이동');
   // [v13.6] 없는 하위 주소는 그 메뉴 첫 화면 주소로 · 직무 상세 이동 경로는 상단 탭 이름과 같게
   await page.evaluate(() => { location.hash = '#/learn/xyz'; }); await page.waitForTimeout(700);
   const fixed = await page.evaluate(() => [location.hash, (document.getElementById('breadcrumb-current') || {}).textContent || '']);
-  if (fixed[0] !== '#/learn/practical' || !fixed[1].trim()) fail(`없는 하위 주소 처리 이상: ${fixed}`); else ok('없는 하위 주소 → 첫 화면 주소로 바로잡음');
+  if (fixed[0] !== '#/learn/today' || !fixed[1].trim()) fail(`없는 하위 주소 처리 이상: ${fixed}`); else ok('없는 하위 주소 → 첫 화면 주소로 바로잡음');
   await page.evaluate(() => { location.hash = '#/careers/bridge_struct'; }); await page.waitForTimeout(800);
   const crumb = await page.evaluate(() => document.getElementById('global-breadcrumb-nav').innerText.replace(/\s+/g, ' '));
-  if (!/진로 비교/.test(crumb) || !/8대 설계 직무/.test(crumb)) fail('직무 상세 이동 경로: ' + crumb); else ok('직무 상세 이동 경로 = 상단 탭 이름');
+  if (!/진로 비교/.test(crumb) || !/설계 직무/.test(crumb)) fail('직무 상세 이동 경로: ' + crumb); else ok('직무 상세 이동 경로 = 상단 탭 이름');
   // [v13.6] 글자 대비: 채용요건 진단 '보수 및 처우 요약'과 내 준비 계획 단계 번호
   const ratio = `(e) => { const p = (c) => c.match(/[\\d.]+/g).map(Number); const L = (c) => { const [r, g, b] = p(c).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
     let x = e, bg = null; while (x) { const c = getComputedStyle(x).backgroundColor; const a = p(c)[3]; if (a === undefined || a >= 1) { if (!/rgba?\\(0, 0, 0, 0\\)/.test(c)) { bg = c; break; } } x = x.parentElement; }
@@ -294,9 +294,9 @@ console.log('[7-2] v14 기능');
   const plan = await page.evaluate(async () => {
     const s = document.getElementById('cn-pl-ex'); if (!s) return null; const o = [...s.options].find((x) => /제1회 실기/.test(x.textContent)); if (!o) return null;
     s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })); document.querySelector('[data-pl="make"]').click(); await new Promise((r) => setTimeout(r, 300));
-    const t = document.getElementById('cn-pl-body').textContent; location.hash = '#/'; await new Promise((r) => setTimeout(r, 700)); const l = document.getElementById('cn-plan-line'); return { t, line: l.hidden ? '' : l.textContent };
+    const t = document.getElementById('cn-pl-body').textContent; location.hash = '#/'; await new Promise((r) => setTimeout(r, 700)); const l = document.querySelector('#cn-home-today .ht-d'); return { t, line: l ? l.textContent : '' };
   });
-  if (!plan || !/D-110/.test(plan.t) || !/말따먹기 \d+문항/.test(plan.t) || !/D-110/.test(plan.line)) fail('시험일까지 계획 이상: ' + JSON.stringify(plan).slice(0, 200)); else ok('시험일까지 계획 · 홈 한 줄');
+  if (!plan || !/D-110/.test(plan.t) || !/말따먹기 \d+문항/.test(plan.t) || !/110일/.test(plan.line)) fail('시험일까지 계획 이상: ' + JSON.stringify(plan).slice(0, 200)); else ok('시험일까지 계획 · 홈 첫 줄');
   // 면접 말하기 연습
   await page.evaluate(() => { location.hash = '#/prep/interview'; }); await page.waitForTimeout(900);
   const talk = await page.evaluate(async () => { const n = window.cnTalk.bank().length; document.querySelector('[data-talk="start"]').click(); await new Promise((r) => setTimeout(r, 300)); document.querySelector('[data-talk="done"]').click(); await new Promise((r) => setTimeout(r, 200)); const k = document.querySelectorAll('.cn-talk-key li').length; document.querySelector('[data-talk="ok"]').click(); await new Promise((r) => setTimeout(r, 200)); const q = document.querySelector('[data-talk="quit"]'); if (q) q.click(); return { n, k, saved: Object.keys(JSON.parse(localStorage.getItem('civil_nav_talk') || '{}')).length }; });
@@ -588,13 +588,95 @@ console.log('[7-8] 필기 공식 · 보 그림 · 도면 · 기술인 등급 · 
   await ctx.close();
 }
 
+// [v15.2] 오늘의 공부: 하루 분량 · 세 종류 풀기 · 1·3·7일 · 홈
+console.log('[7-9] 오늘의 공부 · 다시 온 사람의 홈');
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, timezoneId: 'Asia/Seoul' });
+  const page = await ctx.newPage(); const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
+  const T0 = new Date('2027-01-04T09:00:00+09:00').getTime(), day = async (n, h = '#/learn/today') => { await page.clock.setFixedTime(new Date(T0 + n * 864e5)); await page.goto(BASE + h, { waitUntil: 'load' }); await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(700); };
+  await page.clock.install({ time: new Date(T0) });
+  // 처음 온 사람: 제목이 보이고 '오늘' 칸은 없음
+  await day(0, '#/');
+  const h0 = await page.evaluate(() => ({ today: document.getElementById('cn-home-today').hidden, h1: [...document.querySelectorAll('h1')].filter((x) => x.offsetParent).length, faq: [...document.querySelectorAll('.cn-faq-i')].filter((x) => x.offsetParent).length, press: [...document.querySelectorAll('a,button,summary,input')].filter((x) => x.checkVisibility && x.checkVisibility() && x.getClientRects().length).length, h: document.documentElement.scrollHeight }));
+  if (!h0.today || h0.h1 !== 1 || h0.faq !== 6 || h0.press > 50) fail('처음 온 사람의 홈 이상: ' + JSON.stringify(h0)); else ok(`처음 온 사람의 홈 (누를 것 ${h0.press}개 · ${(h0.h / 844).toFixed(1)}화면)`);
+  // 하루 분량을 끝까지
+  await day(0);
+  const run = await page.evaluate(async () => {
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms)), q = (s) => document.querySelector(s), get = () => JSON.parse(localStorage.getItem('civil_nav_day')), bad = []; q('[data-td="start"]').click(); await wait(60);
+    const L = get().L, kinds = new Set(L.map((x) => x.k)); let wrong = 0; if (L.length !== 12 || kinds.size !== 3 || L[0].k === 'c') bad.push('분량 ' + L.map((x) => x.k).join(''));
+    for (let i = 0; i < L.length; i++) {
+      const k = L[i].k, S = window.cnToday._state; if (/NaN|undefined/.test(q('#td-body').innerText)) bad.push(i + '번 글자');
+      if (k === 'w') { const good = i % 2 === 0, a = S.cur.ans; if (!good) wrong++; q(`[data-td-o="${good ? a : (a + 1) % 4}"]`).click(); if (!q(good ? '.wf-fb.is-ok' : '.wf-fb.is-bad')) bad.push(i + '번 채점'); }
+      else if (k === 'm') { q('#td-txt').value = '모르겠음'; q('[data-td="show"]').click(); if (!q('.td-ans')) bad.push(i + '번 정답'); const good = i % 2 === 0; if (!good) wrong++; q(`[data-td="${good ? 'yes' : 'no'}"]`).click(); await wait(20); continue; }
+      else { S.cur.parts.forEach((p, j) => { q('#td-in-' + j).value = String(+p.ans.toPrecision(7)); }); q('[data-td="check"]').click(); if (!q('.wf-fb.is-ok')) bad.push(i + '번 계산 채점 ' + S.cur.type.id); }
+      await wait(20); q('[data-td="next"]').click(); await wait(20);
+    }
+    const r = window.cnReview.load(); return { bad, wrong, n: Object.keys(r.q).length, log: Object.values(r.log)[0], end: /마쳤어요/.test(q('#td-body').innerText), solved: Object.keys(JSON.parse(localStorage.getItem('civil_nav_prac_progress') || '{}')).length, m: L.filter((x) => x.k === 'm').length };
+  });
+  if (run.bad.length || run.n !== run.wrong || run.log !== 12 || !run.end || run.solved !== run.m) fail('오늘의 공부 이상: ' + JSON.stringify(run)); else ok(`오늘의 공부 12문제 (필기 · 서술형 · 계산, 틀린 ${run.wrong}개가 다시 볼 목록에)`);
+  // 1 → 3 → 7일, 중간에 틀리면 처음부터
+  const mk = (id, v) => page.evaluate(([i, o]) => { window.cnReview.mark('w', i, o); const x = window.cnReview.load().q['w:' + i]; return x ? x.n + ' ' + x.d : '빠짐'; }, [id, v]), seq = [];
+  const [A, B] = await page.evaluate(() => { const q = window.cnReview.load().q, f = window.cnWritten.LIST.map((x) => x.id).filter((i) => !q['w:' + i]); return [f[0], f[1]]; });
+  await day(10); seq.push(await mk(A, false)); await day(11); seq.push(await mk(A, true), await mk(B, false)); await day(14); seq.push(await mk(A, true)); await day(21); seq.push(await mk(A, true), await mk(B, true)); await day(24); seq.push(await mk(B, false));
+  if (seq.join() !== '0 2027-01-15,1 2027-01-18,0 2027-01-16,2 2027-01-25,빠짐,1 2027-01-28,0 2027-01-29') fail('다시 보는 날짜 이상: ' + seq.join()); else ok('틀린 문제: 1일 → 3일 → 7일 뒤에 다시, 중간에 틀리면 처음부터');
+  // 다시 온 사람의 홈
+  await day(25, '#/');
+  const h1 = await page.evaluate(async () => { const e = document.getElementById('cn-home-today'), v = (s) => [...document.querySelectorAll(s)].filter((x) => x.offsetParent).length, o = { on: !e.hidden, h1: v('h1'), t: e.innerText, week: e.querySelectorAll('.td-week span').length, faq: v('.cn-faq-i'), press: [...document.querySelectorAll('a,button,summary,input')].filter((x) => x.checkVisibility() && x.getClientRects().length).length, h: document.documentElement.scrollHeight }; document.querySelector('[data-faq-all]').click(); o.all = v('.cn-faq-i'); document.querySelector('[data-td="homego"]').click(); await new Promise((r) => setTimeout(r, 500)); o.hash = location.hash; o.run = !!document.querySelector('#td-body.is-run'); o.rv = JSON.parse(localStorage.getItem('civil_nav_day')).L.filter((x) => x.v).length; return o; });
+  if (!h1.on || h1.h1 !== 1 || !/토목기사 제1회 필기/.test(h1.t) || !/다시 볼 때가 된 문제/.test(h1.t) || h1.week !== 7 || h1.faq !== 4 || h1.all < 14 || h1.hash !== '#/learn/today' || !h1.run || !h1.rv || h1.press > 50) fail('다시 온 사람의 홈 이상: ' + JSON.stringify(h1)); else ok(`다시 온 사람의 홈 (누를 것 ${h1.press}개 · ${(h1.h / 844).toFixed(1)}화면) · 시작하기로 바로 풀기`);
+  if (errors.length) fail('오늘의 공부 스크립트 오류: ' + errors.join(' | '));
+  await ctx.close();
+}
+
+// 7-10) 글 모음(guide/) · 채용공고 목록
+console.log('[7-10] 글 모음 · 채용공고');
+{
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true, timezoneId: 'Asia/Seoul' });
+  const page = await ctx.newPage(); const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
+  // 공고 목록은 가짜 자료로 시험
+  const kst = (d) => new Date(Date.now() + 9 * 36e5 + d * 864e5).toISOString().slice(0, 10), J = (o) => Object.assign({ id: '1', o: '한국수자원공사', t: '2027년 상반기 신입 채용', f: kst(-2), e: kst(3), r: '대전,충남', h: '정규직', k: '신입', n: 101, u: 'https://example.org/a?b=1&c=2', c: 1 }, o);
+  const jobs = { v: 1, at: new Date().toISOString(), total: 500, items: [J({ id: '0', t: '지난 공고', e: kst(-1) }), J({}), J({ id: '2', o: '국가철도공단', t: '<b>토목</b> 경력 채용', k: '경력', r: '부산', e: kst(9) }), J({ id: '3', o: '한국환경공단', t: '체험형 청년인턴', h: '비정규직', k: '', r: '서울특별시', u: '' }), J({ id: '4', o: '국립공원공단', t: '건축직 채용', c: 0 })] };
+  let answer = 200; await ctx.route('https://raw.githubusercontent.com/**', (r) => (answer === 200 ? r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, contentType: 'text/plain', body: JSON.stringify(jobs) }) : r.fulfill({ status: answer, headers: { 'access-control-allow-origin': '*' }, body: 'x' })));
+  // 글: 사이트맵에 적힌 주소가 모두 열리고, 좁은 화면에서 넘치지 않음
+  const map = await (await ctx.request.get(BASE + 'sitemap.xml')).text(), urls = [...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]), site = urls[0], bad = [];
+  for (const u of urls.slice(1)) {
+    const r = await page.goto(BASE + u.slice(site.length), { waitUntil: 'domcontentloaded' });
+    const x = await page.evaluate(() => ({ w: document.documentElement.scrollWidth - innerWidth, h: document.querySelectorAll('h1').length, t: document.title, c: document.querySelector('link[rel=canonical]').href, d: document.querySelector('meta[name=description]').content.length, bad: /undefined|NaN|\[object/.test(document.body.innerText), n: document.body.innerText.length }));
+    if (r.status() !== 200 || x.w > 0 || x.h !== 1 || x.c !== u || x.d < 30 || x.bad || x.n < 400) bad.push(u.slice(site.length) + JSON.stringify(x));
+  }
+  if (urls.length < 25 || bad.length) fail('글 모음 이상: ' + urls.length + ' ' + bad.slice(0, 3).join(' | ')); else ok(`글 모음 ${urls.length - 1}쪽과 사이트맵`);
+  // 글에서 사이트로: 고른 공식·유형·의견 창이 바로 열림
+  const jump = async (h, f) => { await page.goto('about:blank'); await page.goto(BASE + h, { waitUntil: 'load' }); await page.waitForTimeout(900); return page.evaluate(f); };
+  const a1 = await jump('#/learn/written?f=ssP', () => window.cnWritten._state.cur && window.cnWritten._state.cur.id), a2 = await jump('#/learn/written?s=4', () => window.cnWritten._state.subj), a3 = await jump('#/learn/calc?t=consol', () => window.cnCalc._state.cur.type.id + ' ' + location.hash), a4 = await jump('#/learn/calc?t=zzz', () => !!window.cnCalc._state.cur), a5 = await jump('#/feedback', () => !document.getElementById('feedback-modal').classList.contains('hidden')), a6 = await jump('#/prep/checklist?goal=kwater', () => new Promise((r) => setTimeout(() => r(document.getElementById('target_company_selector').value + ' ' + location.hash), 600)));
+  if (a1 !== 'ssP' || a2 !== 4 || a3 !== 'consol #/learn/calc' || !a4 || !a5 || a6 !== 'kwater #/prep/checklist') fail('글에서 바로 열기 이상: ' + JSON.stringify([a1, a2, a3, a4, a5, a6])); else ok('글에서 고른 공식 · 과목 · 계산 유형 · 목표 기관 · 의견 창 바로 열기');
+  // 공고: 홈 한 줄 → 목록 → 고르기
+  await page.goto(BASE + '#/', { waitUntil: 'load' }); await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(1500);
+  const line = await page.evaluate(() => (document.getElementById('cn-upc-j') || {}).innerText || ''); if (line) await page.click('#cn-upc-j'); await page.waitForTimeout(900);
+  const j = await page.evaluate(() => { const b = document.getElementById('cn-jobs'), q = (s) => [...b.querySelectorAll(s)], r = b.getBoundingClientRect(), o = { top: r.top, chips: q('[data-jb=kind]').map((x) => x.innerText).join(), li: q('#jb-list li').map((x) => x.innerText.replace(/\s+/g, ' ')), tag: b.querySelectorAll('#jb-list li b b').length, links: q('#jb-list a').map((x) => x.getAttribute('href')) };
+    q('[data-jb=kind]')[2].click(); o.all = q('#jb-list li').length; const s = b.querySelector('select'); s.value = '부산'; s.dispatchEvent(new Event('change', { bubbles: true })); o.busan = q('#jb-list li').map((x) => x.innerText.replace(/\s+/g, ' ')).join(); const s2 = b.querySelector('select'); s2.value = ''; s2.dispatchEvent(new Event('change', { bubbles: true })); b.querySelector('[data-jb=etc]').click(); o.etc = b.querySelector('#jb-etc').innerText; o.w = document.documentElement.scrollWidth - innerWidth; return o; });
+  if (!/토목 공고\s*2건/.test(line) || j.chips !== '신입·인턴 2,정규직 2,전체 3' || j.li.length !== 2 || !/^D-3 한국수자원공사/.test(j.li[0]) || !/내 서류 점수 계산/.test(j.li[0]) || !/서울/.test(j.li[1]) || j.links[1] !== 'https://job.alio.go.kr' || j.tag || j.all !== 3 || !/<b>토목<\/b> 경력/.test(j.busan) || !/건축직/.test(j.etc) || j.w > 0 || j.top < 0 || j.top > 400) fail('채용공고 목록 이상: ' + JSON.stringify([line, j])); else ok('채용공고: 홈 한 줄 · 신입/정규직/지역 고르기 · 건설 분야 펼치기');
+  // 목록이 아직 없거나 오래되면 숨김
+  const hidden = async () => { await page.evaluate(() => localStorage.removeItem('cn_jobs_cache')); await page.goto(BASE + '#/prep/intel', { waitUntil: 'load' }); await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(1300); return page.evaluate(() => document.getElementById('cn-jobs').hidden); };
+  answer = 404; const n1 = await hidden(); answer = 200; jobs.at = new Date(Date.now() - 12 * 864e5).toISOString(); const n2 = await hidden(); jobs.at = new Date(Date.now() - 3 * 864e5).toISOString(); const n3 = await hidden(), n4 = await page.evaluate(() => document.querySelector('#cn-jobs .cn-upc-chk').innerText);
+  if (!n1 || !n2 || n3 || !/3일 전에 모은/.test(n4)) fail('공고가 없을 때·오래됐을 때 이상: ' + JSON.stringify([n1, n2, n3, n4])); else ok('공고가 없으면 숨기고, 오래됐으면 며칠 됐는지 알림');
+  // 인터넷이 끊겼을 때: 읽은 글은 그대로, 안 읽은 글은 첫 화면, 홈은 홈
+  const sw = await page.evaluate(() => navigator.serviceWorker && navigator.serviceWorker.ready.then(() => new Promise((r) => { if (navigator.serviceWorker.controller) r(true); else navigator.serviceWorker.addEventListener('controllerchange', () => r(true), { once: true }); setTimeout(() => r(!!navigator.serviceWorker.controller), 6000); })));
+  if (sw) {
+    await page.goto(BASE + 'guide/glossary.html', { waitUntil: 'load' }); await page.waitForTimeout(400); await ctx.setOffline(true);
+    const see = async (u) => { try { await page.goto(BASE + u, { waitUntil: 'load' }); await page.waitForTimeout(500); } catch (e) { return String(e).slice(0, 80); } return page.evaluate(() => (document.getElementById('hero-action-hub') ? '홈' : document.querySelector('h1').innerText) + (document.styleSheets.length > 1 ? '' : ' 모양없음')); };
+    const o = [await see('guide/glossary.html'), await see('guide/interview.html'), await see('')]; await ctx.setOffline(false);
+    if (!/^토목 용어/.test(o[0]) || o[1] !== '홈' || o[2] !== '홈') fail('끊겼을 때 글 모음 이상: ' + JSON.stringify(o)); else ok('인터넷 없이: 읽은 글은 열리고, 홈은 홈 그대로');
+  }
+  if (errors.length) fail('글 모음·공고 스크립트 오류: ' + errors.join(' | '));
+  await ctx.close();
+}
+
 // 8) 예외 상황: 손상된 저장 기록 · 문항 데이터 파일 실패 · 없는 주소
 console.log('[8] 예외 상황');
 {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await ctx.addInitScript(() => {
     if (sessionStorage.getItem('__smoke')) return; sessionStorage.setItem('__smoke', '1');
-    const bad = { civil_nav_prac_progress: 'null', civil_nav_recent_views: '"x"', civil_nav_planner_custom: '[null,1]', civil_nav_calc_marks: '{"a":1}', civil_nav_maldda_run: '[1]', civil_nav_firstjob_checks: 'null', civil_nav_written: '{"f":{"ss-p":1},"w":"x","k":[1],"d":3}', civil_nav_grade: '{"c":99,"e":5,"y":"x"}', civil_nav_stage: 'zzz' };
+    const bad = { civil_nav_prac_progress: 'null', civil_nav_recent_views: '"x"', civil_nav_planner_custom: '[null,1]', civil_nav_calc_marks: '{"a":1}', civil_nav_maldda_run: '[1]', civil_nav_firstjob_checks: 'null', civil_nav_written: '{"f":{"ss-p":1},"w":"x","k":[1],"d":3}', civil_nav_grade: '{"c":99,"e":5,"y":"x"}', civil_nav_stage: 'zzz', civil_nav_review: '{"q":{"w:ss-p":3,"x":1,"c:consol":{"n":9,"d":"2027-01-01"}},"log":[1],"size":5}', civil_nav_day: '{"t":1,"L":[null]}', civil_nav_examplan: '{"kind":"p"}' };
     for (const k in bad) localStorage.setItem(k, bad[k]);
   });
   const page = await ctx.newPage(); const errors = [];

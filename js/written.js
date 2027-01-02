@@ -636,10 +636,15 @@
     S.at++; open(); toTop();
   }
   function toTop() { const e = $('wf-body'); if (e && e.getBoundingClientRect().top < 0) { if (typeof window.scrollToSubSection === 'function') window.scrollToSubSection('wf-body', 'auto'); else e.scrollIntoView(); } }
+  // 푼 결과 남기기 (이 화면과 '오늘의 공부'가 함께 씀)
+  function record(id, seed, ok) {
+    const d = load(), r = d.f[id] || [0, 0]; d.f[id] = [r[0] + 1, r[1] + (ok ? 1 : 0)];
+    d.w = d.w.filter((x) => !(x.i === id && x.s === seed)); if (!ok) { d.w.unshift({ i: id, s: seed }); d.w = d.w.slice(0, 60); }
+    save(d); if (window.cnReview) window.cnReview.mark('w', id, ok);
+  }
   function choose(i) {
     if (!S.cur || S.pick >= 0) return; S.pick = i;
-    const ok = i === S.cur.ans, d = load(), r = d.f[S.cur.id] || [0, 0]; d.f[S.cur.id] = [r[0] + 1, r[1] + (ok ? 1 : 0)];
-    d.w = d.w.filter((x) => !(x.i === S.cur.id && x.s === S.cur.s)); if (!ok) { d.w.unshift({ i: S.cur.id, s: S.cur.s }); d.w = d.w.slice(0, 60); }
+    const ok = i === S.cur.ans; record(S.cur.id, S.cur.s, ok); const d = load();
     if (S.mode === 'today') { const t = ymd(); if (d.d.t !== t) d.d = { t, r: {} }; d.d.r = obj(d.d.r); if (!(S.at in d.d.r)) d.d.r[S.at] = ok ? 1 : 0; }
     save(d); render();
     const f = $('wf-fb'); if (f) { const b = f.getBoundingClientRect(); if (b.top > innerHeight - 160) f.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
@@ -664,7 +669,7 @@
     }
     const c = S.cur, T = c.T, on = S.pick >= 0, ok = S.pick === c.ans, fixed = S.mode === 'today' || S.mode === 'wrong', bad = on && !ok ? c.list[S.pick] : null;
     box.innerHTML = `<div class="wf-top"><span>${S.mode === 'today' ? `오늘의 6제 ${S.at + 1} / 6` : S.mode === 'wrong' ? `틀린 문제 ${S.at + 1} / ${S.list.length}` : S.mode === 'one' ? '이 공식만 연습' : `${S.at + 1}번째 문제`}</span><span class="wf-tag">${SHORT[T.s]}</span><b>${T.name}</b></div>
-      <p class="wf-q">${c.p.q}</p>
+      <p class="wf-q">${window.cnNb ? window.cnNb(c.p.q) : c.p.q}</p>
       <div class="wf-opts" role="group" aria-label="보기">${c.list.map((o, i) => `<button type="button" class="wf-opt${on ? (o.ok ? ' is-ok' : i === S.pick ? ' is-bad' : ' is-dim') : ''}" data-wf-opt="${i}"${on ? ' disabled' : ''}><i aria-hidden="true">${NUM[i]}</i><span>${withU(o.t, c.p.u)}</span>${on && o.ok ? '<em>정답</em>' : on && i === S.pick ? '<em>고른 답</em>' : ''}</button>`).join('')}</div>
       <div id="wf-fb" aria-live="polite">${on ? `<div class="wf-fb ${ok ? 'is-ok' : 'is-bad'}"><p class="wf-fb-t">${ok ? '맞았어요.' : `아쉬워요. 정답은 ${NUM[c.ans]}번이에요.`}</p>${bad ? `<p class="wf-why"><b>고른 답은</b> ${bad.why}</p>` : ''}
         <div class="wf-f">${T.f}</div><p class="wf-v">${T.v}</p><ol class="wf-st">${c.p.st.map((x) => `<li>${x}</li>`).join('')}</ol><p class="wf-tip">💡 ${T.tip}</p></div>` : S.open ? `<div class="wf-peek"><div class="wf-f">${T.f}</div><p class="wf-v">${T.v}</p></div>` : ''}</div>
@@ -720,6 +725,8 @@
   function init() {
     if (!$('wf-body')) return;
     if (!ready) { ready = true; document.addEventListener('click', onClick); document.addEventListener('keydown', onKey); document.querySelectorAll('[data-wf-count]').forEach((x) => { x.textContent = LIST.length; }); }
+    const adr = /^#\/learn\/written\?([sf])=([\w-]+)$/.exec(location.hash || '');   // 주소로 고르기: ?s=과목(0~5), ?f=공식
+    if (adr) { history.replaceState(history.state, '', '#/learn/written'); if (adr[1] === 's' ? SUBJ[adr[2]] : LIST.some((x) => x.id === adr[2])) window._cnWfPending = adr[1] === 's' ? { subj: +adr[2] } : { mode: 'one', arg: adr[2] }; }
     const want = window._cnWfPending; window._cnWfPending = null;
     if (want) { S.subj = want.subj === undefined ? -1 : want.subj; if (want.tab && want.tab !== 'solve') { S.tab = want.tab; if (S.tab === 'card') deck(); render(); } else start(want.mode || 'mix', want.arg); return; }
     if (!S.cur && S.tab === 'solve' && !S.list.length) start('mix'); else render();
@@ -727,7 +734,7 @@
   // 다른 화면에서 과목·방식을 정해 열기: cnWritten.start({ subj: 0~5, mode: 'today'|'mix'|'wrong', tab: 'card' })
   function launch(o) { window._cnWfPending = o || {}; if ((location.hash || '').indexOf('#/learn/written') === 0) init(); else location.hash = '#/learn/written'; }
   function summary() { const d = load(); let n = 0, ok = 0, done = 0; Object.values(d.f).forEach((r) => { n += r[0]; ok += r[1]; if (r[1] > 0) done++; }); return { n, ok, done, known: Object.keys(d.k).length, wrongs: d.w.length, total: LIST.length }; }
-  window.cnWritten = { LIST, SUBJ, build, start: launch, today, load, init, summary, _state: S, count: LIST.length };
+  window.cnWritten = { LIST, SUBJ, SHORT, withU, build, start: launch, today, load, record, init, summary, _state: S, count: LIST.length };
   window.addEventListener('hashchange', () => { if (/^#\/(learn\/written|all)/.test(location.hash || '')) setTimeout(init, 0); });
   document.addEventListener('DOMContentLoaded', () => { if ((location.hash || '').indexOf('#/learn/written') === 0 || (location.hash || '').indexOf('#/all') === 0) setTimeout(init, 0); });
 })();

@@ -1,4 +1,4 @@
-/* ===== 토목기사 필기 공식·계산과 이론 (#/learn/written) — v15.1, 이론 문제 v15.6 (자료는 js/theory.js) =====
+/* ===== 토목기사 필기 공식·계산과 이론 (#/learn/written) — v15.1, 이론 문제 v15.6, 여섯 과목 v15.7 (자료는 js/theory.js) =====
    공식 하나에 이름 · 물음 · 공식 · 뜻 · 헷갈리기 쉬운 점 · 문제 만들기(make)가 함께 들어 있음.
    make(g) → { k: 쓴 숫자, q: 문제, a: 정답, u: 단위, w: [[틀린 값, 왜 틀렸는지], …], st: [풀이] }
    보기 4개는 정답과 '자주 하는 실수로 나온 값' 3개를 작은 값부터 늘어놓은 것 (실제 CBT처럼) */
@@ -586,10 +586,10 @@
   const isTh = (id) => !!(byId[id] && byId[id].o), nb = (s) => (window.cnNb ? window.cnNb(s) : s);
   // 숫자로 된 보기면 그 값 (15~20년 → 15, 1/5 → 0.2, 2~4시간 → 분으로). 아니면 null
   function numOf(t) { const m = /^(?:약 )?([\d,]+(?:\.\d+)?)(?:\/([\d,]+))?/.exec(t); if (!m || t.indexOf('÷') > 0) return null; const f = (x) => +x.replace(/,/g, ''); return (m[2] ? f(m[1]) / f(m[2]) : f(m[1])) * (/\d시간/.test(t) ? 60 : 1); }
-  // 숫자 보기는 작은 값부터, 나머지는 씨앗으로 섞음
+  // 숫자 보기는 작은 값부터, 나머지는 씨앗으로 섞음. 180°(n − 2)처럼 앞 숫자가 같은 보기도 섞음
   function buildTh(it) {
     const T = byId[it.i], g = Gen([...it.i].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619), it.s ^ 0x2545f491) >>> 0), k = [0, 1, 2, 3], v = T.o.map(numOf);   // 문제마다 다르게 섞이도록 id도 섞음
-    if (v.every((x) => x !== null)) k.sort((a, b) => v[a] - v[b]); else for (let i = 3; i > 0; i--) { const j = Math.floor(g.r() * (i + 1)); [k[i], k[j]] = [k[j], k[i]]; }
+    if (v.every((x) => x !== null) && new Set(v).size === 4) k.sort((a, b) => v[a] - v[b]); else for (let i = 3; i > 0; i--) { const j = Math.floor(g.r() * (i + 1)); [k[i], k[j]] = [k[j], k[i]]; }
     return { T, th: true, p: { q: T.q, u: '', st: [] }, list: k.map((i) => ({ t: T.o[i], ok: !i, why: T.w[i] })), ans: k.indexOf(0), id: it.i, s: it.s };
   }
   // 문제와 보기. 고른 뒤에는 보기마다 까닭을 바로 아래에 보여 줌 (오늘의 공부도 같이 씀)
@@ -642,11 +642,12 @@
   }
   function nextRandom() { const last = S.list.slice(-6).map((x) => x.i), L = weakFirst(), x = L.find((t) => !last.includes(t.id)) || L[0]; return { i: x.id, s: newSeed() }; }
   function nextTh() { const P = weakFirst(TH.filter(inTh)), last = S.list.slice(-Math.min(12, P.length >> 1)).map((x) => x.i), x = P.find((t) => !last.includes(t.id)) || P[0]; return { i: x.id, s: newSeed() }; }
-  // 20문항: 실제 시험처럼 이론 12 + 계산 8. 단원을 골랐으면 그 단원의 이론만
+  // 시험처럼 풀기. 한 과목은 20문항(이론 12 + 계산 8, 계산이 많은 응용역학은 6 + 14), 전체는 과목마다 네 문항(이론 2 + 계산 2)을 과목 순서로. 단원을 골랐으면 그 단원의 이론만
+  const examN = () => (S.tu >= 0 ? Math.min(20, TH.filter(inTh).length) : S.ts < 0 ? TSUBJ.length * 4 : 20);
   function examList() {
-    const mk = (L, n) => weakFirst(L).slice(0, n).map((x) => ({ i: x.id, s: newSeed() })); let L;
-    if (S.tu >= 0) L = mk(TH.filter(inTh), 20); else { const U = S.ts < 0 ? TSUBJ : [S.ts]; L = [].concat(...U.map((s) => mk(TH.filter((x) => x.s === s), 12 / U.length).concat(mk(LIST.filter((x) => x.s === s), 8 / U.length)))); }
-    for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L;
+    const mk = (L, n) => weakFirst(L).slice(0, n).map((x) => ({ i: x.id, s: newSeed() })), set = (s, a, b) => mk(TH.filter((x) => x.s === s), a).concat(mk(LIST.filter((x) => x.s === s), b));
+    const L = S.tu >= 0 ? mk(TH.filter(inTh), 20) : S.ts < 0 ? [].concat(...TSUBJ.map((s) => set(s, 2, 2))) : S.ts ? set(S.ts, 12, 8) : set(0, 6, 14);
+    for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return S.ts < 0 ? L.sort((a, b) => byId[a.i].s - byId[b.i].s) : L;
   }
   function start(mode, arg) {
     const th = /^t(mix|exam|wrong)$/.test(mode) && TH.length > 0; if (!th && mode[0] === 't' && mode !== 'today') mode = 'mix';
@@ -688,7 +689,7 @@
     const unit = (s) => UNIT[s].map((nm, u) => `<option value="${s}-${u}"${S.ts === s && S.tu === u ? ' selected' : ''}>${nm} (${cnt((x) => x.s === s && x.u === u)})</option>`).join('');
     el.innerHTML = `<div class="wf-tabs" role="tablist">${[['solve', '✏️', '계산 문제']].concat(TH.length ? [['theory', '📖', '이론 문제']] : [], [['card', '🃏', '공식 카드'], ['list', '📋', '공식 모음']]).map(([k, e, nm]) => `<button type="button" role="tab" class="wf-tab${S.tab === k ? ' is-on' : ''}" aria-selected="${S.tab === k}" data-wf-tab="${k}"><i aria-hidden="true">${e}</i>${nm}</button>`).join('')}</div>
       <div class="wf-chips" role="group" aria-label="과목 고르기">${chip(-1, '전체')}${(th ? TSUBJ : SUBJ.map((_, i) => i)).map((i) => chip(i, SHORT[i])).join('')}</div>` +
-      (th ? `<label class="th-unit"><span>단원</span><select data-wf-unit><option value="">모든 단원</option>${S.ts < 0 ? TSUBJ.map((s) => `<optgroup label="${SUBJ[s]}">${unit(s)}</optgroup>`).join('') : unit(S.ts)}</select></label><div class="wf-modes">${mode('tmix', '🎲 계속 풀기', one)}${mode('texam', `📝 ${S.tu < 0 ? 20 : Math.min(20, TH.filter(inTh).length)}문항`, S.mode === 'texam')}${mode('twrong', `↻ 틀린 문제 <small>${bad}</small>`, S.mode === 'twrong')}</div>`
+      (th ? `<label class="th-unit"><span>단원</span><select data-wf-unit><option value="">모든 단원</option>${S.ts < 0 ? TSUBJ.map((s) => `<optgroup label="${SUBJ[s]}">${unit(s)}</optgroup>`).join('') : unit(S.ts)}</select></label><div class="wf-modes">${mode('tmix', '🎲 계속 풀기', one)}${mode('texam', `📝 ${examN()}문항`, S.mode === 'texam')}${mode('twrong', `↻ 틀린 문제 <small>${bad}</small>`, S.mode === 'twrong')}</div>`
         : S.tab === 'solve' ? `<div class="wf-modes">${mode('today', `⚡ 오늘의 6제 <small>${t}/6</small>`, S.mode === 'today')}${mode('mix', '🎲 계속 풀기', one)}${mode('wrong', `↻ 틀린 문제 <small>${bad}</small>`, S.mode === 'wrong')}</div>` : '');
   }
   function showChip() { const r = document.querySelector('.wf-chips'), b = r && r.querySelector('.is-on'); if (b && r.scrollWidth > r.clientWidth) r.scrollLeft = b.offsetLeft - r.offsetLeft - 16; }
@@ -710,9 +711,11 @@
         <div class="wf-f">${T.f}</div><p class="wf-v">${T.v}</p><ol class="wf-st">${c.p.st.map((x) => `<li>${x}</li>`).join('')}</ol><p class="wf-tip">💡 ${T.tip}</p></div>` : S.open ? `<div class="wf-peek"><div class="wf-f">${T.f}</div><p class="wf-v">${T.v}</p></div>` : ''}</div>
       <div class="wf-nav">${on ? `${S.th ? '' : '<button type="button" class="cn-btn" data-wf-act="same">같은 공식, 새 숫자</button>'}<button type="button" class="cn-btn cn-btn-primary" data-wf-act="next">${last ? '결과 보기' : '다음 문제'} →</button>` : `<button type="button" class="cn-btn" data-wf-act="peek" aria-expanded="${S.open}">${S.open ? '공식 숨기기' : '공식 보고 풀기'}</button>${fixed ? '' : '<button type="button" class="cn-btn" data-wf-act="next">건너뛰기</button>'}`}</div>`;
   }
-  function examEnd(box) {   // 20문항 결과
-    const n = S.list.length, k = S.list.filter((x) => x.r).length, pt = Math.round(k / n * 100), bad = S.list.filter((x) => !x.r), full = S.tu < 0 && n === 20;
-    box.innerHTML = `<div class="wf-done"><p class="wf-done-t">${pt}점 <small>${n}문항 가운데 ${k}문항 정답</small></p>${full ? `<p class="cn-note">${k >= 12 ? '60점을 넘었습니다.' : k >= 8 ? '과락(40점)은 넘었고, 60점까지 ' + (12 - k) + '문항 남았습니다.' : '과락선은 8문항(40점)입니다. 틀린 문제부터 다시 보세요.'} 실제 필기는 과목마다 40점 이상, 전체 평균 60점 이상이어야 합격합니다. 연습문제라 실제 점수와 다를 수 있습니다.</p>` : ''}
+  function examEnd(box) {   // 시험처럼 푼 결과. 전체를 풀었으면 과목별로도 보여 줌
+    const n = S.list.length, k = S.list.filter((x) => x.r).length, pt = Math.round(k / n * 100), bad = S.list.filter((x) => !x.r), full = S.tu < 0 && n === examN(), need = Math.ceil(n * 0.6) - k, all = full && S.ts < 0;
+    const by = all ? TSUBJ.map((s) => { const a = S.list.filter((x) => byId[x.i].s === s); return [SHORT[s], a.filter((x) => x.r).length, a.length]; }) : [], low = by.filter((x) => x[1] / x[2] < 0.4).map((x) => x[0]);
+    const say = need <= 0 ? (all ? '평균 60점을 넘었습니다.' : '60점을 넘었습니다.') : all ? `평균 60점까지 ${need}문항 남았습니다.` : k >= 8 ? `과락(40점)은 넘었고, 60점까지 ${need}문항 남았습니다.` : '과락선은 8문항(40점)입니다. 틀린 문제부터 다시 보세요.';
+    box.innerHTML = `<div class="wf-done"><p class="wf-done-t">${pt}점 <small>${n}문항 가운데 ${k}문항 정답</small></p>${all ? `<p class="wf-by">${by.map((x) => `<span class="${x[1] / x[2] < 0.4 ? 'is-low' : ''}">${x[0]} <b>${x[1]}/${x[2]}</b></span>`).join('')}</p>` : ''}${full ? `<p class="cn-note">${say}${low.length ? ` 40점이 안 되는 과목(${low.join(', ')})이 있으면 평균이 높아도 떨어집니다. 이 과목부터 단원별로 풀어 보세요.` : ''} 실제 필기는 과목마다 40점 이상, 전체 평균 60점 이상이어야 합격합니다. 연습문제라 실제 점수와 다를 수 있습니다.</p>` : ''}
       ${bad.length ? `<ul>${bad.map((x) => { const T = byId[x.i]; return `<li class="is-bad"><b>✕</b><span>${SHORT[T.s]} · ${T.name}${T.o ? `<small>정답: ${nb(T.o[0])}</small>` : ''}</span></li>`; }).join('')}</ul>` : ''}<div class="wf-nav">${bad.length ? '<button type="button" class="cn-btn" data-wf-act="exwrong">틀린 문제 다시</button>' : ''}<button type="button" class="cn-btn cn-btn-primary" data-wf-mode="texam">새 문제로 다시</button></div></div>`;
   }
   function deck() { const d = load(); const a = LIST.filter((x) => inSubj(x) && !d.k[x.id]); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } S.card = a.map((x) => x.id); S.ci = 0; S.show = false; }
@@ -772,7 +775,7 @@
   function init() {
     if (!$('wf-body')) return;
     if (!ready) { ready = true; document.addEventListener('click', onClick); document.addEventListener('keydown', onKey); document.querySelectorAll('[data-wf-count]').forEach((x) => { x.textContent = LIST.length; }); document.querySelectorAll('[data-wf-th]').forEach((x) => { x.textContent = TH.length; }); }
-    const adr = /^#\/learn\/written\?([sft])=([\w-]+)$/.exec(location.hash || '');   // 주소로 고르기: ?s=과목(0~5), ?f=공식, ?t=이론(all · 과목 2, 5 · 문제 id)
+    const adr = /^#\/learn\/written\?([sft])=([\w-]+)$/.exec(location.hash || '');   // 주소로 고르기: ?s=과목(0~5), ?f=공식, ?t=이론(all · 과목 0~5 · 문제 id)
     if (adr && adr[1] === 't') { history.replaceState(history.state, '', '#/learn/written'); window._cnWfPending = { tab: 'theory', subj: TSUBJ.includes(+adr[2]) ? +adr[2] : -1, arg: adr[2] }; }
     else if (adr) { history.replaceState(history.state, '', '#/learn/written'); if (adr[1] === 's' ? SUBJ[adr[2]] : LIST.some((x) => x.id === adr[2])) window._cnWfPending = adr[1] === 's' ? { subj: +adr[2] } : { mode: 'one', arg: adr[2] }; }
     const want = window._cnWfPending; window._cnWfPending = null;
@@ -780,7 +783,7 @@
     if (want) { S.subj = want.subj === undefined ? -1 : want.subj; if (want.tab && want.tab !== 'solve') { S.tab = want.tab; if (S.tab === 'card') deck(); render(); } else start(want.mode || 'mix', want.arg); return; }
     if (!S.cur && S.tab === 'solve' && !S.list.length) start('mix'); else render();
   }
-  // 다른 화면에서 과목·방식을 정해 열기: cnWritten.start({ subj: 0~5, mode: 'today'|'mix'|'wrong', tab: 'card' }) · 이론: { tab: 'theory', subj: 2|5, mode: 'tmix'|'texam'|'twrong', arg: 문제 id }
+  // 다른 화면에서 과목·방식을 정해 열기: cnWritten.start({ subj: 0~5, mode: 'today'|'mix'|'wrong', tab: 'card' }) · 이론: { tab: 'theory', subj: 0~5, mode: 'tmix'|'texam'|'twrong', arg: 문제 id }
   function launch(o) { window._cnWfPending = o || {}; if ((location.hash || '').indexOf('#/learn/written') === 0) init(); else location.hash = '#/learn/written'; }
   function summary() {   // 공식은 바로, 이론은 th에
     const d = load(), sum = (th) => { let n = 0, ok = 0, done = 0; Object.keys(d.f).forEach((k) => { if (isTh(k) !== th) return; const r = d.f[k]; n += r[0]; ok += r[1]; if (r[1] > 0) done++; }); return { n, ok, done, wrongs: d.w.filter((x) => isTh(x.i) === th).length, total: (th ? TH : LIST).length }; };

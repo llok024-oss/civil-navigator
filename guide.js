@@ -451,11 +451,14 @@
   // ---------------------------------------------------------------------
   // 4) 검색 바로 답: 자주 찾는 말이면 짧은 답과 갈 화면을 결과 맨 위에 보여 줌
   // ---------------------------------------------------------------------
+  // 과목 이름으로 찾으면 그 과목의 이론 문제로 (과목 번호 순서)
+  const SUBJ_Q = [/응용\s*역학|구조\s*역학/, /측량학|측량\s*(이론|문제|필기)/, /수리\s*(수문|학)|수문학|개수로|관수로/, /(철근\s*콘크리트|철콘)\s*(이론|문제|필기|공부)|강구조|프리스트레스/, /토질(?!.*기술사)\s*(이론|문제|필기|역학|및|공부|$)/, /상하수도|정수장|하수\s*처리|관망/];
+  const subjAnswers = (q) => { const W = window.cnWritten; return W && W.TH ? SUBJ_Q.map((r, s) => [r, s]).filter((x) => x[0].test(q) && W.TSUBJ.includes(x[1])).map(([, s]) => ({ title: `${W.SUBJ[s]} 이론 문제 ${W.TH.filter((x) => x.s === s).length}문항`, desc: '고르고 나면 보기 네 개가 왜 맞고 틀린지 모두 알려 줍니다. 단원도 고를 수 있어요', pillar: '바로 답', hash: '#/learn/written', action: 'quick:wf:th:' + s, quick: true })) : []; };
   // [찾는 말, 제목, 짧은 답, 주소, 동작] — 답을 고치면 연결된 화면의 내용과 맞는지도 확인하세요
   const QA = [
     [/말따먹기|서술형|필답형|실기\s*(공부|문제|기출)|기출\s*문제/, '말따먹기(실기 서술형) 315제 풀기', '검색 · 과목별 · 오늘의 10문제 · 회차별 실전모드 · 암기 카드', '#/learn/practical'],
     [/계산\s*(문제|형|연습)/, '실기 계산문제 55개 유형 연습', '풀 때마다 숫자가 바뀌고 풀이를 단계별로 보여 줍니다', '#/learn/calc'],
-    [/이론|상하수도|수리\s*(수문|학)|수문학|정수장|하수\s*처리|관망/, '필기 이론 문제 (수리수문 · 상하수도 217문항)', '고르고 나면 보기 네 개가 왜 맞고 틀린지 모두 알려 줍니다. 단원을 고르거나 20문항을 풀고 점수를 볼 수 있어요', '#/learn/written', 'wf:th'],
+    [/이론/, '필기 이론 문제 (6과목 622문항)', '고르고 나면 보기 네 개가 왜 맞고 틀린지 모두 알려 줍니다. 단원을 고르거나, 한꺼번에 풀고 점수를 볼 수 있어요', '#/learn/written', 'wf:th'],
     [/필기(?!구)|CBT/i, '필기 공식·계산 연습 (6과목 106개)', '네 개의 보기에서 고르고, 틀리면 어떤 실수를 했는지 알려 줍니다. 외우기 카드와 공식 모음도 있어요', '#/learn/written', 'wf:mix'],
     [/응용\s*역학|측량학|수리\s*수문|수리학|상하수도|철근\s*콘크리트\s*(공식|계산|필기)|토질\s*(공식|필기)|공식(?!\s*(사이트|홈|누리집|공고|채용|발표|일정|자료|문서|계정|페이지))/, '필기 과목별 공식 외우기와 계산 연습', '응용역학 · 측량학 · 수리수문학 · 철근콘크리트 · 토질 · 상하수도를 과목별로 고를 수 있습니다', '#/learn/written', 'wf:card'],
     [/오늘|매일|하루\s*(분량|공부|몇)|복습|다시\s*풀/, '오늘의 공부: 오늘 풀 문제만 모아 풀기', '필기 · 서술형 · 계산을 섞어 주고, 틀린 문제는 1일 · 3일 · 7일 뒤에 다시 나옵니다', '#/learn/today'],
@@ -535,7 +538,7 @@
   window.cnQuick = function (raw) {
     const q = String(raw || '').trim().toLowerCase(); if (q.length < 2) return [];
     const money = /연봉|초봉|월급|급여/.test(q);
-    const qa = QA.filter((x) => x[0].test(q)).map((x) => ({ title: x[1], desc: x[2], pillar: '바로 답', hash: x[3], action: x[4] ? 'quick:' + x[4] : '', quick: true }));
+    const qa = subjAnswers(q).concat(QA.filter((x) => x[0].test(q)).map((x) => ({ title: x[1], desc: x[2], pillar: '바로 답', hash: x[3], action: x[4] ? 'quick:' + x[4] : '', quick: true })));
     const goal = goalAnswers(q), day = dayAnswers(q), jb = /공고|접수\s*중|채용\s*중|모집|잡알리오/.test(q) && window.cnJobs ? window.cnJobs.count() : 0;
     if (jb) return [{ title: `접수 중인 공공기관 건설·토목 공고 ${jb}건`, desc: '정규직과 인턴을 마감이 가까운 순서로 봅니다. 계약직과 지역도 고를 수 있어요', pillar: '바로 답', hash: '#/prep/intel#cn-jobs', action: '', quick: true }].concat(qa, goal).slice(0, 3);
     const ag = agencyAnswers(q);
@@ -557,7 +560,7 @@
       else if (typeof window.showQuickToast === 'function') window.showQuickToast('Ctrl 키(맥은 ⌘)를 누른 채 + 또는 − 키를 누르면 글자 크기가 바뀝니다.');
       return;
     }
-    if (k === 'wf') { const [m, id] = v.split(':'), W = window.cnWritten; if (!W) { location.hash = '#/learn/written'; return; } W.start(m === 'th' ? { tab: 'theory', subj: /^\d$/.test(id || '') ? +id : -1, arg: id } : /^\d$/.test(m) ? { subj: +m } : m === 'one' ? { mode: 'one', arg: id } : m === 'card' || m === 'list' ? { tab: m } : { mode: m || 'mix' }); return; }   // 필기 공식·계산: wf:0~5(과목) · wf:today · wf:wrong · wf:card · wf:one:공식 · wf:th · wf:th:과목(2, 5)이나 이론 문제 id
+    if (k === 'wf') { const [m, id] = v.split(':'), W = window.cnWritten; if (!W) { location.hash = '#/learn/written'; return; } W.start(m === 'th' ? { tab: 'theory', subj: /^\d$/.test(id || '') ? +id : -1, arg: id } : /^\d$/.test(m) ? { subj: +m } : m === 'one' ? { mode: 'one', arg: id } : m === 'card' || m === 'list' ? { tab: m } : { mode: m || 'mix' }); return; }   // 필기 공식·계산: wf:0~5(과목) · wf:today · wf:wrong · wf:card · wf:one:공식 · wf:th · wf:th:과목(0~5)이나 이론 문제 id
     if (k === 'mp') { if (typeof window.cnMalddaGo === 'function') window.cnMalddaGo(v); else location.hash = hash; return; }
     if (k === 'sched') { put('civil_nav_sched_cat', v); go('#/', () => { if (window.cnOps) window.cnOps.renderSchedule(); if (typeof window.scrollToSubSection === 'function') window.scrollToSubSection('cn-upcoming'); }); return; }
     if (k === 'goal') { go('#/prep/checklist', () => { const s = $('target_company_selector'); if (!s || ![...s.options].some((o) => o.value === v)) return; if (s.value !== v) { s.value = v; showNone = false; if (typeof window.onTargetCompanyChange === 'function') window.onTargetCompanyChange(); applyGoal(); } const t = $('cn-goal'); if (t) t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); return; }

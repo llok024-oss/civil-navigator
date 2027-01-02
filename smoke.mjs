@@ -763,7 +763,7 @@ console.log('[7-11] 두 창 · 검색 · 날짜 · 아이콘');
   if (e2.length) fail('휴대폰 스크립트 오류: ' + e2.join(' | ')); await m.close();
 }
 
-// [v15.6] 필기 이론 문제 · 받은 의견으로 고친 것
+// [v15.6] 필기 이론 문제 · 받은 의견으로 고친 것 · [v15.7] 여섯 과목
 console.log('[7-12] 필기 이론 · 별 3개 · 한글로 쓴 약어');
 {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' }); await ctx.route('https://cdn.jsdelivr.net/**', (r) => r.abort());
@@ -775,9 +775,10 @@ console.log('[7-12] 필기 이론 · 별 3개 · 한글로 쓴 약어');
     const W = window.cnWritten, bad = [], ids = new Set(), qs = new Set(), pos = [0, 0, 0, 0]; let n = 0;
     for (const t of W.TH) {
       if (ids.has(t.id) || qs.has(t.q) || W.LIST.some((x) => x.id === t.id)) bad.push(t.id + ' 겹침'); ids.add(t.id); qs.add(t.q);
-      if (!/^(ws|wd|we|hy)[a-f]\d\d$/.test(t.id) || !W.UNIT[t.s] || !W.UNIT[t.s][t.u]) bad.push(t.id + ' 단원'); if (t.o.length !== 4 || new Set(t.o).size !== 4 || t.w.length !== 4 || t.w.some((x) => !/[.)]$/.test(x))) bad.push(t.id + ' 보기나 이유');
+      if (!/^(me|su|hy|rc|so|ws|wd|we)[a-g]\d\d$/.test(t.id) || !W.UNIT[t.s] || !W.UNIT[t.s][t.u]) bad.push(t.id + ' 단원'); if (t.o.length !== 4 || new Set(t.o).size !== 4 || t.w.length !== 4 || t.w.some((x) => !/[.)]$/.test(x))) bad.push(t.id + ' 보기나 이유');
       for (let s = 1; s <= 8; s++) { const c = W.build({ i: t.id, s: s * 7919 }); n++; pos[c.ans]++; if (c.list.filter((x) => x.ok).length !== 1 || c.list[c.ans].t !== t.o[0] || c.list[c.ans].why !== t.w[0]) bad.push(t.id + ' 정답'); }
     }
+    if (W.TSUBJ.length !== 6 || W.SUBJ.some((_, s) => W.UNIT[s].some((_, u) => W.TH.filter((t) => t.s === s && t.u === u).length < 10))) bad.push('과목이나 단원이 빔');
     return { n, bad: [...new Set(bad)], count: W.TH.length, pos, shown: [...document.querySelectorAll('[data-wf-th]')].map((e) => +e.textContent) };
   });
   if (th.bad.length || th.shown.some((x) => x !== th.count) || Math.min(...th.pos) < th.n * .18) fail('이론 문제 이상: ' + JSON.stringify(th)); else ok(`필기 이론 ${th.count}문항 (보기·이유 4개씩 · 정답 자리 고름 · 화면 숫자 일치)`);
@@ -789,13 +790,16 @@ console.log('[7-12] 필기 이론 · 별 3개 · 한글로 쓴 약어');
     const u = q('[data-wf-unit]'); u.value = '2-5'; u.dispatchEvent(new Event('change', { bubbles: true })); await wait(40); no(S.ts === 2 && S.tu === 5 && W.byId[S.cur.id].u === 5, '단원 고르기');
     await click('[data-wf-subj="5"]'); await click('[data-wf-mode="texam"]'); no(S.list.length === 20 && S.list.filter((x) => W.isTh(x.i)).length === 12 && S.list.every((x) => W.byId[x.i].s === 5) && new Set(S.list.map((x) => x.i)).size === 20, '20문항 고르기');
     for (let i = 0; i < 20; i++) { await click(`[data-wf-opt="${i < 9 ? S.cur.ans : (S.cur.ans + 1) % 4}"]`); await click('[data-wf-act="next"]'); } no(/45점.*20문항 가운데 9문항/.test(q('.wf-done-t').textContent) && document.querySelectorAll('.wf-done li').length === 11, '20문항 결과');
+    await click('[data-wf-subj="-1"]'); no(document.querySelectorAll('[data-wf-unit] option').length === 37, '단원 수'); await click('[data-wf-mode="texam"]'); const six = [0, 1, 2, 3, 4, 5]; no(S.list.length === 24 && six.every((s) => { const a = S.list.filter((x) => W.byId[x.i].s === s); return a.length === 4 && a.filter((x) => W.isTh(x.i)).length === 2; }), '여섯 과목 24문항 고르기');
+    for (let i = 0; i < 24; i++) { await click(`[data-wf-opt="${W.byId[S.cur.id].s === 3 ? (S.cur.ans + 1) % 4 : S.cur.ans}"]`); await click('[data-wf-act="next"]'); } no(/83점.*20문항 정답/.test(q('.wf-done-t').textContent) && document.querySelectorAll('.wf-by span').length === 6 && q('.wf-by .is-low').textContent === '철콘·강구조 0/4' && /평균이 높아도 떨어집니다/.test(q('.wf-done .cn-note').textContent), '과목별 점수');
+    await click('[data-wf-subj="0"]'); await click('[data-wf-mode="texam"]'); no(S.list.length === 20 && S.list.filter((x) => W.isTh(x.i)).length === 6, '응용역학 20문항');
     const s = W.summary(); no(s.total === W.LIST.length && s.th.total === W.TH.length && s.done <= s.total && s.th.n > 0, '공식과 이론 기록이 섞임');
     await click('[data-wf-tab="solve"]'); no(!S.cur.th && S.mode === 'mix', '계산 탭에 이론이 나옴'); return out;
   });
-  if (ui.length) fail('이론 화면 이상: ' + ui.join(' / ')); else ok('이론 화면: 이유 4개 · 틀린 문제 · 단원 · 20문항 · 계산과 따로');
-  const fq = await g.evaluate(() => { window.openGlobalSearch(); window.setSearchQuery('파괴점'); const a = (document.querySelector('#global-search-results strong') || {}).textContent || ''; window.setSearchQuery('icec'); return [a, (document.querySelector('#global-search-results strong') || {}).textContent || '']; }); if (!/필기 이론 · 파괴점/.test(fq[0]) || !/등급/.test(fq[1])) fail('검색 이상: ' + fq); else ok('검색: 이론 문제 · ICEC');
+  if (ui.length) fail('이론 화면 이상: ' + ui.join(' / ')); else ok('이론 화면: 이유 4개 · 틀린 문제 · 단원 · 20문항 · 여섯 과목 24문항과 과목별 점수 · 계산과 따로');
+  const fq = await g.evaluate(() => { window.openGlobalSearch(); window.setSearchQuery('파괴점'); const a = (document.querySelector('#global-search-results strong') || {}).textContent || ''; window.setSearchQuery('icec'); const b = (document.querySelector('#global-search-results strong') || {}).textContent || ''; window.setSearchQuery('측량학'); return [a, b, (document.querySelector('#global-search-results strong') || {}).textContent || '']; }); if (!/필기 이론 · 파괴점/.test(fq[0]) || !/등급/.test(fq[1]) || !/^측량학 이론 문제 \d+문항$/.test(fq[2])) fail('검색 이상: ' + fq); else ok('검색: 이론 문제 · ICEC · 과목 이름');
   // 오늘의 공부(필기만): 여섯 과목이 고르게, 이론도 섞임
-  await g.evaluate(() => { localStorage.clear(); localStorage.setItem('civil_nav_review', '{"kind":"w","size":12,"in":1}'); }); await go('#/learn/today'); const td = await g.evaluate(() => { document.querySelector('[data-td="start"]').click(); const W = window.cnWritten, c = [0, 0, 0, 0, 0, 0], L = JSON.parse(localStorage.getItem('civil_nav_day')).L; L.forEach((x) => c[W.byId[x.i].s]++); return [c.join(''), L.filter((x) => W.isTh(x.i)).length]; }); if (td[0] !== '222222' || td[1] !== 2) fail('오늘의 공부 과목 섞기 이상: ' + td); else ok('오늘의 공부: 여섯 과목 두 문제씩, 이론도 섞임');
+  await g.evaluate(() => { localStorage.clear(); localStorage.setItem('civil_nav_review', '{"kind":"w","size":12,"in":1}'); }); await go('#/learn/today'); const td = await g.evaluate(() => { document.querySelector('[data-td="start"]').click(); const W = window.cnWritten, c = [0, 0, 0, 0, 0, 0], L = JSON.parse(localStorage.getItem('civil_nav_day')).L; L.forEach((x) => c[W.byId[x.i].s]++); return [c.join(''), L.filter((x) => W.isTh(x.i)).length]; }); if (td[0] !== '222222' || td[1] !== 6) fail('오늘의 공부 과목 섞기 이상: ' + td); else ok('오늘의 공부: 여섯 과목 두 문제씩, 이론도 섞임');
   // 다른 화면에서 담아도 별은 3개까지
   await g.evaluate(() => localStorage.clear()); await go('#/planner', 1200); const star = []; for (const n of [0, 1, 3]) { star.push(await g.evaluate(async (k) => { const d = window.PLANNER_DATA.con, L = d.p1.concat(d.p2); window.getAllFocusItems().forEach((x) => window.toggleTaskFocus(x.id)); for (let i = 0; i < k; i++) window.toggleTaskFocus(L[i].id); window.pushSeniorPlanToPlanner(); await new Promise((r) => setTimeout(r, 200)); return window.getAllFocusItems().length; }, n)); } if (star.some((x) => x > 3)) fail('별이 3개를 넘음: ' + star); else ok('다른 화면에서 담아도 별은 3개까지');
   // 한글로 쓴 약어 · 예전 기록용 선택지 · 등급 막대 글자

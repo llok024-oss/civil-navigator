@@ -761,3 +761,6 @@ body[style*="overflow: hidden"] .cn-ops-stack { visibility: hidden; }   /* 창�
 .is-th .wf-opt small { display: block; margin-top: 4px; color: #475569; font-size: 14.5px; font-weight: 500; line-height: 1.65; } .is-th .wf-opt.is-dim { background: #fff; color: #334155; } .is-th .wf-opt.is-dim i { color: #64748b; }
 .wf-opt sup { font-size: .68em; line-height: 0; } .th-src { margin: 10px 0 0; color: #64748b; font-size: 13.5px; } .th-src + .wf-nav { margin-top: 14px; } .wf-done-t small { color: #475569; font-size: 15px; font-weight: 700; } .wf-done li small { display: block; color: #475569; font-size: 14px; }
 @media (max-width: 767.98px) { .wf-tab { padding: 6px 3px; } .wf-tab i { display: none; } .th-unit select { max-width: none; } }
+
+/* ===== [v15.7] 여섯 과목을 함께 푼 결과 ===== */
+.wf-by { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; } .wf-by span { padding: 6px 11px; border: 1px solid #cbd5e1; border-radius: 999px; background: #fff; color: #334155; font-size: 14px; font-weight: 600; white-space: nowrap; } .wf-by b { margin-left: 3px; color: #0f172a; } .wf-by .is-low { border-color: #fda4af; background: #fff1f2; color: #9f1239; } .wf-by .is-low b { color: #be123c; }

@@ -78,10 +78,10 @@ W.SUBJ.forEach((nm, s) => {
 });
 
 /* ---------- 필기 이론 (과목별) ---------- */
-const TS = { 2: 'theory-hydraulics', 5: 'theory-water-supply' }, N4 = ['①', '②', '③', '④'];
+const TS = ['theory-mechanics', 'theory-surveying', 'theory-hydraulics', 'theory-concrete', 'theory-soil', 'theory-water-supply'], TN = { 3: ' 철근콘크리트의 기준 숫자는 콘크리트구조기준(2012년) 원문에서 확인하고, 그 뒤 바뀐 값은 지금 기준(KDS 14 20)으로 적었습니다.', 5: ' 기준 숫자는 상수도·하수도설계기준(2022년)에서 확인하고 근거를 적었습니다.' }, N4 = ['①', '②', '③', '④'];
 W.TSUBJ.forEach((s) => {
   const nm = W.SUBJ[s], L = W.TH.filter((x) => x.s === s), slug = TS[s]; if (!slug) throw new Error('새 과목: ' + nm); let i = 0;
-  page(slug, { group: 't', css: '.o{margin:10px 0 0;padding:0;list-style:none}.o li{margin:0;padding:9px 12px;border-radius:10px}.o li.y{background:#f0fdf4}.o small{display:block;color:#475569;font-size:14.5px;line-height:1.65}', name: `${nm} 이론 ${L.length}문항`, s: W.UNIT[s].join(', '), title: `토목기사 필기 ${nm} 이론 문제 ${L.length}문항 (정답과 해설)`, h: `토목기사 필기 ${nm} 이론 문제 ${L.length}문항`, d: `토목기사 필기 ${nm} 이론을 단원별로 묻는 문제 ${L.length}문항. 정답뿐 아니라 나머지 보기가 왜 틀린지도 한 줄씩 적었습니다.`, lead: `보기 네 개가 왜 맞고 틀린지 모두 적었습니다. 기출문제를 옮긴 것이 아니라 새로 만든 문제입니다.${s === 5 ? ' 기준 숫자는 상수도·하수도설계기준(2022년)에서 확인하고 근거를 적었습니다.' : ''} 답을 가리고 풀려면 사이트에서 연습하세요.`, go: [['답을 가리고 풀어 보기', '#/learn/written?t=' + s], ['공식과 계산 문제', '#/learn/written?s=' + s]], print: 1,
+  page(slug, { group: 't', css: '.o{margin:10px 0 0;padding:0;list-style:none}.o li{margin:0;padding:9px 12px;border-radius:10px}.o li.y{background:#f0fdf4}.o small{display:block;color:#475569;font-size:14.5px;line-height:1.65}', name: `${nm} 이론 ${L.length}문항`, s: W.UNIT[s].join(', '), title: `토목기사 필기 ${nm} 이론 문제 ${L.length}문항 (정답과 해설)`, h: `토목기사 필기 ${nm} 이론 문제 ${L.length}문항`, d: `토목기사 필기 ${nm} 이론을 단원별로 묻는 문제 ${L.length}문항. 정답뿐 아니라 나머지 보기가 왜 틀린지도 한 줄씩 적었습니다.`, lead: `보기 네 개가 왜 맞고 틀린지 모두 적었습니다. 기출문제를 옮긴 것이 아니라 새로 만든 문제입니다.${TN[s] || ''} 답을 가리고 풀려면 사이트에서 연습하세요.`, go: [['답을 가리고 풀어 보기', '#/learn/written?t=' + s], ['공식과 계산 문제', '#/learn/written?s=' + s]], print: 1,
     body: W.UNIT[s].map((un, u) => `<h2>${un}</h2>` + L.filter((x) => x.s === s && x.u === u).map((x) => { i++; const q = W.build({ i: x.id, s: 20270102 + i * 7 }); return `<section class="it"><h3>${i}. ${nb(x.q)}</h3><ul class="o">${q.list.map((o, k) => `<li${o.ok ? ' class="y"' : ''}>${N4[k]} ${o.ok ? `<b>${nb(o.t)}</b> (정답)` : nb(o.t)}<small>${nb(o.why)}</small></li>`).join('')}</ul>${x.src ? `<p class="m">근거: ${x.src}</p>` : ''}</section>`; }).join('\n')).join('\n') });
 });
 
